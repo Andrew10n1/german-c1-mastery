@@ -1,0 +1,215 @@
+name: Sonare exact isolated offline Entdecken and active Back
+on:
+  push:
+    branches: [qa/lane-v-sonare-c9448fae-uiwalk-20261218]
+    paths: [.github/workflows/lane-v-sonare-offline-back.yml]
+permissions:
+  contents: read
+concurrency:
+  group: lane-v-sonare-c9448fae-offline-back
+  cancel-in-progress: false
+jobs:
+  verify-ui:
+    runs-on: [bp-ubuntu-24-x64-4x, bp-kvm]
+    timeout-minutes: 40
+    env:
+      EXACT_SHA: c9448faed1a01a16d79073998b53f3273b1c0de9
+      LANG: C.UTF-8
+      LC_ALL: C.UTF-8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c9448faed1a01a16d79073998b53f3273b1c0de9
+          persist-credentials: false
+      - name: Verify source, Android build inputs and KVM
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXACT_SHA"
+          printf 'SONARE_SOURCE sha=%s tree=%s\n' "$EXACT_SHA" "$(git rev-parse HEAD^{tree})"
+          echo 'f8ea29d8ace4efac8a430c3a1089e9e096a1d8c107f5d21948b18441e5495483  tools/emulator/rc_walk.py' | sha256sum -c -
+          test "$(locale charmap)" = UTF-8
+          test -c /dev/kvm
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          test -r /dev/kvm && test -w /dev/kvm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-disabled: true
+      - name: Assemble exact emulator debug package only, using a temporary key
+        shell: bash
+        run: |
+          set -euo pipefail
+          java scripts/ci-checks/CiUtf8AssetPath.java
+          test ! -e debug.keystore
+          keytool -genkeypair -keystore debug.keystore -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 1 -storepass android -keypass android -dname 'CN=Disposable Android Debug,O=Android,C=US'
+          trap 'rm -f debug.keystore' EXIT
+          bash scripts/ci-gradle-retry.sh assembleDebug -PallAbis=true --no-daemon --stacktrace
+          test -s app/build/outputs/apk/debug/app-debug.apk
+      - name: Prepare scoped Entdecken and active Back overlay only
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64, os, subprocess
+          from pathlib import Path
+          src=Path('tools/emulator/rc_walk.py')
+          tmp=Path(os.environ['RUNNER_TEMP'])/'sonare-uiwalk.py'
+          tmp.write_bytes(src.read_bytes())
+          subprocess.run(['patch','--batch','--forward','--fuzz=0',str(tmp)],input=base64.b64decode('LS0tIGEvdG9vbHMvZW11bGF0b3IvcmNfd2Fsay5weQorKysgYi90b29scy9lbXVsYXRvci9yY193YWxrLnB5CkBAIC01MTcsNiArNTE3LDQ2IEBACiAgICAgaWYgbm90IGFsaXZlKCk6CiAgICAgICAgIGxhdW5jaCgpOyB0aW1lLnNsZWVwKDEyKQogCitkZWYgYWN0aXZlX3Nlc3Npb25fbWFya2VyKHhtbCk6CisgICAgZm9yIHZhbHVlIGluIGxhYmVscyh4bWwpOgorICAgICAgICBmb3VuZCA9IHJlLnNlYXJjaChyJ15TY2hyaXR0XHMrKFxkKylccyt2b25ccysoXGQrKSg/OiwgKC4rKSk/JCcsIHZhbHVlLnN0cmlwKCksIHJlLklHTk9SRUNBU0UpCisgICAgICAgIGlmIGZvdW5kOgorICAgICAgICAgICAgcmV0dXJuIGludChmb3VuZFsxXSksIGludChmb3VuZFsyXSksIChmb3VuZFszXSBvciAiIikuc3RyaXAoKQorICAgIHJldHVybiBOb25lCisKKworZGVmIHByb3ZlX21pZF9zZXNzaW9uX2JhY2socHJlZml4KToKKyAgICB4bWwgPSBkdW1wKHByZWZpeCArICdfc2Vzc19lbnRyeScpCisgICAgaWYgYW55KHZhbHVlLnN0cmlwKCkgPT0gJ0JlZ2lubmVuJyBmb3IgdmFsdWUgaW4gbGFiZWxzKHhtbCkpOgorICAgICAgICBpZiBub3QgdGFwKHhtbCwgWydCZWdpbm5lbiddLCBleGFjdD1UcnVlKToKKyAgICAgICAgICAgIGZhaWxzLmFwcGVuZChwcmVmaXggKyAnOiBzZXNzaW9uIGNvdmVyIGNvdWxkIG5vdCBzdGFydCcpOyByZXR1cm4gRmFsc2UKKyAgICAgICAgeG1sID0gJycKKyAgICBtYXJrZXIgPSBhY3RpdmVfc2Vzc2lvbl9tYXJrZXIoeG1sKQorICAgIGZvciBhdHRlbXB0IGluIHJhbmdlKDYpOgorICAgICAgICBpZiBtYXJrZXI6CisgICAgICAgICAgICBicmVhaworICAgICAgICB0aW1lLnNsZWVwKDIpCisgICAgICAgIHhtbCA9IGR1bXAoJyVzX3Nlc3NfYWN0aXZlXyVkJyAlIChwcmVmaXgsIGF0dGVtcHQpKQorICAgICAgICBtYXJrZXIgPSBhY3RpdmVfc2Vzc2lvbl9tYXJrZXIoeG1sKQorICAgIGlmIG5vdCBtYXJrZXI6CisgICAgICAgIGZhaWxzLmFwcGVuZChwcmVmaXggKyAnOiBCYWNrIHRlc3QgbmV2ZXIgZXN0YWJsaXNoZWQgYW4gYWN0aXZlIGJlYXQnKTsgcmV0dXJuIEZhbHNlCisgICAgc2goJ2FkYiBzaGVsbCBpbnB1dCBrZXlldmVudCA0JywgMjApOyB0aW1lLnNsZWVwKDMpCisgICAgZGlhbG9nID0gZHVtcChwcmVmaXggKyAnX3Nlc3NfYWN0aXZlX2JhY2tfY29uZmlybScpCisgICAgc2hvdChwcmVmaXggKyAnX3Nlc3NfYWN0aXZlX2JhY2tfY29uZmlybScpCisgICAgYWN0dWFsID0ge3ZhbHVlLnN0cmlwKCkuY2FzZWZvbGQoKSBmb3IgdmFsdWUgaW4gbGFiZWxzKGRpYWxvZyl9CisgICAgaWYgbm90IHsnc2l0enVuZyB2ZXJsYXNzZW4/JywgJ3dlaXRlcm1hY2hlbicsICd2ZXJsYXNzZW4nfSA8PSBhY3R1YWw6CisgICAgICAgIGZhaWxzLmFwcGVuZChwcmVmaXggKyAnOiBoYXJkd2FyZSBCYWNrIG9uIGFuIGFjdGl2ZSBiZWF0IGRpZCBub3Qgc2hvdyB0aGUgZnVsbCBjb25maXJtIGRpYWxvZycpOyByZXR1cm4gRmFsc2UKKyAgICBpZiBub3QgdGFwKGRpYWxvZywgWydXZWl0ZXJtYWNoZW4nXSwgZXhhY3Q9VHJ1ZSk6CisgICAgICAgIGZhaWxzLmFwcGVuZChwcmVmaXggKyAnOiBjb3VsZCBub3QgY2hvb3NlIHRvIHN0YXkgaW4gdGhlIGFjdGl2ZSBzZXNzaW9uJyk7IHJldHVybiBGYWxzZQorICAgIHRpbWUuc2xlZXAoMykKKyAgICBzdGF5ZWQgPSBkdW1wKHByZWZpeCArICdfc2Vzc19hY3RpdmVfYmFja19jYW5jZWxsZWQnKQorICAgIGlmIGFjdGl2ZV9zZXNzaW9uX21hcmtlcihzdGF5ZWQpICE9IG1hcmtlciBvciBhbnkodmFsdWUuc3RyaXAoKSA9PSAnU2l0enVuZyB2ZXJsYXNzZW4/JyBmb3IgdmFsdWUgaW4gbGFiZWxzKHN0YXllZCkpOgorICAgICAgICBmYWlscy5hcHBlbmQocHJlZml4ICsgJzogY2FuY2VsbGluZyBCYWNrIGRpZCBub3QgcHJlc2VydmUgdGhlIHNhbWUgYWN0aXZlIGJlYXQnKTsgcmV0dXJuIEZhbHNlCisgICAgcGFzc2VzLmFwcGVuZChwcmVmaXggKyAnIGFjdGl2ZSBiZWF0IEJhY2sgc2hvd3MgY29uZmlybTsgV2VpdGVybWFjaGVuIHN0YXlzIG9uIHNhbWUgYmVhdCcpCisgICAgY2hlY2socHJlZml4ICsgJyBhY3RpdmUgQmFjay9jYW5jZWwnKQorICAgIHJldHVybiBUcnVlCisKKwogZGVmIHdhbGtfc2Vzc2lvbl9zdGFydChwcmVmaXgpOgogICAgICMgSGV1dGUgLT4gc2Vzc2lvbiBDVEEgLT4gcGxheWVyOiB0aGUgZmlyc3QgYmVhdHMgbXVzdCBvZmZlciBhIHJlYWwgYWN0aW9uLCBub3Qgb25seSBza2lwLgogICAgIHhtbCA9IGR1bXAocHJlZml4ICsgJ19zZXNzX2RvY2snKQpAQCAtNTQ0LDExICs1ODQsMTMgQEAKICAgICBpZiBmb3VuZCA9PSAnc2Vzc2lvbic6CiAgICAgICAgIEwocHJlZml4ICsgJzogc2Vzc2lvbiBDVEEgIkpldHp0IGVpbnRhdWNoZW4iIHRhcHBlZCcpCiAgICAgZWxpZiBmb3VuZCA9PSAnb3RoZXInOgotICAgICAgICBub3Rlcy5hcHBlbmQocHJlZml4ICsgJzogZnJlc2ggaW5zdGFsbCBIZXV0ZSBDVEEgaXMgbm90IGEgc2Vzc2lvbiBzdGFydCAobm8gc2Vzc2lvbiBsZWFkKScpCisgICAgICAgIG5vdGVzLmFwcGVuZChwcmVmaXggKyAnOiBhY3RpdmUgc2Vzc2lvbiBCYWNrIE5PVCBURVNURUQgKGZyZXNoIGluc3RhbGwgaGFzIG5vIHNlc3Npb24gbGVhZCknKTsgYmFja190b19kb2NrKCk7IHJldHVybgogICAgIGVsc2U6CiAgICAgICAgIGZhaWxzLmFwcGVuZChwcmVmaXggKyAnOiBubyBzZXNzaW9uIENUQSBvbiBIZXV0ZTsgbGFiZWxzOiAnICsgJyB8ICcuam9pbihsWzo0MF0gZm9yIGwgaW4gbGFiZWxzKHhtbCkpWzo1MDBdKQogICAgICAgICByZXR1cm4KICAgICB0aW1lLnNsZWVwKDEyKQorICAgIGlmIG5vdCBwcm92ZV9taWRfc2Vzc2lvbl9iYWNrKHByZWZpeCk6CisgICAgICAgIGJhY2tfdG9fZG9jaygpOyByZXR1cm4KICAgICBmb3IgaSBpbiByYW5nZSgzKToKICAgICAgICAgeG1sID0gZHVtcCgnJXNfc2Vzc19iZWF0XyVkJyAlIChwcmVmaXgsIGkpKQogICAgICAgICBzaG90KCclc19zZXNzX2JlYXRfJWQnICUgKHByZWZpeCwgaSkpCkBAIC01NjgsMTQgKzYxMCw2IEBACiAgICAgICAgIGlmIG5vdCB0YXAoeG1sLCBbJ1dlaXRlciB6dW0gbsOkY2hzdGVuIFNjaHJpdHQnXSwgeW1pbj0zMDApOgogICAgICAgICAgICAgYnJlYWsKICAgICAgICAgdGltZS5zbGVlcCg4KQotICAgICMgSGFyZHdhcmUgQmFjayBtaWQtc2Vzc2lvbiBtdXN0IGFzayBmaXJzdCAoQTRlKS4gT24gdGhlIGNvdmVyIG9yIGEgZmluaXNoZWQgc3RpbnQgaXQgbGVhdmVzIGF0IG9uY2UsCi0gICAgIyBzbyBhIG1pc3NpbmcgZGlhbG9nIGlzIG9ubHkgYSBub3RlLiBiYWNrX3RvX2RvY2soKSBjb25maXJtcyB0aGUgZGlhbG9nIGlmIGl0IGlzIHVwLgotICAgIHNoKCdhZGIgc2hlbGwgaW5wdXQga2V5ZXZlbnQgNCcsIDIwKTsgdGltZS5zbGVlcCgzKQotICAgIHhtbCA9IGR1bXAocHJlZml4ICsgJ19zZXNzX2JhY2snKQotICAgIGlmIGFueSgoJ1NpdHp1bmcgdmVybGFzc2VuJyBpbiBsIG9yICdTZXNzaW9uIHZlcmxhc3NlbicgaW4gbCkgZm9yIGwgaW4gbGFiZWxzKHhtbCkpOgotICAgICAgICBwYXNzZXMuYXBwZW5kKHByZWZpeCArICcgc2Vzc2lvbiBiYWNrIHNob3dzIGNvbmZpcm0nKQotICAgIGVsc2U6Ci0gICAgICAgIG5vdGVzLmFwcGVuZChwcmVmaXggKyAnOiBzZXNzaW9uIEJhY2sgc2hvd2VkIG5vIGNvbmZpcm0gZGlhbG9nIChjb3ZlciBvciBmaW5pc2hlZCBzdGludD8pJykKICAgICBiYWNrX3RvX2RvY2soKQogCiBkZWYgd2Fsa19yZXNvdXJjZV9vcGVuKHByZWZpeCk6CkBAIC02NjIsNDQgKzY5Niw5NSBAQAogIyAzLiB0YWJzLCBleGFtIHR5cGVzCiB3YWxrX3RhYnMoJ3JjX2EnKQogd2Fsa19zZXNzaW9uX3N0YXJ0KCdyY19hJykKK0VYUExPUkVfQ09WRVJfV09SRCA9IHsnQXJ0aWtlbCc6ICdMZXNlbicsICdWaWRlb3MnOiAnU2VoZW4nLCAnUG9kY2FzdHMnOiAnSMO2cmVuJ30KK0VYUExPUkVfREVTVElOQVRJT04gPSB7CisgICAgJ1ZpZGVvLU1lZGlhdGhlayc6ICgndmlkZW8tbWVkaWF0aGVrJywgJ3NlbmR1bmdlbiB1bmQga2Fuw6RsZScpLAorICAgICdQb2RjYXN0LU1lZGlhdGhlayc6ICgnZWNodGVzIGRldXRzY2ggaW0gZ2VzcHLDpGNoJywgJ2dlc3Byw6RjaGUsIHZvcnRyw6RnZSB1bmQgZG9rdXMnKSwKKyAgICAnSMO2cmJ1Y2gnOiAoJ2jDtnJidWNoJywgJ2VjaHRlIHN0aW1tZW4nKSwKKyAgICAnT3JpZ2luYWx0ZXh0ZSc6ICgnb3JpZ2luYWx0ZXh0ZScsICdrZWluIGxlaHJidWNoJyksCit9CisKKworZGVmIG5vcm1hbGl6ZWRfbGFiZWxzKHhtbCk6CisgICAgaW1wb3J0IGh0bWwKKyAgICByZXR1cm4geyIgIi5qb2luKGh0bWwudW5lc2NhcGUobGFiZWwpLnNwbGl0KCkpLmNhc2Vmb2xkKCkgZm9yIGxhYmVsIGluIGxhYmVscyh4bWwpfQorCisKK2RlZiBleHBsb3JlX2NvdmVyX3JlYWR5KHhtbCk6CisgICAgcmV0dXJuICduZXUgaGV1dGUnIGluIG5vcm1hbGl6ZWRfbGFiZWxzKHhtbCkKKworCitkZWYgcmVhY2hlZF9leHBsb3JlX2Rlc3RpbmF0aW9uKHhtbCwgc2hlbGYpOgorICAgIHZpc2libGUgPSBub3JtYWxpemVkX2xhYmVscyh4bWwpCisgICAgdGl0bGUsIGRldGFpbCA9IEVYUExPUkVfREVTVElOQVRJT05bc2hlbGZdCisgICAgcmV0dXJuIHRpdGxlIGluIHZpc2libGUgYW5kIGFueShkZXRhaWwgaW4gbGFiZWwgZm9yIGxhYmVsIGluIHZpc2libGUpIGFuZCBub3QgZXhwbG9yZV9jb3Zlcl9yZWFkeSh4bWwpCisKKwogZGVmIG9wZW5fZXhwbG9yZV9zaGVsZihwcmVmaXgsIGNhdGVnb3J5LCBzaGVsZik6Ci0gICAgIiIiVXNlIEVudGRlY2tlbiBhbmQgaXRzIG93biBjYXRlZ29yeS9zaGVsZiBjb250cm9scywgbmV2ZXIgYSBoaWRkZW4gcm91dGUuIiIiCi0gICAgZm9yIGkgaW4gcmFuZ2UoOSk6Ci0gICAgICAgIHhtbCA9IGR1bXAoJyVzX2V4cGxvcmVfZG9ja18lZCcgJSAocHJlZml4LCBpKSkKLSAgICAgICAgIyBBIGZvcmVncm91bmQgcmVhZGVyIGNhbiBzdGlsbCBleHBvc2UgYWxsIGRvY2sgc2VtYW50aWNzLiBCYWNrIGlzCi0gICAgICAgICMgcm91dGVkIGJ5IEFuZHJvaWQgYW5kIGRvZXMgbm90IGRlcGVuZCBvbiBhIHZhbGlkIGNyb3Agb2YgYSB0ZXh0IGxhYmVsLgotICAgICAgICBsYWJzID0gbGFiZWxzKHhtbCkKLSAgICAgICAgaWYgYW55KGwuc3RyaXAoKSBpbiAoJ1p1csO8Y2snLCAnWnVyw7xjayB6dXIgTGlzdGUnKSBmb3IgbCBpbiBsYWJzKToKLSAgICAgICAgICAgIHNoKCdhZGIgc2hlbGwgaW5wdXQga2V5ZXZlbnQgNCcsIDIwKTsgdGltZS5zbGVlcCgyKTsgY29udGludWUKLSAgICAgICAgaWYgYWxsKGwgaW4gbGFicyBmb3IgbCBpbiAoJ01hZ2F6aW4nLCAnQXJ0aWtlbCcsICdWaWRlb3MnKSk6Ci0gICAgICAgICAgICBicmVhaworICAgICIiIlJvdXRlIHRocm91Z2ggdGhlIGV4aXN0aW5nIGNvdmVyIGFjdGlvbiwgdGhlbiBwcm92ZSB0aGUgZGVzdGluYXRpb24gaW5kZXBlbmRlbnQgb2YgaXRzIENUQS4iIiIKKyAgICByZXN1bHQgPSBzaCgnYWRiIHNoZWxsIHdtIHNpemUnLCAyMCkKKyAgICBnZW9tZXRyeSA9IHJlLmZpbmRhbGwocicoPzpQaHlzaWNhbHxPdmVycmlkZSkgc2l6ZTpccyooXGQrKXgoXGQrKScsIHJlc3VsdC5zdGRvdXQgaWYgcmVzdWx0IGVsc2UgJycpCisgICAgaWYgbm90IGdlb21ldHJ5OgorICAgICAgICBmYWlscy5hcHBlbmQocHJlZml4ICsgJzogbm8gdmlld3BvcnQgZ2VvbWV0cnkgZm9yIEVudGRlY2tlbiBuYXZpZ2F0aW9uJyk7IHJldHVybiBGYWxzZQorICAgIHcsIGggPSBtYXAoaW50LCBnZW9tZXRyeVstMV0pCisKKyAgICBkZWYgdmVydGljYWwoeTEsIHkyKToKKyAgICAgICAgc2goJ2FkYiBzaGVsbCBpbnB1dCBzd2lwZSAlZCAlZCAlZCAlZCAzNTAnICUgKHcgLy8gMiwgaW50KHkxKmgpLCB3IC8vIDIsIGludCh5MipoKSksIDIwKQorICAgICAgICB0aW1lLnNsZWVwKDEpCisKKyAgICByZWNvdmVyaW5nID0gRmFsc2UKKyAgICBsb3dlcl9jb3Zlcl9mcmFtZXMgPSAwCisgICAgZm9yIGkgaW4gcmFuZ2UoOCk6CisgICAgICAgIHhtbCA9IGR1bXAoJyVzX2V4cGxvcmVfcm9vdF8lZCcgJSAocHJlZml4LCBpKSkKKyAgICAgICAgaWYgZXhwbG9yZV9jb3Zlcl9yZWFkeSh4bWwpIG9yICgwIDwgbG93ZXJfY292ZXJfZnJhbWVzIDwgMyBhbmQgZG9ja19wcmVzZW50KHhtbCkpOgorICAgICAgICAgICAgaWYgdGFwKHhtbCwgW0VYUExPUkVfQ09WRVJfV09SRFtjYXRlZ29yeV1dLCBleGFjdD1UcnVlLCB5bWluPWludChoKi4wNykpOgorICAgICAgICAgICAgICAgIGJyZWFrCisgICAgICAgICAgICAjIExvd2VyIGNvdmVyIGFjdGlvbnMgbWF5IHN0YXJ0IGJlbG93IHRoZSB2aWV3cG9ydCBhbmQgdGhlIGhlYWRpbmcgY2FuIHNjcm9sbCBhd2F5LgorICAgICAgICAgICAgaWYgbG93ZXJfY292ZXJfZnJhbWVzIDwgMjoKKyAgICAgICAgICAgICAgICBsb3dlcl9jb3Zlcl9mcmFtZXMgKz0gMQorICAgICAgICAgICAgICAgIHZlcnRpY2FsKC42OSwgLjQ1KQorICAgICAgICAgICAgICAgIGNvbnRpbnVlCisgICAgICAgIGxvd2VyX2NvdmVyX2ZyYW1lcyA9IDAKICAgICAgICAgaWYgZG9ja19wcmVzZW50KHhtbCk6Ci0gICAgICAgICAgICB0YXAoeG1sLCBbJ0VudGRlY2tlbiddLCBleGFjdD1UcnVlLCB5bWluPTE4MDApCi0gICAgICAgIGVsc2U6CisgICAgICAgICAgICBpZiBub3QgcmVjb3ZlcmluZzoKKyAgICAgICAgICAgICAgICByZWNvdmVyaW5nID0gdGFwKHhtbCwgWydFbnRkZWNrZW4nXSwgZXhhY3Q9VHJ1ZSwgeW1pbj1pbnQoaCouNzkpKQorICAgICAgICAgICAgICAgIHRpbWUuc2xlZXAoMikKKyAgICAgICAgICAgIGVsc2U6CisgICAgICAgICAgICAgICAgIyBUYWIgc2VsZWN0aW9uIHJlc3RvcmVzIHRoZSBwcmV2aW91cyB2ZXJ0aWNhbCBwb3NpdGlvbi4gR28gdG8gaXRzIHJlYWwgbWFzdGhlYWQuCisgICAgICAgICAgICAgICAgdmVydGljYWwoLjI2LCAuODQpCisgICAgICAgICAgICBjb250aW51ZQorICAgICAgICB2aXNpYmxlID0gbm9ybWFsaXplZF9sYWJlbHMoeG1sKQorICAgICAgICBpZiB7J3NpdHp1bmcgdmVybGFzc2VuPycsICd2ZXJsYXNzZW4nfSA8PSB2aXNpYmxlOgorICAgICAgICAgICAgdGFwKHhtbCwgWydWZXJsYXNzZW4nXSwgZXhhY3Q9VHJ1ZSkKKyAgICAgICAgZWxpZiB7J3p1csO8Y2snLCAnenVyw7xjayB6dXIgbGlzdGUnfSAmIHZpc2libGU6CiAgICAgICAgICAgICBzaCgnYWRiIHNoZWxsIGlucHV0IGtleWV2ZW50IDQnLCAyMCkKICAgICAgICAgdGltZS5zbGVlcCgyKQogICAgIGVsc2U6Ci0gICAgICAgIGZhaWxzLmFwcGVuZChwcmVmaXggKyAnOiBubyBFbnRkZWNrZW4gZG9jayBmb3IgJyArIHNoZWxmKTsgcmV0dXJuIEZhbHNlCi0gICAgdGltZS5zbGVlcCgzKQotICAgIGZvciBpIGluIHJhbmdlKDUpOgotICAgICAgICB4bWwgPSBkdW1wKCclc19leHBsb3JlX3RhYl8lZCcgJSAocHJlZml4LCBpKSkKLSAgICAgICAgaWYgdGFwKHhtbCwgW2NhdGVnb3J5XSwgZXhhY3Q9VHJ1ZSwgeW1pbj0xNjApOgorICAgICAgICBmYWlscy5hcHBlbmQocHJlZml4ICsgJzogRW50ZGVja2VuIGNvdmVyIGFjdGlvbiBub3QgcmVhY2hlZCBmb3IgJyArIGNhdGVnb3J5KTsgcmV0dXJuIEZhbHNlCisgICAgdGltZS5zbGVlcCgyKQorICAgIGZvciBpIGluIHJhbmdlKDYpOgorICAgICAgICB4bWwgPSBkdW1wKCclc19leHBsb3JlX3NoZWxmXyVkJyAlIChwcmVmaXgsIGkpKQorICAgICAgICBpZiB0YXAoeG1sLCBbc2hlbGZdLCBleGFjdD1UcnVlLCB5bWluPWludChoKi4wOCkpOgogICAgICAgICAgICAgYnJlYWsKLSAgICAgICAgc2goJ2FkYiBzaGVsbCBpbnB1dCBzd2lwZSA1NDAgNjAwIDU0MCAxOTIwIDMwMCcsIDIwKTsgdGltZS5zbGVlcCgxLjUpCisgICAgICAgIHNpYmxpbmcgPSB7J0jDtnJidWNoJzogJ1BvZGNhc3QtTWVkaWF0aGVrJywgJ09yaWdpbmFsdGV4dGUnOiAnTGVzZXNhYWwnfS5nZXQoc2hlbGYpCisgICAgICAgIHJvd195ID0gbmV4dCgoeSBmb3IgbGFiZWwsIF8sIHkgaW4gbm9kZXMoeG1sKSBpZiBsYWJlbC5zdHJpcCgpID09IHNpYmxpbmcpLCBOb25lKQorICAgICAgICBpZiByb3dfeSBpcyBub3QgTm9uZToKKyAgICAgICAgICAgIHNoKCdhZGIgc2hlbGwgaW5wdXQgc3dpcGUgJWQgJWQgJWQgJWQgMzUwJyAlIChpbnQodyouODcpLCByb3dfeSwgaW50KHcqLjE4KSwgcm93X3kpLCAyMCkKKyAgICAgICAgICAgIHRpbWUuc2xlZXAoMSkKKyAgICAgICAgZWxzZToKKyAgICAgICAgICAgIHZlcnRpY2FsKC43MywgLjQwKQogICAgIGVsc2U6Ci0gICAgICAgIGZhaWxzLmFwcGVuZChwcmVmaXggKyAnOiBubyBFbnRkZWNrZW4gY2F0ZWdvcnkgJyArIGNhdGVnb3J5KTsgcmV0dXJuIEZhbHNlCi0gICAgdGltZS5zbGVlcCgzKQotICAgIGZvciBpIGluIHJhbmdlKDQpOgotICAgICAgICB4bWwgPSBkdW1wKCclc19leHBsb3JlX3NoZWxmXyVkJyAlIChwcmVmaXgsIGkpKQotICAgICAgICBpZiB0YXAoeG1sLCBbc2hlbGZdLCBleGFjdD1UcnVlLCB5bWluPTE2MCk6Ci0gICAgICAgICAgICB0aW1lLnNsZWVwKDQpCisgICAgICAgIGZhaWxzLmFwcGVuZChwcmVmaXggKyAnOiBjYXRlZ29yeSBhY3Rpb24gd2FzIHRhcHBlZCBidXQgc2hlbGYgbm90IHJlYWNoZWQ6ICcgKyBzaGVsZik7IHJldHVybiBGYWxzZQorICAgIGZvciBpIGluIHJhbmdlKDMpOgorICAgICAgICB0aW1lLnNsZWVwKDIpCisgICAgICAgIGxhbmRlZCA9IGR1bXAoJyVzX2V4cGxvcmVfbGFuZGVkXyVkJyAlIChwcmVmaXgsIGkpKQorICAgICAgICBpZiByZWFjaGVkX2V4cGxvcmVfZGVzdGluYXRpb24obGFuZGVkLCBzaGVsZik6CiAgICAgICAgICAgICBzaG90KHByZWZpeCArICdfb3BlbmVkJykKKyAgICAgICAgICAgIHBhc3Nlcy5hcHBlbmQocHJlZml4ICsgJyBlbnRyeSB2ZXJpZmllZDogJyArIHNoZWxmKQogICAgICAgICAgICAgcmV0dXJuIFRydWUKLSAgICAgICAgc2goJ2FkYiBzaGVsbCBpbnB1dCBzd2lwZSA1NDAgMTY4MCA1NDAgOTEwIDMwMCcsIDIwKTsgdGltZS5zbGVlcCgxLjUpCi0gICAgZmFpbHMuYXBwZW5kKHByZWZpeCArICc6IG5vIEVudGRlY2tlbiBzaGVsZiAnICsgc2hlbGYpCisgICAgZmFpbHMuYXBwZW5kKHByZWZpeCArICc6IHNoZWxmIENUQSB0YXBwZWQgYnV0IGRlc3RpbmF0aW9uIG5vdCB2ZXJpZmllZDogJyArIHNoZWxmKQogICAgIHJldHVybiBGYWxzZQogCi0KIGRlZiB3YWxrX2V4cGxvcmVfbWVkaWEocHJlZml4LCBvbmxpbmUpOgogICAgIHdhbGtzID0gWwogICAgICAgICAoJ3BvZGNhc3RzJywgJ1BvZGNhc3RzJywgJ1BvZGNhc3QtTWVkaWF0aGVrJywgbGFtYmRhIHA6IHdhbGtfcG9kY2FzdHMocCwgb25saW5lKSksCg=='),check=True)
+          s=tmp.read_text()
+          start=s.index('def shot(name):')
+          stop=s.index('def dump(name):',start)
+          s=s[:start]+'def shot(name):\n    pass\n'+s[stop:]
+          pre=s.index("sh('adb logcat -c', 20)\n# 1.")
+          post=s.index('EXPLORE_COVER_WORD =',pre)
+          s=s[:pre]+s[post:]
+          pre=s.index("    for i in range(3):\n        xml = dump('%s_sess_beat_")
+          post=s.index('    back_to_dock()\n\ndef walk_resource_open',pre)
+          s=s[:pre]+s[post:]
+          end=s.index("\nwalk_resource_open('rc_a')\n")
+          s=s[:end]+"""
+          def assert_guest_block():
+              import subprocess, os
+              subprocess.run(['bash',os.path.join(os.environ['RUNNER_TEMP'],'guest-block.sh'),'check'],check=True)
+
+          assert_guest_block()
+          sh('adb logcat -c', 20)
+          launch()
+          time.sleep(15)
+          if not pass_onboarding():
+              write_verdict('isolated onboarding prerequisite not reached'); sys.exit(1)
+          passes.append('isolated onboarding prerequisite')
+          assert_guest_block()
+          walk_session_start('back_isolated')
+          assert_guest_block()
+          back_to_dock()
+          for prefix, category, shelf in (
+              ('offline_podcasts','Podcasts','Podcast-Mediathek'),
+              ('offline_hoerbuch','Podcasts','Hörbuch'),
+              ('offline_original','Artikel','Originaltexte'),
+          ):
+              assert_guest_block()
+              open_explore_shelf(prefix,category,shelf)
+              assert_guest_block()
+              back_to_dock()
+          assert_guest_block()
+          write_verdict()
+          """
+          old="for x in fails: f.write('FAIL: %s\\n' % x)"
+          assert s.count(old)==1
+          s=s.replace(old,"for x in passes: f.write('PASS: %s\\n' % x)\n        "+old)
+          compile(s,str(tmp),'exec')
+          tmp.write_text(s)
+          PY
+          cat > "$RUNNER_TEMP/sonare-uiwalk.sh" <<'SH'
+          set -euo pipefail
+          umask 077
+          scratch=$(mktemp -d)
+          apk="$PWD/app/build/outputs/apk/debug/app-debug.apk"
+          trap 'rm -rf -- "$scratch"; rm -f -- "$apk" "$RUNNER_TEMP/sonare-uiwalk.py"' EXIT
+          cd "$scratch"
+          test "$(adb devices | awk 'NR>1 && NF {n++;if($1~/^emulator-[0-9]+$/ && $2=="device") ready++} END {print (n==1 && ready==1)?1:0}')" = 1
+          test "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" = 34
+          test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1
+          test "$(adb shell getprop ro.product.cpu.abi | tr -d '\r')" = x86_64
+          echo 'SONARE_ENV API=34 ABI=x86_64 boot=PASS disposable_emulators=1'
+          bash "$RUNNER_TEMP/guest-block.sh" apply
+          bash "$RUNNER_TEMP/guest-block.sh" check
+          pkg_state=$(adb shell pm list packages com.aistudio.germanc1.vxmqpl.debug | tr -d '\r')
+          if [[ -n $pkg_state ]]; then echo 'SONARE_ISOLATION phase=apply predicate=clean-emulator result=fail'; exit 1; fi
+          echo 'SONARE_ISOLATION phase=apply predicate=clean-emulator result=pass'
+          adb shell input keyevent 82
+          adb install -t "$apk"
+          bash "$RUNNER_TEMP/guest-block.sh" check
+          adb shell pm clear com.aistudio.germanc1.vxmqpl.debug | grep -Fx Success
+          rc=0
+          timeout --kill-after=15 1380 python3 "$RUNNER_TEMP/sonare-uiwalk.py" > "$scratch/runner-walk.log" 2>&1 || rc=$?
+          bash "$RUNNER_TEMP/guest-block.sh" check
+          grep -E '^SONARE_ISOLATION phase=check predicate=[a-z0-9-]+ result=(pass|fail)$' "$scratch/runner-walk.log" | tail -65 || true
+          python3 - "$rc" <<'PY'
+          from pathlib import Path
+          import html, os, re, struct, sys
+          source=Path('emulator-shots/rc_verdict.txt')
+          raw=source.read_text(errors='replace').splitlines() if source.is_file() else []
+          done={l[6:] for l in raw if l.startswith('PASS: ')}
+          expected=['isolated onboarding prerequisite','back_isolated active Back/cancel',
+                    'offline_podcasts entry verified: Podcast-Mediathek',
+                    'offline_hoerbuch entry verified: Hörbuch','offline_original entry verified: Originaltexte']
+          labels=[]
+          for line in raw:
+              if line.startswith('PASS: ') and re.fullmatch(r'[\w /:/().-]{1,125}',line,flags=re.UNICODE):
+                  labels.append(line)
+              elif line.startswith(('FAIL: ','NOTE: ')):
+                  line=re.split(r'; labels:|; last frame=|crash/ANR in logcat:',line,maxsplit=1)[0]
+                  labels.append(line[:160] if re.fullmatch(r'[\w /:().,?!<>=%"-]{1,160}',line[:160],flags=re.UNICODE) else line[:5]+' detail withheld')
+          missing=[s for s in expected if s not in done]
+          labels += ['NOT-REACHED: '+s for s in missing]
+          labels += ['HELD: four online catalogue entries not run']
+          captures=0
+          for png in Path('emulator-shots').glob('*.png'):
+              with png.open('rb') as f: h=f.read(24)
+              if h[:8]==b'\x89PNG\r\n\x1a\n' and len(h)==24 and all(struct.unpack('>II',h[16:24])): captures+=1
+          labels += ['INFO: screenshot capture disabled; selector receipts only', 'NOT-VERIFIED: live publisher media, audible sound, true mic recognizer or assessment, physical phone; screenshots not exported or visually assessed']
+          ok=not int(sys.argv[1]) and bool(raw) and raw[0]=='RESULT: PASS' and not missing
+          lines=['SONARE_UIWALK RESULT: '+('PASS' if ok else 'FAIL'),'SONARE_UIWALK runner_exit='+sys.argv[1]]+['SONARE_UIWALK '+s for s in labels]
+          print('\n'.join(lines),flush=True)
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: f.write('## Exact Android UI walk\n\n<pre>'+html.escape('\n'.join(lines))+'</pre>\n')
+          sys.exit(0 if ok else 1)
+          PY
+          SH
+          cat > "$RUNNER_TEMP/guest-block.sh" <<'BLOCK'
+          set -euo pipefail
+          mode=${1:?apply-or-check}
+          verdict() { printf 'SONARE_ISOLATION phase=%s predicate=%s result=%s\n' "$mode" "$1" "$2"; }
+          die() { verdict "$1" fail; exit 1; }
+          allowed=$(adb devices | awk 'NR>1 && NF {n++; if($1~/^emulator-[0-9]+$/ && $2=="device") e++} END {print (n==1 && e==1) ? 1 : 0}')
+          [[ $allowed == 1 ]] || die single-emulator
+          readval() { adb shell "$@" | tr -d '\r'; }
+          if [[ $mode == apply ]]; then
+            [[ $(readval getprop ro.kernel.qemu) == 1 || $(readval getprop ro.boot.qemu) == 1 ]] || die disposable-qemu
+            [[ $(readval getprop ro.build.type) == userdebug || $(readval getprop ro.build.type) == eng ]] || die root-capable-build
+            adb root >/dev/null || die adb-root
+            timeout 30 adb wait-for-device || die adb-reconnect
+          fi
+          [[ $(readval id -u) == 0 ]] || die guest-root
+          for family in iptables ip6tables; do
+            if [[ $mode == apply ]]; then
+              adb shell "$family" -w -t raw -I OUTPUT 1 '!' -o lo -j DROP || die "$family-raw-output"
+              adb shell "$family" -w -t filter -I OUTPUT 1 '!' -o lo -j DROP || die "$family-filter-output"
+            fi
+            for table in raw filter; do
+              actual=$(readval "$family" -w -t "$table" -S OUTPUT | awk '$1=="-A" && $2=="OUTPUT" {print; exit}')
+              [[ $actual == '-A OUTPUT ! -o lo -j DROP' ]] || die "$family-$table-first-rule"
+              verdict "$family-$table-first-rule" pass
+            done
+          done
+          if [[ $mode == apply ]]; then
+            adb shell svc wifi disable || die wifi-disable
+            adb shell svc data disable || die cellular-disable
+            adb shell cmd connectivity airplane-mode enable || die airplane-enable
+          fi
+          [[ $(readval settings get global airplane_mode_on) == 1 ]] || die airplane-mode
+          verdict airplane-mode pass
+          BLOCK
+          bash -n "$RUNNER_TEMP/guest-block.sh"
+          bash -n "$RUNNER_TEMP/sonare-uiwalk.sh"
+      - name: Walk three isolated offline catalogue entries and active-session Back
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: default
+          arch: x86_64
+          profile: pixel_6
+          ram-size: 4096M
+          heap-size: 512M
+          cores: 4
+          disk-size: 4096M
+          emulator-options: -accel on -no-window -gpu guest -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none
+          emulator-boot-timeout: 240
+          script: bash "$RUNNER_TEMP/sonare-uiwalk.sh"
