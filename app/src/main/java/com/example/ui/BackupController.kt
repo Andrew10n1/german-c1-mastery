@@ -284,12 +284,11 @@ class BackupController(
         if (_state.value is BackupUiState.Message) _state.value = BackupUiState.Idle
     }
 
-    /** Called after "Alle Lerndaten löschen": drop any half-finished import. The profile empties via its flow. */
-    fun onLearnerDataDeleted() {
+    /** Finish local snapshot removal before the caller can report "Alle Lerndaten löschen" as done. */
+    suspend fun onLearnerDataDeleted() {
         clearPending()
-        // The learner asked for the data to be gone: the local snapshot must not resurrect it.
-        scope.launch(Dispatchers.IO) { AutoBackup.delete(app) }
         _state.value = BackupUiState.Idle
+        withContext(Dispatchers.IO) { AutoBackup.delete(app) }
     }
 
     /**

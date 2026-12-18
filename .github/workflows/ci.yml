@@ -49,19 +49,30 @@ permissions:
   contents: read
 
 env:
+  LANG: C.UTF-8
+  LC_ALL: C.UTF-8
   CI_DIAGNOSTIC_LOG: build/ci-diagnostics/gradle.log
 
 jobs:
   scripts:
     name: Script checks
-    runs-on: ubuntu-latest
+    runs-on: [bp-ubuntu-24-x64-4x, bp-kvm]
     timeout-minutes: 15
     steps:
       - name: Check out source
         uses: actions/checkout@v4
 
-      - name: Install screenshot comparison test dependency
-        run: python3 -m pip install --disable-pip-version-check --user "Pillow>=12.1"
+      - name: Set up Python for script checks
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install screenshot comparison test dependency in a virtual environment
+        shell: bash
+        run: |
+          python3 -m venv "$RUNNER_TEMP/sonare-ci-python"
+          "$RUNNER_TEMP/sonare-ci-python/bin/python" -m pip install --disable-pip-version-check "Pillow>=12.1"
+          echo "$RUNNER_TEMP/sonare-ci-python/bin" >> "$GITHUB_PATH"
 
       - name: Test CI diagnostics and regression utilities
         run: |
@@ -80,7 +91,7 @@ jobs:
 
   unit-tests:
     name: Unit tests (shard ${{ matrix.shard }}/4) and androidTest compile
-    runs-on: ubuntu-latest
+    runs-on: [bp-ubuntu-24-x64-4x, bp-kvm]
     timeout-minutes: 20
     strategy:
       fail-fast: false
@@ -98,6 +109,12 @@ jobs:
 
       - name: Set up Android CI toolchain
         uses: ./.github/actions/sonare-ci-setup
+
+      - name: Verify UTF-8 filesystem paths and exact asset bytes before Gradle
+        shell: bash
+        run: |
+          test "$(locale charmap)" = UTF-8
+          java scripts/ci-checks/CiUtf8AssetPath.java
 
       - name: Restore Robolectric jar cache
         id: m2cache
@@ -391,7 +408,7 @@ jobs:
     name: Android lint
     if: github.event_name == 'pull_request' || inputs.full
     needs: unit-tests
-    runs-on: ubuntu-latest
+    runs-on: [bp-ubuntu-24-x64-4x, bp-kvm]
     timeout-minutes: 45
     steps:
       - name: Check out source
@@ -403,6 +420,12 @@ jobs:
 
       - name: Set up Android CI toolchain
         uses: ./.github/actions/sonare-ci-setup
+
+      - name: Verify UTF-8 filesystem paths and exact asset bytes before Gradle
+        shell: bash
+        run: |
+          test "$(locale charmap)" = UTF-8
+          java scripts/ci-checks/CiUtf8AssetPath.java
 
       - name: Restore shared Gradle build cache
         # continue-on-error (1 Dec 2026, Instinct): when the unit-tests job had
@@ -464,7 +487,7 @@ jobs:
   benchmark:
     name: Macrobenchmark R8 gate
     if: github.event_name == 'pull_request' || inputs.full
-    runs-on: ubuntu-latest
+    runs-on: [bp-ubuntu-24-x64-4x, bp-kvm]
     timeout-minutes: 60
     steps:
       - name: Check out source
@@ -476,6 +499,12 @@ jobs:
 
       - name: Set up Android CI toolchain
         uses: ./.github/actions/sonare-ci-setup
+
+      - name: Verify UTF-8 filesystem paths and exact asset bytes before Gradle
+        shell: bash
+        run: |
+          test "$(locale charmap)" = UTF-8
+          java scripts/ci-checks/CiUtf8AssetPath.java
 
       - name: Throwaway debug keystore (CI only; repo ignores debug.keystore)
         run: |
@@ -507,7 +536,7 @@ jobs:
   size-gate:
     name: APK size and dex gate
     if: inputs.full
-    runs-on: ubuntu-latest
+    runs-on: [bp-ubuntu-24-x64-4x, bp-kvm]
     timeout-minutes: 40
     steps:
       - name: Check out source
@@ -526,6 +555,12 @@ jobs:
           fi
           test -x "$SDKMANAGER"
           "$SDKMANAGER" --sdk_root="$ANDROID_HOME" 'platforms;android-36' 'platforms;android-36.1' 'build-tools;36.0.0' 'build-tools;36.1.0'
+
+      - name: Verify UTF-8 filesystem paths and exact asset bytes before Gradle
+        shell: bash
+        run: |
+          test "$(locale charmap)" = UTF-8
+          java scripts/ci-checks/CiUtf8AssetPath.java
 
       - name: Fetch whisper.cpp sources (native ASR prerequisite, same as personal-apk)
         run: git clone --branch v1.5.4 --depth 1 https://github.com/ggerganov/whisper.cpp.git app/src/main/cpp/whisper.cpp
