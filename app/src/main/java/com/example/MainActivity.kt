@@ -2193,7 +2193,7 @@ private fun editorialCityRoom(route: String?): com.example.ui.screens.EditorialC
         ROUTE_FLASHCARDS -> com.example.ui.screens.EditorialCityRoom.VOCABULARY_ATLAS
         ROUTE_SCHNELL_HOEREN -> com.example.ui.screens.EditorialCityRoom.TEMPO_HALL
         ROUTE_PERSONALISATION -> com.example.ui.screens.EditorialCityRoom.FIRST_LENS
-        ROUTE_COACH -> com.example.ui.screens.EditorialCityRoom.COACH_ROOM
+        ROUTE_COACH, ROUTE_DEBRIEF -> com.example.ui.screens.EditorialCityRoom.COACH_ROOM
         ROUTE_AI_TRAINING -> com.example.ui.screens.EditorialCityRoom.COACH_WORKBENCH
         ROUTE_FORTSCHRITT -> com.example.ui.screens.EditorialCityRoom.PROGRESS_ATLAS
         ROUTE_GRAMMATIK_BIBLIOTHEK_TOPIC, ROUTE_GRAMMATIK_BIBLIOTHEK -> com.example.ui.screens.EditorialCityRoom.PROGRESS_GRAMMAR

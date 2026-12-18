@@ -112,20 +112,18 @@ fun CoachDebriefScreen(
 
     LaunchedEffect(debrief) { current = debrief }
 
-    com.example.ui.ds.ImmersiveHubFrame(accent = com.example.ui.ds.HubAccent.Coach, modifier = modifier) {
-        com.example.ui.ds.ImmersiveHubHeader(
-            kicker = "Dein Coach",
-            title = "Rückblick",
-            scene = com.example.ui.ds.HubSceneKind.Coach,
-            accent = com.example.ui.ds.HubAccent.Coach,
-            onBack = onClose,
-            backTag = "debrief_back",
-            height = 220,
-            // 6 Dec 2026 (worker 3, rc-2 critique): plain header like the Coach hub - no drawn
-            // scene behind the title.
-            showScene = false
-        )
-
+    val step = when {
+        answered && linkedResponse != null -> 0
+        showAdjust -> 2
+        showDisagree -> 3
+        else -> 1
+    }
+    val chapter = when (step) { 0 -> .92f; 2 -> .61f; 3 -> .75f; else -> .34f }
+    val large = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.25f
+    val move = com.example.ui.ds.LocalSonareReveal.current && !com.example.ui.theme.renderAnimationsStatic
+    EditorialCoachStudio(modifier, chapter, "debrief_back", onClose, depthOnScroll = true, useSoundMark = true) {
+        SbeKicker("Dein Coach")
+        SbeTitle("Rückblick", size = if (large) 36.sp else 46.sp)
         val ivory = DaylightColors.Ivory
         val best = current.skillScores.maxByOrNull { it.value }
 
@@ -193,8 +191,6 @@ fun CoachDebriefScreen(
                 current.feedback.strength,
                 style = com.example.ui.ds.daylightSerif(18.sp, lineHeightEm = 1.3f),
                 color = ivory.copy(alpha = 0.92f),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
             )
         }
 
@@ -228,12 +224,15 @@ fun CoachDebriefScreen(
             Triple(4, "C1-Alternative", current.feedback.retention ?: "Nichts zu wiederholen.")
         )
         Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-            readings.chunked(2).forEach { pair ->
-                Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-                    pair.forEach { (number, title, text) ->
-                        ErrorChip(number = number, title = title, text = text, modifier = Modifier.weight(1f).sonareSettle(delayMs = 560 + number * 60))
+            if (large) {
+                readings.forEach { (number, title, text) -> ErrorChip(number, title, text, Modifier.fillMaxWidth()) }
+            } else {
+                readings.chunked(2).forEach { pair ->
+                    Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                        pair.forEach { (number, title, text) ->
+                            ErrorChip(number, title, text, Modifier.weight(1f).sonareSettle(delayMs = 560 + number * 60))
+                        }
                     }
-                    if (pair.size == 1) Spacer(Modifier.weight(1f))
                 }
             }
         }
@@ -246,12 +245,14 @@ fun CoachDebriefScreen(
             else -> null
         }
         if (chosenNext != null) {
-            Text(chosenNext, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+            Text(chosenNext, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary,
+                modifier = Modifier.testTag(if (resolvedNextLessonTitle != null) "debrief_next_current" else "debrief_next_pending"))
         }
         val advice = current.nextSessionSummaryDe.removePrefix("Als Nächstes: ").takeIf { it.isNotBlank() }
         // The controller's earlier preview is advice, not a second next-step promise.
         if (chosenNext == null && advice != null) {
-            Text("Coach-Vorschlag: $advice", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+            Text("Coach-Vorschlag: $advice", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary,
+                modifier = Modifier.testTag("debrief_next_advice"))
         }
         if (linkedResponse != null && !adjustmentSummaryDe.isNullOrBlank() && !linkedResponse.isPlainAccept()) {
             Text(
@@ -269,15 +270,12 @@ fun CoachDebriefScreen(
         // Learner can respond (§7.19). Andrew's call (3 Dec 2026): no section
         // header - the actions speak for themselves.
         // Step change (11 Dec 2026, motion pass): answer, adjust and feedback cross-fade (no travel).
-        val step = when {
-            answered && linkedResponse != null -> 0
-            showAdjust -> 2
-            showDisagree -> 3
-            else -> 1
-        }
         androidx.compose.animation.AnimatedContent(
             targetState = step,
-            transitionSpec = { com.example.ui.ds.sonareStepFade() },
+            transitionSpec = {
+                if (move) com.example.ui.ds.sonareStepFade()
+                else androidx.compose.animation.ContentTransform(androidx.compose.animation.EnterTransition.None, androidx.compose.animation.ExitTransition.None)
+            },
             label = "debriefStep"
         ) { s ->
         Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
@@ -444,16 +442,12 @@ private fun ErrorChip(number: Int, title: String, text: String, modifier: Modifi
                 title,
                 style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
                 color = palette.textPrimary,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
             )
         }
         Text(
             text,
             style = MaterialTheme.typography.labelSmall,
             color = palette.textSecondary,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
         )
     }
 }

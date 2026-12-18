@@ -91,6 +91,7 @@ fun CoachHubScreen(
         chapter = sectionIndex * .18f,
         backTag = "coach_back",
         onBack = onBack,
+        useSoundMark = true,
         fixedControls = {
             com.example.ui.ds.GlassSegmentedMenu(
                 options = sections.map { it.first },

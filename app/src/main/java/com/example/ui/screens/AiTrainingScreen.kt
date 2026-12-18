@@ -260,7 +260,7 @@ fun AiTrainingScreen(
         tutorState !is TutorStreamUiState.Idle -> .68f
         else -> .43f
     }
-    EditorialCoachStudio(modifier.testTag("ai_training"), chapter, "ai_training_back", onExit) {
+    EditorialCoachStudio(modifier.testTag("ai_training"), chapter, "ai_training_back", onExit, useSoundMark = true) {
         // Compact header so the drill answers and the tutor field start in the first screen.
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {

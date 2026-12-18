@@ -46,6 +46,7 @@ internal fun EditorialCoachStudio(
     onBack: () -> Unit,
     fixedControls: (@Composable () -> Unit)? = null,
     depthOnScroll: Boolean = false,
+    useSoundMark: Boolean = false,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val camera = LocalEditorialCityFrame.current
@@ -55,7 +56,11 @@ internal fun EditorialCoachStudio(
     val target = if (depthOnScroll && hasMoved) (chapter + .33f).coerceAtMost(1f) else chapter
     val focus = animateFloatAsState(target, tween(if (animate) 440 else 0, easing = SonareMotion.EaseEnter), label = "coach_workbench_focus")
     Box(modifier.fillMaxSize().background(Immersive.Base)) {
-        if (camera != null) {
+        if (useSoundMark) {
+            SonareCinematicBay(focus, 225.dp, theatreAlpha = .56f,
+                modifier = Modifier.align(Alignment.TopCenter).widthIn(max = 620.dp).statusBarsPadding()
+                    .padding(top = 57.dp, start = 13.dp, end = 13.dp))
+        } else if (camera != null) {
             EditorialCityWindow(camera, Modifier.fillMaxWidth().height(238.dp),
                 ink = Immersive.Base, grade = .66f, exposeWitnessTag = false, chapterDepth = focus)
         }
