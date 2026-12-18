@@ -1750,6 +1750,7 @@ fun GermanC1AppRoot(
                             onEvaluateAdaptiveProduction = viewModel::evaluateAdaptiveProductionResponse,
                             onBeginAuthenticStage = viewModel::beginAuthenticLessonStage,
                             onSubmitAuthenticStage = viewModel::submitAuthenticLessonStage,
+                            onCompleteAuthenticPreparation = viewModel::completeAuthenticLessonPreparation,
                             onResetAuthenticAssessment = viewModel::resetAuthenticAssessment,
                             onEvaluateWriting = { text, topic, isRevision, previous ->
                                 viewModel.evaluateWriting(text, topic, isRevision, previous)

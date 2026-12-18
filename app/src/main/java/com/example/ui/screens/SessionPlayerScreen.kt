@@ -122,6 +122,7 @@ fun SessionPlayerScreen(
     onEvaluateAdaptiveProduction: (AdaptiveLearningTaskEntity, AdaptiveProductionPrompt, String) -> Unit,
     onBeginAuthenticStage: (String, String) -> Unit = { _, _ -> },
     onSubmitAuthenticStage: (String, String, String) -> Unit = { _, _, _ -> },
+    onCompleteAuthenticPreparation: (String, String) -> Unit = { _, _ -> },
     onResetAuthenticAssessment: () -> Unit = {},
     onEvaluateWriting: (String, String, Boolean, String?) -> Unit = { _, _, _, _ -> },
     onRetryWriting: ((String?) -> Unit)? = null,
@@ -515,29 +516,33 @@ fun SessionPlayerScreen(
                                 onClick = { session.setHint(!session.showHint); sessionUiRevision += 1 }
                             )
                             androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
-                            // One-tap confirm: the first tap arms, the second skips; it disarms after 4 s
-                            // or when the step changes. Skip never records evidence (unchanged).
-                            var skipArmed by remember(activeBeat.id) { mutableStateOf(false) }
-                            LaunchedEffect(skipArmed, activeBeat.id) {
-                                if (skipArmed) {
-                                    kotlinx.coroutines.delay(4000)
-                                    skipArmed = false
-                                }
-                            }
-                            SessionControlChip(
-                                text = if (skipArmed) "Wirklich überspringen?" else "Überspringen",
-                                icon = androidx.compose.material.icons.Icons.Rounded.SkipNext,
-                                active = skipArmed,
-                                tag = "session_skip",
-                                onClick = {
+                            // Preparation must acknowledge its Room row before navigation.
+                            // Its own unscored action replaces this UI-only skip.
+                            if (!activeBeat.authenticPracticeOnly) {
+                                // One-tap confirm: the first tap arms, the second skips; it disarms after 4 s
+                                // or when the step changes. Skip never records evidence (unchanged).
+                                var skipArmed by remember(activeBeat.id) { mutableStateOf(false) }
+                                LaunchedEffect(skipArmed, activeBeat.id) {
                                     if (skipArmed) {
+                                        kotlinx.coroutines.delay(4000)
                                         skipArmed = false
-                                        skipBeat()
-                                    } else {
-                                        skipArmed = true
                                     }
                                 }
-                            )
+                                SessionControlChip(
+                                    text = if (skipArmed) "Wirklich überspringen?" else "Überspringen",
+                                    icon = androidx.compose.material.icons.Icons.Rounded.SkipNext,
+                                    active = skipArmed,
+                                    tag = "session_skip",
+                                    onClick = {
+                                        if (skipArmed) {
+                                            skipArmed = false
+                                            skipBeat()
+                                        } else {
+                                            skipArmed = true
+                                        }
+                                    }
+                                )
+                            }
                         }
                         // Item 5: the anchor's audio as the focal visual — the
                         // hero waveform follows the real playback amplitude.
@@ -681,6 +686,7 @@ fun SessionPlayerScreen(
                                             onEvaluateSituationReply = onEvaluateSituationReply,
                                             onEvaluateAdaptiveProduction = onEvaluateAdaptiveProduction,
                                             onSubmitAuthenticStage = onSubmitAuthenticStage,
+                                            onCompleteAuthenticPreparation = onCompleteAuthenticPreparation,
                                             onEvaluateWriting = onEvaluateWriting,
                                             onSaveWritingSubmission = onSaveWritingSubmission,
                                             onResetAdaptiveProductionEval = onResetAdaptiveProductionEval,

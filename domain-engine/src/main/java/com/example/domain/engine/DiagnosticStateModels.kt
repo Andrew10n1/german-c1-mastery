@@ -324,7 +324,9 @@ data class DailySessionBeat(
      * Id of the native-speed clip (assets native_speed/clips.json) an [DailyBeatType.NATIVE_SPEED_ECHO] beat plays; the
      * player resolves it. Null on every other beat.
      */
-    val nativeSpeedClipId: String? = null
+    val nativeSpeedClipId: String? = null,
+    /** Persisted lesson navigation that creates no measured learning evidence. */
+    val authenticPracticeOnly: Boolean = false
 )
 
 /** A real text (cached article or Originaltext) for the daily card; credit is always shown, [band] is the "Schätzung" or null. */
