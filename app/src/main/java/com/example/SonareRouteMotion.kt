@@ -7,6 +7,18 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import com.example.ui.ds.SonareTransitions
 
+internal val regularProgressWorkshopRoutes = setOf(
+    ROUTE_FEHLER_JOURNAL, ROUTE_FEHLERMUSTER, ROUTE_SCHWACHSTELLEN, ROUTE_GRAMMATIK_FAELLIG,
+    ROUTE_REVIEW_QUEUE, ROUTE_LEECHES, ROUTE_WORT_SICHTUNGEN, ROUTE_DIKTAT, ROUTE_DIKTAT_BANK,
+    ROUTE_SATZORDNUNG, ROUTE_REGISTER_LEITER, ROUTE_SRS_PROGNOSE, ROUTE_WOCHEN_BRIEF, ROUTE_BUNDESTAG_SPRECHEN,
+    ROUTE_AUSSPRACHE, ROUTE_GRAMMATIK_BIBLIOTHEK, ROUTE_GRAMMATIK_BIBLIOTHEK_TOPIC
+)
+
+private fun sharesProgressRoom(from: String?, to: String?): Boolean {
+    val all = regularProgressWorkshopRoutes + ROUTE_FORTSCHRITT
+    return from != to && from in all && to in all
+}
+
 internal enum class SonareRouteMotion { STATIC, ROOM, TOP, BRANCH }
 
 internal fun sonareRouteMotion(from: String?, to: String?, animate: Boolean): SonareRouteMotion {
@@ -15,7 +27,8 @@ internal fun sonareRouteMotion(from: String?, to: String?, animate: Boolean): So
         (from == primary && to == detail) || (from == detail && to == primary)
     return when {
         companion(ROUTE_EXPLORE, ROUTE_PODCASTS) || companion(ROUTE_COACH, ROUTE_AI_TRAINING) ||
-            companion(ROUTE_PROFILE, ROUTE_LEGAL) || companion(ROUTE_PROFILE, ROUTE_PERSONALISATION) -> SonareRouteMotion.ROOM
+            companion(ROUTE_PROFILE, ROUTE_LEGAL) || companion(ROUTE_PROFILE, ROUTE_PERSONALISATION) ||
+            sharesProgressRoom(from, to) -> SonareRouteMotion.ROOM
         from in TopLevelRouteSet && to in TopLevelRouteSet -> SonareRouteMotion.TOP
         else -> SonareRouteMotion.BRANCH
     }

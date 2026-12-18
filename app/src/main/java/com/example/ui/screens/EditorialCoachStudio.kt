@@ -22,6 +22,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -42,11 +45,15 @@ internal fun EditorialCoachStudio(
     backTag: String,
     onBack: () -> Unit,
     fixedControls: (@Composable () -> Unit)? = null,
+    depthOnScroll: Boolean = false,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val camera = LocalEditorialCityFrame.current
     val animate = LocalSonareReveal.current && !renderAnimationsStatic
-    val focus = animateFloatAsState(chapter, tween(if (animate) 440 else 0, easing = SonareMotion.EaseEnter), label = "coach_workbench_focus")
+    val reading = rememberScrollState()
+    val hasMoved by remember(reading) { derivedStateOf { reading.value > 56 } }
+    val target = if (depthOnScroll && hasMoved) (chapter + .33f).coerceAtMost(1f) else chapter
+    val focus = animateFloatAsState(target, tween(if (animate) 440 else 0, easing = SonareMotion.EaseEnter), label = "coach_workbench_focus")
     Box(modifier.fillMaxSize().background(Immersive.Base)) {
         if (camera != null) {
             EditorialCityWindow(camera, Modifier.fillMaxWidth().height(238.dp),
@@ -62,7 +69,7 @@ internal fun EditorialCoachStudio(
                 Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Zurück", tint = Color.White)
             }
             fixedControls?.invoke()
-            Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(bottom = 68.dp),
+            Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(reading).padding(bottom = 68.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp), content = content)
         }
     }

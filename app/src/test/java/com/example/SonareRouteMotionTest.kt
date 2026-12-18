@@ -29,4 +29,11 @@ class SonareRouteMotionTest {
         assertEquals(SonareRouteMotion.BRANCH, sonareRouteMotion(ROUTE_STUDIO, ROUTE_LISTENING, true))
         assertEquals(SonareRouteMotion.BRANCH, sonareRouteMotion(null, ROUTE_HUB, true))
     }
+
+    @Test fun progressLibraryAndToolsUseTheSameRoomMotionButNotUnrelatedStudioTools() {
+        assertEquals(SonareRouteMotion.ROOM, sonareRouteMotion(ROUTE_FORTSCHRITT, ROUTE_FEHLERMUSTER, true))
+        assertEquals(SonareRouteMotion.ROOM, sonareRouteMotion(ROUTE_GRAMMATIK_BIBLIOTHEK_TOPIC, ROUTE_FEHLERMUSTER, true))
+        assertEquals(SonareRouteMotion.BRANCH, sonareRouteMotion(ROUTE_STUDIO, ROUTE_SATZORDNUNG, true))
+    }
+
 }

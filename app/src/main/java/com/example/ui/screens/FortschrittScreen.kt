@@ -124,23 +124,10 @@ fun FortschrittScreen(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
-    var showAllCurriculumMappings by remember { mutableStateOf(false) }
-    com.example.ui.ds.ImmersiveHubFrame(accent = com.example.ui.ds.HubAccent.Coach, modifier = modifier) {
-        com.example.ui.ds.ImmersiveHubHeader(
-            kicker = "Dein Stand",
-            title = "Fortschritt",
-            scene = com.example.ui.ds.HubSceneKind.Progress,
-            accent = com.example.ui.ds.HubAccent.Coach,
-            onBack = onBack,
-            backTag = "fortschritt_back_btn",
-            height = 210,
-            // 6 Dec 2026 (worker 3, rc-2 critique): the Progress scene is a spinner-like ring -
-            // off-spec (no rings). The header leads plain.
-            showScene = false
-        )
-        // 29 Nov 2026 (lane W6b): the decorative auroraWash behind the header
-        // is deleted (§4.2) — a wash that carries no information is not a
-        // header. The header leads plain.
+    var showAllCurriculumMappings by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    EditorialCoachStudio(modifier, .11f, "fortschritt_back_btn", onBack, depthOnScroll = true) {
+        SbeKicker("Dein Stand")
+        SbeTitle("Fortschritt", size = 46.sp)
         FortschrittHero(
             streakDays = streakDays,
             dailyActivity = dailyActivity,
@@ -174,7 +161,7 @@ fun FortschrittScreen(
         CheckInCard(onStart = onOpenCheckIn)
 
         // 8 Dec 2026 (Verlauf): weekly charts of retention, listening minutes and estimated level. One additive entry.
-        var showVerlauf by remember { mutableStateOf(false) }
+        var showVerlauf by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
         DsSectionHeader(title = "Verlauf")
         com.example.ui.ds.DsGhostAction(
             text = if (showVerlauf) "Verlauf ausblenden" else "Verlauf ansehen",

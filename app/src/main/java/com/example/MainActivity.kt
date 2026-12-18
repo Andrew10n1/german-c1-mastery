@@ -1003,7 +1003,7 @@ fun GermanC1AppRoot(
                             // report so recurring mistakes surface on Fortschritt too.
                             learnerEvidenceReport = controlState?.learnerEvidenceReport,
                             onOpenRoadmap = { openSubScreen(ROUTE_ROADMAP) },
-                            onOpenTool = { route -> openSubScreen(route) },
+                            onOpenTool = { route -> openRoomDetail(route) },
                             onOpenCheckIn = { openSubScreen(ROUTE_CHECKIN) },
                             minutesToday = state.minutesToday,
                             dailyGoalMinutes = state.dailyGoalMinutes,
@@ -1026,6 +1026,10 @@ fun GermanC1AppRoot(
                                 runCatching { com.example.data.curriculum.GrammarClozeLoader.load(context.applicationContext) }
                                     .getOrDefault(emptyList())
                             }
+                        }
+                        if (journalRecords == null) {
+                            com.example.ui.screens.WorkshopLoadingScreen("Fehler-Journal", "Deine wiederkehrenden Muster.",
+                                "Dein Fehler-Journal wird geladen …", "fehler_journal_loading", onBack = { popOrGoHome() })
                         }
                         journalRecords?.let { records ->
                             val nowSec = System.currentTimeMillis() / 1000
@@ -1061,7 +1065,7 @@ fun GermanC1AppRoot(
                                 onBack = { popOrGoHome() },
                                 onOpenTopic = { id -> navController.navigate(grammatikBibliothekRoute(id)) { launchSingleTop = true } },
                                 onOpenLibrary = { navController.navigate(ROUTE_GRAMMATIK_BIBLIOTHEK) { launchSingleTop = true } },
-                                onPractice = { openSubScreen(ROUTE_SCHWACHSTELLEN) },
+                                onPractice = { openRoomDetail(ROUTE_SCHWACHSTELLEN) },
                             )
                         }
                     }
@@ -1120,6 +1124,10 @@ fun GermanC1AppRoot(
                             }
                         }
                         val ranks = com.example.ui.screens.rememberFrequencyRanks()
+                        if (groups == null) {
+                            com.example.ui.screens.WorkshopLoadingScreen("Schwachstellen", "Das übst du jetzt.",
+                                "Deine Schwachstellen werden geladen …", "weakspot_loading", onBack = { popOrGoHome() })
+                        }
                         groups?.let { g ->
                             com.example.ui.screens.SchwachstellenScreen(
                                 groups = g,
@@ -2181,7 +2189,10 @@ private fun editorialCityRoom(route: String?): com.example.ui.screens.EditorialC
         ROUTE_PERSONALISATION -> com.example.ui.screens.EditorialCityRoom.FIRST_LENS
         ROUTE_COACH -> com.example.ui.screens.EditorialCityRoom.COACH_ROOM
         ROUTE_AI_TRAINING -> com.example.ui.screens.EditorialCityRoom.COACH_WORKBENCH
-        else -> when (dockRouteFor(route)) {
+        ROUTE_FORTSCHRITT -> com.example.ui.screens.EditorialCityRoom.PROGRESS_ATLAS
+        ROUTE_GRAMMATIK_BIBLIOTHEK_TOPIC, ROUTE_GRAMMATIK_BIBLIOTHEK -> com.example.ui.screens.EditorialCityRoom.PROGRESS_GRAMMAR
+        else -> if (route in regularProgressWorkshopRoutes) com.example.ui.screens.EditorialCityRoom.PROGRESS_WORKBENCH
+        else when (dockRouteFor(route)) {
             ROUTE_EXPLORE -> com.example.ui.screens.EditorialCityRoom.DISCOVER
             ROUTE_STUDIO -> com.example.ui.screens.EditorialCityRoom.STUDIO
             ROUTE_BIBLIOTHEK -> com.example.ui.screens.EditorialCityRoom.ARCHIVE
