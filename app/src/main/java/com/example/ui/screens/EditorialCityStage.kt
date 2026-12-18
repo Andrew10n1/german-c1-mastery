@@ -101,7 +101,8 @@ internal fun EditorialCityWindow(
     modifier: Modifier,
     ink: Color = SbeColors.Canvas,
     grade: Float = .58f,
-    exposeWitnessTag: Boolean = true
+    exposeWitnessTag: Boolean = true,
+    chapterDepth: State<Float>? = null
 ) {
     val cameraPx = with(LocalDensity.current) { 1850.dp.toPx() }
     val shadow = Brush.verticalGradient(0f to ink.copy(alpha = grade),
@@ -115,15 +116,18 @@ internal fun EditorialCityWindow(
                 alpha = .54f
                 translationX = size.width * (.55f * frame.x.value - .017f * frame.walk.value)
                 translationY = size.height * frame.y.value
-                scaleX = frame.scale.value
-                scaleY = frame.scale.value
+                val close = chapterDepth?.value ?: 0f
+                scaleX = frame.scale.value + .04f * close
+                scaleY = frame.scale.value + .04f * close
                 rotationY = frame.angle.value
                 cameraDistance = cameraPx
             }
         )
         Canvas(Modifier.matchParentSize()) {
             if (size.minDimension <= 0f) return@Canvas
-            val view = CityProjection.View(frame.walk.value, -.025f + frame.y.value, frame.focal.value, frame.gaze.value)
+            val close = chapterDepth?.value ?: 0f
+            val view = CityProjection.View(frame.walk.value + .24f * close, -.025f + frame.y.value - .07f * close,
+                frame.focal.value + .21f * close, frame.gaze.value - 6f * close)
             with(CityArchitecture) { draw(view, frame.editionPlates.value) }
             drawRect(shadow)
             val focus = Offset(size.width * (.74f - 1.5f * frame.x.value), size.height * (.17f + .46f * frame.y.value))

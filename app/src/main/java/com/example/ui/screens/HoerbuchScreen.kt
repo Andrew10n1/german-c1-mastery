@@ -72,9 +72,7 @@ import com.example.ui.components.WordLookupUiState
 import com.example.ui.components.WordMeaningSheet
 import com.example.ui.ds.DaylightLabel
 import com.example.ui.ds.GlassChip
-import com.example.ui.ds.HeroDecor
 import com.example.ui.ds.Immersive
-import com.example.ui.ds.ImmersiveBackdrop
 import com.example.ui.ds.ImmersiveButton
 import com.example.ui.ds.ImmersiveLoading
 import com.example.ui.ds.ImmersiveSheet
@@ -127,6 +125,12 @@ fun HoerbuchScreen(
     var shadowing by rememberSaveable { mutableStateOf(false) }
     var retelling by rememberSaveable { mutableStateOf(false) }
     val selected = lib?.clips?.firstOrNull { it.id == selectedId }
+    val catalogueScroll = rememberLazyListState()
+    val exposure = when {
+        selected != null -> 1f
+        dictation || shadowing || retelling -> .66f
+        else -> 0f
+    }
     val ac = SkillAccent.Hoeren
     // System back steps out of a clip / Diktat / Nachsprechen into the library before it leaves the screen.
     androidx.activity.compose.BackHandler(enabled = selected != null || dictation || shadowing || retelling) {
@@ -134,8 +138,7 @@ fun HoerbuchScreen(
     }
 
     Box(modifier.fillMaxSize().testTag("hoerbuch")) {
-        // HeroDecor.Dots draws nothing: the old Waves decor bled faint bars between the lower rows.
-        ImmersiveBackdrop(ac, decor = HeroDecor.Dots) {
+        EditorialCatalogueInterior(ac, exposure) {
             when {
                 lib == null -> Box(Modifier.fillMaxSize()) {
                     ImmersiveLoading(ac, "hoerbuch_loading", Modifier.fillMaxSize(), label = "Hörbuch wird geladen …")
@@ -155,7 +158,7 @@ fun HoerbuchScreen(
                 selected == null && dictation -> HoerbuchDiktatScreen(onBack = { dictation = false }, library = lib, onMiss = onMiss)
                 selected == null && shadowing -> HoerbuchShadowingScreen(onBack = { shadowing = false }, library = lib, onPronunciationResult = onPronunciationResult)
                 selected == null && retelling -> HoerbuchRetellScreen(onBack = { retelling = false }, library = lib)
-                selected == null -> HoerbuchLibraryView(lib, onBack, { selectedId = it.id }, { dictation = true }, { shadowing = true }, { retelling = true })
+                selected == null -> HoerbuchLibraryView(lib, catalogueScroll, onBack, { selectedId = it.id }, { dictation = true }, { shadowing = true }, { retelling = true })
                 else -> androidx.compose.runtime.key(selected.id) {
                     HoerbuchPlayerView(
                         lib = lib,
@@ -187,6 +190,7 @@ internal fun workSummaryDe(clipCount: Int, totalSec: Double): String {
 @Composable
 private fun HoerbuchLibraryView(
     lib: HoerbuchLibrary,
+    catalogueScroll: androidx.compose.foundation.lazy.LazyListState,
     onBack: () -> Unit,
     onOpen: (HoerbuchClip) -> Unit,
     onDictation: () -> Unit,
@@ -197,7 +201,7 @@ private fun HoerbuchLibraryView(
     var info by rememberSaveable { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp, vertical = 14.dp)) {
         ImmersiveTopBar("Hörbuch", 0, 1, onBack, "hoerbuch", onInfo = { info = true }, infoTag = "hoerbuch_info_btn", accent = ac, showProgress = false)
-        LazyColumn(Modifier.weight(1f).testTag("hoerbuch_list"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        LazyColumn(Modifier.weight(1f).testTag("hoerbuch_list"), state = catalogueScroll, verticalArrangement = Arrangement.spacedBy(8.dp)) {
             item {
                 Spacer(Modifier.height(20.dp))
                 Text("Echte Stimmen,\nechter Text", style = daylightSerif(40.sp, lineHeightEm = 1.02f), color = Color.White, modifier = Modifier.testTag("hoerbuch_head"))
@@ -435,7 +439,7 @@ private fun HoerbuchPlayerView(
         if (showText && active >= 0) runCatching { listState.animateScrollToItem(active) }
     }
 
-    Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp, vertical = 8.dp)) {
+    Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp).padding(top = 14.dp, bottom = 8.dp)) {
         ImmersiveTopBar("Hörbuch", 0, 1, onBack, "hoerbuch_player", onInfo = { info = true }, infoTag = "hoerbuch_info_btn", accent = ac, showProgress = false)
         Spacer(Modifier.height(8.dp))
         PlayerCover(work, clip, compact = showText, positionMs = positionMs, durationMs = durationMs)

@@ -32,6 +32,7 @@ import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -146,7 +147,9 @@ fun ImmersiveBackdrop(accent: SkillAccent, modifier: Modifier = Modifier, decor:
                 window(Modifier.fillMaxWidth().height(238.dp).padding(top = 2.dp), Immersive.Base)
             }
         }
-        content()
+        // One backdrop per viewport. Nested practice panels keep their own deliberate read/record surface.
+        if (window == null) content()
+        else CompositionLocalProvider(LocalEditorialWorldBackdropSlot provides null, content = content)
     }
 }
 

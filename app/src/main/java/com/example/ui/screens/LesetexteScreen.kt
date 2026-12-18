@@ -57,9 +57,7 @@ import com.example.ui.components.WordLookupUiState
 import com.example.ui.components.WordMeaningSheet
 import com.example.ui.ds.DaylightLabel
 import com.example.ui.ds.GlassChip
-import com.example.ui.ds.HeroDecor
 import com.example.ui.ds.Immersive
-import com.example.ui.ds.ImmersiveBackdrop
 import com.example.ui.ds.ImmersiveButton
 import com.example.ui.ds.ImmersiveLoading
 import com.example.ui.ds.ImmersiveSheet
@@ -101,11 +99,13 @@ fun LesetexteScreen(
     var selectedId by rememberSaveable { mutableStateOf(initialTextId) }
     var genre by rememberSaveable { mutableStateOf<String?>(null) }
     val selected = lib?.texts?.firstOrNull { it.id == selectedId }
+    val catalogueScroll = rememberLazyListState()
+    val exposure = if (selected != null) 1f else if (genre != null) .26f else 0f
     val ac = SkillAccent.Lesen
     androidx.activity.compose.BackHandler(enabled = selected != null) { selectedId = null }
 
     Box(modifier.fillMaxSize().testTag("lesetexte")) {
-        ImmersiveBackdrop(ac, decor = HeroDecor.Dots) {
+        EditorialCatalogueInterior(ac, exposure) {
             when {
                 lib == null -> Box(Modifier.fillMaxSize()) {
                     ImmersiveLoading(ac, "lesetexte_loading", Modifier.fillMaxSize(), label = "Texte werden geladen …")
@@ -122,7 +122,7 @@ fun LesetexteScreen(
                     Spacer(Modifier.height(24.dp))
                     ImmersiveButton("Zurück", onBack, "lesetexte_empty_back", accent = ac)
                 }
-                selected == null -> LesetexteListView(lib, genre, { genre = it }, onBack) { selectedId = it.id }
+                selected == null -> LesetexteListView(lib, catalogueScroll, genre, { genre = it }, onBack) { selectedId = it.id }
                 else -> androidx.compose.runtime.key(selected.id) {
                     LesetexteReaderView(lib, selected, { selectedId = null }, onWordTapped, onExerciseAnswered)
                 }
@@ -140,7 +140,7 @@ fun LesetexteScreen(
 }
 
 @Composable
-private fun LesetexteListView(lib: LesetexteLibrary, genre: String?, onGenre: (String?) -> Unit, onBack: () -> Unit, onOpen: (LeseText) -> Unit) {
+private fun LesetexteListView(lib: LesetexteLibrary, catalogueScroll: androidx.compose.foundation.lazy.LazyListState, genre: String?, onGenre: (String?) -> Unit, onBack: () -> Unit, onOpen: (LeseText) -> Unit) {
     val ac = SkillAccent.Lesen
     var info by rememberSaveable { mutableStateOf(false) }
     val shown = lib.texts.filter { genre == null || it.genre == genre }
@@ -148,7 +148,7 @@ private fun LesetexteListView(lib: LesetexteLibrary, genre: String?, onGenre: (S
     val readIds = remember { ReadingState.readIds(listContext) }
     Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp, vertical = 14.dp)) {
         ImmersiveTopBar("Originaltexte", 0, 1, onBack, "lesetexte", onInfo = { info = true }, infoTag = "lesetexte_info_btn", accent = ac, showProgress = false)
-        LazyColumn(Modifier.weight(1f).testTag("lesetexte_list"), verticalArrangement = Arrangement.spacedBy(0.dp)) {
+        LazyColumn(Modifier.weight(1f).testTag("lesetexte_list"), state = catalogueScroll, verticalArrangement = Arrangement.spacedBy(0.dp)) {
             item {
                 Spacer(Modifier.height(20.dp))
                 Text("Echte Autoren,\nkein Lehrbuch", style = daylightSerif(36.sp, lineHeightEm = 1.05f), color = Color.White, modifier = Modifier.testTag("lesetexte_head"))
