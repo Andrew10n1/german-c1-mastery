@@ -1,6 +1,9 @@
 package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -53,10 +56,11 @@ import com.example.ui.components.TappableGermanText
 import com.example.ui.components.WordLookupUiState
 import com.example.ui.components.WordMeaningSheet
 import com.example.ui.ds.DaylightLabel
+import com.example.ui.ds.LocalSonareReveal
+import com.example.ui.ds.SonareMotion
+import com.example.ui.theme.renderAnimationsStatic
 import com.example.ui.ds.GlassChip
-import com.example.ui.ds.HeroDecor
 import com.example.ui.ds.Immersive
-import com.example.ui.ds.ImmersiveBackdrop
 import com.example.ui.ds.ImmersiveButton
 import com.example.ui.ds.ImmersiveLoading
 import com.example.ui.ds.ImmersiveSheet
@@ -110,7 +114,9 @@ internal fun MeineQuellenScreen(
     var items by remember { mutableStateOf<List<MySource>?>(null) }
     var selectedId by rememberSaveable { mutableStateOf<String?>(null) }
     var input by rememberSaveable { mutableStateOf("") }
-    var busy by rememberSaveable { mutableStateOf(false) }
+    // The in-flight coroutine is cancelled when this composition is destroyed. Do not
+    // restore its spinner as if the old import were still running; the input does restore.
+    var busy by remember { mutableStateOf(false) }
     var message by rememberSaveable { mutableStateOf<String?>(null) }
     var confirmDeleteId by rememberSaveable { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
@@ -126,6 +132,11 @@ internal fun MeineQuellenScreen(
         }
     }
     val selected = items?.firstOrNull { it.id == selectedId }
+    val catalogueScroll = rememberLazyListState()
+    val camera = LocalEditorialCityFrame.current
+    val animate = LocalSonareReveal.current && !renderAnimationsStatic
+    val depth = animateFloatAsState(if (selected == null) .20f else .86f,
+        tween(if (animate) 470 else 0, easing = SonareMotion.EaseEnter), label = "sonare_source_room_depth")
     BackHandler(enabled = selected != null) { selectedId = null }
 
     fun add() {
@@ -171,13 +182,17 @@ internal fun MeineQuellenScreen(
         }
     }
 
-    Box(modifier.fillMaxSize().testTag("meine_quellen")) {
-        ImmersiveBackdrop(ac, decor = HeroDecor.Dots) {
+    Box(modifier.fillMaxSize().background(Immersive.Base).testTag("meine_quellen")) {
+        if (camera != null) {
+            EditorialCityWindow(camera, Modifier.fillMaxWidth().height(230.dp), ink = Immersive.Base,
+                grade = .73f, exposeWitnessTag = false, chapterDepth = depth)
+        }
+        Box(Modifier.fillMaxSize().imePadding()) {
             val list = items
             when {
                 list == null -> Box(Modifier.fillMaxSize()) {
                     ImmersiveLoading(ac, "meine_quellen_loading", Modifier.fillMaxSize(), label = "Quellen werden geladen …")
-                    Column(Modifier.fillMaxWidth().statusBarsPadding().padding(24.dp)) {
+                    Column(Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 22.dp, vertical = 14.dp)) {
                         ImmersiveTopBar("Meine Quellen", 0, 1, onBack, "meine_quellen", accent = ac, showProgress = false)
                     }
                 }
@@ -186,7 +201,7 @@ internal fun MeineQuellenScreen(
                 }
                 else -> Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp, vertical = 14.dp)) {
                     ImmersiveTopBar("Meine Quellen", 0, 1, onBack, "meine_quellen", accent = ac, showProgress = false)
-                    LazyColumn(Modifier.weight(1f).testTag("meine_quellen_list"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    LazyColumn(Modifier.weight(1f).testTag("meine_quellen_list"), state = catalogueScroll, verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         item {
                             Spacer(Modifier.height(20.dp))
                             Text("Dein Text,\ndeine Übungen", style = daylightSerif(36.sp, lineHeightEm = 1.05f), color = Color.White, modifier = Modifier.testTag("meine_quellen_head"))
@@ -324,9 +339,14 @@ private fun MeineQuelleReaderView(
                 Spacer(Modifier.height(8.dp))
                 Text(source.title, style = daylightSerif(30.sp, lineHeightEm = 1.1f), color = Color.White, modifier = Modifier.testTag("meine_quellen_title"))
                 Spacer(Modifier.height(14.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                val metadata: @Composable () -> Unit = {
                     GlassChip(if (source.isPasted) "eingefügter Text" else source.origin)
                     GlassChip("${MySourceText.wordCount(source.text)} Wörter")
+                }
+                if (androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.20f) {
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) { metadata() }
+                } else {
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) { metadata() }
                 }
                 ReaderSizeControl(
                     sizeIndex = sizeIndex,

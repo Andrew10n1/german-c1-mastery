@@ -2194,9 +2194,9 @@ private val editorialRoomToolEntries = setOf(ROUTE_LESEN_UEBUNG, ROUTE_SPEAK, RO
     ROUTE_LESETEXTE, ROUTE_HOERBUCH)
 
 private fun editorialCityRoom(route: String?): com.example.ui.screens.EditorialCityRoom =
-    when (route?.takeIf { it == ROUTE_PROFILE || it == ROUTE_LESESAAL || it == ROUTE_LESETEXTE || it == ROUTE_HOERBUCH || it == ROUTE_PERSONALISATION || it == ROUTE_COACH || it == ROUTE_AI_TRAINING } ?: dockRouteFor(route)) {
+    when (route?.takeIf { it == ROUTE_PROFILE || it == ROUTE_LESESAAL || it == ROUTE_LESETEXTE || it == ROUTE_HOERBUCH || it == ROUTE_PERSONALISATION || it == ROUTE_COACH || it == ROUTE_AI_TRAINING || it == ROUTE_MEINE_QUELLEN } ?: dockRouteFor(route)) {
         ROUTE_PROFILE -> com.example.ui.screens.EditorialCityRoom.PROFILE
-        ROUTE_LESESAAL, ROUTE_LESETEXTE -> com.example.ui.screens.EditorialCityRoom.READING_ROOM
+        ROUTE_LESESAAL, ROUTE_LESETEXTE, ROUTE_MEINE_QUELLEN -> com.example.ui.screens.EditorialCityRoom.READING_ROOM
         ROUTE_HOERBUCH -> com.example.ui.screens.EditorialCityRoom.AUDIOBOOK_ROOM
         ROUTE_PERSONALISATION -> com.example.ui.screens.EditorialCityRoom.FIRST_LENS
         ROUTE_COACH -> com.example.ui.screens.EditorialCityRoom.COACH_ROOM
