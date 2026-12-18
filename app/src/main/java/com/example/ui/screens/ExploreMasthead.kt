@@ -83,23 +83,24 @@ internal fun ExploreHero(
         modifier = modifier
             .sbeBleed(18.dp)
             .height(coverHeight)
-            .clipToBounds()
             .background(SbeColors.Canvas)
     ) {
-        Image(
-            painter = painterResource(DaylightPlaces.rothenburgGasse),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            alignment = BiasAlignment(0f, -0.2f),
-            modifier = Modifier.matchParentSize().graphicsLayer {
-                val layer = depth()
-                translationY = layer.photoTranslationY
-                scaleX = layer.photoScale
-                scaleY = layer.photoScale
-                rotationX = layer.photoRotationX
-                cameraDistance = perspectiveCameraPx
-            }
-        )
+        Box(Modifier.matchParentSize().clipToBounds()) {
+            Image(
+                painter = painterResource(DaylightPlaces.rothenburgGasse),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                alignment = BiasAlignment(0f, -0.2f),
+                modifier = Modifier.matchParentSize().graphicsLayer {
+                    val layer = depth()
+                    translationY = layer.photoTranslationY
+                    scaleX = layer.photoScale
+                    scaleY = layer.photoScale
+                    rotationX = layer.photoRotationX
+                    cameraDistance = perspectiveCameraPx
+                }
+            )
+        }
         // The photograph reads at the top; the bottom third becomes ink for the index.
         Box(
             modifier = Modifier.matchParentSize().background(
@@ -113,23 +114,25 @@ internal fun ExploreHero(
         )
         com.example.ui.ds.SonareAurora(modifier = Modifier.matchParentSize(), weightTop = 0.5f, intensity = 0.45f)
         // Giant ghost issue numeral, cut by the right edge.
-        Text(
-            text = issue.toString().padStart(2, '0'),
-            style = daylightSerif(230.sp, italic = true, lineHeightEm = 0.9f),
-            color = Color.White.copy(alpha = 0.10f),
-            maxLines = 1,
-            softWrap = false,
-            modifier = Modifier
-                .align(Alignment.CenterEnd)
-                .offset(x = 46.dp, y = (-40).dp)
-                .graphicsLayer {
-                    val layer = depth()
-                    translationY = layer.issueTranslationY
-                    rotationY = layer.issueRotationY
-                    cameraDistance = perspectiveCameraPx
-                }
-                .clearAndSetSemantics { }
-        )
+        Box(Modifier.matchParentSize().clipToBounds()) {
+            Text(
+                text = issue.toString().padStart(2, '0'),
+                style = daylightSerif(230.sp, italic = true, lineHeightEm = 0.9f),
+                color = Color.White.copy(alpha = 0.10f),
+                maxLines = 1,
+                softWrap = false,
+                modifier = Modifier
+                    .align(Alignment.CenterEnd)
+                    .offset(x = 46.dp, y = (-40).dp)
+                    .graphicsLayer {
+                        val layer = depth()
+                        translationY = layer.issueTranslationY
+                        rotationY = layer.issueRotationY
+                        cameraDistance = perspectiveCameraPx
+                    }
+                    .clearAndSetSemantics { }
+            )
+        }
         Row(
             modifier = Modifier
                 .align(Alignment.TopStart)
