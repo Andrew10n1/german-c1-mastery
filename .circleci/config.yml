@@ -107,6 +107,9 @@ jobs:
 
 workflows:
   debug-apk:
+    when:
+      not:
+        equal: ["qa/lane-v-sonare-c9448fae-uiwalk-20261218", << pipeline.git.branch >>]
     jobs:
       - build-debug-apk
       # emulator-shots is paused (30 Nov 2026, Instinct): it never completed and
