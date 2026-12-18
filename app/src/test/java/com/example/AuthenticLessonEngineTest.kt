@@ -113,11 +113,11 @@ class AuthenticLessonEngineTest {
         assertEquals(publisher.beats.map { it.authenticLessonStageId }, practice.beats.map { it.authenticLessonStageId })
         assertFalse(publisher.beats[SessionPhase.INPUT.ordinal].authenticPracticeOnly)
         assertEquals(C1SkillDomain.READING, publisher.beats[SessionPhase.INPUT.ordinal].adaptiveProductionPrompts.single().skill)
-        assertEquals(listOf(SessionPhase.DISCOVER, SessionPhase.INPUT, SessionPhase.LANGUAGE, SessionPhase.LISTEN),
+        assertEquals(listOf(SessionPhase.DISCOVER, SessionPhase.INPUT, SessionPhase.LANGUAGE, SessionPhase.LISTEN, SessionPhase.RETAIN),
             practice.beats.filter { it.authenticPracticeOnly }.map { it.sessionPhase })
         for (beat in practice.beats.filter { it.authenticPracticeOnly }) {
             val prompt = beat.adaptiveProductionPrompts.single()
-            assertEquals(C1SkillDomain.LISTENING, prompt.skill)
+            assertEquals(if (beat.sessionPhase == SessionPhase.RETAIN) C1SkillDomain.RETENTION else C1SkillDomain.LISTENING, prompt.skill)
             assertFalse(prompt.instructionDe.contains("Lies den"))
             assertFalse(prompt.instructionDe.contains("grammatische Funktion"))
         }
@@ -126,6 +126,11 @@ class AuthenticLessonEngineTest {
         assertTrue(selfCheck.authenticPracticeOnly)
         assertTrue(selfCheck.quizProbes.isEmpty())
         assertTrue(selfCheck.adaptiveProductionPrompts.single().instructionDe.contains("ohne Wertung"))
+        val recall = practice.beats[SessionPhase.RETAIN.ordinal]
+        assertTrue(recall.authenticPracticeOnly)
+        assertTrue(recall.adaptiveProductionPrompts.single().contextDe.isEmpty())
+        assertTrue(recall.adaptiveProductionPrompts.single().instructionDe.contains("keine Bewertung"))
+        assertFalse(publisher.beats[SessionPhase.RETAIN.ordinal].authenticPracticeOnly)
         assertFalse(publisher.beats[SessionPhase.LISTEN.ordinal].authenticPracticeOnly)
         assertTrue(publisher.beats[SessionPhase.LISTEN.ordinal].quizProbes.isNotEmpty())
         assertEquals(C1SkillDomain.SPEAKING, practice.beats[SessionPhase.PRODUCE.ordinal].adaptiveProductionPrompts.single().skill)
