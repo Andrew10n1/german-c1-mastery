@@ -105,6 +105,7 @@ internal fun EditorialCityWindow(
     chapterDepth: State<Float>? = null
 ) {
     val cameraPx = with(LocalDensity.current) { 1850.dp.toPx() }
+    val plateWarp = remember { CityArchitecture.PlateWarp() }
     val shadow = Brush.verticalGradient(0f to ink.copy(alpha = grade),
         .54f to ink.copy(alpha = grade.coerceAtLeast(.58f)), .86f to ink.copy(alpha = .93f), 1f to ink)
     val tag = if (exposeWitnessTag) Modifier.testTag("sonare_city_world_window") else Modifier
@@ -128,7 +129,7 @@ internal fun EditorialCityWindow(
             val close = chapterDepth?.value ?: 0f
             val view = CityProjection.View(frame.walk.value + .24f * close, -.025f + frame.y.value - .07f * close,
                 frame.focal.value + .21f * close, frame.gaze.value - 6f * close)
-            with(CityArchitecture) { draw(view, frame.editionPlates.value) }
+            with(CityArchitecture) { draw(view, frame.editionPlates.value, plateWarp) }
             drawRect(shadow)
             val focus = Offset(size.width * (.74f - 1.5f * frame.x.value), size.height * (.17f + .46f * frame.y.value))
             drawRect(Brush.radialGradient(listOf(Color(0xFF9D8CFF).copy(alpha = .15f), Color.Transparent),
