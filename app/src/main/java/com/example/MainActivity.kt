@@ -920,7 +920,7 @@ fun GermanC1AppRoot(
                                 else openSubScreen(ROUTE_ROADMAP)
                             },
                             onOpenAiTraining = { openRoomDetail(ROUTE_AI_TRAINING) },
-                            onOpenPlacement = { openSubScreen(ROUTE_PLACEMENT) }
+                            onOpenPlacement = { openRoomDetail(ROUTE_PLACEMENT) }
                         )
                     }
 
@@ -1004,7 +1004,7 @@ fun GermanC1AppRoot(
                             learnerEvidenceReport = controlState?.learnerEvidenceReport,
                             onOpenRoadmap = { openSubScreen(ROUTE_ROADMAP) },
                             onOpenTool = { route -> openRoomDetail(route) },
-                            onOpenCheckIn = { openSubScreen(ROUTE_CHECKIN) },
+                            onOpenCheckIn = { openRoomDetail(ROUTE_CHECKIN) },
                             minutesToday = state.minutesToday,
                             dailyGoalMinutes = state.dailyGoalMinutes,
                             onBack = { popOrGoHome() },
@@ -2183,6 +2183,7 @@ private val editorialRoomToolEntries = setOf(ROUTE_LESEN_UEBUNG, ROUTE_SPEAK, RO
 
 private fun editorialCityRoom(route: String?): com.example.ui.screens.EditorialCityRoom =
     when (route) {
+        ROUTE_PLACEMENT, ROUTE_CHECKIN -> com.example.ui.screens.EditorialCityRoom.CHECK_IN_ROOM
         ROUTE_STORY, ROUTE_SOURCE_STORY -> com.example.ui.screens.EditorialCityRoom.STORY_STAGE
         ROUTE_PROFILE, ROUTE_LEGAL -> com.example.ui.screens.EditorialCityRoom.PROFILE
         ROUTE_LESESAAL, ROUTE_LESETEXTE, ROUTE_MEINE_QUELLEN -> com.example.ui.screens.EditorialCityRoom.READING_ROOM

@@ -74,7 +74,6 @@ import com.example.ui.ds.GlassTile
 import com.example.ui.ds.HeroDecor
 import com.example.ui.ds.Immersive
 import androidx.compose.foundation.layout.heightIn
-import com.example.ui.ds.ImmersiveBackdrop
 import com.example.ui.ds.ImmersiveButton
 import com.example.ui.ds.SkillAccent
 import com.example.ui.ds.daylightSerif
@@ -90,6 +89,15 @@ import com.example.ui.theme.VibePalette
  * certificate. Tags kept from the earlier screen: placement, placement_prompt, placement_option_N,
  * placement_progress, placement_previous, placement_later, placement_restart, placement_continue.
  */
+
+private val LocalPlacementChapter = androidx.compose.runtime.staticCompositionLocalOf<((Float) -> Unit)?> { null }
+
+/** A local report only affects the scenery, never which item, verdict or band is shown. */
+@Composable
+private fun PlacementChapter(depth: Float) {
+    val report = LocalPlacementChapter.current
+    if (report != null) androidx.compose.runtime.SideEffect { report(depth.coerceIn(0f, 1f)) }
+}
 
 private val LabelBody = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 15.sp, lineHeight = 22.sp)
 
@@ -493,8 +501,11 @@ internal fun placementProvenanceLine(cat: PlacementCat.Summary): String = when {
 internal fun placementPrecisionProgress(precision: Double): Float = precision.toFloat().coerceIn(0f, 1f)
 
 @Composable
-private fun PlacementLoadingScreen() {
+private fun PlacementLoadingScreen(onLater: () -> Unit) {
+    PlacementChapter(.06f)
+    BackHandler(onBack = onLater)
     Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp, vertical = 20.dp)) {
+        PlacementControls(null, onLater)
         Spacer(Modifier.height(24.dp))
         Text("SONARE · EINSTUFUNG", style = DaylightLabel, color = SkillAccent.Pruefung.glow)
         Spacer(Modifier.height(10.dp))
@@ -507,7 +518,10 @@ private fun PlacementLoadingScreen() {
 /** Shown for the moment between the last answer and the result; "Später" stays available in case scoring fails. */
 @Composable
 private fun PlacementFinishingScreen(onLater: () -> Unit) {
+    PlacementChapter(.79f)
+    BackHandler(onBack = onLater)
     Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp, vertical = 20.dp)) {
+        PlacementControls(null, onLater)
         Spacer(Modifier.height(24.dp))
         Text("SONARE · EINSTUFUNG", style = DaylightLabel, color = SkillAccent.Schreiben.glow)
         Spacer(Modifier.height(10.dp))
@@ -515,14 +529,16 @@ private fun PlacementFinishingScreen(onLater: () -> Unit) {
         Spacer(Modifier.height(20.dp))
         DsSkeletonLines(Modifier.fillMaxWidth(0.7f), lineCount = 4)
         Spacer(Modifier.height(20.dp))
-        DsButton("Später", onLater, tone = DsButtonTone.Text, tag = "placement_later")
     }
 }
 
 @Composable
-private fun PlacementStaleScreen(onRestart: () -> Unit) {
+private fun PlacementStaleScreen(onRestart: () -> Unit, onLater: () -> Unit) {
+    PlacementChapter(.24f)
+    BackHandler(onBack = onLater)
     val ac = SkillAccent.Schreiben // violet: Pruefung indigo read as flat navy in renders
     Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp, vertical = 20.dp)) {
+        PlacementControls(null, onLater)
         Spacer(Modifier.height(24.dp))
         Text("EINSTUFUNG", style = DaylightLabel, color = ac.glow)
         Spacer(Modifier.height(10.dp))
@@ -556,23 +572,15 @@ internal fun PlacementQuestionContent(
     /** Sprechen only: the learner declines the microphone; unanswered Sprechen items leave the run. */
     onSkipSpeaking: (() -> Unit)? = null
 ) {
+    PlacementChapter(.12f + ((number - 1).coerceIn(0, 16) / 16f) * .35f + if (chosenOption != null) .16f else 0f)
     val ac = SkillAccent.Schreiben // violet: Pruefung indigo read as flat navy in renders
     var typed by rememberSaveable(item.id) { mutableStateOf("") }
     val context = LocalContext.current
     var player by remember(item.id) { mutableStateOf<android.media.MediaPlayer?>(null) }
     DisposableEffect(item.id) { onDispose { runCatching { player?.release() }; player = null } }
-    Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 22.dp, vertical = 20.dp)) {
-        // Exit and undo (7 Dec 2026, UX audit P1-9): Zurück reopens the previous question read-only
-        // (an answered question is final once its explanation was shown), Später leaves without scoring;
-        // the answers given so far stay saved.
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-            if (onPrevious != null) {
-                DsButton("Vorherige Frage", onPrevious, tone = DsButtonTone.Text, tag = "placement_previous")
-            } else {
-                Spacer(Modifier.height(1.dp))
-            }
-            DsButton("Später", onLater, tone = DsButtonTone.Text, tag = "placement_later")
-        }
+    Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp, vertical = 20.dp)) {
+        PlacementControls(onPrevious, onLater)
+        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())) {
         Spacer(Modifier.height(6.dp))
         Text("SONARE · EINSTUFUNG", style = DaylightLabel, color = ac.glow)
         Spacer(Modifier.height(6.dp))
@@ -710,6 +718,23 @@ internal fun PlacementQuestionContent(
             color = Color.White.copy(alpha = 0.6f)
         )
         Spacer(Modifier.height(24.dp))
+        }
+    }
+}
+
+/** Both controls stay outside the question's scroll; large text never squeezes them into one row. */
+@Composable
+private fun PlacementControls(previous: (() -> Unit)?, later: () -> Unit) {
+    val large = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.25f
+    val buttons: @Composable () -> Unit = {
+        if (previous != null) DsButton("Vorherige Frage", previous, tone = DsButtonTone.Text, tag = "placement_previous")
+        DsButton("Später", later, tone = DsButtonTone.Text, tag = "placement_later")
+    }
+    if (large && previous != null) {
+        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.End) { buttons() }
+    } else {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = if (previous == null) Arrangement.End else Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically) { buttons() }
     }
 }
 
@@ -752,6 +777,7 @@ private fun PlacementAdaptiveFlow(
     }
     if (state == null || !usable) {
         PlacementStaleScreen(
+            onLater = onLater,
             onRestart = {
                 saved = PlacementCat.State(System.nanoTime()).encode()
                 viewIndex = -1
@@ -784,7 +810,7 @@ private fun PlacementAdaptiveFlow(
     val shownItem: PlacementEngine.PlacementItem? =
         if (reviewing) itemById[answered[viewIndex].itemId] else current
     if (shownItem == null) {
-        PlacementLoadingScreen()
+        PlacementLoadingScreen(onLater)
         return
     }
     val chosen: Int? = if (reviewing) answered[viewIndex].chosenIndex else null
@@ -835,14 +861,23 @@ fun PlacementScreen(
     val items by viewModel.placementItems.collectAsStateWithLifecycle()
     val result by viewModel.placementResult.collectAsStateWithLifecycle()
     val blendNote by viewModel.checkInBlendNote.collectAsStateWithLifecycle()
-    val ac = SkillAccent.Schreiben // violet: Pruefung indigo read as flat navy in renders
     // Keep showing the result while the screen is being left, so clearing it for a retake does not flash question 1.
     var held by remember { mutableStateOf<PlacementEngine.PlacementResult?>(null) }
     var leaving by remember { mutableStateOf(false) }
     LaunchedEffect(result) { if (result != null) held = result }
 
-    Box(Modifier.fillMaxSize().testTag("placement")) {
-        ImmersiveBackdrop(ac, decor = HeroDecor.Dots) {
+    val camera = LocalEditorialCityFrame.current
+    var chapter by remember { mutableStateOf(.06f) }
+    val live = com.example.ui.ds.LocalSonareReveal.current && !com.example.ui.theme.renderAnimationsStatic
+    val settled = androidx.compose.animation.core.animateFloatAsState(
+        if (result != null || leaving && held != null) .96f else chapter,
+        androidx.compose.animation.core.tween(if (live) 440 else 0, easing = com.example.ui.ds.SonareMotion.EaseEnter),
+        label = "placement_chapter_depth"
+    )
+    Box(Modifier.fillMaxSize().background(Immersive.Base).testTag("placement")) {
+        if (camera != null) EditorialCityWindow(camera, Modifier.fillMaxWidth().height(260.dp), ink = Immersive.Base,
+            grade = .70f, exposeWitnessTag = false, chapterDepth = settled)
+        androidx.compose.runtime.CompositionLocalProvider(LocalPlacementChapter provides { depth -> chapter = depth }) {
             val r = result ?: if (leaving) held else null
             when {
                 r != null -> PlacementResultScreen(
@@ -858,14 +893,14 @@ fun PlacementScreen(
                         onFinished()
                     }
                 )
-                items.isEmpty() -> PlacementLoadingScreen()
+                items.isEmpty() -> PlacementLoadingScreen(onLater)
                 checkIn -> {
                     // Items from earlier runs come from the response log; wait for it so the order is stable for the whole run.
                     val seen by produceState<Set<String>?>(null, viewModel) {
                         value = withContext(Dispatchers.IO) { viewModel.seenPlacementItemIds() }
                     }
                     val loaded = seen
-                    if (loaded == null) PlacementLoadingScreen()
+                    if (loaded == null) PlacementLoadingScreen(onLater)
                     else PlacementAdaptiveFlow(items, viewModel, onLater, CheckIn.config(loaded), checkIn = true)
                 }
                 else -> PlacementAdaptiveFlow(items, viewModel, onLater)

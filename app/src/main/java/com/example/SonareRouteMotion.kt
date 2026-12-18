@@ -28,6 +28,7 @@ internal fun sonareRouteMotion(from: String?, to: String?, animate: Boolean): So
     return when {
         companion(ROUTE_EXPLORE, ROUTE_PODCASTS) || companion(ROUTE_COACH, ROUTE_AI_TRAINING) ||
             companion(ROUTE_PROFILE, ROUTE_LEGAL) || companion(ROUTE_PROFILE, ROUTE_PERSONALISATION) ||
+            companion(ROUTE_COACH, ROUTE_PLACEMENT) || companion(ROUTE_FORTSCHRITT, ROUTE_CHECKIN) ||
             sharesProgressRoom(from, to) -> SonareRouteMotion.ROOM
         from in TopLevelRouteSet && to in TopLevelRouteSet -> SonareRouteMotion.TOP
         else -> SonareRouteMotion.BRANCH
