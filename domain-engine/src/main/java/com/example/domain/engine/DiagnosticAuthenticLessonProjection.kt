@@ -57,8 +57,8 @@ fun DiagnosticController.projectAuthenticLesson(
                 if (isRefine && originalResponse.isBlank()) return@mapNotNull null
                 val templatePrompt = template.adaptiveProductionPrompts.first()
                 val context = when {
-                    template.authenticPracticeOnly -> templatePrompt.contextDe
                     isRetain -> ""
+                    template.authenticPracticeOnly -> templatePrompt.contextDe
                     isRefine -> buildString {
                         append("DEINE ERSTFASSUNG AUS DEM PRODUKTIONS-SCHRITT:\\n")
                         append(originalResponse.take(4000))
@@ -117,9 +117,13 @@ fun DiagnosticController.projectAuthenticLesson(
                         context, instruction,
                         if (template.authenticPracticeOnly) templatePrompt.targetObjectiveDe
                             else payload.optString("objectiveDe", templatePrompt.targetObjectiveDe),
-                        lesson.sourceTitle, lesson.sourceUrl,
-                        sourceResourceAccessNote = if (template.authenticPracticeOnly) "Hörarbeit ohne Wertung. Die Folge bleibt beim Anbieter."
-                            else "Lernaufgabe: " + payload.optString("provenance") + ". Externe Medienquelle separat prüfen."
+                        if (isRetain && template.authenticPracticeOnly) null else lesson.sourceTitle,
+                        if (isRetain && template.authenticPracticeOnly) null else lesson.sourceUrl,
+                        sourceResourceAccessNote = when {
+                            isRetain -> null
+                            template.authenticPracticeOnly -> "Hörarbeit ohne Wertung. Die Folge bleibt beim Anbieter."
+                            else -> "Lernaufgabe: " + payload.optString("provenance") + ". Externe Medienquelle separat prüfen."
+                        }
                     ))
                 )
             }

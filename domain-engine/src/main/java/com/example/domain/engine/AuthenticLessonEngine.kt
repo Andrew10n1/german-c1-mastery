@@ -27,7 +27,7 @@ object AuthenticLessonEngine {
 
     internal fun isListenOnlyPractice(mission: AuthenticListeningMission, ordinal: Int): Boolean =
         mission.transcriptOrigin == "NONE" && SessionPhase.LOOP.getOrNull(ordinal) in
-            setOf(SessionPhase.DISCOVER, SessionPhase.INPUT, SessionPhase.LANGUAGE, SessionPhase.LISTEN)
+            setOf(SessionPhase.DISCOVER, SessionPhase.INPUT, SessionPhase.LANGUAGE, SessionPhase.LISTEN, SessionPhase.RETAIN)
 
     internal fun hasPublisherTranscript(mission: AuthenticListeningMission): Boolean =
         mission.transcriptOrigin == "PUBLISHER" && eligibleMissions(listOf(mission)).isNotEmpty()
@@ -275,7 +275,9 @@ object AuthenticLessonEngine {
         val ordered = listOf(discover, input, language, listen, produce, refine, retain).map { beat ->
             val ordinal = requireNotNull(beat.authenticLessonStageOrdinal)
             val prepared = if (isListenOnlyPractice(mission, ordinal)) {
-                val selfCheck = beat.sessionPhase == SessionPhase.LISTEN
+                val listenSelfCheck = beat.sessionPhase == SessionPhase.LISTEN
+                val recallSelfCheck = beat.sessionPhase == SessionPhase.RETAIN
+                val selfCheck = listenSelfCheck || recallSelfCheck
                 val (title, instruction) = when (beat.sessionPhase) {
                     SessionPhase.DISCOVER -> "Vorwissen aktivieren" to
                         "Notiere für dich eine offene Frage zum Thema. Eine Vermutung ist noch keine Aussage der Folge."
@@ -285,22 +287,33 @@ object AuthenticLessonEngine {
                         "Überlege dir zu zwei Zielausdrücken je eine eigene Verwendung. Es sind Lernziele, keine Zitate aus der Folge."
                     SessionPhase.LISTEN -> "Hören und selbst prüfen" to
                         "Hör die Folge beim Anbieter. Halte für dich Hauptaussage und Belege fest. Prüfe sie am Beitrag selbst, ohne Wertung."
+                    SessionPhase.RETAIN -> "Ohne Vorlage erinnern" to
+                        "Lass Quelle, Notizen und frühere Antworten geschlossen. Erinnere dich an die Hauptaussage und ein Detail oder nenne offen, was fehlt. Prüfe danach für dich am Beitrag nach. Es gibt keine Bewertung."
                     else -> error("Unexpected listen-only phase")
                 }
                 beat.copy(
                     title = title,
-                    controllerReason = if (selfCheck) "Originalton mit Selbstkontrolle ohne Wertung"
-                        else "Vorbereitung auf den Hörbeitrag ohne Wertung",
+                    controllerReason = when {
+                        listenSelfCheck -> "Originalton mit Selbstkontrolle ohne Wertung"
+                        recallSelfCheck -> "Geschlossener Abruf ohne Wertung oder Lösungsvorgabe"
+                        else -> "Vorbereitung auf den Hörbeitrag ohne Wertung"
+                    },
                     adaptation = beat.adaptation?.copy(modifiedConstraintDe = instruction,
                         adaptationBadge = if (selfCheck) "SELBSTKONTROLLE · OHNE WERTUNG" else "VORBEREITUNG · OHNE WERTUNG"),
                     quizProbes = if (selfCheck) emptyList() else beat.quizProbes,
                     adaptiveProductionPrompts = listOf(beat.adaptiveProductionPrompts.single().copy(
                         titleDe = title,
-                        skill = C1SkillDomain.LISTENING,
-                        contextDe = "Quelle: ${mission.sourceName} · ${mission.title}. Hörziele: ${terms.joinToString(" · ")}.",
+                        sourceResourceTitle = if (recallSelfCheck) null else mission.title,
+                        sourceResourceUrl = if (recallSelfCheck) null else mission.externalUrl,
+                        skill = if (recallSelfCheck) C1SkillDomain.RETENTION else C1SkillDomain.LISTENING,
+                        contextDe = if (recallSelfCheck) ""
+                            else "Quelle: ${mission.sourceName} · ${mission.title}. Hörziele: ${terms.joinToString(" · ")}.",
                         instructionDe = instruction,
-                        targetObjectiveDe = if (selfCheck) "Hauptaussage und Belege am Originalton selbst prüfen."
-                            else "Die Hörarbeit vorbereiten, ohne den Inhalt vorwegzunehmen."
+                        targetObjectiveDe = when {
+                            listenSelfCheck -> "Hauptaussage und Belege am Originalton selbst prüfen."
+                            recallSelfCheck -> "Erinnerung ohne Hinweise selbst prüfen, ohne daraus einen Messwert abzuleiten."
+                            else -> "Die Hörarbeit vorbereiten, ohne den Inhalt vorwegzunehmen."
+                        }
                     )),
                     authenticPracticeOnly = true
                 )
