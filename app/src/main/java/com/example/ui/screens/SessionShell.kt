@@ -89,6 +89,14 @@ fun SessionShell(
         val stageIndex = queue.indexOfFirst { it.id == activeBeat?.id }
             .let { if (it < 0) (queue.size - 1).coerceAtLeast(0) else it }
         SessionDepthStage(SessionDepthCamera.frame(cover = !showHeader, index = stageIndex, total = queue.size))
+        val subject = rememberSonareCinematicChapter(SessionDepthCamera.sculptureChapter(!showHeader, stageIndex, queue.size))
+        val viewport = LocalConfiguration.current
+        val compact = viewport.screenHeightDp < 685 || androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.25f
+        SonareCinematicBay(subject, if (compact) 170.dp else 232.dp,
+            theatreAlpha = if (showHeader) .24f else .74f,
+            modifier = Modifier.align(Alignment.TopCenter).widthIn(max = 605.dp)
+                .padding(top = if (compact) 44.dp else 60.dp, start = 16.dp, end = 16.dp),
+            surfaceTag = "session_sound_object_pane")
         // On wide viewports the session becomes a two-column stage: the beat
         // content keeps the left column, the compact session meta sits beside it.
         val viewportWidth = LocalConfiguration.current.screenWidthDp

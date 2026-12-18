@@ -28,4 +28,14 @@ class SessionDepthCameraTest {
         assertEquals(end, SessionDepthCamera.frame(false, 620, 600))
         assertTrue(end.centerX in .30f..0.70f && end.centerY in .10f..0.20f && end.zoom in .60f..0.90f)
     }
+
+    @Test fun theSameSubjectCarriesAndQueuePositionNeverEscapesTheCameraRange() {
+        val source = SessionDepthCamera.sculptureChapter(true, 0, 4)
+        val opened = SessionDepthCamera.sculptureChapter(false, 0, 4)
+        val last = SessionDepthCamera.sculptureChapter(false, 3, 4)
+        assertTrue(source < opened && opened < last)
+        assertEquals(last, SessionDepthCamera.sculptureChapter(false, 30, 4))
+        assertEquals(opened, SessionDepthCamera.sculptureChapter(false, -10, 0))
+    }
+
 }

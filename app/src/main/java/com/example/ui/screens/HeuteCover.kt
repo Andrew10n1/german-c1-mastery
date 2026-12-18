@@ -45,7 +45,6 @@ import com.example.ui.components.ImageCredit
 import com.example.ui.ds.DaylightColors
 import com.example.ui.ds.DaylightSkill
 import com.example.ui.ds.DaylightLabel
-import com.example.ui.ds.DaylightPhoto
 import com.example.ui.ds.PaletteB
 import com.example.ui.ds.DaylightButtonText
 import com.example.ui.ds.daylightSerif
@@ -116,6 +115,8 @@ internal fun HeuteCover(
 ) {
     val ivory = DaylightColors.Ivory
     val screenW = LocalConfiguration.current.screenWidthDp
+    val compact = screenW < 355 || androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.25f
+    val lessonDepth = rememberSonareCinematicChapter(if (resumeAvailable) .29f else .18f)
     val goalReached = heuteGoalReached(minutesToday, goalMinutes)
 
     val world = LocalEditorialCityFrame.current
@@ -243,22 +244,9 @@ internal fun HeuteCover(
                     .clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
             ) {
                 if (hero != null) {
-                    DaylightPhoto(
-                        imageRes = hero.resId,
-                        focusY = 0.45f,
-                        wash = listOf(
-                            0f to PaletteB.BgBase,
-                            0.5f to Color.Transparent,
-                            1f to Color.Transparent
-                        ),
-                        scrim = listOf(
-                            0f to PaletteB.BgBase.copy(alpha = 0.30f),
-                            0.45f to PaletteB.BgBase.copy(alpha = 0.10f),
-                            0.78f to CardDark.copy(alpha = 0.72f),
-                            1f to CardDark
-                        ),
-                        modifier = Modifier.matchParentSize()
-                    )
+                    SonareCinematicBay(lessonDepth, 196.dp, theatreAlpha = .87f,
+                        modifier = Modifier.matchParentSize(), photoRes = hero.resId,
+                        surfaceTag = "heute_subject_pane")
                     ImageCredit(
                         credit = hero.credit,
                         compact = true,
@@ -299,10 +287,11 @@ internal fun HeuteCover(
                     )
                     Text(
                         text = headline,
-                        style = daylightSerif(26.sp, lineHeightEm = 1.12f),
+                        style = daylightSerif(if (compact) 29.sp else 39.sp, lineHeightEm = 1.04f),
                         color = ivory,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis
+                        maxLines = if (compact) 3 else 2,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.padding(end = 52.dp).semantics { heading() }
                     )
                 }
             }
@@ -355,7 +344,8 @@ internal fun HeuteCover(
                                 text = actionLabel,
                                 style = DaylightButtonText,
                                 color = DaylightColors.Ink,
-                                maxLines = 1,
+                                maxLines = if (compact) 2 else 1,
+                                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                                 overflow = TextOverflow.Ellipsis
                             )
                             Icon(

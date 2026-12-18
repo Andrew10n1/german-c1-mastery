@@ -109,6 +109,8 @@ fun SessionCover(
         else -> com.example.ui.ds.SkillAccent.Lesen
     }
     val shellDrawsStage = LocalSessionDepthStage.current
+    val compact = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.25f ||
+        androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp < 355
     val coverContent: @Composable () -> Unit = {
         Column(modifier = Modifier.fillMaxSize()) {
             Row(
@@ -172,7 +174,7 @@ fun SessionCover(
                 Spacer(Modifier.height(16.dp))
                 Text(
                     text = heroSentence,
-                    style = com.example.ui.ds.daylightSerif(42.sp, lineHeightEm = 1.08f),
+                    style = com.example.ui.ds.daylightSerif(if (compact) 33.sp else 44.sp, lineHeightEm = 1.06f),
                     color = ivory,
                     modifier = Modifier.testTag("session_cover_hero")
                 )
@@ -199,7 +201,7 @@ fun SessionCover(
                 rail.forEachIndexed { i, title ->
                     val current = i == 0
                     Row(
-                        modifier = Modifier.fillMaxWidth().height(40.dp).testTag("session_cover_step_$i"),
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 40.dp).padding(vertical = 3.dp).testTag("session_cover_step_$i"),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
@@ -212,7 +214,7 @@ fun SessionCover(
                             text = title,
                             style = com.example.ui.ds.daylightSerif(17.sp, lineHeightEm = 1.2f),
                             color = if (current) ivory else ivory.copy(alpha = 0.78f),
-                            maxLines = 1,
+                            maxLines = if (compact) 3 else 2,
                             overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                         )
                     }

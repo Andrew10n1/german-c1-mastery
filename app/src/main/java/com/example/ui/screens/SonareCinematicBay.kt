@@ -28,6 +28,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.ui.ds.DaylightPlaces
@@ -42,21 +43,24 @@ internal fun SonareCinematicBay(
     chapter: State<Float>,
     height: Dp,
     theatreAlpha: Float,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    photoRes: Int? = DaylightPlaces.rothenburgGasse,
+    surfaceTag: String? = null
 ) {
     val camera = LocalEditorialCityFrame.current
     val routeAngle = remember(camera) { derivedStateOf { (camera?.angle?.value ?: 0f) * .0174533f } }
     val flatAngle = remember { mutableFloatStateOf(0f) }
     val live = LocalSonareReveal.current && !renderAnimationsStatic
-    Box(modifier.fillMaxWidth().height(height).graphicsLayer { alpha = theatreAlpha }
+    val stageTag = surfaceTag?.let { Modifier.testTag(it) } ?: Modifier
+    Box(modifier.fillMaxWidth().height(height).then(stageTag).graphicsLayer { alpha = theatreAlpha }
         .clip(RoundedCornerShape(25.dp)).background(Immersive.Base)) {
-        Box(Modifier.align(Alignment.TopEnd).fillMaxWidth(.57f).fillMaxHeight(.94f)
+        if (photoRes != null) Box(Modifier.align(Alignment.TopEnd).fillMaxWidth(.57f).fillMaxHeight(.94f)
             .padding(top = 12.dp, end = 12.dp).clip(RoundedCornerShape(23.dp))
             .drawWithContent {
                 val mask = .12f * (1f - chapter.value.coerceIn(0f, 1f))
                 clipRect(left = size.width * mask) { this@drawWithContent.drawContent() }
             }) {
-            Image(painter = painterResource(DaylightPlaces.rothenburgGasse), contentDescription = null,
+            Image(painter = painterResource(photoRes), contentDescription = null,
                 contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize().graphicsLayer {
                     val p = chapter.value
                     scaleX = 1.14f + p*.07f
