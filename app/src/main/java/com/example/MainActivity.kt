@@ -491,6 +491,10 @@ fun GermanC1AppRoot(
                 }
 
                 com.example.ui.ds.FocusMorphHost(Modifier.weight(1f)) {
+                com.example.ui.screens.EditorialCityCameraHost(
+                    editorialCityRoom(currentRoute),
+                    ordinaryWindow = currentRoute?.startsWith("session") != true && currentRoute != ROUTE_LEGAL
+                ) {
                 NavHost(
                     navController = navController,
                     // Item 11: a reminder tap deep-links into the due reviews
@@ -2173,11 +2177,22 @@ fun GermanC1AppRoot(
 
                 }
                 }
+                }
             }
             }
         }
     }
 }
+
+private fun editorialCityRoom(route: String?): com.example.ui.screens.EditorialCityRoom =
+    when (route?.takeIf { it == ROUTE_PROFILE || it == ROUTE_LESESAAL } ?: dockRouteFor(route)) {
+        ROUTE_PROFILE -> com.example.ui.screens.EditorialCityRoom.PROFILE
+        ROUTE_LESESAAL -> com.example.ui.screens.EditorialCityRoom.READING_ROOM
+        ROUTE_EXPLORE -> com.example.ui.screens.EditorialCityRoom.DISCOVER
+        ROUTE_STUDIO -> com.example.ui.screens.EditorialCityRoom.STUDIO
+        ROUTE_BIBLIOTHEK -> com.example.ui.screens.EditorialCityRoom.ARCHIVE
+        else -> com.example.ui.screens.EditorialCityRoom.TODAY
+    }
 
 private fun isListeningRoomHandoff(from: String?, to: String?): Boolean =
     (from == ROUTE_EXPLORE && to == ROUTE_PODCASTS) || (from == ROUTE_PODCASTS && to == ROUTE_EXPLORE)

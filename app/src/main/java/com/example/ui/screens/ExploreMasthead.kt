@@ -75,6 +75,7 @@ internal fun ExploreHero(
     onSelectRoom: (ExploreTab) -> Unit = {},
     editorialScrollOffsetPx: () -> Int = { 0 }
 ) {
+    val world = LocalEditorialCityFrame.current
     val issue = remember { java.util.Calendar.getInstance().get(java.util.Calendar.DAY_OF_MONTH) }
     val coverHeight = if (counts.isEmpty()) 220.dp else 540.dp
     val density = LocalDensity.current
@@ -96,7 +97,7 @@ internal fun ExploreHero(
             .background(SbeColors.Canvas)
     ) {
         val shareCover = if (selected == ExploreTab.PODCASTS) Modifier.listeningCoverHandoff() else Modifier
-        Box(Modifier.matchParentSize().then(shareCover).clipToBounds()) {
+        Box(Modifier.matchParentSize().then(shareCover).clipToBounds().testTag("city_explore_photo")) {
             Image(
                 painter = painterResource(DaylightPlaces.rothenburgGasse),
                 contentDescription = null,
@@ -104,12 +105,13 @@ internal fun ExploreHero(
                 alignment = BiasAlignment(0f, -0.2f),
                 modifier = Modifier.matchParentSize().graphicsLayer {
                     val layer = depth()
-                    translationX = size.width * cameraX
-                    translationY = layer.photoTranslationY + heightPx * cameraY
-                    scaleX = layer.photoScale + cameraZoom
-                    scaleY = layer.photoScale + cameraZoom
+                    translationX = size.width * (cameraX + (world?.x?.value ?: 0f))
+                    translationY = layer.photoTranslationY + heightPx * (cameraY + (world?.y?.value ?: 0f))
+                    val cityDepth = world?.scale?.value?.minus(1.18f) ?: 0f
+                    scaleX = layer.photoScale + cameraZoom + cityDepth
+                    scaleY = layer.photoScale + cameraZoom + cityDepth
                     rotationX = layer.photoRotationX
-                    rotationY = cameraAngle
+                    rotationY = cameraAngle + (world?.angle?.value ?: 0f)
                     cameraDistance = perspectiveCameraPx
                 }
             )

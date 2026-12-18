@@ -118,11 +118,12 @@ internal fun HeuteCover(
     val screenW = LocalConfiguration.current.screenWidthDp
     val goalReached = heuteGoalReached(minutesToday, goalMinutes)
 
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .background(PaletteB.BgBase)
-    ) {
+    val world = LocalEditorialCityFrame.current
+    Box(modifier.fillMaxWidth().background(PaletteB.BgBase)) {
+        if (world != null) {
+            EditorialCityWindow(world, Modifier.fillMaxWidth().height(196.dp), ink = PaletteB.BgBase, grade = .67f)
+        }
+    Column(Modifier.fillMaxWidth()) {
         // Masthead: dateline left, quiet way-finding right. No poster type above the lesson.
         Row(
             modifier = Modifier.fillMaxWidth().padding(start = 18.dp, end = 6.dp, top = 42.dp),
@@ -390,6 +391,7 @@ internal fun HeuteCover(
                 }
             }
         }
+    }
     }
 }
 

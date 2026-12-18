@@ -256,13 +256,14 @@ fun StudioScreen(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Box(modifier = Modifier.fillMaxWidth()) {
-                // The wash scrolls away with the header: atmosphere, not chrome.
-                // Premium transformation: the living aurora instead of a static wash (same 360 dp band).
-                Box(
-                    modifier = Modifier.fillMaxWidth().height(420.dp)
-                        .background(Brush.verticalGradient(0f to com.example.ui.ds.SonareColor.Top, 1f to SbeColors.Canvas))
-                ) {
-                    com.example.ui.ds.SonareAurora(weightTop = 0.75f, intensity = 0.9f)
+                val world = LocalEditorialCityFrame.current
+                if (world != null) {
+                    EditorialCityWindow(world, Modifier.fillMaxWidth().height(320.dp), grade = .59f)
+                } else {
+                    Box(Modifier.fillMaxWidth().height(420.dp)
+                        .background(Brush.verticalGradient(0f to com.example.ui.ds.SonareColor.Top, 1f to SbeColors.Canvas))) {
+                        com.example.ui.ds.SonareAurora(weightTop = 0.75f, intensity = 0.9f)
+                    }
                 }
                 Column(
                     modifier = Modifier

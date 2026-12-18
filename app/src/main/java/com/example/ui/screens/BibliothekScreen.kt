@@ -751,24 +751,29 @@ private fun BibliothekFilterChips(selected: Int, onSelect: (Int) -> Unit) {
 @Composable
 private fun BibliothekHero(summary: String, onOpenReadingRoom: () -> Unit) {
     Box(modifier = Modifier.fillMaxWidth()) {
-        androidx.compose.foundation.Image(
-            painter = androidx.compose.ui.res.painterResource(com.example.ui.ds.DaylightPlaces.hamburg),
-            contentDescription = null,
-            contentScale = androidx.compose.ui.layout.ContentScale.Crop,
-            alignment = androidx.compose.ui.BiasAlignment(0f, -0.2f),
-            modifier = Modifier.matchParentSize()
-        )
-        Box(
-            modifier = Modifier.matchParentSize().background(
-                Brush.verticalGradient(
-                    0f to SbeColors.Canvas.copy(alpha = 0.45f),
-                    0.5f to SbeColors.Canvas.copy(alpha = 0.78f),
-                    1f to SbeColors.Canvas
+        val world = LocalEditorialCityFrame.current
+        if (world != null) {
+            EditorialCityWindow(world, Modifier.matchParentSize(), grade = .60f)
+        } else {
+            androidx.compose.foundation.Image(
+                painter = androidx.compose.ui.res.painterResource(com.example.ui.ds.DaylightPlaces.hamburg),
+                contentDescription = null,
+                contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                alignment = androidx.compose.ui.BiasAlignment(0f, -0.2f),
+                modifier = Modifier.matchParentSize()
+            )
+            Box(
+                modifier = Modifier.matchParentSize().background(
+                    Brush.verticalGradient(
+                        0f to SbeColors.Canvas.copy(alpha = 0.45f),
+                        0.5f to SbeColors.Canvas.copy(alpha = 0.78f),
+                        1f to SbeColors.Canvas
+                    )
                 )
             )
-        )
-        // Living violet light over the photo fade (premium pass): the masthead breathes like Studio's.
-        com.example.ui.ds.SonareAurora(modifier = Modifier.matchParentSize(), weightTop = 0.9f, intensity = 0.7f)
+            // Living violet light over the photo fade (premium pass): the masthead breathes like Studio's.
+            com.example.ui.ds.SonareAurora(modifier = Modifier.matchParentSize(), weightTop = 0.9f, intensity = 0.7f)
+        }
         Column(
             modifier = Modifier
                 .align(Alignment.TopCenter)

@@ -34,6 +34,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
@@ -97,6 +98,9 @@ fun Modifier.pressScale(onClick: () -> Unit): Modifier = composed {
  */
 fun Modifier.screenHeading(): Modifier = this.semantics { heading() }
 
+/** Optional local scene window. Only this noninteractive art slot can change, never the content or chrome. */
+val LocalEditorialWorldBackdropSlot = staticCompositionLocalOf<(@Composable (Modifier, Color) -> Unit)?> { null }
+
 /** Full-bleed skill backdrop: deep gradient, two big glows, soft bottom decor. Content goes inside. */
 @Composable
 fun ImmersiveBackdrop(accent: SkillAccent, modifier: Modifier = Modifier, decor: HeroDecor = HeroDecor.Waves, content: @Composable () -> Unit) {
@@ -134,6 +138,12 @@ fun ImmersiveBackdrop(accent: SkillAccent, modifier: Modifier = Modifier, decor:
                 }
                 // Pages and Dots decor retired (5 Dec 2026, restraint pass): they draw nothing.
                 HeroDecor.Pages, HeroDecor.Dots -> Unit
+            }
+        }
+        val window = LocalEditorialWorldBackdropSlot.current
+        if (window != null) {
+            Box(Modifier.matchParentSize()) {
+                window(Modifier.fillMaxWidth().height(238.dp).padding(top = 2.dp), Immersive.Base)
             }
         }
         content()
