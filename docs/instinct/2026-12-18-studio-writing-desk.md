@@ -1,0 +1,5 @@
+# Writing desk: fixed controls through prompt, draft, and assessment states
+
+The real Schreiben route keeps one desk and one Back button while the learner picks a prompt, writes, sends for assessment, or sees feedback. Only the underlay reframes, according to actual screen state; error returns to a neutral draft framing, and an assessment state never generates a new grade. Existing writer callbacks, restoration, retry and completion continue to be owned by the old form. The prompt list keeps its scroll position when returning with Back. Teil 2 retains its independent navigation.
+
+Actual WritingRouteScreen and shared picker, with the real editor signature, type-checked with Kotlin/Compose. The new Android witness uses a local synthetic prompt and an injected host error only, without submitting an assessment. It checks fixed Back through the real draft UI and error display and confirms that returning preserves the selected prompt's position. It is not executed or visual evidence of a release build.

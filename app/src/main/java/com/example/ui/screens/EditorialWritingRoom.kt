@@ -1,0 +1,45 @@
+package com.example.ui.screens
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material3.Icon
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.unit.dp
+import com.example.ui.ds.Immersive
+import com.example.ui.ds.PaletteB
+import com.example.ui.ds.pressScale
+
+/** One writing desk and one Back control from prompt selection through assessment states. */
+@Composable
+internal fun EditorialWritingRoom(position: Float, onBack: () -> Unit, content: @Composable () -> Unit) {
+    Box(Modifier.fillMaxSize().background(Immersive.Base)) {
+        Box(Modifier.matchParentSize().statusBarsPadding()) {
+            EditorialDeskPlane(position, height = 230.dp, tint = PaletteB.AccentVioletLight,
+                fadeTo = Immersive.Base, witnessTag = "writing_room_scene")
+        }
+        Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().imePadding()) {
+            Box(Modifier.padding(start = 20.dp, top = 8.dp, bottom = 6.dp)) {
+                Box(Modifier.size(48.dp).clip(RoundedCornerShape(12.dp)).background(Immersive.Surface2)
+                    .pressScale(onBack).testTag("writing_back_btn"), contentAlignment = Alignment.Center) {
+                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Zurück", tint = Color.White)
+                }
+            }
+            Box(Modifier.weight(1f)) { content() }
+        }
+    }
+}

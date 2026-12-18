@@ -284,15 +284,16 @@ fun WritingRouteScreen(
     onRetryWriting: ((String?) -> Unit)?,
     onSaveWritingSubmission: (String, String, String, String?, WritingDiagnosticResult) -> Unit,
     onResetWritingEval: () -> Unit,
-    onBack: () -> Unit
+    onBack: () -> Unit,
+    suppliedPrompts: List<WritingPromptSpec>? = null
 ) {
     val context = LocalContext.current
     val palette = LocalVibePalette.current
-    val repository = remember(context) {
-        C1CurriculumRepository.getInstance(context.applicationContext)
+    val repository = remember(context, suppliedPrompts != null) {
+        if (suppliedPrompts == null) C1CurriculumRepository.getInstance(context.applicationContext) else null
     }
-    val prompts by produceState<List<WritingPromptSpec>?>(null, repository) {
-        value = withContext(Dispatchers.IO) { repository.getWritingPrompts() }
+    val prompts by produceState<List<WritingPromptSpec>?>(suppliedPrompts, repository, suppliedPrompts) {
+        if (repository != null) value = withContext(Dispatchers.IO) { repository.getWritingPrompts() }
     }
     // N-A-03: save the id, not the model — the prompt survives recreation.
     var selectedPromptId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -305,41 +306,32 @@ fun WritingRouteScreen(
         if (selected != null) onResetWritingEval()
     }
 
+    val pickerScroll = rememberScrollState()
     var teil2Open by rememberSaveable { mutableStateOf(false) }
     if (selected == null && teil2Open) {
         Schreiben2TrainingRoute(onBack = { teil2Open = false })
         return
     }
-    if (selected == null) {
-        val lp = prompts
-        ImmersivePicker(
-            kicker = "SCHREIBEN", title = "Entwurf, Korrektur, Feinschliff.",
-            scene = SceneKind.Schreiben, accent = SkillAccent.Schreiben,
-            backTag = "writing_back_btn", onBack = onBack,
-            loading = lp == null, loadingText = "Schreibaufgaben werden geladen …", loadingTag = "writing_loading",
-            emptyText = "Keine Schreibaufgaben verfügbar.", listTag = "writing_prompt_list",
-            rows = (if (lp.isNullOrEmpty()) emptyList() else listOf(Triple("Teil 2 Übung: formelle E-Mail", "Lückentext-Aufgaben · KI-entworfen (modellgeschätzt)", { teil2Open = true }))) +
-                lp.orEmpty().map { w -> Triple(w.topic, "${w.requiredRegister} · mindestens ${w.minWords} Wörter", { selectedPromptId = w.id }) },
-        )
-        return
+    val roomPosition = if (selected == null) 0f else when (writingEvalState) {
+        is WritingEvalUiState.Success -> 1f
+        WritingEvalUiState.Loading -> .81f
+        else -> .62f
     }
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            // §5 keyboard adaptation (30 Nov 2026, Instinct): keep the
-            // writing editor above the IME.
-            .imePadding()
-    ) {
-        DsBackAction(
-            text = "Zurück",
-            onClick = {
-                if (selectedPromptId != null) selectedPromptId = null else onBack()
-            },
-            testTag = "writing_back_btn"
-        )
-        val prompt = selected
-        if (prompt != null) {
+    EditorialWritingRoom(roomPosition, onBack = { if (selected != null) selectedPromptId = null else onBack() }) {
+        if (selected == null) {
+            val lp = prompts
+            ImmersivePicker(
+                kicker = "SCHREIBEN", title = "Entwurf, Korrektur, Feinschliff.",
+                scene = SceneKind.Schreiben, accent = SkillAccent.Schreiben,
+                backTag = "writing_back_btn", onBack = onBack,
+                loading = lp == null, loadingText = "Schreibaufgaben werden geladen …", loadingTag = "writing_loading",
+                emptyText = "Keine Schreibaufgaben verfügbar.", listTag = "writing_prompt_list",
+                rows = (if (lp.isNullOrEmpty()) emptyList() else listOf(Triple("Teil 2 Übung: formelle E-Mail", "Lückentext-Aufgaben · KI-entworfen (modellgeschätzt)", { teil2Open = true }))) +
+                    lp.orEmpty().map { w -> Triple(w.topic, "${w.requiredRegister} · mindestens ${w.minWords} Wörter", { selectedPromptId = w.id }) },
+                embedded = true, scrollState = pickerScroll
+            )
+        } else Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+            val prompt = selected
             // Same beat the session engine builds for a writing candidate
             // (StintSequenceOptimizer, writing candidate): ADAPTIVE_PRODUCTION
             // with RHETORIK as the pillar and the argument-map visual support.
@@ -370,43 +362,6 @@ fun WritingRouteScreen(
                 onRetryWriting = onRetryWriting,
                 onSaveWritingSubmission = onSaveWritingSubmission
             )
-        } else {
-            Column(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md)
-            ) {
-                com.example.ui.ds.PhotoHeader(
-                    photo = com.example.R.drawable.photo_write_hall,
-                    kicker = "SCHREIBEN",
-                    title = "Entwurf, Korrektur, Feinschliff."
-                )
-                Spacer(Modifier.height(DsSpace.lg))
-                val loadedPrompts = prompts
-                if (loadedPrompts == null) {
-                    Text(
-                        "Schreibaufgaben werden geladen …",
-                        modifier = Modifier.testTag("writing_loading"),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = palette.textSecondary
-                    )
-                } else if (loadedPrompts.isEmpty()) {
-                    Text(
-                        "Keine Schreibaufgaben verfügbar.",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = palette.textSecondary
-                    )
-                } else {
-                    Column(modifier = Modifier.testTag("writing_prompt_list")) {
-                        loadedPrompts.forEach { writingPrompt ->
-                            SkillPickerRow(
-                                title = writingPrompt.topic,
-                                meta = "${writingPrompt.requiredRegister} · mindestens ${writingPrompt.minWords} Wörter",
-                                onClick = { selectedPromptId = writingPrompt.id }
-                            )
-                            Spacer(Modifier.height(DsSpace.sm))
-                        }
-                    }
-                }
-            }
         }
     }
 }
@@ -426,14 +381,18 @@ internal fun ImmersivePicker(
     emptyText: String,
     listTag: String,
     rows: List<Triple<String, String, () -> Unit>>,
+    embedded: Boolean = false,
+    scrollState: androidx.compose.foundation.ScrollState? = null
 ) {
-    ImmersiveBackdrop(accent = accent, decor = HeroDecor.Dots) {
+    val scroll = scrollState ?: rememberScrollState()
+    val body: @Composable () -> Unit = {
+        val screenInsets = if (embedded) Modifier else Modifier.statusBarsPadding().navigationBarsPadding()
         Column(
-            Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()
-                .verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(top = 8.dp, bottom = 32.dp),
+            Modifier.fillMaxSize().then(screenInsets)
+                .verticalScroll(scroll).padding(horizontal = 20.dp).padding(top = 8.dp, bottom = 32.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Box(
+            if (!embedded) Box(
                 Modifier.size(48.dp).clip(RoundedCornerShape(12.dp)).background(Immersive.Surface2).pressScale(onBack).testTag(backTag),
                 contentAlignment = Alignment.Center
             ) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Zurück", tint = Color.White, modifier = Modifier.size(24.dp)) }
@@ -462,6 +421,7 @@ internal fun ImmersivePicker(
             }
         }
     }
+    if (embedded) body() else ImmersiveBackdrop(accent = accent, decor = HeroDecor.Dots, content = body)
 }
 
 /** Flat glass picker row: bold title, one meta line, chevron disc. */
