@@ -242,7 +242,10 @@ fun VideoLearningPlayer(
         // Platform diagnostics only register a MediaMetricsListener; skipping
         // them changes nothing about playback and keeps the player constructible
         // where the media_metrics service does not exist (2 Dec 2026).
-        else ExoPlayer.Builder(context).setUsePlatformDiagnostics(false).build().apply {
+        else ExoPlayer.Builder(context).setUsePlatformDiagnostics(false)
+            .setMediaSourceFactory(androidx.media3.exoplayer.source.DefaultMediaSourceFactory(context)
+                .setLoadErrorHandlingPolicy(ProviderPlaybackLoadPolicy()))
+            .build().apply {
             runCatching { com.example.domain.engine.ListeningTime.attach(context.applicationContext.filesDir) }
             setMediaItem(MediaItem.fromUri(streamUrl))
             if (recoverySeekMs > 0L) seekTo(recoverySeekMs)
@@ -281,8 +284,9 @@ fun VideoLearningPlayer(
                 override fun onPlayerError(error: PlaybackException) {
                     // Diagnostics only (8 Dec 2026): the learner sees one friendly line; the code and host go to logcat so an
                     // emulator or phone run can tell a rate limit (HTTP 429) from a codec or network error.
-                    android.util.Log.w("SonareVideo", "playback error ${error.errorCodeName} (${error.errorCode}) host=${android.net.Uri.parse(decision.playbackUrl ?: "").host} cause=${error.cause?.javaClass?.simpleName}: ${error.cause?.message?.take(120)}")
-                    if (com.example.domain.engine.PlaybackRecoveryPolicy.shouldRetryHttpError(error.errorCode, httpRetries)) {
+                    val httpStatus = error.providerResponseCode()
+                    android.util.Log.w("SonareVideo", "playback error ${error.errorCodeName} (${error.errorCode}) host=${android.net.Uri.parse(decision.playbackUrl ?: "").host} httpStatus=$httpStatus")
+                    if (com.example.domain.engine.PlaybackRecoveryPolicy.shouldRetryHttpError(error.errorCode, httpRetries, httpStatus)) {
                         // One automatic rebuild with resume (16 Dec 2026): a refused range probe
                         // often succeeds on a fresh player. No loop; the second failure shows
                         // the honest unavailable line below.
@@ -294,7 +298,9 @@ fun VideoLearningPlayer(
                     }
                     playerState = VideoPlayerState.onError(
                         playerState,
-                        "Das hat gerade nicht geklappt. Versuch es nochmal oder öffne es beim Anbieter."
+                        if (com.example.domain.engine.PlaybackRecoveryPolicy.isRateLimited(httpStatus))
+                            "Der Anbieter begrenzt gerade den Zugriff. Versuche es später erneut."
+                        else "Das hat gerade nicht geklappt. Versuch es nochmal oder öffne es beim Anbieter."
                     )
                 }
             })
@@ -314,7 +320,7 @@ fun VideoLearningPlayer(
         while (true) {
             delay(com.example.domain.engine.PlaybackRecoveryPolicy.STALL_SAMPLE_MS)
             val position = player.currentPosition
-            stalls = if (com.example.domain.engine.PlaybackRecoveryPolicy.countsAsStall(
+            stalls = if (player.playerError == null && com.example.domain.engine.PlaybackRecoveryPolicy.countsAsStall(
                     player.playWhenReady, player.playbackState, position, previous
                 )
             ) stalls + 1 else 0

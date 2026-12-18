@@ -6,6 +6,14 @@ import org.junit.Test
 
 class PlaybackRecoveryPolicyTest {
 
+    @Test fun knownProviderRateLimitNeverRebuildsButRangeRejectionStillCan() {
+        val badStatus = PlaybackRecoveryPolicy.ERROR_IO_BAD_HTTP_STATUS
+        assertFalse(PlaybackRecoveryPolicy.shouldRetryHttpError(badStatus, 0, 429))
+        assertFalse(PlaybackRecoveryPolicy.shouldRetryHttpError(badStatus, 1, 429))
+        assertTrue(PlaybackRecoveryPolicy.shouldRetryHttpError(badStatus, 0, 416))
+        assertFalse(PlaybackRecoveryPolicy.shouldRetryHttpError(badStatus, 1, 416))
+    }
+
     @Test fun httpRefusalGetsOneRetryOnly() {
         assertTrue(PlaybackRecoveryPolicy.shouldRetryHttpError(PlaybackRecoveryPolicy.ERROR_IO_BAD_HTTP_STATUS, 0))
         assertFalse(PlaybackRecoveryPolicy.shouldRetryHttpError(PlaybackRecoveryPolicy.ERROR_IO_BAD_HTTP_STATUS, 1))

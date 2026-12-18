@@ -26,9 +26,11 @@ object PlaybackRecoveryPolicy {
     const val ERROR_IO_BAD_HTTP_STATUS = 2004
     const val PLAYER_STATE_ENDED = 4
 
-    /** One automatic retry for a refused or failed fetch; never for a second failure. */
-    fun shouldRetryHttpError(errorCode: Int, httpRetriesSoFar: Int): Boolean =
-        httpRetriesSoFar < MAX_AUTOMATIC_RETRIES && when (errorCode) {
+    fun isRateLimited(status: Int?): Boolean = status == 429
+
+    /** One bounded network/range retry, never a repeat request after provider throttling. */
+    fun shouldRetryHttpError(errorCode: Int, httpRetriesSoFar: Int, httpStatus: Int? = null): Boolean =
+        !isRateLimited(httpStatus) && httpRetriesSoFar < MAX_AUTOMATIC_RETRIES && when (errorCode) {
             ERROR_IO_NETWORK_CONNECTION_FAILED,
             ERROR_IO_NETWORK_CONNECTION_TIMEOUT,
             ERROR_IO_BAD_HTTP_STATUS -> true
