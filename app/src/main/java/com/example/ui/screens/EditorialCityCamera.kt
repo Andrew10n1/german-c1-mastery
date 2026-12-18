@@ -1,7 +1,7 @@
 package com.example.ui.screens
 
 /** Camera marks in one city scene. Dock selection remains owned by NavigationRoutes. */
-internal enum class EditorialCityRoom { TODAY, DISCOVER, STUDIO, ARCHIVE, PROFILE, READING_ROOM, AUDIOBOOK_ROOM, FIRST_DOOR, FIRST_LENS, COACH_ROOM, COACH_WORKBENCH, PROGRESS_ATLAS, PROGRESS_WORKBENCH, PROGRESS_GRAMMAR, STORY_STAGE, CHECK_IN_ROOM, EVERYDAY_STREET, EVERYDAY_DAY }
+internal enum class EditorialCityRoom { TODAY, DISCOVER, STUDIO, ARCHIVE, PROFILE, READING_ROOM, AUDIOBOOK_ROOM, FIRST_DOOR, FIRST_LENS, COACH_ROOM, COACH_WORKBENCH, PROGRESS_ATLAS, PROGRESS_WORKBENCH, PROGRESS_GRAMMAR, STORY_STAGE, CHECK_IN_ROOM, EVERYDAY_STREET, EVERYDAY_DAY, TEMPO_HALL }
 
 internal data class EditorialCityMark(val x: Float, val y: Float, val scale: Float, val angle: Float, val walk: Float, val gaze: Float, val focal: Float)
 
@@ -24,6 +24,7 @@ internal object EditorialCityCamera {
         EditorialCityRoom.STORY_STAGE -> EditorialCityMark(.035f, .044f, 1.36f, -5f, 3.08f, -5f, 1.02f)
         EditorialCityRoom.EVERYDAY_STREET -> EditorialCityMark(.075f, .041f, 1.45f, -2f, 2.18f, -2f, .98f)
         EditorialCityRoom.EVERYDAY_DAY -> EditorialCityMark(.037f, .030f, 1.47f, -5f, 2.42f, -4f, 1.07f)
+        EditorialCityRoom.TEMPO_HALL -> EditorialCityMark(.034f, .024f, 1.36f, -4f, -.25f, -3f, .97f)
         EditorialCityRoom.FIRST_LENS -> EditorialCityMark(.07f, -.01f, 1.29f, 2f, -1.72f, 1f, 1.03f)
     }
 }

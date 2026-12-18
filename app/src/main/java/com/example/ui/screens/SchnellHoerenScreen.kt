@@ -9,6 +9,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -31,6 +33,11 @@ import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Stop
 import androidx.compose.material3.Icon
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -71,9 +78,7 @@ import com.example.data.settings.contentDataStore
 import com.example.domain.engine.FastSpeechDictation
 import com.example.ui.ds.DaylightLabel
 import com.example.ui.ds.GlassChip
-import com.example.ui.ds.HeroDecor
 import com.example.ui.ds.Immersive
-import com.example.ui.ds.ImmersiveBackdrop
 import com.example.ui.ds.ImmersiveButton
 import com.example.ui.ds.ImmersiveTopBar
 import com.example.ui.ds.SkillAccent
@@ -120,30 +125,53 @@ fun SchnellHoerenScreen(
     val loaded by produceState<NativeSpeedClips?>(initialValue = null) {
         value = withContext(Dispatchers.IO) { NativeSpeedClipsLoader.load(context).getOrNull() ?: NativeSpeedClips.EMPTY }
     }
+    SchnellHoerenRoom(data = loaded, onBack = onBack, onMiss = onMiss)
+}
+
+/** No provider fetch occurs while browsing this shelf. Selecting a clip enters the original player. */
+@Composable
+internal fun SchnellHoerenRoom(data: NativeSpeedClips?, onBack: () -> Unit, onMiss: (String, String) -> Unit) {
     var selectedId by rememberSaveable { mutableStateOf<String?>(null) }
     var typing by rememberSaveable { mutableStateOf(false) }
-    val data = loaded
     val ranked = remember(data) {
         data?.let { NativeSpeedClipsLoader.byTempo(it.clips).take(SCHNELL_HOEREN_LIST_SIZE) }.orEmpty()
     }
     val selected = ranked.firstOrNull { it.id == selectedId }
     BackHandler(enabled = selected != null) { if (typing) typing = false else selectedId = null }
 
-    ImmersiveBackdrop(SkillAccent.Sprechen, decor = HeroDecor.Waves) {
-        Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp, vertical = 14.dp).testTag("schnell_hoeren")) {
+    val chapter = rememberSonareCinematicChapter(when {
+        data == null -> .10f
+        selected == null -> .27f
+        typing -> .86f
+        else -> .59f
+    })
+    val listScroll = rememberScrollState()
+    val compact = LocalDensity.current.fontScale > 1.20f || LocalConfiguration.current.screenHeightDp < 645
+    val bayHeight = if (compact) 143.dp else 196.dp
+    Box(Modifier.fillMaxSize().background(Immersive.Base)) {
+        SonareCinematicBay(chapter, if (selected == null) if (compact) 218.dp else 275.dp else if (compact) 172.dp else 222.dp,
+            theatreAlpha = if (selected == null) .92f else .41f,
+            modifier = Modifier.statusBarsPadding().padding(top = 56.dp, start = 14.dp, end = 14.dp))
+        Column(Modifier.align(Alignment.TopCenter).widthIn(max = 680.dp).fillMaxSize().statusBarsPadding()
+            .imePadding().padding(horizontal = 22.dp, vertical = 14.dp).testTag("schnell_hoeren")) {
             when {
                 data == null -> {
                     ImmersiveTopBar("Schnell-Hören", 0, 0, onBack, "schnell_hoeren", accent = SkillAccent.Sprechen, showProgress = false)
+                    TempoShelfHeading(bayHeight, compact)
+                    Text("Ausschnitte werden geladen …", style = sLabel(15), color = Color.White,
+                        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }.testTag("schnell_hoeren_loading"))
                 }
                 ranked.isEmpty() -> {
                     ImmersiveTopBar("Schnell-Hören", 0, 0, onBack, "schnell_hoeren", accent = SkillAccent.Sprechen, showProgress = false)
-                    Spacer(Modifier.height(40.dp))
+                    TempoShelfHeading(bayHeight, compact)
                     Text("Noch keine Ausschnitte.", style = daylightSerif(30.sp), color = Color.White, modifier = Modifier.testTag("schnell_hoeren_empty"))
                 }
-                selected == null -> ClipPicker(ranked, data.noticeDe, onBack) { selectedId = it.id }
+                selected == null -> ClipPicker(ranked, onBack, listScroll, bayHeight, compact) { selectedId = it.id }
                 typing -> {
                     ImmersiveTopBar("Schnell-Hören", 0, 0, { typing = false }, "schnell_hoeren_typing", accent = SkillAccent.Sprechen, showProgress = false)
                     Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(top = 12.dp)) {
+                        Text("Als Diktat", style = daylightSerif(if (compact) 28.sp else 35.sp), color = Color.White,
+                            modifier = Modifier.padding(bottom = 12.dp).testTag("schnell_hoeren_typing_title"))
                         FastSpeechDiktatSection(
                             audioUrl = selected.audioUrl,
                             cues = schnellHoerenCues(selected),
@@ -160,14 +188,24 @@ fun SchnellHoerenScreen(
 }
 
 @Composable
-private fun androidx.compose.foundation.layout.ColumnScope.ClipPicker(clips: List<NativeSpeedClip>, noticeDe: String, onBack: () -> Unit, onPick: (NativeSpeedClip) -> Unit) {
+private fun TempoShelfHeading(height: Dp, compact: Boolean) {
+    Box(Modifier.fillMaxWidth().height(height)) {
+        Column(Modifier.align(Alignment.BottomStart).padding(bottom = 11.dp, start = 4.dp)) {
+            Text("Echtes Tempo", style = daylightSerif(if (compact) 34.sp else 46.sp, lineHeightEm = .97f),
+                color = Color.White, modifier = Modifier.testTag("schnell_hoeren_title"))
+            Text("Die schnellsten Stellen zuerst.", style = sLabel(13), color = SchnellMuted)
+        }
+    }
+}
+
+@Composable
+private fun androidx.compose.foundation.layout.ColumnScope.ClipPicker(
+    clips: List<NativeSpeedClip>, onBack: () -> Unit, scroll: androidx.compose.foundation.ScrollState,
+    bayHeight: Dp, compact: Boolean, onPick: (NativeSpeedClip) -> Unit
+) {
     ImmersiveTopBar("Schnell-Hören", 0, 0, onBack, "schnell_hoeren", accent = SkillAccent.Sprechen, showProgress = false)
-    Spacer(Modifier.height(20.dp))
-    Text("Echtes Tempo", style = daylightSerif(42.sp), color = Color.White, modifier = Modifier.testTag("schnell_hoeren_title"))
-    Spacer(Modifier.height(4.dp))
-    Text("Die schnellsten Stellen zuerst.", style = sLabel(15), color = SchnellMuted)
-    Spacer(Modifier.height(18.dp))
-    Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(Modifier.weight(1f).verticalScroll(scroll).testTag("schnell_hoeren_picker"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        TempoShelfHeading(bayHeight, compact)
         clips.forEach { clip ->
             Row(
                 Modifier.fillMaxWidth().heightIn(min = 76.dp)
@@ -180,7 +218,7 @@ private fun androidx.compose.foundation.layout.ColumnScope.ClipPicker(clips: Lis
             ) {
                 Column(Modifier.width(66.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     Text("${clip.wordsPerMinute}", style = daylightSerif(32.sp), color = Immersive.Violet)
-                    Text("Wörter/Min.", style = sLabel(10), color = SchnellMuted, maxLines = 1)
+                    Text("Wörter/Min.", style = sLabel(10), color = SchnellMuted, maxLines = if (compact) 2 else 1)
                 }
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(clip.show, style = sLabel(12, FontWeight.SemiBold), color = Immersive.Violet, maxLines = 1, overflow = TextOverflow.Ellipsis)

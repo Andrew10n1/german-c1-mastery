@@ -26,7 +26,7 @@ internal fun sonareRouteMotion(from: String?, to: String?, animate: Boolean): So
     fun companion(primary: String, detail: String) =
         (from == primary && to == detail) || (from == detail && to == primary)
     return when {
-        companion(ROUTE_EXPLORE, ROUTE_PODCASTS) || companion(ROUTE_COACH, ROUTE_AI_TRAINING) ||
+        companion(ROUTE_EXPLORE, ROUTE_PODCASTS) || companion(ROUTE_EXPLORE, ROUTE_SCHNELL_HOEREN) || companion(ROUTE_COACH, ROUTE_AI_TRAINING) ||
             companion(ROUTE_PROFILE, ROUTE_LEGAL) || companion(ROUTE_PROFILE, ROUTE_PERSONALISATION) ||
             companion(ROUTE_COACH, ROUTE_PLACEMENT) || companion(ROUTE_FORTSCHRITT, ROUTE_CHECKIN) ||
             companion(ROUTE_ALLTAGSDEUTSCH, ROUTE_LEBENSTAGE) || sharesProgressRoom(from, to) -> SonareRouteMotion.ROOM
