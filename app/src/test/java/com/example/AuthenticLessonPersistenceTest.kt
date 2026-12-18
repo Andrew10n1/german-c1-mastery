@@ -109,16 +109,19 @@ class AuthenticLessonPersistenceTest {
 
     @Test fun sameDayKeepsResourceAndFingerprintAfterLearnerChanges() = runBlocking {
         val first = lesson()
+        val firstStages = dao.stages(first.lessonId)
         val second = requireNotNull(store.ensureDay(missions.reversed(), emptySet(), emptySet(), 20780L, "changed", 20L))
         assertEquals(first, second)
-        assertEquals(7, dao.stages(first.lessonId).size)
-        assertEquals((0..6).toList(), dao.stages(first.lessonId).map { it.ordinal })
-        assertEquals("SPEAKING", dao.stages(first.lessonId).first().skillId.uppercase())
-        val inputPayload = dao.stages(first.lessonId)[1].payloadJson
+        val persisted = dao.stages(first.lessonId)
+        assertEquals(firstStages, persisted)
+        assertEquals((0..6).toList(), persisted.map { it.ordinal })
+        assertEquals(listOf("LISTENING", "LISTENING", "LISTENING"), persisted.take(3).map { it.skillId.uppercase() })
+        assertEquals("SPEAKING", persisted[4].skillId.uppercase())
+        assertTrue(persisted.take(3).all { it.evidenceObservationId == null && it.status == "PENDING" })
+        val inputPayload = JSONObject(persisted[1].payloadJson)
         assertTrue(
-            "Input stage must honestly label the source context (transcript vs listen-only metadata)",
-            inputPayload.contains("keine unabhängig verifizierte Medienabschrift") ||
-                inputPayload.contains("Kein Transkript verfügbar")
+            "Input stage must say that no transcript is available",
+            inputPayload.getString("instructionDe").contains("Ein Transkript steht für diesen Schritt nicht zur Verfügung")
         )
         val retainPayload = JSONObject(dao.stages(first.lessonId).last().payloadJson)
         assertEquals("", retainPayload.getString("contextDe"))

@@ -168,6 +168,7 @@ fun VisualSessionBeat(
     onBeatCompleted: (String, String) -> Unit,
     onRecordReadingResult: (String, C1Pillar, Map<Int, Boolean>, Int) -> Unit = { _, _, _, _ -> },
     onSubmitAuthenticStage: (String, String, String) -> Unit = { _, _, _ -> },
+    onCompleteAuthenticPreparation: (String, String) -> Unit = { _, _ -> },
     onEvaluateSpontaneous: (PersonalizedExercise, String) -> Unit,
     onResetSpontaneousEval: () -> Unit,
     onRateSrsCard: (C1VocabCard, Int) -> Unit,
@@ -405,7 +406,10 @@ fun VisualSessionBeat(
                                 response
                             )
                         },
-                        onAdvance = { onBeatCompleted(beat.id, beat.beatType.name) }
+                        onCompletePreparation = { onCompleteAuthenticPreparation(authLessonId, authStageId) },
+                        onAdvance = {
+                            onBeatCompleted(beat.id, if (beat.authenticPracticeOnly) "VISUAL_COMPLETE" else beat.beatType.name)
+                        }
                     )
                 }
             }
