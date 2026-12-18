@@ -33,43 +33,18 @@ object AutoBackup {
         return !isSetupDone(context) && f.isFile && f.length() > 0
     }
 
-    // Bug sweep 12 Dec 2026 (BA-10): "Alle Lerndaten löschen" deletes the snapshot, but a snapshot export already in
-    // flight renamed its file into place afterwards, so the wiped data came back and was offered on reinstall. Each
-    // delete bumps an epoch; a write only lands if no delete happened since it started. Delete and the final rename
-    // share one lock so they cannot interleave.
-    private val swapLock = Any()
-    @Volatile private var wipeEpoch = 0L
+    private val snapshots = AutoSnapshotFiles()
 
-    fun delete(context: Context) {
-        synchronized(swapLock) {
-            wipeEpoch++
-            file(context).delete()
-        }
-    }
+    /** Fails if the local snapshot or a stranded staged copy could not be removed. */
+    fun delete(context: Context) = snapshots.delete(file(context))
 
     /** Writes the snapshot if setup is done and the last one is older than [MIN_INTERVAL_MS]. Returns true if written. */
     suspend fun writeIfDue(context: Context, db: AppDatabase, appVersion: String, nowMs: Long): Boolean {
+        val startedEpoch = snapshots.beginWrite()
         if (!isSetupDone(context)) return false
         val target = file(context)
         if (target.isFile && nowMs - target.lastModified() in 0 until MIN_INTERVAL_MS) return false
-        val startedEpoch = wipeEpoch
         val bytes = LearnerDataBackup(context, db).export(null, "auto", appVersion, nowMs)
-        target.parentFile?.mkdirs()
-        val tmp = File(target.parentFile, "$FILE_NAME.tmp")
-        tmp.writeBytes(bytes)
-        synchronized(swapLock) {
-            if (wipeEpoch != startedEpoch || !isSetupDone(context)) {
-                tmp.delete()
-                return false
-            }
-            if (!tmp.renameTo(target)) {
-                target.delete()
-                if (!tmp.renameTo(target)) {
-                    tmp.delete()
-                    return false
-                }
-            }
-        }
-        return true
+        return snapshots.publish(target, startedEpoch, bytes) { isSetupDone(context) }
     }
 }
