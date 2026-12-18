@@ -272,6 +272,7 @@ internal fun rhythmBarFraction(count: Int, maxCount: Int): Float =
 /** Fade + 12dp rise, staggered by [index] (capped so the whole entrance ends within ~650 ms). */
 @Composable
 internal fun Modifier.editorialEnter(index: Int, stepMs: Int = 70): Modifier {
+    if (com.example.ui.theme.renderAnimationsStatic || !com.example.ui.ds.LocalSonareReveal.current) return this
     val progress = remember { Animatable(0f) }
     LaunchedEffect(Unit) {
         progress.animateTo(

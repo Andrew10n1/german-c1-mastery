@@ -92,6 +92,13 @@ fun SonareWelcomeScreen(
             ),
             modifier = Modifier.fillMaxSize()
         )
+        val doorway = LocalEditorialCityFrame.current
+        if (doorway != null) {
+            // The Stuttgart photograph and its credit stay intact. The city camera enters through the
+            // upper window only; the wordmark, goal choices and button remain in the foreground.
+            EditorialCityWindow(doorway, Modifier.fillMaxWidth().height(238.dp), ink = PaletteB.BgBase,
+                grade = .29f, exposeWitnessTag = false)
+        }
         // 6 Dec 2026 (worker 3): no rings, arcs or glows; the graded photo and the serif typography carry
         // the first screen. A long fade into the base colour under the text keeps it legible.
         Box(

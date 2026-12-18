@@ -15,6 +15,10 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -135,27 +139,38 @@ fun PersonalisationFlow(
     val chosen = options.filter { it.id in selected }
     val roomPhoto = chosen.firstOrNull()?.photo ?: openingPhoto
 
+    val animateWorld = com.example.ui.ds.LocalSonareReveal.current && !renderAnimationsStatic
+    val lensDepth = androidx.compose.animation.core.animateFloatAsState(
+        (stage / (STAGE_COUNT - 1f)).coerceIn(0f, 1f),
+        animationSpec = tween(if (animateWorld) 420 else 0, easing = com.example.ui.ds.SonareMotion.EaseEnter),
+        label = "first_run_camera_chapter"
+    )
     Box(modifier.fillMaxSize().background(b.BgBase).testTag("flow_root")) {
-        AnimatedContent(
-            targetState = stage,
-            transitionSpec = { com.example.ui.ds.sonareStepFade() },
-            label = "flow_stage"
-        ) { s ->
-            when (s) {
-                0 -> FlowOpening(openingPhoto, openingPlace) { stage = 1 }
-                1 -> ObjektivPicker(
-                    kicker = "Dein Feld",
-                    headline = "Drehe, bis es passt.",
-                    options = options,
-                    selected = selected,
-                    onToggle = onToggle,
-                    doneLabel = "Weiter",
-                    onDone = { if (selected.isNotEmpty()) stage = 2 },
-                    payoff = payoff,
-                    soundEnabled = soundEnabled
-                )
-                2 -> MixLight(chosen, weights, onWeight, onNext = { stage = 3 })
-                else -> FlowReveal(roomPhoto, chosen.map { it.label }, dayLines, sentence, onFinish)
+        androidx.compose.runtime.CompositionLocalProvider(LocalFirstRunArtworkDepth provides lensDepth) {
+            AnimatedContent(
+                targetState = stage,
+                transitionSpec = {
+                    if (animateWorld) com.example.ui.ds.sonareStepFade()
+                    else androidx.compose.animation.ContentTransform(androidx.compose.animation.EnterTransition.None, androidx.compose.animation.ExitTransition.None)
+                },
+                label = "flow_stage"
+            ) { s ->
+                when (s) {
+                    0 -> FlowOpening(openingPhoto, openingPlace) { stage = 1 }
+                    1 -> ObjektivPicker(
+                        kicker = "Dein Feld",
+                        headline = "Drehe, bis es passt.",
+                        options = options,
+                        selected = selected,
+                        onToggle = onToggle,
+                        doneLabel = "Weiter",
+                        onDone = { if (selected.isNotEmpty()) stage = 2 },
+                        payoff = payoff,
+                        soundEnabled = soundEnabled
+                    )
+                    2 -> MixLight(chosen, weights, onWeight, onNext = { stage = 3 })
+                    else -> FlowReveal(roomPhoto, chosen.map { it.label }, dayLines, sentence, onFinish)
+                }
             }
         }
         if (onSkip != null && stage < 3) {
@@ -196,9 +211,11 @@ fun PersonalisationFlow(
 
 @Composable
 private fun FlowOpening(photo: Int, place: String, onStart: () -> Unit) {
+    val compact = LocalConfiguration.current.screenWidthDp < 365 || LocalDensity.current.fontScale > 1.25f
+    val headlineSize = if (compact) 54.sp else 88.sp
     val b = PaletteB
     // Static under Robolectric (10 Dec 2026): an infinite transition never lets Compose idle in tests.
-    val drift = if (renderAnimationsStatic) 0f else {
+    val drift = if (renderAnimationsStatic || !com.example.ui.ds.LocalSonareReveal.current || LocalEditorialCityFrame.current != null) 0f else {
         val t = rememberInfiniteTransition(label = "opening_parallax")
         t.animateFloat(
             initialValue = 0f, targetValue = 1f,
@@ -226,6 +243,7 @@ private fun FlowOpening(photo: Int, place: String, onStart: () -> Unit) {
                     translationX = (drift - 0.5f) * 36f
                 }
         )
+        FirstRunArtworkWindow(height = 223.dp, grade = .32f)
         Box(Modifier.fillMaxSize().sonareGlow(color = b.AccentViolet, alpha = 0.30f, centerX = 0.2f, centerY = 0.78f, radiusFraction = 0.7f))
         DaylightGrain(Modifier.fillMaxSize())
         if (place.isNotBlank()) {
@@ -235,14 +253,16 @@ private fun FlowOpening(photo: Int, place: String, onStart: () -> Unit) {
                 modifier = Modifier.fillMaxWidth().padding(top = 56.dp)
             )
         }
-        Column(Modifier.align(Alignment.BottomStart).padding(start = 24.dp, end = 24.dp, bottom = 44.dp)) {
-            Text("Dein", style = daylightSerif(88.sp, lineHeightEm = 0.9f), color = b.TextPrimary)
-            Text("Deutsch.", style = daylightSerif(88.sp, italic = true, lineHeightEm = 0.9f), color = b.AccentVioletLight)
+        Column(Modifier.align(Alignment.BottomStart).fillMaxWidth()
+            .let { if (compact) it.padding(top = 76.dp).verticalScroll(rememberScrollState()) else it }
+            .padding(start = 24.dp, end = 24.dp, bottom = 44.dp)) {
+            Text("Dein", style = daylightSerif(headlineSize, lineHeightEm = 0.9f), color = b.TextPrimary)
+            Text("Deutsch.", style = daylightSerif(headlineSize, italic = true, lineHeightEm = 0.9f), color = b.AccentVioletLight)
             Spacer(Modifier.size(14.dp))
             Text(
                 "Vier Szenen. Eine Minute. Danach beginnt dein Tag.",
                 fontFamily = InterDaylightFamily, fontSize = 15.sp,
-                color = b.TextSecondary.copy(alpha = 0.85f), modifier = Modifier.width(280.dp)
+                color = b.TextSecondary.copy(alpha = 0.85f), modifier = Modifier.widthIn(max = 280.dp)
             )
             Spacer(Modifier.size(28.dp))
             com.example.ui.ds.AppButton(
@@ -280,8 +300,11 @@ private fun MixLight(
     val b = PaletteB
     val steps = listOf("Leise" to 25, "Mittel" to 55, "Stark" to 85)
     Box(Modifier.fillMaxSize().background(b.BgBase).testTag("flow_mix")) {
+        FirstRunArtworkWindow(height = 164.dp, grade = .77f)
         Column(
-            Modifier.align(Alignment.TopStart).fillMaxWidth().padding(start = 24.dp, top = 72.dp, end = 24.dp, bottom = 96.dp),
+            Modifier.align(Alignment.TopStart).fillMaxWidth()
+                .padding(top = 72.dp, bottom = 112.dp).verticalScroll(rememberScrollState())
+                .padding(horizontal = 24.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp)
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -344,12 +367,18 @@ private fun MixLight(
 @Composable
 private fun FlowReveal(photo: Int, fields: List<String>, lines: List<DayLine>, sentence: String?, onFinish: () -> Unit) {
     val b = PaletteB
-    val title = remember { Animatable(0f) }
-    val rows = remember(lines) { lines.map { Animatable(0f) } }
-    LaunchedEffect(lines) {
-        title.animateTo(1f, tween(900))
-        rows.forEach { a ->
-            a.animateTo(1f, tween(500))
+    val compact = LocalConfiguration.current.screenWidthDp < 365 || LocalDensity.current.fontScale > 1.25f
+    val headlineSize = if (compact) 52.sp else 78.sp
+    val shouldMove = com.example.ui.ds.LocalSonareReveal.current && !renderAnimationsStatic
+    val title = remember { Animatable(if (shouldMove) 0f else 1f) }
+    val rows = remember(lines) { lines.map { Animatable(if (shouldMove) 0f else 1f) } }
+    LaunchedEffect(lines, shouldMove) {
+        if (shouldMove) {
+            title.animateTo(1f, tween(900))
+            rows.forEach { a -> a.animateTo(1f, tween(500)) }
+        } else {
+            title.snapTo(1f)
+            rows.forEach { it.snapTo(1f) }
         }
     }
     Box(Modifier.fillMaxSize().testTag("flow_reveal")) {
@@ -365,16 +394,19 @@ private fun FlowReveal(photo: Int, fields: List<String>, lines: List<DayLine>, s
             ),
             modifier = Modifier.fillMaxSize()
         )
+        FirstRunArtworkWindow(height = 175.dp, grade = .65f)
         DaylightGrain(Modifier.fillMaxSize())
-        Column(Modifier.fillMaxSize().padding(horizontal = 24.dp).padding(top = 72.dp, bottom = 28.dp)) {
+        Column(Modifier.fillMaxSize().padding(top = 72.dp)
+            .let { if (compact) it.verticalScroll(rememberScrollState()) else it }
+            .padding(horizontal = 24.dp).padding(bottom = 28.dp)) {
             Text(
                 ("Dein erster Tag" + if (fields.isNotEmpty()) " · " + fields.joinToString(", ") else "").uppercase(),
                 style = DaylightLabel, color = b.TextSecondary.copy(alpha = 0.8f), maxLines = 2
             )
             Spacer(Modifier.size(24.dp))
             Column(Modifier.graphicsLayer { alpha = title.value; translationY = (1f - title.value) * 30f }) {
-                Text("Dein", style = daylightSerif(78.sp, lineHeightEm = 0.92f), color = b.TextPrimary)
-                Text("Deutsch.", style = daylightSerif(78.sp, italic = true, lineHeightEm = 0.92f), color = b.AccentVioletLight)
+                Text("Dein", style = daylightSerif(headlineSize, lineHeightEm = 0.92f), color = b.TextPrimary)
+                Text("Deutsch.", style = daylightSerif(headlineSize, italic = true, lineHeightEm = 0.92f), color = b.AccentVioletLight)
             }
             if (!sentence.isNullOrBlank()) {
                 Spacer(Modifier.size(18.dp))
@@ -387,7 +419,7 @@ private fun FlowReveal(photo: Int, fields: List<String>, lines: List<DayLine>, s
                         .testTag("flow_sentence")
                 )
             }
-            Spacer(Modifier.weight(1f))
+            if (compact) Spacer(Modifier.height(22.dp)) else Spacer(Modifier.weight(1f))
             lines.forEachIndexed { i, l ->
                 val a = rows.getOrNull(i)?.value ?: 1f
                 Row(

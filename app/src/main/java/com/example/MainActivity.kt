@@ -233,6 +233,19 @@ fun GermanC1AppRoot(
         return
     }
 
+    val navController = rememberNavController()
+    val navBackStackEntry by navController.currentBackStackEntryAsState()
+    val currentRoute = navBackStackEntry?.destination?.route
+    val articleReaderState by viewModel.articleReaderState.collectAsStateWithLifecycle()
+    val room = when {
+        !hasCompletedWelcome -> com.example.ui.screens.EditorialCityRoom.FIRST_DOOR
+        !personalisationDone -> com.example.ui.screens.EditorialCityRoom.FIRST_LENS
+        articleReaderState !is ArticleReaderUiState.Idle &&
+            currentRoute in setOf(ROUTE_EXPLORE, ROUTE_BIBLIOTHEK, ROUTE_LESESAAL) -> com.example.ui.screens.EditorialCityRoom.READING_ROOM
+        else -> editorialCityRoom(currentRoute)
+    }
+    // Keep the camera alive across the welcome, the optional lens, and the ordinary navigation graph.
+    com.example.ui.screens.EditorialCityCameraHost(room, ordinaryWindow = currentRoute in editorialRoomToolEntries) {
     if (!hasCompletedWelcome) {
         SonareWelcomeScreen(
             onStart = {
@@ -244,7 +257,7 @@ fun GermanC1AppRoot(
         )
         // 8 Dec 2026: reinstall with an auto snapshot restored by Android's backup: offer restore or fresh start.
         com.example.ui.screens.AutoRestorePrompt(viewModel.backup)
-        return
+        return@EditorialCityCameraHost
     }
 
     if (!personalisationDone) {
@@ -257,12 +270,9 @@ fun GermanC1AppRoot(
             onFinish = finishPersonalisation,
             onSkip = finishPersonalisation
         )
-        return
+        return@EditorialCityCameraHost
     }
 
-    val navController = rememberNavController()
-    val navBackStackEntry by navController.currentBackStackEntryAsState()
-    val currentRoute = navBackStackEntry?.destination?.route
     // Bug-scan fix E-P1-3 (29 Nov 2026): a reminder tap while the app is
     // already running delivers a new intent to the live activity; route its
     // open_destination into the NavController instead of dropping it.
@@ -294,7 +304,6 @@ fun GermanC1AppRoot(
     // below — so its state is hoisted here: any non-Idle state (Loading /
     // Ready / Failed) means the reading experience owns the screen. The
     // local collections in those two composables read this hoisted value.
-    val articleReaderState by viewModel.articleReaderState.collectAsStateWithLifecycle()
     // 30 Nov 2026: focus flows own the viewport. The dock (or rail on
     // wide layouts) is hidden during immersive reading, listening, speaking,
     // writing, sessions, exams, placement, story, debrief and paywall flows.
@@ -491,13 +500,6 @@ fun GermanC1AppRoot(
                 }
 
                 com.example.ui.ds.FocusMorphHost(Modifier.weight(1f)) {
-                com.example.ui.screens.EditorialCityCameraHost(
-                    if (articleReaderState !is ArticleReaderUiState.Idle &&
-                        currentRoute in setOf(ROUTE_EXPLORE, ROUTE_BIBLIOTHEK, ROUTE_LESESAAL)) {
-                        com.example.ui.screens.EditorialCityRoom.READING_ROOM
-                    } else editorialCityRoom(currentRoute),
-                    ordinaryWindow = currentRoute in editorialRoomToolEntries
-                ) {
                 NavHost(
                     navController = navController,
                     // Item 11: a reminder tap deep-links into the due reviews
@@ -2180,10 +2182,10 @@ fun GermanC1AppRoot(
 
                 }
                 }
-                }
             }
             }
         }
+    }
     }
 }
 
@@ -2192,10 +2194,11 @@ private val editorialRoomToolEntries = setOf(ROUTE_LESEN_UEBUNG, ROUTE_SPEAK, RO
     ROUTE_LESETEXTE, ROUTE_HOERBUCH)
 
 private fun editorialCityRoom(route: String?): com.example.ui.screens.EditorialCityRoom =
-    when (route?.takeIf { it == ROUTE_PROFILE || it == ROUTE_LESESAAL || it == ROUTE_LESETEXTE || it == ROUTE_HOERBUCH } ?: dockRouteFor(route)) {
+    when (route?.takeIf { it == ROUTE_PROFILE || it == ROUTE_LESESAAL || it == ROUTE_LESETEXTE || it == ROUTE_HOERBUCH || it == ROUTE_PERSONALISATION } ?: dockRouteFor(route)) {
         ROUTE_PROFILE -> com.example.ui.screens.EditorialCityRoom.PROFILE
         ROUTE_LESESAAL, ROUTE_LESETEXTE -> com.example.ui.screens.EditorialCityRoom.READING_ROOM
         ROUTE_HOERBUCH -> com.example.ui.screens.EditorialCityRoom.AUDIOBOOK_ROOM
+        ROUTE_PERSONALISATION -> com.example.ui.screens.EditorialCityRoom.FIRST_LENS
         ROUTE_EXPLORE -> com.example.ui.screens.EditorialCityRoom.DISCOVER
         ROUTE_STUDIO -> com.example.ui.screens.EditorialCityRoom.STUDIO
         ROUTE_BIBLIOTHEK -> com.example.ui.screens.EditorialCityRoom.ARCHIVE

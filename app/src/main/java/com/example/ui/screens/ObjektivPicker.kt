@@ -133,129 +133,130 @@ fun ObjektivPicker(
         if (soundEnabled) view.playSoundEffect(android.view.SoundEffectConstants.CLICK)
     }
 
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(b.BgTop, b.BgMid, b.BgBase)))
-            .padding(horizontal = 22.dp, vertical = 28.dp)
-            .testTag("objektiv_picker")
-    ) {
-        Text(kicker.uppercase(), style = DaylightLabel, color = b.TextSecondary.copy(alpha = 0.88f))
-        Spacer(Modifier.size(10.dp))
-        Text(headline, style = daylightSerif(44.sp), color = b.TextPrimary)
+    Box(modifier.fillMaxSize().background(Brush.verticalGradient(listOf(b.BgTop, b.BgMid, b.BgBase)))) {
+        FirstRunArtworkWindow(height = 158.dp, grade = .80f)
+        Column(
+            modifier = Modifier.fillMaxSize()
+                .padding(horizontal = 22.dp, vertical = 28.dp)
+                .testTag("objektiv_picker")
+        ) {
+            Text(kicker.uppercase(), style = DaylightLabel, color = b.TextSecondary.copy(alpha = 0.88f))
+            Spacer(Modifier.size(10.dp))
+            Text(headline, style = daylightSerif(44.sp), color = b.TextPrimary)
 
-        if (listMode) {
-            LazyColumn(
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxWidth()
-                    .padding(top = 18.dp)
-                    .testTag("objektiv_list")
-            ) {
-                items(options, key = { it.id }) { o ->
-                    val on = o.id in selected
-                    Row(
-                        modifier = Modifier
-                            .padding(vertical = 4.dp)
-                            .fillMaxWidth()
-                            .heightIn(min = 64.dp)
-                            .clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
-                            .background(if (on) b.AccentVioletLight.copy(alpha = 0.16f) else Color.White.copy(alpha = 0.06f))
-                            .clickable(role = Role.Checkbox) { onToggle(o.id) }
-                            .padding(horizontal = 16.dp, vertical = 10.dp)
-                            .semantics { semSelected = on; stateDescription = if (on) "Gewählt" else "Nicht gewählt" },
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Column(Modifier.weight(1f)) {
-                            Text(o.label, style = daylightSerif(26.sp), color = if (on) b.AccentVioletLight else b.TextPrimary)
-                            if (o.sub.isNotBlank()) {
-                                Text(o.sub, fontFamily = InterDaylightFamily, fontSize = 13.sp, color = b.TextSecondary.copy(alpha = 0.7f))
+            if (listMode) {
+                LazyColumn(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxWidth()
+                        .padding(top = 18.dp)
+                        .testTag("objektiv_list")
+                ) {
+                    items(options, key = { it.id }) { o ->
+                        val on = o.id in selected
+                        Row(
+                            modifier = Modifier
+                                .padding(vertical = 4.dp)
+                                .fillMaxWidth()
+                                .heightIn(min = 64.dp)
+                                .clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
+                                .background(if (on) b.AccentVioletLight.copy(alpha = 0.16f) else Color.White.copy(alpha = 0.06f))
+                                .clickable(role = Role.Checkbox) { onToggle(o.id) }
+                                .padding(horizontal = 16.dp, vertical = 10.dp)
+                                .semantics { semSelected = on; stateDescription = if (on) "Gewählt" else "Nicht gewählt" },
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column(Modifier.weight(1f)) {
+                                Text(o.label, style = daylightSerif(26.sp), color = if (on) b.AccentVioletLight else b.TextPrimary)
+                                if (o.sub.isNotBlank()) {
+                                    Text(o.sub, fontFamily = InterDaylightFamily, fontSize = 13.sp, color = b.TextSecondary.copy(alpha = 0.7f))
+                                }
                             }
+                            if (on) Text("✓", color = b.AccentVioletLight, fontSize = 20.sp)
                         }
-                        if (on) Text("✓", color = b.AccentVioletLight, fontSize = 20.sp)
                     }
                 }
-            }
-        } else {
-            Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-                Dial(
-                    options = options,
-                    focus = focus,
-                    selectedIds = selected,
-                    onTurn = { turn(it) },
-                    onTap = { onToggle(current.id) },
-                    unitLabel = unitLabel
-                )
-            }
-        }
-
-        if (payoff != null && !listMode) {
-            Crossfade(targetState = payoff(current), label = "objektiv_payoff") { line ->
-                Text(
-                    line,
-                    style = daylightSerif(21.sp, italic = true),
-                    color = b.TextSecondary,
-                    textAlign = TextAlign.Center,
-                    maxLines = 2,
-                    modifier = Modifier.fillMaxWidth().padding(top = 6.dp).testTag("objektiv_payoff")
-                )
-            }
-        }
-        if (selected.isNotEmpty()) {
-            Spacer(Modifier.size(8.dp))
-            Text("GEWÄHLT", style = DaylightLabel, color = b.TextSecondary.copy(alpha = 0.8f))
-            Spacer(Modifier.size(10.dp))
-            Row(
-                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).testTag("objektiv_chosen"),
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                options.filter { it.id in selected }.forEach { o ->
-                    Text(
-                        o.label,
-                        fontFamily = InterDaylightFamily,
-                        fontWeight = FontWeight.SemiBold,
-                        fontSize = 15.sp,
-                        color = Color.White,
-                        maxLines = 1,
-                        softWrap = false,
-                        modifier = Modifier
-                            .heightIn(min = 48.dp)
-                            .clip(RoundedCornerShape(14.dp))
-                            .background(Color(0xFF8B7CF6).copy(alpha = 0.24f))
-                            .clickable { onToggle(o.id) }
-                            .padding(horizontal = 18.dp, vertical = 12.dp)
+            } else {
+                Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    Dial(
+                        options = options,
+                        focus = focus,
+                        selectedIds = selected,
+                        onTurn = { turn(it) },
+                        onTap = { onToggle(current.id) },
+                        unitLabel = unitLabel
                     )
                 }
             }
-        }
 
-        Spacer(Modifier.size(14.dp))
-        com.example.ui.ds.AppButton(
-            text = if (listMode) "Als Objektiv" else "Als Liste",
-            onClick = { listMode = !listMode },
-            style = com.example.ui.ds.AppButtonStyle.Tertiary,
-            tag = "objektiv_list_toggle"
-        )
+            if (payoff != null && !listMode) {
+                Crossfade(targetState = payoff(current), label = "objektiv_payoff") { line ->
+                    Text(
+                        line,
+                        style = daylightSerif(21.sp, italic = true),
+                        color = b.TextSecondary,
+                        textAlign = TextAlign.Center,
+                        maxLines = 2,
+                        modifier = Modifier.fillMaxWidth().padding(top = 6.dp).testTag("objektiv_payoff")
+                    )
+                }
+            }
+            if (selected.isNotEmpty()) {
+                Spacer(Modifier.size(8.dp))
+                Text("GEWÄHLT", style = DaylightLabel, color = b.TextSecondary.copy(alpha = 0.8f))
+                Spacer(Modifier.size(10.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).testTag("objektiv_chosen"),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    options.filter { it.id in selected }.forEach { o ->
+                        Text(
+                            o.label,
+                            fontFamily = InterDaylightFamily,
+                            fontWeight = FontWeight.SemiBold,
+                            fontSize = 15.sp,
+                            color = Color.White,
+                            maxLines = 1,
+                            softWrap = false,
+                            modifier = Modifier
+                                .heightIn(min = 48.dp)
+                                .clip(RoundedCornerShape(14.dp))
+                                .background(Color(0xFF8B7CF6).copy(alpha = 0.24f))
+                                .clickable { onToggle(o.id) }
+                                .padding(horizontal = 18.dp, vertical = 12.dp)
+                        )
+                    }
+                }
+            }
 
-        val primaryLabel = when {
-            listMode -> doneLabel
-            isOn -> "${current.label} entfernen"
-            else -> "${current.label} hinzufügen"
-        }
-        com.example.ui.ds.AppButton(
-            text = primaryLabel,
-            onClick = { if (listMode) onDone?.invoke() else onToggle(current.id) },
-            style = if (isOn && !listMode) com.example.ui.ds.AppButtonStyle.Secondary else com.example.ui.ds.AppButtonStyle.Primary,
-            tag = "objektiv_primary"
-        )
-        if (!listMode && onDone != null && selected.isNotEmpty()) {
-            Spacer(Modifier.size(10.dp))
+            Spacer(Modifier.size(14.dp))
             com.example.ui.ds.AppButton(
-                text = doneLabel,
-                onClick = { onDone() },
-                style = com.example.ui.ds.AppButtonStyle.Secondary,
-                tag = "objektiv_done"
+                text = if (listMode) "Als Objektiv" else "Als Liste",
+                onClick = { listMode = !listMode },
+                style = com.example.ui.ds.AppButtonStyle.Tertiary,
+                tag = "objektiv_list_toggle"
             )
+
+            val primaryLabel = when {
+                listMode -> doneLabel
+                isOn -> "${current.label} entfernen"
+                else -> "${current.label} hinzufügen"
+            }
+            com.example.ui.ds.AppButton(
+                text = primaryLabel,
+                onClick = { if (listMode) onDone?.invoke() else onToggle(current.id) },
+                style = if (isOn && !listMode) com.example.ui.ds.AppButtonStyle.Secondary else com.example.ui.ds.AppButtonStyle.Primary,
+                tag = "objektiv_primary"
+            )
+            if (!listMode && onDone != null && selected.isNotEmpty()) {
+                Spacer(Modifier.size(10.dp))
+                com.example.ui.ds.AppButton(
+                    text = doneLabel,
+                    onClick = { onDone() },
+                    style = com.example.ui.ds.AppButtonStyle.Secondary,
+                    tag = "objektiv_done"
+                )
+            }
         }
     }
 }

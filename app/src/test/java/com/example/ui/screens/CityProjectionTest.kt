@@ -23,7 +23,7 @@ class CityProjectionTest {
         assertTrue(shifted.x < .50f)
     }
 
-    @Test fun eachRoomSettlesOnItsOwnLandmark() {
+    @Test fun establishedEditorialRoomsSettleOnTheirLandmark() {
         listOf(-1.42f,-.60f,.22f,1.04f,1.86f,2.68f,3.50f).zip(EditorialCityRoom.entries).forEach { (landmark, room) ->
             val pose = EditorialCityCamera.mark(room)
             val projected = requireNotNull(CityProjection.point(CityProjection.Point(landmark,.15f,1.62f),
@@ -31,4 +31,13 @@ class CityProjectionTest {
             assertTrue(projected.x in .38f..0.62f)
         }
     }
+
+    @Test fun openingWalksTowardTheTodayRoomWithoutResettingTheSpatialModel() {
+        val opening = EditorialCityCamera.mark(EditorialCityRoom.FIRST_DOOR)
+        val choices = EditorialCityCamera.mark(EditorialCityRoom.FIRST_LENS)
+        val today = EditorialCityCamera.mark(EditorialCityRoom.TODAY)
+        assertTrue(opening.walk < choices.walk && choices.walk < today.walk)
+        assertTrue(today.walk - opening.walk < 0.7f)
+    }
+
 }
