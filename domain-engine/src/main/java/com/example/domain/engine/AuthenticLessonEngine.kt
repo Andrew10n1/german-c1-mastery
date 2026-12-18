@@ -25,6 +25,13 @@ data class AuthenticLessonPlan(
 
 object AuthenticLessonEngine {
 
+    internal fun isListenOnlyPreparation(mission: AuthenticListeningMission, ordinal: Int): Boolean =
+        mission.transcriptOrigin == "NONE" && SessionPhase.LOOP.getOrNull(ordinal) in
+            setOf(SessionPhase.DISCOVER, SessionPhase.INPUT, SessionPhase.LANGUAGE)
+
+    internal fun hasPublisherTranscript(mission: AuthenticListeningMission): Boolean =
+        mission.transcriptOrigin == "PUBLISHER" && eligibleMissions(listOf(mission)).isNotEmpty()
+
     private data class CollocationHit(val term: String, val start: Int, val endExclusive: Int)
 
     private fun collocationHits(mission: AuthenticListeningMission): List<CollocationHit> {
@@ -265,7 +272,31 @@ object AuthenticLessonEngine {
 
         val objective = "Ein Thema aus einer Quelle verstehen, sprachlich analysieren, eigenständig beurteilen und ohne Vorlage abrufen."
         val ordered = listOf(discover, input, language, listen, produce, refine, retain).map { beat ->
-            beat.copy(
+            val ordinal = requireNotNull(beat.authenticLessonStageOrdinal)
+            val prepared = if (isListenOnlyPreparation(mission, ordinal)) {
+                val (title, instruction) = when (beat.sessionPhase) {
+                    SessionPhase.DISCOVER -> "Vorwissen aktivieren" to
+                        "Notiere für dich eine offene Frage zum Thema. Eine Vermutung ist noch keine Aussage der Folge."
+                    SessionPhase.INPUT -> "Das Hören vorbereiten" to
+                        "Schau auf Thema und Hörziele. Entscheide, worauf du zuerst achten möchtest. Ein Transkript steht für diesen Schritt nicht zur Verfügung."
+                    else -> "Zielausdrücke vorbereiten" to
+                        "Überlege dir zu zwei Zielausdrücken je eine eigene Verwendung. Es sind Lernziele, keine Zitate aus der Folge."
+                }
+                beat.copy(
+                    title = title,
+                    controllerReason = "Vorbereitung auf den Hörbeitrag ohne Wertung",
+                    adaptation = beat.adaptation?.copy(modifiedConstraintDe = instruction, adaptationBadge = "VORBEREITUNG · OHNE WERTUNG"),
+                    adaptiveProductionPrompts = listOf(beat.adaptiveProductionPrompts.single().copy(
+                        titleDe = title,
+                        skill = C1SkillDomain.LISTENING,
+                        contextDe = "Quelle: ${mission.sourceName} · ${mission.title}. Hörziele: ${terms.joinToString(" · ")}.",
+                        instructionDe = instruction,
+                        targetObjectiveDe = "Die Hörarbeit vorbereiten, ohne den Inhalt vorwegzunehmen."
+                    )),
+                    authenticPracticeOnly = true
+                )
+            } else beat
+            prepared.copy(
                 sessionProfileId = SessionProfile.IMMERSION.id,
                 sessionObjectiveDe = objective,
                 sessionAnchorId = mission.id

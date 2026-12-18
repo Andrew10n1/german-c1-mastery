@@ -39,18 +39,57 @@ class AuthenticLessonAssessmentTest {
             curriculum.getAuthenticListeningMissions(), emptySet(), emptySet(), 20780L, "test", 10L))
         val stages = owner.stages(lesson.lessonId)
         assertFalse(controller.beginAuthenticLessonStage(lesson.lessonId, stages[1].stageId))
-        assertTrue(controller.beginAuthenticLessonStage(lesson.lessonId, stages[0].stageId))
-        val result = controller.assessAuthenticLessonStage(lesson.lessonId, stages[0].stageId,
+        assertFalse(controller.completeAuthenticLessonPreparation(lesson.lessonId, stages[2].stageId))
+        for (stage in stages.take(3)) {
+            assertTrue(controller.beginAuthenticLessonStage(lesson.lessonId, stage.stageId))
+            assertTrue(controller.assessAuthenticLessonStage(lesson.lessonId, stage.stageId, "Nicht bewertete Vorbereitung.").isFailure)
+            assertEquals(0, calls)
+            assertTrue(controller.completeAuthenticLessonPreparation(lesson.lessonId, stage.stageId))
+            assertTrue(controller.completeAuthenticLessonPreparation(lesson.lessonId, stage.stageId))
+            assertNull(owner.evidence("lesson-evidence:${stage.stageId}"))
+            assertNull(owner.stages(lesson.lessonId)[stage.ordinal].evidenceObservationId)
+        }
+        val listening = stages[3]
+        assertFalse(controller.completeAuthenticLessonPreparation(lesson.lessonId, listening.stageId))
+        assertTrue(controller.beginAuthenticLessonStage(lesson.lessonId, listening.stageId))
+        val result = controller.assessAuthenticLessonStage(lesson.lessonId, listening.stageId,
             "Der Beitrag stellt unterschiedliche Positionen dar. Entscheidend ist, die Begründungen zu vergleichen und die Grenzen der Aussagen zu berücksichtigen.")
         assertTrue(result.exceptionOrNull()?.message, result.isSuccess)
-        assertEquals("COMPLETED", owner.stages(lesson.lessonId)[0].status)
-        val observation = owner.evidence("lesson-evidence:${stages[0].stageId}")!!
+        assertEquals("COMPLETED", owner.stages(lesson.lessonId)[3].status)
+        val observation = owner.evidence("lesson-evidence:${listening.stageId}")!!
         assertTrue(observation.isValid)
-        assertEquals(stages[0].stageId, observation.promptId)
+        assertEquals(listening.stageId, observation.promptId)
         assertEquals(75, observation.scorePercent)
         assertEquals(1, calls)
-        assertTrue(controller.assessAuthenticLessonStage(lesson.lessonId, stages[0].stageId, "Noch einmal").isFailure)
+        assertTrue(controller.assessAuthenticLessonStage(lesson.lessonId, listening.stageId, "Noch einmal").isFailure)
         assertEquals(1, calls)
         assertEquals(1, db.diagnosticDao().getMasteryEvents().count { it.observationId == observation.observationId })
     }
+    @Test fun coldUnlinkedFrozenReceiptIsLinkedWithoutRegradingOrReplacingIt() = runBlocking {
+        val owner = db.authenticLessonDao()
+        val lesson = requireNotNull(AuthenticLessonStore(owner).ensureDay(
+            curriculum.getAuthenticListeningMissions(), emptySet(), emptySet(), 20780L, "test", 10L))
+        val stage = owner.stages(lesson.lessonId)[1]
+        val oldReadingStage = stage.copy(skillId = "READING")
+        owner.replaceStagesForJourneyVersion(lesson.lessonId,
+            owner.stages(lesson.lessonId).map { if (it.stageId == stage.stageId) oldReadingStage else it },
+            "NOT_REQUESTED", null, lesson.validatedPayloadJson, 15L)
+        val first = owner.stages(lesson.lessonId)[0]
+        assertTrue(controller.completeAuthenticLessonPreparation(lesson.lessonId, first.stageId))
+        val frozen = com.example.data.local.LearningObservationEntity(
+            observationId = "lesson-evidence:${stage.stageId}", sessionId = null, taskType = "AUTHENTIC_LESSON_STAGE",
+            itemVersion = "frozen", pillarId = null, scorePercent = 73, dimensionsJson = "{}",
+            rawEvidenceJson = "{}", evaluatorVersion = "old", confidence = 0.8f, isValid = true,
+            validityReason = null, promptId = stage.stageId, recordingUri = null, createdAt = 20L, skillId = "READING")
+        db.diagnosticDao().upsertLearningObservation(frozen)
+        assertTrue(controller.completeAuthenticLessonPreparation(lesson.lessonId, stage.stageId))
+        assertTrue(controller.completeAuthenticLessonPreparation(lesson.lessonId, stage.stageId))
+        val after = owner.stages(lesson.lessonId)[1]
+        assertEquals(stage.stageId, after.stageId)
+        assertEquals("READING", after.skillId)
+        assertEquals(frozen.observationId, after.evidenceObservationId)
+        assertEquals(frozen, owner.evidence(frozen.observationId))
+        assertEquals(0, calls)
+    }
+
 }

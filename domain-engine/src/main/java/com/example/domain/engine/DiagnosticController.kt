@@ -187,6 +187,24 @@ class DiagnosticController(
     val adaptiveProductionAssessmentMutex = kotlinx.coroutines.sync.Mutex()
     private val offlineAssessmentRetryMutex = kotlinx.coroutines.sync.Mutex()
 
+    /** Finish only an admitted listen-only preparation step, never fabricate a receipt. */
+    suspend fun completeAuthenticLessonPreparation(lessonId: String, stageId: String): Boolean {
+        lessonAssessmentMutex.lock()
+        return try {
+            val owner = lessonDao ?: return false
+            val lesson = owner.get(lessonId) ?: return false
+            if (lesson.provenance == "AUTHENTIC_ARTICLE") return false
+            val mission = curriculum.getAuthenticListeningMissions().firstOrNull { it.id == lesson.resourceId } ?: return false
+            val stage = owner.stages(lessonId).firstOrNull { it.stageId == stageId } ?: return false
+            if (!AuthenticLessonEngine.isListenOnlyPreparation(mission, stage.ordinal)) return false
+            if (stage.status == "COMPLETED") return true
+            // A real frozen receipt wins over the new unscored policy after a cold cut.
+            val saved = owner.evidence("lesson-evidence:$stageId")
+            if (saved != null) owner.completeNext(lessonId, stageId, saved.observationId, System.currentTimeMillis())
+            else owner.completeNextUnscored(lessonId, stageId, System.currentTimeMillis())
+        } finally { lessonAssessmentMutex.unlock() }
+    }
+
     /** A lesson stage owns its assessment. A Continue tap cannot create evidence. */
     suspend fun assessAuthenticLessonStage(lessonId: String, stageId: String, response: String): Result<AdaptiveProductionAssessment> {
         lessonAssessmentMutex.lock()

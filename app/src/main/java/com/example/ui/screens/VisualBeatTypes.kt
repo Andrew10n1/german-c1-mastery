@@ -150,7 +150,7 @@ internal fun beatHasPracticeInteraction(beat: DailySessionBeat): Boolean =
  * hiding the generic continue cannot dead-end the step.
  */
 internal fun showGenericContinue(beat: DailySessionBeat, authenticStagePassed: Boolean): Boolean =
-    (beat.authenticLessonStageId == null || authenticStagePassed) &&
+    !beat.authenticPracticeOnly && (beat.authenticLessonStageId == null || authenticStagePassed) &&
         resolveVisualBeatType(beat) != VisualBeatType.VISUAL_TRANSFER &&
         // The tempo step owns its completion too: its own "Weiter" after the last line.
         resolveVisualBeatType(beat) != VisualBeatType.VISUAL_TEMPO

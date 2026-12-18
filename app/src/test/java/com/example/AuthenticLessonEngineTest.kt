@@ -105,6 +105,33 @@ class AuthenticLessonEngineTest {
         assertTrue(retain.instructionDe.contains("Ohne den Beitrag"))
     }
 
+    @Test fun noTranscriptGetsOnlyUnscoredListeningPreparationWithoutChangingThePlaybackOrStageIds() {
+        val anchor = missions.first()
+        val publisher = AuthenticLessonEngine.assembleFromMission(anchor, 20780L, 35)
+        val noTranscript = anchor.copy(transcriptDe = "", transcriptEn = "", transcriptOrigin = "NONE")
+        val practice = AuthenticLessonEngine.assembleFromMission(noTranscript, 20780L, 35)
+        assertEquals(publisher.beats.map { it.authenticLessonStageId }, practice.beats.map { it.authenticLessonStageId })
+        assertFalse(publisher.beats[SessionPhase.INPUT.ordinal].authenticPracticeOnly)
+        assertEquals(C1SkillDomain.READING, publisher.beats[SessionPhase.INPUT.ordinal].adaptiveProductionPrompts.single().skill)
+        assertEquals(listOf(SessionPhase.DISCOVER, SessionPhase.INPUT, SessionPhase.LANGUAGE),
+            practice.beats.filter { it.authenticPracticeOnly }.map { it.sessionPhase })
+        for (beat in practice.beats.filter { it.authenticPracticeOnly }) {
+            val prompt = beat.adaptiveProductionPrompts.single()
+            assertEquals(C1SkillDomain.LISTENING, prompt.skill)
+            assertFalse(prompt.instructionDe.contains("Lies den"))
+            assertFalse(prompt.instructionDe.contains("grammatische Funktion"))
+        }
+        assertEquals(noTranscript, practice.beats[SessionPhase.LISTEN.ordinal].authenticListeningMission)
+        assertEquals(C1SkillDomain.SPEAKING, practice.beats[SessionPhase.PRODUCE.ordinal].adaptiveProductionPrompts.single().skill)
+    }
+
+    @Test fun blankOrSynthesizedPublisherTextCannotMakeAReadingStage() {
+        val anchor = missions.first()
+        listOf(anchor.copy(transcriptDe = ""), anchor.copy(transcriptOrigin = "AI_GENERATED")).forEach { invalid ->
+            assertTrue(AuthenticLessonEngine.eligibleMissions(listOf(invalid)).isEmpty())
+        }
+    }
+
     @Test fun durationControlsContentDepthAndUsesActivityConfiguration() {
         val anchor = missions.first()
         val quick = AuthenticLessonEngine.assembleFromMission(anchor, 20780L, 15)
