@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -15,7 +16,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -58,7 +58,7 @@ internal enum class TranscriptQuestionFailure(val messageDe: String) {
  */
 @Composable
 internal fun TranscriptQuestionsSection(transcriptText: String, seedKey: String, modifier: Modifier = Modifier) {
-    val activity = LocalContext.current as? ComponentActivity
+    val activity = LocalActivity.current as? ComponentActivity
     // The slot has no view model parameter; the activity-scoped instance is the one MainActivity uses.
     val vm: MainViewModel? = activity?.let { viewModel(viewModelStoreOwner = it) }
     val scope = rememberCoroutineScope()

@@ -202,8 +202,9 @@ class SessionChromeInteractionTest : SessionChromeTestBase() {
     @Test
     fun controllerReasonDisclosureOpensAndClosesOnDemand() = runTest {
         val state = buildState()
-        val reason = state.dailySessionQueue.first().controllerReason
-        assertTrue("first beat must carry a reason", reason.isNotBlank())
+        val first = state.dailySessionQueue.first()
+        val reason = "Du übst mit den Grammatikkarten zu ${first.targetPillar.shortLabel}."
+        assertTrue("fixture opens a grammar deck", SessionStepTitles.usesGrammarDeckLabel(first))
         render(state)
         compose.onNodeWithTag("session_why_step").assertIsDisplayed()
         compose.onNodeWithTag("session_why_step_content").assertDoesNotExist()
@@ -211,6 +212,7 @@ class SessionChromeInteractionTest : SessionChromeTestBase() {
         settle()
         compose.onNodeWithTag("session_why_step_content").assertIsDisplayed()
         compose.onNodeWithText(reason, substring = true).assertExists()
+        compose.onNodeWithText(first.controllerReason, substring = true).assertDoesNotExist()
         compose.onNodeWithTag("session_why_step").performClick()
         settle()
         compose.onNodeWithTag("session_why_step_content").assertDoesNotExist()

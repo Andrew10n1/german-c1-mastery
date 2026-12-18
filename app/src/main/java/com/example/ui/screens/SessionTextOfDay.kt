@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -97,7 +98,7 @@ private fun RealTextAttachmentBody(
     val effectivePicker = picker ?: remember(ranks, pickedKinds) { SessionExercisePicker.default(ranks, pickedKinds) }
     val exercises = remember(text.id, effectivePicker) { LiveTextPool.exercisesFor(text.text, effectivePicker, SESSION_TEXT_EXERCISES) }
     if (exercises.isEmpty()) return
-    val activity = LocalContext.current as? ComponentActivity
+    val activity = LocalActivity.current as? ComponentActivity
     // The beat renderer has no view model parameter; the activity-scoped instance is the one MainActivity uses.
     val vm: MainViewModel? = activity?.let { viewModel(viewModelStoreOwner = it) }
     val appContext = LocalContext.current.applicationContext

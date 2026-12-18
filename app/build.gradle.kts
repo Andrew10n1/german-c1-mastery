@@ -120,6 +120,8 @@ android {
     }
   }
   compileOptions {
+    // Keep Java time APIs usable on the supported Android 24/25 devices.
+    isCoreLibraryDesugaringEnabled = true
     sourceCompatibility = JavaVersion.VERSION_17
     targetCompatibility = JavaVersion.VERSION_17
   }
@@ -306,6 +308,7 @@ configurations.matching { it.name.endsWith("UnitTestRuntimeClasspath") }.configu
 }
 
 dependencies {
+  coreLibraryDesugaring(libs.android.desugar.libs)
   implementation(project(":core-model"))
   implementation(project(":core-diagnostics"))
   implementation(project(":data-local"))

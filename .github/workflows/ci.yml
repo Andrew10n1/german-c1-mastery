@@ -49,19 +49,30 @@ permissions:
   contents: read
 
 env:
+  LANG: C.UTF-8
+  LC_ALL: C.UTF-8
   CI_DIAGNOSTIC_LOG: build/ci-diagnostics/gradle.log
 
 jobs:
   scripts:
     name: Script checks
-    runs-on: ubuntu-latest
+    runs-on: [bp-ubuntu-24-x64-4x, bp-kvm]
     timeout-minutes: 15
     steps:
       - name: Check out source
         uses: actions/checkout@v4
 
-      - name: Install screenshot comparison test dependency
-        run: python3 -m pip install --disable-pip-version-check --user "Pillow>=12.1"
+      - name: Set up Python for script checks
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install screenshot comparison test dependency in a virtual environment
+        shell: bash
+        run: |
+          python3 -m venv "$RUNNER_TEMP/sonare-ci-python"
+          "$RUNNER_TEMP/sonare-ci-python/bin/python" -m pip install --disable-pip-version-check "Pillow>=12.1"
+          echo "$RUNNER_TEMP/sonare-ci-python/bin" >> "$GITHUB_PATH"
 
       - name: Test CI diagnostics and regression utilities
         run: |
@@ -80,7 +91,7 @@ jobs:
 
   unit-tests:
     name: Unit tests (shard ${{ matrix.shard }}/4) and androidTest compile
-    runs-on: ubuntu-latest
+    runs-on: [bp-ubuntu-24-x64-4x, bp-kvm]
     timeout-minutes: 20
     strategy:
       fail-fast: false
@@ -98,6 +109,12 @@ jobs:
 
       - name: Set up Android CI toolchain
         uses: ./.github/actions/sonare-ci-setup
+
+      - name: Verify UTF-8 filesystem paths and exact asset bytes before Gradle
+        shell: bash
+        run: |
+          test "$(locale charmap)" = UTF-8
+          java scripts/ci-checks/CiUtf8AssetPath.java
 
       - name: Restore Robolectric jar cache
         id: m2cache
@@ -313,27 +330,9 @@ jobs:
 
       # Shared compiled output (1 Dec 2026, Instinct): the lint job reuses this
       # run's task-output build cache instead of recompiling :app's debug variant.
-      - name: Share Gradle build cache with downstream jobs
-        if: success() && matrix.shard == 1
-        uses: actions/upload-artifact@v4
-        with:
-          name: gradle-build-cache-${{ github.run_id }}
-          path: ~/.gradle/build-cache
-          retention-days: 1
-          if-no-files-found: ignore
-
       - name: Generate failure diagnosis
         if: always()
         run: python3 scripts/ci_diagnose.py --output build/ci-diagnostics --results app/build/test-results/testDebugUnitTest
-
-      - name: Upload CI diagnostics
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: ci-diagnostics-unit-tests-${{ matrix.shard }}
-          path: build/ci-diagnostics/
-          if-no-files-found: warn
-
 
       - name: Save Kotlin compile outputs
         if: success() && matrix.shard == 1
@@ -369,29 +368,11 @@ jobs:
           path: ~/.m2/repository/org/robolectric/android-all-instrumented
           key: ${{ steps.m2cache.outputs.cache-primary-key }}
 
-      - name: Upload test reports
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: test-reports-${{ matrix.shard }}
-          path: |
-            app/build/reports/tests/testDebugUnitTest/
-            app/build/test-results/testDebugUnitTest/
-          if-no-files-found: warn
-
-      - name: Upload Gradle profile
-        if: always() && matrix.shard == 1
-        uses: actions/upload-artifact@v4
-        with:
-          name: gradle-profile-${{ matrix.shard }}
-          path: build/reports/profile/
-          if-no-files-found: warn
-
   lint:
     name: Android lint
     if: github.event_name == 'pull_request' || inputs.full
     needs: unit-tests
-    runs-on: ubuntu-latest
+    runs-on: [bp-ubuntu-24-x64-4x, bp-kvm]
     timeout-minutes: 45
     steps:
       - name: Check out source
@@ -404,19 +385,12 @@ jobs:
       - name: Set up Android CI toolchain
         uses: ./.github/actions/sonare-ci-setup
 
-      - name: Restore shared Gradle build cache
-        # continue-on-error (1 Dec 2026, Instinct): when the unit-tests job had
-        # nothing new to compile, its cache dir is empty and no artifact exists
-        # (upload uses if-no-files-found: ignore); lint then compiles without
-        # the shared cache instead of failing on the download.
-        continue-on-error: true
-        uses: actions/download-artifact@v4
-        with:
-          name: gradle-build-cache-${{ github.run_id }}
-          path: ~/.gradle/build-cache
+      - name: Verify UTF-8 filesystem paths and exact asset bytes before Gradle
+        shell: bash
+        run: |
+          test "$(locale charmap)" = UTF-8
+          java scripts/ci-checks/CiUtf8AssetPath.java
 
-      # Lint fans its per-variant analyses out to worker actions, so this job is
-      # the one that benefits from more workers; the compile itself stays one task.
       - name: Run Android lint
         run: scripts/ci-gradle-retry.sh -PskipWhisperClone -Dorg.gradle.parallel=true -Dorg.gradle.workers.max=4 "-Dorg.gradle.jvmargs=-Xmx14g -XX:+UseParallelGC -XX:MaxMetaspaceSize=768m -Dfile.encoding=UTF-8" --build-cache lintDebug --continue
 
@@ -434,6 +408,8 @@ jobs:
                   rows.append((i.get('severity'), i.get('id'), where))
               print('== ' + f + ': ' + str(sum(r[0] == 'Warning' for r in rows)) + ' warnings, ' + str(sum(r[0] == 'Error' for r in rows)) + ' errors')
               for sev, iid, where in sorted(rows):
+                  if sev in ('Error', 'Fatal'):
+                      print('LINTERROR ' + iid + ' ' + where)
                   if sev == 'Warning':
                       print('LINTWARN ' + iid + ' ' + where)
           PY
@@ -442,29 +418,10 @@ jobs:
         if: always()
         run: python3 scripts/ci_diagnose.py --output build/ci-diagnostics
 
-      - name: Upload CI diagnostics
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: ci-diagnostics-lint
-          path: build/ci-diagnostics/
-          if-no-files-found: warn
-
-      - name: Upload lint reports
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: lint-reports
-          path: |
-            app/build/reports/lint-results-debug.html
-            app/build/reports/lint-results-debug.xml
-            '**/build/reports/lint-results-debug.xml'
-          if-no-files-found: warn
-
   benchmark:
     name: Macrobenchmark R8 gate
     if: github.event_name == 'pull_request' || inputs.full
-    runs-on: ubuntu-latest
+    runs-on: [bp-ubuntu-24-x64-4x, bp-kvm]
     timeout-minutes: 60
     steps:
       - name: Check out source
@@ -476,6 +433,12 @@ jobs:
 
       - name: Set up Android CI toolchain
         uses: ./.github/actions/sonare-ci-setup
+
+      - name: Verify UTF-8 filesystem paths and exact asset bytes before Gradle
+        shell: bash
+        run: |
+          test "$(locale charmap)" = UTF-8
+          java scripts/ci-checks/CiUtf8AssetPath.java
 
       - name: Throwaway debug keystore (CI only; repo ignores debug.keystore)
         run: |
@@ -490,14 +453,6 @@ jobs:
         if: always()
         run: python3 scripts/ci_diagnose.py --output build/ci-diagnostics
 
-      - name: Upload CI diagnostics
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: ci-diagnostics-benchmark
-          path: build/ci-diagnostics/
-          if-no-files-found: warn
-
   # 8 Dec 2026: cheap size/dex record for the full dispatch only. Builds the
   # personal variant (R8, arm64) with a throwaway debug keystore (size does not
   # depend on the signing key), then scripts/perf_gate.py compares against
@@ -507,7 +462,7 @@ jobs:
   size-gate:
     name: APK size and dex gate
     if: inputs.full
-    runs-on: ubuntu-latest
+    runs-on: [bp-ubuntu-24-x64-4x, bp-kvm]
     timeout-minutes: 40
     steps:
       - name: Check out source
@@ -527,6 +482,12 @@ jobs:
           test -x "$SDKMANAGER"
           "$SDKMANAGER" --sdk_root="$ANDROID_HOME" 'platforms;android-36' 'platforms;android-36.1' 'build-tools;36.0.0' 'build-tools;36.1.0'
 
+      - name: Verify UTF-8 filesystem paths and exact asset bytes before Gradle
+        shell: bash
+        run: |
+          test "$(locale charmap)" = UTF-8
+          java scripts/ci-checks/CiUtf8AssetPath.java
+
       - name: Fetch whisper.cpp sources (native ASR prerequisite, same as personal-apk)
         run: git clone --branch v1.5.4 --depth 1 https://github.com/ggerganov/whisper.cpp.git app/src/main/cpp/whisper.cpp
 
@@ -541,11 +502,3 @@ jobs:
 
       - name: Record and compare APK size and dex methods
         run: python3 scripts/perf_gate.py app/build/outputs/apk/personal/app-personal.apk --baselines docs/qa/perf-baselines.json --summary "$GITHUB_STEP_SUMMARY" --out build/perf-measured.json
-
-      - name: Upload measured numbers
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: perf-measured
-          path: build/perf-measured.json
-          if-no-files-found: warn

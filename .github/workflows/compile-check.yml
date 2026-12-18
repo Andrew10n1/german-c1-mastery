@@ -55,9 +55,3 @@ jobs:
           else
             { echo "GH BUILD FAILED $SHA"; grep -E '^e: |FAILURE|What went wrong' -A2 /tmp/build.log | head -c 3500; } | curl -s -d @- https://ntfy.sh/sonare-ci-955e0c374a1ad6e6 || true
           fi
-      - uses: actions/upload-artifact@v4
-        if: success()
-        with:
-          name: app-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
-          retention-days: 3

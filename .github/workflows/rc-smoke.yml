@@ -25,9 +25,13 @@ on:
         type: boolean
         default: false
 
+env:
+  LANG: C.UTF-8
+  LC_ALL: C.UTF-8
+
 jobs:
   smoke:
-    runs-on: ubuntu-latest
+    runs-on: [bp-ubuntu-24-x64-4x, bp-kvm]
     timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
@@ -38,6 +42,12 @@ jobs:
           java-version: 17
 
       - uses: gradle/actions/setup-gradle@v4
+
+      - name: Verify UTF-8 filesystem paths and exact asset bytes before Gradle
+        shell: bash
+        run: |
+          test "$(locale charmap)" = UTF-8
+          java scripts/ci-checks/CiUtf8AssetPath.java
 
       - name: Enable KVM (hardware acceleration for the emulator)
         run: |
@@ -123,12 +133,23 @@ jobs:
             if [ '${{ inputs.probe_studio_retell }}' = 'true' ]; then (./gradlew :app:connectedDebugAndroidTest -PallAbis=true -Pandroid.testInstrumentationRunnerArguments.class=com.example.StudioRetellDeviceTest --no-daemon --stacktrace && printf '%s\n' 'STUDIO_RETELL_RESULT: PASS' > emulator-shots/studio_retell_probe.txt) || (adb pull /sdcard/Download/sonare-studio-retell-evidence/ emulator-shots/; exit 1); adb pull /sdcard/Download/sonare-studio-retell-evidence/ emulator-shots/; fi
             if [ '${{ inputs.probe_heute_reader }}' = 'true' ]; then (./gradlew :app:connectedDebugAndroidTest -PallAbis=true -Pandroid.testInstrumentationRunnerArguments.class=com.example.PrimaryNavigationDeviceTest#redesignedNativeReaderOpensFromAnAuthenticAnchor --no-daemon --stacktrace && printf '%s\n' 'HEUTE_READER_RESULT: PASS' > emulator-shots/heute_reader_probe.txt) || (adb pull /sdcard/Download/sonare-queue-evidence/ emulator-shots/; exit 1); adb pull /sdcard/Download/sonare-queue-evidence/ emulator-shots/; fi
 
-      - name: Upload emulator evidence
+      - name: Record the stock RC verdict in job summary
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: emulator-smoke
-          path: emulator-shots/
+        shell: bash
+        run: |
+          python3 - <<'PYTHON'
+          import html
+          import os
+          from pathlib import Path
+
+          verdict = Path("emulator-shots/rc_verdict.txt")
+          content = (verdict.read_text(encoding="utf-8", errors="replace")
+                     if verdict.is_file() else "No rc_verdict.txt was generated. Stock RC checks still apply.")
+          for line in content.splitlines():
+              print("verdict | " + line)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
+              out.write("## Stock RC verdict\n\n<pre>" + html.escape(content) + "</pre>\n")
+          PYTHON
 
       - name: Gate on RC verdict
         if: always()
