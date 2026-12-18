@@ -121,6 +121,7 @@ sealed interface ArticleReaderUiState {
 sealed interface AuthenticAssessmentUiState {
     data object Idle : AuthenticAssessmentUiState
     data class Loading(val stageId: String) : AuthenticAssessmentUiState
+    data class PreparationComplete(val stageId: String) : AuthenticAssessmentUiState
     data class Success(
         val stageId: String,
         val assessment: com.example.domain.model.AdaptiveProductionAssessment

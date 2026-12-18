@@ -125,6 +125,22 @@ interface AuthenticLessonDao {
     @Query("UPDATE authentic_lesson_stages SET status = 'COMPLETED', evidenceObservationId = :observationId, completedAt = :now WHERE stageId = :stageId AND status IN ('PENDING', 'ACTIVE')")
     suspend fun markCompleted(stageId: String, observationId: String, now: Long): Int
 
+    @Query("UPDATE authentic_lesson_stages SET status = 'COMPLETED', completedAt = :now WHERE stageId = :stageId AND status IN ('PENDING', 'ACTIVE') AND evidenceObservationId IS NULL")
+    suspend fun markUnscoredComplete(stageId: String, now: Long): Int
+
+    /** Navigation only. The domain policy must authorize a no-evidence step first. */
+    @Transaction
+    suspend fun completeNextUnscored(lessonId: String, stageId: String, now: Long): Boolean {
+        val ordered = stages(lessonId)
+        val next = ordered.firstOrNull { it.status != "COMPLETED" }
+        if (next?.stageId != stageId) {
+            return ordered.any { it.stageId == stageId && it.status == "COMPLETED" && it.evidenceObservationId == null }
+        }
+        // Do not replace a scored receipt committed just before a process cut.
+        if (evidence("lesson-evidence:$stageId") != null) return false
+        return markUnscoredComplete(stageId, now) == 1
+    }
+
     @Transaction
     suspend fun completeNext(lessonId: String, stageId: String, observationId: String, now: Long): Boolean {
         val ordered = stages(lessonId)
