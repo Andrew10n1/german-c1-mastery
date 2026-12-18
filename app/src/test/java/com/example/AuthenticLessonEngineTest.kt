@@ -113,7 +113,7 @@ class AuthenticLessonEngineTest {
         assertEquals(publisher.beats.map { it.authenticLessonStageId }, practice.beats.map { it.authenticLessonStageId })
         assertFalse(publisher.beats[SessionPhase.INPUT.ordinal].authenticPracticeOnly)
         assertEquals(C1SkillDomain.READING, publisher.beats[SessionPhase.INPUT.ordinal].adaptiveProductionPrompts.single().skill)
-        assertEquals(listOf(SessionPhase.DISCOVER, SessionPhase.INPUT, SessionPhase.LANGUAGE),
+        assertEquals(listOf(SessionPhase.DISCOVER, SessionPhase.INPUT, SessionPhase.LANGUAGE, SessionPhase.LISTEN),
             practice.beats.filter { it.authenticPracticeOnly }.map { it.sessionPhase })
         for (beat in practice.beats.filter { it.authenticPracticeOnly }) {
             val prompt = beat.adaptiveProductionPrompts.single()
@@ -121,7 +121,13 @@ class AuthenticLessonEngineTest {
             assertFalse(prompt.instructionDe.contains("Lies den"))
             assertFalse(prompt.instructionDe.contains("grammatische Funktion"))
         }
-        assertEquals(noTranscript, practice.beats[SessionPhase.LISTEN.ordinal].authenticListeningMission)
+        val selfCheck = practice.beats[SessionPhase.LISTEN.ordinal]
+        assertEquals(noTranscript, selfCheck.authenticListeningMission)
+        assertTrue(selfCheck.authenticPracticeOnly)
+        assertTrue(selfCheck.quizProbes.isEmpty())
+        assertTrue(selfCheck.adaptiveProductionPrompts.single().instructionDe.contains("ohne Wertung"))
+        assertFalse(publisher.beats[SessionPhase.LISTEN.ordinal].authenticPracticeOnly)
+        assertTrue(publisher.beats[SessionPhase.LISTEN.ordinal].quizProbes.isNotEmpty())
         assertEquals(C1SkillDomain.SPEAKING, practice.beats[SessionPhase.PRODUCE.ordinal].adaptiveProductionPrompts.single().skill)
     }
 
