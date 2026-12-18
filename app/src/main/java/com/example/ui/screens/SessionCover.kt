@@ -57,7 +57,8 @@ import com.example.domain.engine.MasterControlState
  * hero art comes only from the beat's own `anchorImageUrl` (with its
  * credit, via [TopicImageWithCredit]'s own both-or-nothing rule) or the
  * beat's `visualSceneType` key art via [SceneStageBackdrop] — never a
- * placeholder, never stock, never invented imagery.
+ * placeholder, never stock, never invented imagery. The parent stage may
+ * supply a continuous abstract scene without changing the lesson or its media.
  *
  * Motion: the hero sentence and the Beginnen button are FULLY LEGIBLE on
  * frame one — no entrance animation on them, ever. Under reduced motion
@@ -107,7 +108,8 @@ fun SessionCover(
         pillarName.contains("SPRECH") || pillarName.contains("SPEAK") -> com.example.ui.ds.SkillAccent.Sprechen
         else -> com.example.ui.ds.SkillAccent.Lesen
     }
-    com.example.ui.ds.ImmersiveBackdrop(accent, modifier.testTag("session_cover"), com.example.ui.ds.HeroDecor.Dots) {
+    val shellDrawsStage = LocalSessionDepthStage.current
+    val coverContent: @Composable () -> Unit = {
         Column(modifier = Modifier.fillMaxSize()) {
             Row(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 10.dp),
@@ -142,6 +144,7 @@ fun SessionCover(
                     .weight(1f)
                     .fillMaxWidth()
                     .drawBehind {
+                        if (shellDrawsStage) return@drawBehind
                         drawRect(
                             Brush.radialGradient(
                                 listOf(
@@ -233,4 +236,7 @@ fun SessionCover(
             }
         }
     }
+    val coverModifier = modifier.testTag("session_cover")
+    if (shellDrawsStage) Box(coverModifier.fillMaxSize()) { coverContent() }
+    else com.example.ui.ds.ImmersiveBackdrop(accent, coverModifier, com.example.ui.ds.HeroDecor.Dots, coverContent)
 }

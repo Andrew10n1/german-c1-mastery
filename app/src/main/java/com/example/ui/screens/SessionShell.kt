@@ -1,5 +1,8 @@
 package com.example.ui.screens
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -25,12 +28,14 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalConfiguration
@@ -49,12 +54,9 @@ import com.example.ui.theme.LocalVibePalette
  * line and a quiet phase indicator. The learning activity keeps the dominant
  * space; chrome never duplicates progress, time or phase information.
  *
- * Legibility contract (G9, 29 Nov 2026 — see
- * docs/qa/session-stage-legibility-2026-11-29.md): the backdrop is atmosphere,
- * never competition. Art is capped at 0.12 alpha, the header sits on a
- * 0.92-opaque surface, and a canvas-coloured gradient scrim (0.00 → 0.15 →
- * 0.35) deepens toward the bottom. If a backdrop ever reduces the legibility
- * of the sentence or the task, the backdrop loses.
+ * The same illustration stays mounted from the editorial cover through the
+ * active beats. Its faint upper-stage camera follows the real queue while
+ * the reading column and touch targets retain their normal layout.
  */
 @Composable
 fun SessionShell(
@@ -75,15 +77,18 @@ fun SessionShell(
      */
     showHeader: Boolean = true
 ) {
-    val palette = LocalVibePalette.current
     val eta = etaMinutes ?: controlState.directive.estimatedMinutes
+    val stageContent: @Composable () -> Unit = {
+        CompositionLocalProvider(LocalSessionDepthStage provides true) { content() }
+    }
 
     Box(
         modifier = modifier.fillMaxSize(),
         contentAlignment = Alignment.TopCenter
     ) {
-        SessionAmbientBackdrop(palette = palette)
-
+        val stageIndex = queue.indexOfFirst { it.id == activeBeat?.id }
+            .let { if (it < 0) (queue.size - 1).coerceAtLeast(0) else it }
+        SessionDepthStage(SessionDepthCamera.frame(cover = !showHeader, index = stageIndex, total = queue.size))
         // On wide viewports the session becomes a two-column stage: the beat
         // content keeps the left column, the compact session meta sits beside it.
         val viewportWidth = LocalConfiguration.current.screenWidthDp
@@ -107,7 +112,7 @@ fun SessionShell(
                             .weight(1f)
                             .fillMaxWidth()
                     ) {
-                        content()
+                        stageContent()
                     }
                 }
                 Column(
@@ -144,36 +149,10 @@ fun SessionShell(
                         .weight(1f)
                         .fillMaxWidth()
                 ) {
-                    content()
+                    stageContent()
                 }
             }
         }
-    }
-}
-
-/**
- * G9 legibility contract (29 Nov 2026): atmosphere, not competition. The
- * [EnergyFlowBackdrop] art is capped at 0.12 alpha and the vertical scrim
- * (canvasBg 0.00 → 0.15 → 0.35) only deepens the ink toward the bottom —
- * no backdrop element may reduce the legibility of the sentence or the task
- * on stage. All geometry is size-relative (fillMaxSize canvas), so the
- * backdrop covers wide/tablet stages exactly like narrow ones.
- */
-@Composable
-private fun SessionAmbientBackdrop(
-    palette: com.example.ui.theme.VibePalette,
-    modifier: Modifier = Modifier
-) {
-    // Lane J (3 Dec 2026 Berlin, Instinct): one flat charcoal field, no drifting lines, no palette tint.
-    // 12 Dec 2026 (premium wave 1): the canvas carries the same violet hero wash as Heute, kept to the
-    // top third so the task area below stays pure canvas (G9 legibility contract unchanged: no art, no motion).
-    Box(
-        modifier = modifier
-            .fillMaxSize()
-            .background(com.example.ui.ds.DaylightColors.Charcoal)
-    ) {
-        // Living aurora: slow violet light in the top band; the task area below stays canvas.
-        com.example.ui.ds.SonareAurora(weightTop = 0.34f)
     }
 }
 
@@ -273,6 +252,14 @@ private fun SessionHeader(
             // bold phase headline and 03/07 counter are gone, which de-weights it
             // relative to the stage. DsPhaseRibbon already honours reduced motion
             // and exposes German phase semantics.
+            val trackCount = totalSectors.coerceAtMost(SessionRailLight.MAX_TRACKS)
+            val railPosition = SessionRailLight.displayPosition(currentSector, totalSectors)
+            val motionActive = com.example.ui.ds.LocalSonareReveal.current && !com.example.ui.theme.renderAnimationsStatic
+            val railLight by animateFloatAsState(
+                targetValue = railPosition,
+                animationSpec = tween(if (motionActive) 235 else 0, easing = com.example.ui.ds.SonareMotion.EaseEnter),
+                label = "real_session_phase_light"
+            )
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -289,9 +276,10 @@ private fun SessionHeader(
                     horizontalArrangement = Arrangement.spacedBy(4.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    for (n in 1..totalSectors.coerceAtMost(12)) {
-                        val done = n < currentSector
-                        val current = n == currentSector
+                    for (n in 1..trackCount) {
+                        val realTrack = kotlin.math.round(railPosition).toInt() + 1
+                        val done = n < realTrack
+                        val current = n == realTrack
                         // A segment is a dim track with a violet fill that sweeps in when the step completes
                         // (the engine exposes no in-step progress, so the current step is a lit track, not a
                         // fake partial fill). Tracks keep their height; the current one is lit and taller.
@@ -324,6 +312,19 @@ private fun SessionHeader(
                                     .background(com.example.ui.ds.SonareColor.Accent)
                             )
                         }
+                    }
+                }
+                // The state rail remains readable and accessible at rest. A separate light
+                // travels on top; it doesn't intercept taps or imply elapsed time or mastery.
+                Canvas(Modifier.matchParentSize()) {
+                    val x = SessionRailLight.centerX(size.width, 4.dp.toPx(), trackCount, railLight)
+                    val center = Offset(x, size.height / 2f)
+                    val halo = com.example.ui.ds.SonareColor.AccentText
+                    val radius = minOf(size.height * 0.85f, 10.dp.toPx())
+                    if (radius > 0f) {
+                        drawCircle(Brush.radialGradient(listOf(halo.copy(alpha = 0.54f), halo.copy(alpha = 0f)),
+                            center = center, radius = radius), radius, center)
+                        drawCircle(halo, radius = minOf(2.dp.toPx(), size.height / 4f), center = center)
                     }
                 }
             }
