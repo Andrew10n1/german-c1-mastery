@@ -484,50 +484,17 @@ fun SessionPlayerScreen(
                             )
                         }
                     } else {
-                        // The only control row: pause / hint / skip stay obvious and
-                        // 48 dp tall. Step position and remaining time are shown once
-                        // in the wrapper's contextual line — never duplicated here.
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .testTag("session_controls"),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            SessionControlChip(
-                                text = if (session.paused) "Weiter" else "Pause",
-                                icon = if (session.paused) androidx.compose.material.icons.Icons.Rounded.PlayArrow else androidx.compose.material.icons.Icons.Rounded.Pause,
-                                active = session.paused,
-                                tag = "session_pause",
-                                onClick = {
-                                    session.togglePause()
-                                    if (session.paused) stopAudio()
-                                    // S-01: the controller is unobserved — bump
-                                    // the revision so the label/scrim recompose.
-                                    sessionUiRevision += 1
-                                },
-                            )
-                            androidx.compose.foundation.layout.Spacer(Modifier.width(8.dp))
-                            SessionControlChip(
-                                text = if (session.showHint) "Tipp aus" else "Tipp",
-                                icon = androidx.compose.material.icons.Icons.Rounded.Lightbulb,
-                                active = session.showHint,
-                                tag = "session_hint",
-                                // S-01: bump the revision so the hint card recomposes.
-                                onClick = { session.setHint(!session.showHint); sessionUiRevision += 1 }
-                            )
-                            androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
-                            // Preparation must acknowledge its Room row before navigation.
-                            // Its own unscored action replaces this UI-only skip.
-                            if (!activeBeat.authenticPracticeOnly) {
-                                // One-tap confirm: the first tap arms, the second skips; it disarms after 4 s
-                                // or when the step changes. Skip never records evidence (unchanged).
-                                var skipArmed by remember(activeBeat.id) { mutableStateOf(false) }
-                                LaunchedEffect(skipArmed, activeBeat.id) {
-                                    if (skipArmed) {
-                                        kotlinx.coroutines.delay(4000)
-                                        skipArmed = false
-                                    }
+                        // The two persistent actions keep their familiar order. The optional
+                        // skip confirmation gets a full line at narrow widths or large text.
+                        val skipAction: (@Composable () -> Unit)? = if (activeBeat.authenticPracticeOnly) null else {
+                            var skipArmed by remember(activeBeat.id) { mutableStateOf(false) }
+                            LaunchedEffect(skipArmed, activeBeat.id) {
+                                if (skipArmed) {
+                                    kotlinx.coroutines.delay(4000)
+                                    skipArmed = false
                                 }
+                            }
+                            val action: @Composable () -> Unit = {
                                 SessionControlChip(
                                     text = if (skipArmed) "Wirklich überspringen?" else "Überspringen",
                                     icon = androidx.compose.material.icons.Icons.Rounded.SkipNext,
@@ -543,7 +510,36 @@ fun SessionPlayerScreen(
                                     }
                                 )
                             }
+                            action
                         }
+                        SessionActionLayout(
+                            pause = {
+                                SessionControlChip(
+                                    text = if (session.paused) "Weiter" else "Pause",
+                                    icon = if (session.paused) androidx.compose.material.icons.Icons.Rounded.PlayArrow else androidx.compose.material.icons.Icons.Rounded.Pause,
+                                    active = session.paused,
+                                    tag = "session_pause",
+                                    onClick = {
+                                        session.togglePause()
+                                        if (session.paused) stopAudio()
+                                        // S-01: the controller is unobserved — bump
+                                        // the revision so the label/scrim recompose.
+                                        sessionUiRevision += 1
+                                    },
+                                )
+                            },
+                            hint = {
+                                SessionControlChip(
+                                    text = if (session.showHint) "Tipp aus" else "Tipp",
+                                    icon = androidx.compose.material.icons.Icons.Rounded.Lightbulb,
+                                    active = session.showHint,
+                                    tag = "session_hint",
+                                    // S-01: bump the revision so the hint card recomposes.
+                                    onClick = { session.setHint(!session.showHint); sessionUiRevision += 1 }
+                                )
+                            },
+                            skip = skipAction
+                        )
                         // Item 5: the anchor's audio as the focal visual — the
                         // hero waveform follows the real playback amplitude.
                         // 2 Dec 2026: the strip only shows while audio plays; on text steps it
@@ -753,60 +749,6 @@ fun SessionPlayerScreen(
             }
         }
     )
-}
-
-
-/**
- * Premium wave 1 (12 Dec 2026): the session controls as quiet glass pills with a glyph, instead of
- * three loose text buttons spread across the row. 48 dp touch target, 36 dp visible pill; the active
- * state (paused, hint on, skip armed) fills violet. Tags and labels are unchanged (tests, rc_walk).
- */
-@Composable
-private fun SessionControlChip(
-    text: String,
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
-    active: Boolean,
-    tag: String,
-    onClick: () -> Unit,
-) {
-    val pill = androidx.compose.foundation.shape.CircleShape
-    Box(
-        modifier = Modifier
-            .heightIn(min = 48.dp)
-            .clip(pill)
-            .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
-            .testTag(tag),
-        contentAlignment = Alignment.Center
-    ) {
-        Row(
-            modifier = Modifier
-                .height(36.dp)
-                .then(
-                    if (active) Modifier.background(
-                        androidx.compose.ui.graphics.Brush.verticalGradient(
-                            listOf(com.example.ui.ds.SonareColor.AccentText.copy(alpha = 0.95f), com.example.ui.ds.SonareColor.Accent)
-                        ),
-                        pill
-                    ) else Modifier.sonareGlass(pill)
-                )
-                .padding(horizontal = 14.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            androidx.compose.material3.Icon(
-                icon,
-                contentDescription = null,
-                tint = if (active) com.example.ui.ds.SonareColor.Canvas else com.example.ui.ds.SonareColor.AccentText,
-                modifier = Modifier.size(16.dp)
-            )
-            androidx.compose.foundation.layout.Spacer(Modifier.width(6.dp))
-            Text(
-                text = text,
-                style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.2.sp, fontSize = 13.sp),
-                color = if (active) com.example.ui.ds.SonareColor.Canvas else com.example.ui.ds.SonareColor.TextPrimary,
-                maxLines = 1
-            )
-        }
-    }
 }
 
 
