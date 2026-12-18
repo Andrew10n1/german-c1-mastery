@@ -171,7 +171,7 @@ jobs:
           umask 077
           app=com.aistudio.germanc1.vxmqpl.debug
           probe=com.aistudio.germanc1.vxmqpl.debug.test
-          runner=androidx.test.runner.AndroidJUnitRunner
+          runner=com.example.StaticFramesTestRunner
           bundle=app/build/outputs/apk
           apk="$bundle/debug/app-debug.apk"
           testapk="$bundle/androidTest/debug/app-debug-androidTest.apk"
@@ -220,8 +220,30 @@ jobs:
           touched=1
           timeout 60 adb install -t "$apk" > "$scratch/install.txt" 2>&1
           timeout --kill-after=5 30 bash "$guard" check
-          timeout 60 adb install -t "$testapk" >> "$scratch/install.txt" 2>&1
-          timeout 12 adb shell pm list instrumentation "$app" | tr -d '\r' | grep -Fxq "instrumentation:$probe/$runner (target=$app)"
+          test_install_rc=0
+          timeout 60 adb install -t "$testapk" > "$scratch/test-install.txt" 2>&1 || test_install_rc=$?
+          if (( test_install_rc == 124 || test_install_rc == 137 )); then
+            echo 'SONARE_MOTION_TEST_APK install=timeout'
+            exit 1
+          elif (( test_install_rc != 0 )) || ! tr -d '\r' < "$scratch/test-install.txt" | grep -Fx 'Success' > "$scratch/test-install-success.txt"; then
+            echo 'SONARE_MOTION_TEST_APK install=failed'
+            exit 1
+          fi
+          echo 'SONARE_MOTION_TEST_APK install=pass'
+          if ! timeout 12 adb shell pm list instrumentation "$app" > "$scratch/registration.txt" 2> "$scratch/registration-error.txt"; then
+            echo 'SONARE_MOTION_TEST_APK registration=query-failed'
+            exit 1
+          fi
+          expected="instrumentation:$probe/$runner (target=$app)"
+          registered=$(tr -d '\r' < "$scratch/registration.txt" | awk -v prefix="instrumentation:$probe/" 'index($0,prefix)==1')
+          if [[ -z "$registered" ]]; then
+            echo 'SONARE_MOTION_TEST_APK registration=missing'
+            exit 1
+          elif [[ "$registered" != "$expected" ]]; then
+            echo 'SONARE_MOTION_TEST_APK registration=mismatch'
+            exit 1
+          fi
+          echo 'SONARE_MOTION_TEST_APK registration=expected'
           run_case() {
             local case=$1 method=$2 rc=0 outcome=0
             timeout --kill-after=5 30 bash "$guard" check || return 3
