@@ -1,74 +1,64 @@
 package com.example.ui.screens
 
-import com.example.ui.ds.screenHeading
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.layout.ContentScale
-import coil.compose.AsyncImage
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import com.example.ui.theme.renderAnimationsStatic
-import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.PathEffect
-import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import coil.compose.AsyncImage
 import com.example.domain.engine.MasterControlState
 import com.example.domain.model.PrioritizedRepoUnit
 import com.example.domain.model.RoadmapStageGroup
+import com.example.ui.components.ImageCredit
 import com.example.ui.components.pillarAccentColor
 import com.example.ui.components.pillarIcon
-import com.example.ui.ds.DsBackAction
-import com.example.ui.ds.DsCard
-import com.example.ui.ds.DsScreen
-import com.example.ui.ds.DsScreenHeader
 import com.example.ui.ds.AppButton
-import com.example.ui.ds.DsSpace
+import com.example.ui.ds.DsBackAction
+import com.example.ui.ds.Immersive
 import com.example.ui.ds.SonareColor
 import com.example.ui.ds.SonareHairlineRule
-import com.example.ui.ds.SonareType
-import com.example.ui.theme.LocalVibePalette
-import com.example.ui.theme.auroraWash
+import com.example.ui.ds.daylightSerif
+import com.example.ui.ds.screenHeading
 
 /** A unit counts as done when all four practice steps are complete. */
 private const val UNIT_STEPS_TOTAL = 4
+private const val INTRO_INDEX = 0
+private val RoadmapGold = Color(0xFFE4C891)
+private fun roadmapCompletion(completed: Int, total: Int): String =
+    "$completed von $total ${if (total == 1) "Lektion" else "Lektionen"} abgeschlossen"
 
 private enum class RoadmapNodeState { DONE, CURRENT, OPEN, LOCKED }
 
@@ -79,357 +69,148 @@ fun RoadmapPathScreen(
     modifier: Modifier = Modifier,
     unitImageUrls: Map<String, String> = emptyMap(),
     stageImageUrls: Map<Int, String> = emptyMap(),
-    // Audit M2 (3 Dec 2026, Instinct, lane I): back affordance, same DsBackAction
-    // row Coach/Sprechen/Üben already use.
     onBack: () -> Unit = {}
-) {
-    // Reduced-motion feature removed 2 Dec 2026 (Instinct): full motion always.
-    // updates, and power-save — replacing the old one-shot animator-scale-only
-    // check. Downstream motionEnabled params are unchanged.
-    val motionEnabled = true
-    // Draw-on reveal: the whole path draws itself in on first composition.
-    var revealTarget by remember { mutableFloatStateOf(0f) }
-    LaunchedEffect(Unit) { revealTarget = 1f }
-    val pathReveal by animateFloatAsState(
-        targetValue = revealTarget,
-        animationSpec = tween(durationMillis = 900),
-        label = "roadmap_path_reveal"
-    )
-    val stages = controlState.stagesRoadmap.sortedBy { it.stageIndex }
-    val orderedUnits = stages.flatMap { it.units }
-    val currentUnitId = orderedUnits.firstOrNull { it.completedStepsCount < UNIT_STEPS_TOTAL }?.unit?.id
-    val currentIndex = orderedUnits.indexOfFirst { it.unit.id == currentUnitId }
-
-    com.example.ui.ds.ImmersiveHubFrame(accent = com.example.ui.ds.HubAccent.Ueben, modifier = modifier.testTag("roadmap_tab_screen")) {
-        com.example.ui.ds.ImmersiveHubHeader(
-            kicker = "Roadmap",
-            title = "Dein Lernweg",
-            scene = com.example.ui.ds.HubSceneKind.Roadmap,
-            accent = com.example.ui.ds.HubAccent.Ueben,
-            onBack = onBack,
-            backTag = "roadmap_back_btn",
-            height = 280,
-            showScene = false
-        )
-        val currentUnit = orderedUnits.firstOrNull { it.unit.id == currentUnitId }
-        if (currentUnit != null) {
-            InsightLead(
-                kicker = "Als Nächstes",
-                headline = currentUnit.unit.title,
-                support = "${orderedUnits.count { it.completedStepsCount >= UNIT_STEPS_TOTAL }} von ${orderedUnits.size} Lektionen abgeschlossen. Kapitel für Kapitel Richtung C1.",
-                headlineTag = "roadmap_lead",
-            )
-            AppButton(text = "Weiterlernen", onClick = onStartCurrentUnit, tag = "roadmap_continue")
-        } else if (stages.isNotEmpty()) {
-            InsightLead(
-                kicker = "Dein Lernweg",
-                headline = "Alle Lektionen abgeschlossen",
-                support = "${orderedUnits.size} von ${orderedUnits.size} Lektionen. Kapitel für Kapitel Richtung C1.",
-                headlineTag = "roadmap_lead",
-            )
-        }
-        if (unitImageUrls.isNotEmpty()) {
-            InsightNote("Lektions- und Kapitelbilder sind KI-generierte Illustrationen.")
-        }
-
-        if (stages.isEmpty()) {
-            InsightEmpty(
-                title = "Dein Lernweg entsteht gerade.",
-                body = "Dein Coach baut gerade deinen Lernweg. Sobald die ersten Einheiten stehen, erscheinen sie hier.",
-                tag = "roadmap_empty",
-            )
-        }
-
-        var runningIndex = -1
-        stages.forEach { stage ->
-            StageHeaderCard(stage, imageUrl = stageImageUrls[stage.stageIndex], motionEnabled = motionEnabled)
-            stage.units.forEachIndexed { unitIndex, item ->
-                runningIndex += 1
-                val state = when {
-                    item.completedStepsCount >= UNIT_STEPS_TOTAL -> RoadmapNodeState.DONE
-                    item.unit.id == currentUnitId -> RoadmapNodeState.CURRENT
-                    runningIndex < currentIndex || currentIndex < 0 -> RoadmapNodeState.OPEN
-                    else -> RoadmapNodeState.LOCKED
-                }
-                RoadmapNodeRow(
-                    item = item,
-                    state = state,
-                    nodeOnRight = unitIndex % 2 == 0,
-                    imageUrl = unitImageUrls[item.unit.id],
-                    motionEnabled = motionEnabled,
-                    onStart = if (state == RoadmapNodeState.CURRENT) onStartCurrentUnit else null
-                )
-                if (unitIndex < stage.units.lastIndex) {
-                    DottedConnector(tiltRight = unitIndex % 2 == 0, reveal = if (motionEnabled) pathReveal else 1f)
-                }
-            }
-        }
-    }
-}
+) = RoadmapPathContent(controlState.stagesRoadmap, onStartCurrentUnit, modifier, unitImageUrls, stageImageUrls, onBack)
 
 @Composable
-private fun StageHeaderCard(stage: RoadmapStageGroup, imageUrl: String? = null, motionEnabled: Boolean = true) {
-    val palette = LocalVibePalette.current
-    // Slow editorial drift keeps the strip alive without reading as game-y.
-    val drift = if (motionEnabled && !renderAnimationsStatic) {
-        val transition = rememberInfiniteTransition(label = "stage_strip_drift")
-        transition.animateFloat(
-            initialValue = -6f,
-            targetValue = 6f,
-            animationSpec = infiniteRepeatable(tween(9000), RepeatMode.Reverse),
-            label = "stage_strip_drift_x"
-        ).value
-    } else 0f
-    Column(Modifier.fillMaxWidth().padding(top = DsSpace.md), verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-        SonareHairlineRule()
-        if (imageUrl != null) {
-            AsyncImage(
-                model = imageUrl,
-                contentDescription = stage.stageTitle,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(120.dp)
-                    .clip(RoundedCornerShape(palette.visualStyle.largeRadiusDp.dp))
-                    .offset(x = drift.dp)
-            )
-            com.example.ui.components.ImageCredit(
-                credit = "Illustration: KI-generiert",
-                onPhoto = false
-            )
-        }
-        Text(
-            text = "KAPITEL ${stage.stageIndex + 1}",
-            style = SonareType.kicker,
-            color = SonareColor.AccentText
-        )
-        Text(
-            text = stage.stageTitle,
-            style = SonareType.title2,
-            color = SonareColor.TextPrimary,
-            modifier = Modifier.screenHeading()
-        )
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            stage.units.forEach { unit ->
-                val done = unit.completedStepsCount >= UNIT_STEPS_TOTAL
-                Surface(
-                    shape = RoundedCornerShape(palette.visualStyle.tinyRadiusDp.dp),
-                    color = if (done) SonareColor.AccentText else SonareColor.Surface2,
-                    modifier = Modifier.weight(1f).height(6.dp)
-                ) {}
-            }
-        }
-        val doneCount = stage.units.count { it.completedStepsCount >= UNIT_STEPS_TOTAL }
-        Text(
-            text = "$doneCount von ${stage.units.size} Lektionen abgeschlossen",
-            style = InsightCaptionStyle,
-            color = SonareColor.TextTertiary
-        )
-    }
-}
-
-@Composable
-private fun RoadmapNodeRow(
-    item: PrioritizedRepoUnit,
-    state: RoadmapNodeState,
-    nodeOnRight: Boolean,
-    imageUrl: String? = null,
-    motionEnabled: Boolean = true,
-    onStart: (() -> Unit)?
+internal fun RoadmapPathContent(
+    roadmap: List<RoadmapStageGroup>,
+    onStartCurrentUnit: () -> Unit,
+    modifier: Modifier = Modifier,
+    unitImageUrls: Map<String, String> = emptyMap(),
+    stageImageUrls: Map<Int, String> = emptyMap(),
+    onBack: () -> Unit
 ) {
-    val palette = LocalVibePalette.current
-    val pillarColor = pillarAccentColor(item.unit.mappedPillar)
-
-    val node: @Composable () -> Unit = {
-        RoadmapNodeCircle(item = item, state = state, pillarColor = pillarColor, imageUrl = imageUrl, motionEnabled = motionEnabled, onStart = onStart)
-    }
-    val label: @Composable () -> Unit = {
-        Column(
-            horizontalAlignment = if (nodeOnRight) Alignment.End else Alignment.Start,
-            modifier = Modifier.widthIn(max = 220.dp).padding(horizontal = DsSpace.sm)
-        ) {
-            Text(
-                text = item.unit.title,
-                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                color = when (state) {
-                    RoadmapNodeState.LOCKED -> palette.textSecondary
-                    else -> palette.textPrimary
-                }
-            )
-            if (state == RoadmapNodeState.OPEN && item.completedStepsCount > 0) {
-                Text(
-                    text = "${item.completedStepsCount} von $UNIT_STEPS_TOTAL Schritten",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = palette.textSecondary
-                )
-            }
+    val stages = remember(roadmap) { roadmap.sortedBy { it.stageIndex } }
+    val ordered = remember(stages) { stages.flatMap { it.units } }
+    val current = ordered.firstOrNull { it.completedStepsCount < UNIT_STEPS_TOTAL }
+    val completed = ordered.count { it.completedStepsCount >= UNIT_STEPS_TOTAL }
+    val compact = LocalDensity.current.fontScale > 1.2f
+    val scroll = rememberLazyListState()
+    val introVisible by remember(scroll) { derivedStateOf { scroll.firstVisibleItemIndex == INTRO_INDEX } }
+    val scene = rememberSonareCinematicChapter(if (current == null) .73f else .24f)
+    Column(modifier.fillMaxSize().testTag("roadmap_tab_screen").background(Immersive.Base)
+        .statusBarsPadding().padding(horizontal = 22.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(Modifier.widthIn(max = 720.dp).fillMaxWidth().padding(top = 12.dp, bottom = 6.dp)) {
+            DsBackAction(text = "Zurück", onClick = onBack, testTag = "roadmap_back_btn")
         }
-    }
-
-    Column(modifier = Modifier.fillMaxWidth()) {
-        if (state == RoadmapNodeState.CURRENT) {
-            Surface(
-                shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
-                color = SonareColor.AccentWash,
-                modifier = Modifier
-                    .align(if (nodeOnRight) Alignment.End else Alignment.Start)
-                    .padding(horizontal = DsSpace.md)
-            ) {
-                Text(
-                    text = "Starte hier",
-                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                    color = SonareColor.AccentText,
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
-                )
-            }
-        }
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = if (nodeOnRight) Arrangement.End else Arrangement.Start,
-            modifier = Modifier.fillMaxWidth().padding(horizontal = DsSpace.md)
-        ) {
-            if (nodeOnRight) {
-                label()
-                node()
-            } else {
-                node()
-                label()
-            }
-        }
-    }
-}
-
-@Composable
-private fun RoadmapNodeCircle(
-    item: PrioritizedRepoUnit,
-    state: RoadmapNodeState,
-    pillarColor: androidx.compose.ui.graphics.Color,
-    imageUrl: String? = null,
-    motionEnabled: Boolean = true,
-    onStart: (() -> Unit)?
-) {
-    // Subtle pulse on the current node's Antique Gold ring. (29 Nov 2026: was "lime" — the ring is SonareColor.AccentText, Antique Gold #D2A452. Comment only.)
-    val pulse = if (motionEnabled && state == RoadmapNodeState.CURRENT && !renderAnimationsStatic) {
-        val transition = rememberInfiniteTransition(label = "node_pulse")
-        transition.animateFloat(
-            initialValue = 1f,
-            targetValue = 1.08f,
-            animationSpec = infiniteRepeatable(tween(1400), RepeatMode.Reverse),
-            label = "node_pulse_scale"
-        ).value
-    } else 1f
-    val palette = LocalVibePalette.current
-    val bg = when (state) {
-        RoadmapNodeState.DONE -> pillarColor
-        RoadmapNodeState.CURRENT, RoadmapNodeState.OPEN -> SonareColor.Surface2
-        RoadmapNodeState.LOCKED -> androidx.compose.ui.graphics.Color.White.copy(alpha = 0.14f)
-    }
-    val borderColor = when (state) {
-        RoadmapNodeState.CURRENT -> SonareColor.AccentText
-        RoadmapNodeState.OPEN -> pillarColor.copy(alpha = 0.6f)
-        else -> null
-    }
-    Box(contentAlignment = Alignment.Center) {
-        Surface(
-            shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp),
-            color = bg,
-            border = borderColor?.let { androidx.compose.foundation.BorderStroke(1.5.dp, it) },
-            modifier = Modifier
-                .size((64 * pulse).dp)
-                .testTag("roadmap_node_${item.unit.id}")
-                .semantics { contentDescription = item.unit.title }
-                .then(if (onStart != null) Modifier.clickable(role = Role.Button, onClick = onStart) else Modifier)
-        ) {
-            Box(contentAlignment = Alignment.Center) {
-                if (imageUrl != null) {
-                    AsyncImage(
-                        model = imageUrl,
-                        // Decorative unit cover: the node itself already
-                        // announces the unit title via semantics on the
-                        // parent Surface, so the image adds no information a
-                        // description could carry. (28 Nov 2026, completion
-                        // run, worker A — kept null deliberately, not a gap.)
-                        contentDescription = null,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxWidth().clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
-                    )
-                    if (state == RoadmapNodeState.LOCKED) {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
-                                .background(palette.canvasBg.copy(alpha = 0.55f))
-                        )
+        LazyColumn(state = scroll, modifier = Modifier.widthIn(max = 720.dp).fillMaxWidth().weight(1f).testTag("roadmap_scroll"),
+            contentPadding = PaddingValues(bottom = 40.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            item(key = "intro") {
+                Box(Modifier.fillMaxWidth().heightIn(min = if (compact) 144.dp else 218.dp).testTag("roadmap_intro")) {
+                    SonareCinematicBay(scene, if (compact) 170.dp else 234.dp, if (compact) .56f else .86f,
+                        modifier = Modifier.graphicsLayer {
+                            val offset = if (introVisible) scroll.firstVisibleItemScrollOffset else 0
+                            translationY = (offset * .23f).coerceAtMost(46.dp.toPx())
+                        }, photoRes = null, textLegibilityFade = .64f)
+                    Column(Modifier.align(Alignment.BottomStart).padding(top = 50.dp, bottom = 15.dp, start = 5.dp)) {
+                        SbeKicker("Roadmap")
+                        Text("Dein Lernweg", style = daylightSerif(if (compact) 31.sp else 53.sp, lineHeightEm = .98f),
+                            color = Color.White, modifier = Modifier.screenHeading())
                     }
+                }
+            }
+            item(key = "status") {
+                val next = current
+                if (next != null) {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        InsightLead("Als Nächstes", next.unit.title, support = roadmapCompletion(completed, ordered.size) + ".",
+                            headlineTag = "roadmap_lead")
+                        AppButton(text = "Weiterlernen", onClick = onStartCurrentUnit, tag = "roadmap_continue")
+                    }
+                } else if (ordered.isNotEmpty()) {
+                    InsightLead("Dein Lernweg", "Alle Lektionen abgeschlossen", support = roadmapCompletion(completed, ordered.size) + ".",
+                        headlineTag = "roadmap_lead")
                 } else {
-                    Icon(
-                        imageVector = pillarIcon(item.unit.mappedPillar),
-                        contentDescription = null,
-                        tint = when (state) {
-                            RoadmapNodeState.DONE -> palette.cardSurface
-                            RoadmapNodeState.CURRENT, RoadmapNodeState.OPEN -> pillarColor
-                            RoadmapNodeState.LOCKED -> palette.textSecondary.copy(alpha = 0.5f)
-                        },
-                        modifier = Modifier.size(26.dp)
-                    )
+                    InsightEmpty("Dein Lernweg entsteht gerade.",
+                        "Sobald die ersten Einheiten stehen, erscheinen sie hier.", tag = "roadmap_empty")
                 }
             }
-        }
-        when (state) {
-            RoadmapNodeState.DONE -> Surface(
-                shape = androidx.compose.foundation.shape.RoundedCornerShape(8.dp),
-                color = SonareColor.AccentText,
-                modifier = Modifier.align(Alignment.BottomEnd).offset(x = 2.dp, y = 2.dp).size(22.dp)
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    Icon(
-                        Icons.Rounded.Check,
-                        contentDescription = "Abgeschlossen",
-                        tint = palette.cardSurface,
-                        modifier = Modifier.size(14.dp)
-                    )
+            if (ordered.isNotEmpty() && (unitImageUrls.isNotEmpty() || stageImageUrls.isNotEmpty())) item(key = "credits") {
+                InsightNote("Lektions- und Kapitelbilder sind KI-generierte Illustrationen.")
+            }
+            stages.forEach { chapter ->
+                item(key = "stage-${chapter.stageIndex}") { RoadmapChapter(chapter, stageImageUrls[chapter.stageIndex], compact) }
+                chapter.units.forEachIndexed { i, unit ->
+                    item(key = "unit-${chapter.stageIndex}-${unit.unit.id}") {
+                        val state = when {
+                            unit.completedStepsCount >= UNIT_STEPS_TOTAL -> RoadmapNodeState.DONE
+                            unit.unit.id == current?.unit?.id -> RoadmapNodeState.CURRENT
+                            current == null -> RoadmapNodeState.OPEN
+                            else -> RoadmapNodeState.LOCKED
+                        }
+                        RoadmapLesson(unit, state, i, unitImageUrls[unit.unit.id], compact,
+                            onStart = if (state == RoadmapNodeState.CURRENT) onStartCurrentUnit else null)
+                    }
                 }
             }
-            RoadmapNodeState.LOCKED -> Surface(
-                shape = androidx.compose.foundation.shape.RoundedCornerShape(8.dp),
-                color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.14f),
-                modifier = Modifier.align(Alignment.BottomEnd).offset(x = 2.dp, y = 2.dp).size(22.dp)
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    Icon(
-                        Icons.Rounded.Lock,
-                        contentDescription = "Gesperrt",
-                        tint = palette.textSecondary,
-                        modifier = Modifier.size(12.dp)
-                    )
-                }
-            }
-            else -> Unit
         }
     }
 }
 
 @Composable
-private fun DottedConnector(tiltRight: Boolean, reveal: Float = 1f) {
-    val palette = LocalVibePalette.current
-    Canvas(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(36.dp)
-            .padding(horizontal = 32.dp)
-    ) {
-        val startX = if (tiltRight) size.width * 0.85f else size.width * 0.15f
-        val endX = if (tiltRight) size.width * 0.15f else size.width * 0.85f
-        drawLine(
-            color = palette.textSecondary.copy(alpha = 0.35f),
-            start = Offset(startX, 0f),
-            end = Offset(startX + (endX - startX) * reveal, size.height * reveal),
-            strokeWidth = 3.dp.toPx(),
-            cap = StrokeCap.Round,
-            pathEffect = PathEffect.dashPathEffect(floatArrayOf(2f, 14f), 0f)
-        )
+private fun RoadmapChapter(stage: RoadmapStageGroup, image: String?, compact: Boolean) {
+    val count = stage.units.count { it.completedStepsCount >= UNIT_STEPS_TOTAL }
+    val chapterShape = RoundedCornerShape(24.dp)
+    Column(Modifier.fillMaxWidth().padding(top = 14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        SonareHairlineRule()
+        Box(Modifier.fillMaxWidth().heightIn(min = if (compact) 108.dp else 150.dp)
+            .testTag("roadmap_chapter_${stage.stageIndex}")) {
+            if (image != null) {
+                Box(Modifier.align(Alignment.CenterEnd).fillMaxWidth(if (compact) .61f else .73f)
+                    .height(if (compact) 108.dp else 150.dp).clip(chapterShape)) {
+                    AsyncImage(model = image, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+                    Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(listOf(Immersive.Base, Immersive.Base.copy(alpha = .63f),
+                        Immersive.Base.copy(alpha = .23f)))))
+                }
+            }
+            Column(Modifier.align(Alignment.BottomStart).padding(vertical = 14.dp, horizontal = 5.dp),
+                verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                SbeKicker("Kapitel ${stage.stageIndex + 1}")
+                Text(stage.stageTitle, style = daylightSerif(if (compact) 27.sp else 40.sp, lineHeightEm = 1.03f), color = Color.White,
+                    modifier = Modifier.screenHeading())
+                Text(roadmapCompletion(count, stage.units.size), style = InsightCaptionStyle, color = SonareColor.TextPrimary)
+            }
+        }
+        if (image != null) ImageCredit(credit = "Illustration: KI-generiert", onPhoto = false)
+    }
+}
+
+@Composable
+private fun RoadmapLesson(item: PrioritizedRepoUnit, state: RoadmapNodeState, index: Int, image: String?, compact: Boolean, onStart: (() -> Unit)?) {
+    val current = state == RoadmapNodeState.CURRENT
+    val done = state == RoadmapNodeState.DONE
+    val status = when (state) {
+        RoadmapNodeState.DONE -> "Abgeschlossen"
+        RoadmapNodeState.CURRENT -> "Als Nächstes · ${item.completedStepsCount} von $UNIT_STEPS_TOTAL Schritten"
+        RoadmapNodeState.OPEN -> "${item.completedStepsCount} von $UNIT_STEPS_TOTAL Schritten"
+        RoadmapNodeState.LOCKED -> "Gesperrt"
+    }
+    val color = if (current || done) RoadmapGold else SonareColor.TextSecondary
+    val shape = RoundedCornerShape(17.dp)
+    Row(Modifier.fillMaxWidth().testTag("roadmap_node_${item.unit.id}").clip(shape)
+        .background(if (current) Immersive.Surface2 else Immersive.Base)
+        .then(if (onStart != null) Modifier.clickable(role = Role.Button, onClick = onStart) else Modifier)
+        .padding(vertical = 9.dp, horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(if (compact) 8.dp else 12.dp)) {
+        Box(Modifier.size(if (compact) 25.dp else 34.dp), contentAlignment = Alignment.Center) {
+            Canvas(Modifier.fillMaxSize()) {
+                val middle = size.width * .5f
+                drawLine(color.copy(alpha = .32f), Offset(middle, 0f), Offset(middle, size.height), strokeWidth = 1.dp.toPx())
+                drawCircle(Immersive.Base, radius = size.width * .33f)
+            }
+            Text("${index + 1}", style = InsightCaptionStyle, color = color)
+        }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            Text(item.unit.title, style = daylightSerif(if (compact) 21.sp else 24.sp, lineHeightEm = 1.1f), color = Color.White)
+            Text(status, style = InsightCaptionStyle, color = color)
+        }
+        if (image != null && !compact) {
+            AsyncImage(model = image, contentDescription = null, contentScale = ContentScale.Crop,
+                modifier = Modifier.size(53.dp).clip(RoundedCornerShape(11.dp)))
+        } else if (!compact) {
+            Icon(pillarIcon(item.unit.mappedPillar), contentDescription = null,
+                tint = pillarAccentColor(item.unit.mappedPillar), modifier = Modifier.size(24.dp))
+        }
     }
 }

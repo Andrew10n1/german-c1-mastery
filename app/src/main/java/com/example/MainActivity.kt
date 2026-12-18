@@ -2191,6 +2191,7 @@ private fun editorialCityRoom(route: String?): com.example.ui.screens.EditorialC
         ROUTE_LESESAAL, ROUTE_LESETEXTE, ROUTE_MEINE_QUELLEN -> com.example.ui.screens.EditorialCityRoom.READING_ROOM
         ROUTE_HOERBUCH -> com.example.ui.screens.EditorialCityRoom.AUDIOBOOK_ROOM
         ROUTE_FLASHCARDS -> com.example.ui.screens.EditorialCityRoom.VOCABULARY_ATLAS
+        ROUTE_ROADMAP -> com.example.ui.screens.EditorialCityRoom.CURRICULUM_PASSAGE
         ROUTE_SCHNELL_HOEREN -> com.example.ui.screens.EditorialCityRoom.TEMPO_HALL
         ROUTE_PERSONALISATION -> com.example.ui.screens.EditorialCityRoom.FIRST_LENS
         ROUTE_COACH, ROUTE_DEBRIEF -> com.example.ui.screens.EditorialCityRoom.COACH_ROOM
