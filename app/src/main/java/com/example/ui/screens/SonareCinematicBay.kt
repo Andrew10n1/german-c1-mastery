@@ -45,7 +45,8 @@ internal fun SonareCinematicBay(
     theatreAlpha: Float,
     modifier: Modifier = Modifier,
     photoRes: Int? = DaylightPlaces.rothenburgGasse,
-    surfaceTag: String? = null
+    surfaceTag: String? = null,
+    textLegibilityFade: Float = 0f
 ) {
     val camera = LocalEditorialCityFrame.current
     val routeAngle = remember(camera) { derivedStateOf { (camera?.angle?.value ?: 0f) * .0174533f } }
@@ -83,6 +84,14 @@ internal fun SonareCinematicBay(
                 strokeWidth = .7.dp.toPx())
         }
         SonareSoundStage(if (live) routeAngle else flatAngle, chapter, Modifier.fillMaxSize())
+        if (textLegibilityFade > 0f) {
+            Box(Modifier.fillMaxSize().background(Brush.verticalGradient(
+                .29f to Color.Transparent,
+                .57f to Immersive.Base.copy(alpha = textLegibilityFade * .53f),
+                .90f to Immersive.Base.copy(alpha = textLegibilityFade),
+                1f to Immersive.Base
+            )))
+        }
     }
 }
 

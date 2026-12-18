@@ -150,8 +150,9 @@ internal fun SchnellHoerenRoom(data: NativeSpeedClips?, onBack: () -> Unit, onMi
     val bayHeight = if (compact) 143.dp else 196.dp
     Box(Modifier.fillMaxSize().background(Immersive.Base)) {
         SonareCinematicBay(chapter, if (selected == null) if (compact) 218.dp else 275.dp else if (compact) 172.dp else 222.dp,
-            theatreAlpha = if (selected == null) .92f else .41f,
-            modifier = Modifier.statusBarsPadding().padding(top = 56.dp, start = 14.dp, end = 14.dp))
+            theatreAlpha = if (selected != null) .41f else if (compact) .71f else .92f,
+            modifier = Modifier.statusBarsPadding().padding(top = 56.dp, start = 14.dp, end = 14.dp),
+            textLegibilityFade = if (compact) .78f else .58f)
         Column(Modifier.align(Alignment.TopCenter).widthIn(max = 680.dp).fillMaxSize().statusBarsPadding()
             .imePadding().padding(horizontal = 22.dp, vertical = 14.dp).testTag("schnell_hoeren")) {
             when {
@@ -207,22 +208,27 @@ private fun androidx.compose.foundation.layout.ColumnScope.ClipPicker(
     Column(Modifier.weight(1f).verticalScroll(scroll).testTag("schnell_hoeren_picker"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         TempoShelfHeading(bayHeight, compact)
         clips.forEach { clip ->
-            Row(
-                Modifier.fillMaxWidth().heightIn(min = 76.dp)
-                    .clip(RoundedCornerShape(18.dp)).background(Immersive.Surface1)
-                    .clickable(onClickLabel = "Ausschnitt öffnen", role = Role.Button) { onPick(clip) }
-                    .padding(horizontal = 16.dp, vertical = 12.dp)
-                    .testTag("schnell_hoeren_clip_${clip.id}"),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(16.dp)
-            ) {
-                Column(Modifier.width(66.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("${clip.wordsPerMinute}", style = daylightSerif(32.sp), color = Immersive.Violet)
-                    Text("Wörter/Min.", style = sLabel(10), color = SchnellMuted, maxLines = if (compact) 2 else 1)
+            val card = Modifier.fillMaxWidth().heightIn(min = 76.dp)
+                .clip(RoundedCornerShape(18.dp)).background(Immersive.Surface1)
+                .clickable(onClickLabel = "Ausschnitt öffnen", role = Role.Button) { onPick(clip) }
+                .padding(horizontal = 16.dp, vertical = 12.dp).testTag("schnell_hoeren_clip_${clip.id}")
+            if (compact) {
+                Column(card, verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                    Text(clip.show, style = sLabel(12, FontWeight.SemiBold), color = Immersive.Violet)
+                    Text(clip.episodeTitle, style = sLabel(15), color = Color.White)
+                    Text("${clip.wordsPerMinute} Wörter pro Minute", style = sLabel(12), color = SchnellMuted,
+                        modifier = Modifier.testTag("schnell_hoeren_tempo_${clip.id}"))
                 }
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text(clip.show, style = sLabel(12, FontWeight.SemiBold), color = Immersive.Violet, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Text(clip.episodeTitle, style = sLabel(15), color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            } else {
+                Row(card, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                    Column(Modifier.width(66.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text("${clip.wordsPerMinute}", style = daylightSerif(32.sp), color = Immersive.Violet)
+                        Text("Wörter/Min.", style = sLabel(10), color = SchnellMuted, maxLines = 1)
+                    }
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(clip.show, style = sLabel(12, FontWeight.SemiBold), color = Immersive.Violet, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(clip.episodeTitle, style = sLabel(15), color = Color.White, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                    }
                 }
             }
         }
