@@ -1,6 +1,8 @@
 package com.example.ui.ds
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -49,6 +51,7 @@ fun ImmersiveDialog(
     onConfirm: (() -> Unit)? = null,
     dismissText: String? = null,
     accent: SkillAccent = SkillAccent.Lesen,
+    scrollBody: Boolean = false,
     content: @Composable () -> Unit
 ) {
     Dialog(onDismissRequest = onDismiss) {
@@ -57,7 +60,11 @@ fun ImmersiveDialog(
         ) {
             Text(title, style = daylightSerif(22.sp, lineHeightEm = 1.27f), color = Color.White)
             Spacer(Modifier.height(14.dp))
-            Column(Modifier) { content() }
+            if (scrollBody) {
+                Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) { content() }
+            } else {
+                Column(Modifier) { content() }
+            }
             if (confirmText != null && onConfirm != null) {
                 Spacer(Modifier.height(24.dp))
                 ImmersiveButton(confirmText, onConfirm, "${tag}_confirm", accent = accent)

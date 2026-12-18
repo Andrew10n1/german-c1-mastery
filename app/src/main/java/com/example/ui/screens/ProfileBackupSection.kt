@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -33,6 +34,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
@@ -235,7 +239,7 @@ internal fun ProfileBackupGroup(state: BackupUiState, actions: ProfileBackupActi
             is BackupUiState.Working -> Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
-                modifier = Modifier.testTag("backup_working")
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }.testTag("backup_working")
             ) {
                 CircularProgressIndicator(modifier = Modifier.size(20.dp), color = Immersive.Violet, strokeWidth = 2.dp)
                 Text(state.labelDe, style = androidx.compose.material3.MaterialTheme.typography.bodySmall, color = Color.White.copy(alpha = 0.85f))
@@ -245,7 +249,7 @@ internal fun ProfileBackupGroup(state: BackupUiState, actions: ProfileBackupActi
                     text = state.textDe,
                     style = androidx.compose.material3.MaterialTheme.typography.bodySmall,
                     color = if (state.isError) palette.accentFor(DsMood.DANGER) else Color.White.copy(alpha = 0.9f),
-                    modifier = Modifier.testTag("backup_message")
+                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }.testTag("backup_message")
                 )
                 AppButton(
                     text = "Schließen",
@@ -262,7 +266,7 @@ internal fun ProfileBackupGroup(state: BackupUiState, actions: ProfileBackupActi
                 text = it,
                 style = androidx.compose.material3.MaterialTheme.typography.bodySmall,
                 color = palette.accentFor(DsMood.DANGER),
-                modifier = Modifier.testTag("backup_local_message")
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }.testTag("backup_local_message")
             )
         }
     }
@@ -291,7 +295,8 @@ internal fun ProfileBackupGroup(state: BackupUiState, actions: ProfileBackupActi
             confirmText = "Jetzt ersetzen",
             onConfirm = actions.onConfirmImport,
             dismissText = "Abbrechen",
-            accent = SkillAccent.Lesen
+            accent = SkillAccent.Lesen,
+            scrollBody = true
         ) {
             BackupPreviewBody(state.preview)
         }
@@ -395,8 +400,10 @@ internal fun ImportPassphraseDialog(errorDe: String?, onSubmit: (String) -> Unit
 /** The dry run: before/after per area, what else is replaced, and what stays. */
 @Composable
 internal fun BackupPreviewBody(preview: BackupPreview) {
+    val camera = LocalEditorialCityFrame.current
+    val largeType = LocalDensity.current.fontScale > 1.20f
     Column(
-        modifier = Modifier.heightIn(max = 400.dp).verticalScroll(rememberScrollState()).testTag("backup_preview_body"),
+        modifier = Modifier.fillMaxWidth().testTag("backup_preview_body"),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         val header = preview.header
@@ -405,28 +412,32 @@ internal fun BackupPreviewBody(preview: BackupPreview) {
             if (header.deviceLabel.isNotBlank()) add(header.deviceLabel)
             if (header.appVersion.isNotBlank()) add("Sonare ${header.appVersion}")
         }.joinToString(" · ")
-        DialogText(origin)
+        Box(Modifier.fillMaxWidth()) {
+            if (camera != null) {
+                EditorialCityWindow(camera, Modifier.fillMaxWidth().height(44.dp), ink = Immersive.Surface2,
+                    grade = .88f, exposeWitnessTag = false)
+            }
+            DialogText(origin, Modifier.padding(vertical = 6.dp))
+        }
         if (preview.incomingProfileName.isNotBlank()) {
             DialogText("Profil in der Sicherung: ${preview.incomingProfileName}")
         }
         DialogText("Alles Folgende wird ersetzt, nichts wird zusammengeführt. Das lässt sich nicht rückgängig machen. Willst du deinen jetzigen Stand behalten, exportiere vorher eine Sicherung.")
         preview.lines.forEach { line ->
-            Row(
-                modifier = Modifier.fillMaxWidth().testTag("backup_preview_line"),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = line.labelDe,
-                    style = androidx.compose.material3.MaterialTheme.typography.bodyMedium,
-                    color = Color.White,
-                    modifier = Modifier.weight(1f)
-                )
-                Text(
-                    text = "${line.current} → ${line.incoming}",
-                    style = androidx.compose.material3.MaterialTheme.typography.bodyMedium,
-                    color = SonareColor.AccentText
-                )
+            val row = Modifier.fillMaxWidth().testTag("backup_preview_line")
+            if (largeType) {
+                Column(row, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    DialogText(line.labelDe)
+                    Text("Aktuell: ${line.current} · Sicherung: ${line.incoming}",
+                        style = androidx.compose.material3.MaterialTheme.typography.bodyMedium, color = SonareColor.AccentText)
+                }
+            } else {
+                Row(row, horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                    Text(line.labelDe, style = androidx.compose.material3.MaterialTheme.typography.bodyMedium,
+                        color = Color.White, modifier = Modifier.weight(1f))
+                    Text("${line.current} → ${line.incoming}",
+                        style = androidx.compose.material3.MaterialTheme.typography.bodyMedium, color = SonareColor.AccentText)
+                }
             }
         }
         DialogText("Außerdem ersetzt: " + preview.otherAreasDe.joinToString(", ") + ".")

@@ -65,7 +65,8 @@ internal fun AutoRestorePromptContent(
             confirmText = "Jetzt ersetzen",
             onConfirm = onConfirm,
             dismissText = "Abbrechen",
-            accent = SkillAccent.Lesen
+            accent = SkillAccent.Lesen,
+            scrollBody = true
         ) {
             BackupPreviewBody(state.preview)
         }
