@@ -70,9 +70,7 @@ import com.example.domain.lebenstag.LifeDayRecap
 import com.example.domain.lebenstag.LifeScene
 import com.example.domain.lebenstag.SceneLine
 import com.example.ui.ds.DaylightLabel
-import com.example.ui.ds.HeroDecor
 import com.example.ui.ds.Immersive
-import com.example.ui.ds.ImmersiveBackdrop
 import com.example.ui.ds.ImmersiveButton
 import com.example.ui.ds.ImmersiveTopBar
 import com.example.ui.ds.SkillAccent
@@ -124,7 +122,9 @@ fun LebenstageScreen(
     val loaded = data
     val day = loaded?.first?.let { b -> dayId?.let { b.day(it) } }
 
-    ImmersiveBackdrop(accent, modifier, decor = HeroDecor.Dots) {
+    var activeChapter by remember(dayId) { mutableStateOf(.39f) }
+    androidx.activity.compose.BackHandler(enabled = day != null) { onStopScene(); dayId = null }
+    EverydayRoomBackdrop(chapter = if (day == null) .22f else activeChapter, modifier = modifier) {
         Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 20.dp, vertical = 14.dp).testTag("lebenstag_screen")) {
             when {
                 loaded == null -> {
@@ -139,6 +139,7 @@ fun LebenstageScreen(
                 else -> DayRun(
                     book = loaded.first, day = day, library = loaded.second,
                     onExit = { onStopScene(); dayId = null },
+                    onChapter = { activeChapter = it },
                     onPlayScene = onPlayScene, onStopScene = onStopScene, isScenePlaying = isScenePlaying, sceneAudioError = sceneAudioError,
                     onSpeak = onSpeak, onMissedPhrase = onMissedPhrase, onUsedPhrase = onUsedPhrase, onDictationMiss = onDictationMiss,
                     onJournal = onJournal, backend = backend, hasKey = hasKey
@@ -263,6 +264,7 @@ private fun DayRun(
     day: LifeDay,
     library: AlltagLibrary,
     onExit: () -> Unit,
+    onChapter: (Float) -> Unit,
     onPlayScene: ((LifeScene, Float) -> Unit)?,
     onStopScene: () -> Unit,
     isScenePlaying: (LifeScene) -> Boolean,
@@ -287,6 +289,9 @@ private fun DayRun(
     val scores = remember(day.id) { mutableStateListOf<Int>() }
 
     val scene = day.scenes.getOrNull(index)
+    androidx.compose.runtime.SideEffect {
+        onChapter(if (finished || scene == null) .98f else .36f + .52f * index / (day.scenes.size - 1).coerceAtLeast(1))
+    }
     ImmersiveTopBar(
         if (finished || scene == null) day.title else "${day.title} · ${scene.time}",
         (if (finished) day.scenes.size else index), day.scenes.size, onExit, "lebenstag", accent = SkillAccent.Sprechen,

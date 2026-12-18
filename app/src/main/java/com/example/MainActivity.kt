@@ -979,7 +979,7 @@ fun GermanC1AppRoot(
                                 // screen's DsBackAction ("Zurück", speak_back_btn) needs this
                                 // wiring — DsBackAction + SPEAK + onBack land together.
                                 onOpenBundestag = { navController.navigate(ROUTE_BUNDESTAG_SPRECHEN) },
-                                onOpenLebenstage = { navController.navigate(ROUTE_LEBENSTAGE) },
+                                onOpenLebenstage = { openRoomDetail(ROUTE_LEBENSTAGE) },
                                 onBack = { popOrGoHome() }
                             )
                         }
@@ -2183,6 +2183,8 @@ private val editorialRoomToolEntries = setOf(ROUTE_LESEN_UEBUNG, ROUTE_SPEAK, RO
 
 private fun editorialCityRoom(route: String?): com.example.ui.screens.EditorialCityRoom =
     when (route) {
+        ROUTE_ALLTAGSDEUTSCH -> com.example.ui.screens.EditorialCityRoom.EVERYDAY_STREET
+        ROUTE_LEBENSTAGE -> com.example.ui.screens.EditorialCityRoom.EVERYDAY_DAY
         ROUTE_PLACEMENT, ROUTE_CHECKIN -> com.example.ui.screens.EditorialCityRoom.CHECK_IN_ROOM
         ROUTE_STORY, ROUTE_SOURCE_STORY -> com.example.ui.screens.EditorialCityRoom.STORY_STAGE
         ROUTE_PROFILE, ROUTE_LEGAL -> com.example.ui.screens.EditorialCityRoom.PROFILE

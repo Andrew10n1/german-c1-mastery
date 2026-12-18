@@ -70,9 +70,7 @@ import com.example.domain.alltag.NaturalnessCheck
 import com.example.domain.alltag.SpokenNaturalness
 import com.example.ui.NaturalnessCoachUiState
 import com.example.ui.ds.DaylightLabel
-import com.example.ui.ds.HeroDecor
 import com.example.ui.ds.Immersive
-import com.example.ui.ds.ImmersiveBackdrop
 import com.example.ui.ds.ImmersiveButton
 import com.example.ui.ds.ImmersiveTopBar
 import com.example.ui.ds.SkillAccent
@@ -120,7 +118,10 @@ fun AlltagsdeutschScreen(
     var tab by rememberSaveable { mutableStateOf("ueben") }
     val accent = SkillAccent.Sprechen
 
-    ImmersiveBackdrop(accent, decor = HeroDecor.Dots) {
+    val depth = when (tab) { "eigen" -> .47f; "hoeren" -> .73f; "ausdruecke" -> .53f; else -> .27f }
+    val compact = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.20f ||
+        androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp < 650
+    EverydayRoomBackdrop(chapter = depth) {
         Column(modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 20.dp, vertical = 14.dp).testTag("alltag_screen")) {
             ImmersiveTopBar("Alltagsdeutsch", 0, 1, onBack, "alltag", accent = accent, showProgress = false)
             val library = lib
@@ -132,27 +133,31 @@ fun AlltagsdeutschScreen(
                 Text("Die Pakete sind in diesem Build nicht enthalten.", style = body(), color = Color.White, modifier = Modifier.padding(top = 18.dp).testTag("alltag_empty"))
                 return@Column
             }
-            Spacer(Modifier.height(10.dp))
-            Text("Gesprochenes Deutsch für Werk, Platz und Stuttgart", style = daylightSerif(24.sp), color = Color.White)
-            if (onOpenLebenstage != null) {
-                Text(
-                    "Ganzen Tag erleben: Lebenstage →", style = label(), color = SkillAccent.Sprechen.glow,
-                    modifier = Modifier.clickable(role = Role.Button) { onOpenLebenstage() }.heightIn(min = 44.dp)
-                        .padding(vertical = 12.dp).testTag("alltag_open_lebenstage")
-                )
-            } else {
-                Spacer(Modifier.height(12.dp))
+            val filters: @Composable () -> Unit = {
+                Spacer(Modifier.height(10.dp))
+                Text("Gesprochenes Deutsch für Werk, Platz und Stuttgart", style = daylightSerif(24.sp), color = Color.White)
+                if (onOpenLebenstage != null) {
+                    Text(
+                        "Ganzen Tag erleben: Lebenstage →", style = label(), color = SkillAccent.Sprechen.glow,
+                        modifier = Modifier.clickable(role = Role.Button) { onOpenLebenstage() }.heightIn(min = 44.dp)
+                            .padding(vertical = 12.dp).testTag("alltag_open_lebenstage")
+                    )
+                } else {
+                    Spacer(Modifier.height(12.dp))
+                }
+                ChipRow(library.packs.map { it.id to shortPackTitle(it.id, it.titleDe) }, pack, "alltag_pack") { pack = it; situation = null }
+                Spacer(Modifier.height(8.dp))
+                val sits = library.packs.firstOrNull { it.id == pack }?.situations.orEmpty()
+                ChipRow(listOf("" to "Alle") + sits.map { it.id to it.titleDe }, situation ?: "", "alltag_sit") { situation = it.ifEmpty { null } }
+                Spacer(Modifier.height(10.dp))
+                ChipRow(listOf("ueben" to "Sag's natürlich", "eigen" to "Mein Satz", "hoeren" to "Hören", "ausdruecke" to "Ausdrücke"), tab, "alltag_tab") { tab = it }
             }
-            ChipRow(library.packs.map { it.id to shortPackTitle(it.id, it.titleDe) }, pack, "alltag_pack") { pack = it; situation = null }
-            Spacer(Modifier.height(8.dp))
-            val sits = library.packs.firstOrNull { it.id == pack }?.situations.orEmpty()
-            ChipRow(listOf("" to "Alle") + sits.map { it.id to it.titleDe }, situation ?: "", "alltag_sit") { situation = it.ifEmpty { null } }
-            Spacer(Modifier.height(10.dp))
-            ChipRow(listOf("ueben" to "Sag's natürlich", "eigen" to "Mein Satz", "hoeren" to "Hören", "ausdruecke" to "Ausdrücke"), tab, "alltag_tab") { tab = it }
             val pool = remember(library, pack, situation) {
                 situation?.let { library.inSituation(it) } ?: library.inPack(pack)
             }
+            if (!compact) filters()
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(top = 14.dp)) {
+                if (compact) filters()
                 when (tab) {
                     "ueben" -> NativeDrill(
                         library, pool, onSpeak, onMissedPhrase, onUsedPhrase,
