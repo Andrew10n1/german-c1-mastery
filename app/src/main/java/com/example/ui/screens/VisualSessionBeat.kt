@@ -254,9 +254,12 @@ fun VisualSessionBeat(
                     .padding(bottom = 100.dp),
                 verticalArrangement = Arrangement.spacedBy(0.dp)
             ) {
-                BeatHeader(beat = beat, accent = beatAccent, scene = beatScene)
+                val closedPractice = beat.authenticPracticeOnly &&
+                    beat.sessionPhase == com.example.domain.engine.SessionPhase.RETAIN
+                val headerBeat = if (closedPractice) beat.copy(anchorImageUrl = null, anchorImageCreditDe = null) else beat
+                BeatHeader(beat = headerBeat, accent = beatAccent, scene = beatScene)
                 // Text des Tages (8 Dec 2026): collapsed card on the one beat the plan attached it to; absent offline / empty pool.
-                beat.realText?.let { realText ->
+                beat.realText?.takeUnless { closedPractice }?.let { realText ->
                     RealTextAttachmentCard(realText, modifier = Modifier.padding(horizontal = DsSpace.lg, vertical = DsSpace.md))
                 }
                 val isAuthenticStage = beat.authenticLessonStageId != null &&
@@ -265,7 +268,17 @@ fun VisualSessionBeat(
                     beat,
                     moduleAvailable = beat.offersCurriculumModule && controlState.orderedModules.any { it.module.pillar == beat.targetPillar }
                 )
-                if (isAuthenticStage) {
+                if (closedPractice) {
+                    // The unscored recall must not reveal the source, an answer or a genre hint.
+                    beat.adaptiveProductionPrompts.firstOrNull()?.let { prompt ->
+                        Text(
+                            prompt.instructionDe,
+                            modifier = Modifier.padding(horizontal = DsSpace.lg, vertical = DsSpace.md),
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = palette.textPrimary
+                        )
+                    }
+                } else if (isAuthenticStage) {
                     // Persisted lesson stages render self-contained from their
                     // prompts — never via mission/exercise-dependent renderers.
                     Column(

@@ -41,7 +41,7 @@ class AuthenticPodcastPreparationHostTest {
         assertEquals(10, missions.size)
         missions.forEach { mission ->
             val plan = AuthenticLessonEngine.assembleFromMission(mission, 20_001L, 35)
-            assertEquals(listOf(0, 1, 2, 3), plan.beats.filter { it.authenticPracticeOnly }.map { it.authenticLessonStageOrdinal })
+            assertEquals(listOf(0, 1, 2, 3, 6), plan.beats.filter { it.authenticPracticeOnly }.map { it.authenticLessonStageOrdinal })
             val selfCheck = plan.beats[SessionPhase.LISTEN.ordinal]
             assertEquals(mission, selfCheck.authenticListeningMission)
             assertTrue(selfCheck.quizProbes.isEmpty())
@@ -91,6 +91,25 @@ class AuthenticPodcastPreparationHostTest {
         assertEquals(3, f.noScoreWrites)
         assertEquals(1, f.scoredWriteLinks)
         assertEquals(0, f.evaluations)
+    }
+
+    @Test fun closedRecallCannotScoreClaimsAboutAnUnboundEpisodeAndDoesNotRevealTheSource() = runBlocking {
+        val f = Scenario(bundled().first())
+        val recallOrdinal = SessionPhase.RETAIN.ordinal
+        for (i in 0 until recallOrdinal) f.rows[i] = f.rows[i].copy(status = "COMPLETED")
+        val recall = f.rows[recallOrdinal].copy(skillId = "RETENTION")
+        f.rows[recallOrdinal] = recall
+        assertTrue(f.controller.assessAuthenticLessonStage(f.lesson.lessonId, recall.stageId, "Zwei angebliche Details").isFailure)
+        assertEquals(0, f.evaluations)
+        assertTrue(f.controller.completeAuthenticLessonPreparation(f.lesson.lessonId, recall.stageId))
+        assertNull(f.rows[recallOrdinal].evidenceObservationId)
+        assertEquals(1, f.noScoreWrites)
+        assertEquals(0, f.scoredWriteLinks)
+        val plan = AuthenticLessonEngine.assembleFromMission(bundled().first(), f.lesson.epochDay, 35)
+        val prompt = plan.beats[recallOrdinal].adaptiveProductionPrompts.single()
+        assertEquals("", prompt.contextDe)
+        assertNull(prompt.sourceResourceTitle)
+        assertNull(prompt.sourceResourceUrl)
     }
 
     @Test fun publisherReadingUsesTheActualTextRatherThanStoredSummary() = runBlocking {
