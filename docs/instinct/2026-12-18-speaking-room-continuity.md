@@ -1,0 +1,5 @@
+# Speaking: one orb from the hub to preparation
+
+The speaking hub and local practice parts keep one editorial voice orb identity, framed through the mode and local prep state. The artwork reads the existing home scroll to tuck into the corner and darken rather than moving the real controls or competing with text. The hub returns to its own scroll. Opening a real presentation/partner prep panel moves the distant orb again. It is deliberately a static editorial orb, never a live microphone indication. The existing real voice deck retains its actual input/pulse state, consent and provider mechanism; nothing new starts them or records audio. Reduced motion snaps to the correct composition.
+
+The real MainActivity witness takes the public first-run path if needed, then Studio > Speaking > Presentation > local prompt and Back. It touches no microphone or assessment button. Kotlin and Compose type-checked the actual light stage, changed route-switch and preparation scope, and witness API; a full build and actual Android visual acceptance are still open.

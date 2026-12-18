@@ -180,20 +180,20 @@ fun SpeakHomeScreen(
     }
 
     var vortragOpen by rememberSaveable { mutableStateOf(false) }
-    if (vortragOpen) {
-        Sprechen1VortragRoute(onBack = { vortragOpen = false })
-        return
-    }
     var partnerOpen by rememberSaveable { mutableStateOf(false) }
-    if (partnerOpen) {
-        Sprechen2PartnerRoute(onBack = { partnerOpen = false })
-        return
-    }
     var kiPartnerOpen by rememberSaveable { mutableStateOf(false) }
-    if (kiPartnerOpen) {
-        ConversationPartnerRoute(onBack = { kiPartnerOpen = false })
-        return
+    val chapter = when {
+        vortragOpen -> VoiceRoomChapter.PRESENTATION
+        partnerOpen -> VoiceRoomChapter.PARTNER
+        kiPartnerOpen -> VoiceRoomChapter.CONVERSATION
+        else -> VoiceRoomChapter.HOME
     }
+    EditorialVoiceRoom(chapter, homeScrollPx = { scrollState.value }) {
+        when (chapter) {
+            VoiceRoomChapter.PRESENTATION -> Sprechen1VortragRoute(onBack = { vortragOpen = false })
+            VoiceRoomChapter.PARTNER -> Sprechen2PartnerRoute(onBack = { partnerOpen = false })
+            VoiceRoomChapter.CONVERSATION -> ConversationPartnerRoute(onBack = { kiPartnerOpen = false })
+            VoiceRoomChapter.HOME -> {
     com.example.ui.ds.ImmersiveBackdrop(
         accent = com.example.ui.ds.SkillAccent.Sprechen,
         modifier = modifier,
@@ -219,13 +219,9 @@ fun SpeakHomeScreen(
         ) {
             Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Zurück", tint = androidx.compose.ui.graphics.Color.White, modifier = Modifier.size(24.dp))
         }
-        // Sprechen world (editorial standard 12 Dec 2026, owner mockup "Sprechen"): the magenta voice orb is
-        // the hub's cover image, large and still; it breathes only inside a live conversation.
-        com.example.ui.ds.SonareVoiceOrb(
-            world = com.example.ui.ds.SonareRooms.Sprechen,
-            active = false,
-            modifier = Modifier.fillMaxWidth().height(200.dp).testTag("speak_hub_orb")
-        )
+        // The orb is rendered behind the real root/subscreen by the shared voice room. This space keeps
+        // the original title and persona controls in their foreground positions on the hub.
+        Spacer(Modifier.fillMaxWidth().height(200.dp).testTag("speak_hub_orb"))
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(
                 text = "SPRECHEN",
@@ -759,6 +755,9 @@ fun SpeakHomeScreen(
         // this Surface at the bottom of the screen. It now renders first,
         // directly under the header; this Surface is deleted, not moved.
     }
+    }
+            }
+        }
     }
 }
 

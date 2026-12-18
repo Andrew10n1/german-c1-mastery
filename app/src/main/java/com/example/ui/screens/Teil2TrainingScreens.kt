@@ -88,6 +88,7 @@ private fun T2Input(value: String, placeholder: String, tag: String, minHeight: 
 
 @Composable
 private fun T2Page(backTag: String, onBack: () -> Unit, content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {
+    FocusVoiceRoomArtwork()
     // Dots draws nothing: the Waves bars must not show through between panels.
     ImmersiveBackdrop(accent = SkillAccent.Schreiben, decor = com.example.ui.ds.HeroDecor.Dots) {
         Column(
