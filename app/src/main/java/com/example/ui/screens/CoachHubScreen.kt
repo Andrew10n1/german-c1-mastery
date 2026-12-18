@@ -5,13 +5,13 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -27,16 +27,13 @@ import com.example.domain.engine.LearnerEvidenceEngine
 import com.example.domain.engine.SessionPriorityPlanner
 import com.example.domain.model.SkillEvidenceSnapshot
 import com.example.domain.model.PostSessionAdaptationSummary
-import com.example.ui.ds.DsIconAction
 import com.example.ui.ds.DsIconChip
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsStateKind
 import com.example.ui.ds.DsStateView
 import com.example.ui.ds.DsSpace
-import com.example.ui.ds.accentFor
 import com.example.ui.icons.AppIcon
 import com.example.ui.theme.LocalVibePalette
-import com.example.ui.theme.SegmentedPillMenu
 
 /**
  * Coach — a person-shaped reflective surface (directive §3.6), not a dashboard.
@@ -78,7 +75,8 @@ fun CoachHubScreen(
     modifier: Modifier = Modifier
 ) {
     val palette = daylightNightPalette(LocalVibePalette.current)
-    var section by remember { mutableStateOf(CoachSection.RUECKBLICK) }
+    var sectionIndex by rememberSaveable { mutableStateOf(0) }
+    val section = CoachSection.entries[sectionIndex.coerceIn(CoachSection.entries.indices)]
     val sections = listOf(
         "Rückblick" to CoachSection.RUECKBLICK,
         "Lernprofil" to CoachSection.PROFIL,
@@ -88,26 +86,23 @@ fun CoachHubScreen(
     var showDecisionEvidence by remember { mutableStateOf(false) }
     var showLearnerEvidence by remember { mutableStateOf(false) }
 
-    // 4 Dec 2026 redesign worker 2: indigo skill backdrop, compass-path scene, glass back button.
-    com.example.ui.ds.ImmersiveHubFrame(accent = com.example.ui.ds.HubAccent.Coach, modifier = modifier) {
-        com.example.ui.ds.ImmersiveHubHeader(
-            kicker = "Dein Coach",
-            title = "Coach",
-            subtitle = "Dein nächster Schritt.",
-            scene = com.example.ui.ds.HubSceneKind.Coach,
-            accent = com.example.ui.ds.HubAccent.Coach,
-            onBack = onBack,
-            backTag = "coach_back",
-            showScene = false,
-        )
-
-        com.example.ui.ds.GlassSegmentedMenu(
-            options = sections.map { it.first },
-            selectedIndex = sections.indexOfFirst { it.second == section }.coerceAtLeast(0),
-            onSelect = { section = sections[it].second },
-            tagPrefix = "coach_section"
-        )
-
+    EditorialCoachStudio(
+        modifier = modifier,
+        chapter = sectionIndex * .18f,
+        backTag = "coach_back",
+        onBack = onBack,
+        fixedControls = {
+            com.example.ui.ds.GlassSegmentedMenu(
+                options = sections.map { it.first },
+                selectedIndex = sectionIndex,
+                onSelect = { sectionIndex = it },
+                tagPrefix = "coach_section"
+            )
+        }
+    ) {
+        SbeKicker("Dein Coach")
+        SbeTitle("Coach", size = 46.sp)
+        Text("Dein nächster Schritt.", style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary)
         when (section) {
             CoachSection.RUECKBLICK -> {
                 // Editorial summary of the period: what improved, in words, with

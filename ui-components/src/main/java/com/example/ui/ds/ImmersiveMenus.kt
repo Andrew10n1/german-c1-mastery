@@ -70,7 +70,7 @@ fun GlassSegmentedMenu(options: List<String>, selectedIndex: Int, onSelect: (Int
         modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(SpecSurface1).padding(4.dp),
     ) {
         val perTab = maxWidth / options.size.coerceAtLeast(1)
-        val scrolling = perTab < 62.dp
+        val scrolling = perTab < 62.dp || androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.20f
         val labelSize = if (perTab < 80.dp) 12.sp else 13.sp
         Row(
             (if (scrolling) Modifier.horizontalScroll(androidx.compose.foundation.rememberScrollState()) else Modifier.fillMaxWidth()).selectableGroup(),

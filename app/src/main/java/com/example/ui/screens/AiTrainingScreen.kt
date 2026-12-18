@@ -6,19 +6,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
@@ -31,7 +22,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -52,17 +42,13 @@ import com.example.ui.ds.DaylightLabel
 import com.example.ui.ds.ExamInfoRow
 import com.example.ui.ds.GlassState
 import com.example.ui.ds.GlassTile
-import com.example.ui.ds.HeroDecor
 import com.example.ui.ds.Immersive
-import com.example.ui.ds.ImmersiveBackdrop
 import com.example.ui.ds.ImmersiveButton
 import com.example.ui.ds.SceneKind
 import com.example.ui.ds.SkillAccent
 import com.example.ui.ds.SkillScene
 import com.example.ui.ds.daylightReading
 import com.example.ui.ds.daylightSerif
-import com.example.ui.ds.pressScale
-import com.example.ui.icons.AppIcon
 
 /**
  * KI-Training, rebuilt on the Immersive system (4 Dec 2026, Instinct, redesign worker 1;
@@ -269,53 +255,46 @@ fun AiTrainingScreen(
     modifier: Modifier = Modifier,
 ) {
     val ac = SkillAccent.Schreiben
-    Box(modifier.fillMaxSize().testTag("ai_training")) {
-        ImmersiveBackdrop(ac, decor = HeroDecor.Dots) {
-            Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 22.dp, vertical = 14.dp)) {
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Box(Modifier.size(48.dp).clip(CircleShape).background(Immersive.Glass).pressScale(onExit).testTag("ai_training_back"), contentAlignment = Alignment.Center) {
-                        Icon(androidx.compose.material.icons.Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Zurück", tint = Color.White, modifier = Modifier.size(24.dp))
-                    }
-                    Spacer(Modifier.width(14.dp))
-                    Text("Zurück", style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 15.sp), color = Color.White.copy(alpha = 0.85f))
-                }
-                Spacer(Modifier.height(8.dp))
-                // Compact header so the drill answers and the tutor field start in the first screen.
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f)) {
-                        Text("KI-TRAINING", style = DaylightLabel, color = ac.glow)
-                        Spacer(Modifier.height(4.dp))
-                        Text("Trainiere deine Fehler.", style = daylightSerif(30.sp).copy(lineHeight = 33.sp), color = Color.White)
-                    }
-                    SkillScene(SceneKind.Ki, ac, Modifier.size(92.dp))
-                }
-                Spacer(Modifier.height(8.dp))
-                Text(
-                    "Die KI schreibt Übungen zu deinen Fehlern und beantwortet deine Fragen. Alles hier ist KI-erzeugt und nicht von Menschen geprüft.",
-                    style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 14.sp, lineHeight = 20.sp),
-                    color = Color.White.copy(alpha = 0.62f), modifier = Modifier.testTag("ai_training_note")
-                )
-                Spacer(Modifier.height(16.dp))
-                AiTrainingDrillSection(
-                    drillGenState = drillGenState,
-                    arenaState = arenaState,
-                    onGenerateDrills = onGenerateDrills,
-                    onSelectArenaOption = onSelectArenaOption,
-                    onSubmitArenaAnswer = onSubmitArenaAnswer,
-                    onAdvanceArena = onAdvanceArena,
-                    ac = ac
-                )
-                Spacer(Modifier.height(20.dp))
-                Box(Modifier.fillMaxWidth().height(1.dp).background(Color.White.copy(alpha = 0.15f)))
-                Spacer(Modifier.height(20.dp))
-                AiTrainingTutorSection(
-                    tutorState = tutorState,
-                    onAskCoach = onAskCoach,
-                    ac = ac
-                )
-                Spacer(Modifier.height(28.dp))
+    val chapter = when {
+        arenaState.mode == ArenaMode.AI_CUSTOM_DRILLS && !arenaState.sessionFinished -> .84f
+        tutorState !is TutorStreamUiState.Idle -> .68f
+        else -> .43f
+    }
+    EditorialCoachStudio(modifier.testTag("ai_training"), chapter, "ai_training_back", onExit) {
+        // Compact header so the drill answers and the tutor field start in the first screen.
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text("KI-TRAINING", style = DaylightLabel, color = ac.glow)
+                Spacer(Modifier.height(4.dp))
+                Text("Trainiere deine Fehler.", style = daylightSerif(30.sp).copy(lineHeight = 33.sp), color = Color.White)
             }
+            SkillScene(SceneKind.Ki, ac, Modifier.size(92.dp))
         }
+        Spacer(Modifier.height(8.dp))
+        Text(
+            "Die KI schreibt Übungen zu deinen Fehlern und beantwortet deine Fragen. Alles hier ist KI-erzeugt und nicht von Menschen geprüft.",
+            style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 14.sp, lineHeight = 20.sp),
+            color = Color.White.copy(alpha = 0.62f), modifier = Modifier.testTag("ai_training_note")
+        )
+        Spacer(Modifier.height(16.dp))
+        AiTrainingDrillSection(
+            drillGenState = drillGenState,
+            arenaState = arenaState,
+            onGenerateDrills = onGenerateDrills,
+            onSelectArenaOption = onSelectArenaOption,
+            onSubmitArenaAnswer = onSubmitArenaAnswer,
+            onAdvanceArena = onAdvanceArena,
+            ac = ac
+        )
+        Spacer(Modifier.height(20.dp))
+        Box(Modifier.fillMaxWidth().height(1.dp).background(Color.White.copy(alpha = 0.15f)))
+        Spacer(Modifier.height(20.dp))
+        AiTrainingTutorSection(
+            tutorState = tutorState,
+            onAskCoach = onAskCoach,
+            ac = ac
+        )
+        Spacer(Modifier.height(28.dp))
     }
 }
 
