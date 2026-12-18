@@ -25,9 +25,9 @@ data class AuthenticLessonPlan(
 
 object AuthenticLessonEngine {
 
-    internal fun isListenOnlyPreparation(mission: AuthenticListeningMission, ordinal: Int): Boolean =
+    internal fun isListenOnlyPractice(mission: AuthenticListeningMission, ordinal: Int): Boolean =
         mission.transcriptOrigin == "NONE" && SessionPhase.LOOP.getOrNull(ordinal) in
-            setOf(SessionPhase.DISCOVER, SessionPhase.INPUT, SessionPhase.LANGUAGE)
+            setOf(SessionPhase.DISCOVER, SessionPhase.INPUT, SessionPhase.LANGUAGE, SessionPhase.LISTEN)
 
     internal fun hasPublisherTranscript(mission: AuthenticListeningMission): Boolean =
         mission.transcriptOrigin == "PUBLISHER" && eligibleMissions(listOf(mission)).isNotEmpty()
@@ -178,7 +178,8 @@ object AuthenticLessonEngine {
         val discoverSeconds = if (duration <= 10) 20 else 35
         val inputSeconds = (inputWordCount * 60.0 / 250.0).toInt() + probes.size * 25 + 20
         val languageSeconds = 70 + terms.size * 20
-        val listeningSeconds = audioSeconds * depth.audioPlays + probes.size * 25 + 20
+        val listeningSeconds = audioSeconds * depth.audioPlays +
+            (if (isListenOnlyPractice(mission, SessionPhase.LISTEN.ordinal)) 0 else probes.size * 25) + 20
         val produceSeconds = 45 + (depth.outputWords * 60.0 / 120.0).toInt()
         val refineSeconds = 40 + (depth.outputWords * 60.0 / 35.0).toInt()
         val retainSeconds = 20 + (terms.size + 1) * 12
@@ -273,25 +274,33 @@ object AuthenticLessonEngine {
         val objective = "Ein Thema aus einer Quelle verstehen, sprachlich analysieren, eigenständig beurteilen und ohne Vorlage abrufen."
         val ordered = listOf(discover, input, language, listen, produce, refine, retain).map { beat ->
             val ordinal = requireNotNull(beat.authenticLessonStageOrdinal)
-            val prepared = if (isListenOnlyPreparation(mission, ordinal)) {
+            val prepared = if (isListenOnlyPractice(mission, ordinal)) {
+                val selfCheck = beat.sessionPhase == SessionPhase.LISTEN
                 val (title, instruction) = when (beat.sessionPhase) {
                     SessionPhase.DISCOVER -> "Vorwissen aktivieren" to
                         "Notiere für dich eine offene Frage zum Thema. Eine Vermutung ist noch keine Aussage der Folge."
                     SessionPhase.INPUT -> "Das Hören vorbereiten" to
                         "Schau auf Thema und Hörziele. Entscheide, worauf du zuerst achten möchtest. Ein Transkript steht für diesen Schritt nicht zur Verfügung."
-                    else -> "Zielausdrücke vorbereiten" to
+                    SessionPhase.LANGUAGE -> "Zielausdrücke vorbereiten" to
                         "Überlege dir zu zwei Zielausdrücken je eine eigene Verwendung. Es sind Lernziele, keine Zitate aus der Folge."
+                    SessionPhase.LISTEN -> "Hören und selbst prüfen" to
+                        "Hör die Folge beim Anbieter. Halte für dich Hauptaussage und Belege fest. Prüfe sie am Beitrag selbst, ohne Wertung."
+                    else -> error("Unexpected listen-only phase")
                 }
                 beat.copy(
                     title = title,
-                    controllerReason = "Vorbereitung auf den Hörbeitrag ohne Wertung",
-                    adaptation = beat.adaptation?.copy(modifiedConstraintDe = instruction, adaptationBadge = "VORBEREITUNG · OHNE WERTUNG"),
+                    controllerReason = if (selfCheck) "Originalton mit Selbstkontrolle ohne Wertung"
+                        else "Vorbereitung auf den Hörbeitrag ohne Wertung",
+                    adaptation = beat.adaptation?.copy(modifiedConstraintDe = instruction,
+                        adaptationBadge = if (selfCheck) "SELBSTKONTROLLE · OHNE WERTUNG" else "VORBEREITUNG · OHNE WERTUNG"),
+                    quizProbes = if (selfCheck) emptyList() else beat.quizProbes,
                     adaptiveProductionPrompts = listOf(beat.adaptiveProductionPrompts.single().copy(
                         titleDe = title,
                         skill = C1SkillDomain.LISTENING,
                         contextDe = "Quelle: ${mission.sourceName} · ${mission.title}. Hörziele: ${terms.joinToString(" · ")}.",
                         instructionDe = instruction,
-                        targetObjectiveDe = "Die Hörarbeit vorbereiten, ohne den Inhalt vorwegzunehmen."
+                        targetObjectiveDe = if (selfCheck) "Hauptaussage und Belege am Originalton selbst prüfen."
+                            else "Die Hörarbeit vorbereiten, ohne den Inhalt vorwegzunehmen."
                     )),
                     authenticPracticeOnly = true
                 )

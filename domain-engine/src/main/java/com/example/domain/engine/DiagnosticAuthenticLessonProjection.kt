@@ -94,7 +94,7 @@ fun DiagnosticController.projectAuthenticLesson(
                 template.copy(
                     title = displayTitle,
                     controllerReason = when {
-                        template.authenticPracticeOnly -> "Vorbereitung auf den Hörbeitrag ohne Wertung"
+                        template.authenticPracticeOnly -> template.controllerReason
                         isRetain -> "Geschlossener Abruf ohne vorherige Antworten oder Quellmaterial"
                         else -> "Geordnete, bewertete Lernaufgabe aus einer gemeinsamen authentischen Audioquelle"
                     },
@@ -105,7 +105,7 @@ fun DiagnosticController.projectAuthenticLesson(
                     adaptation = template.adaptation?.copy(
                         modifiedConstraintDe = instruction,
                         adaptationBadge = when {
-                            template.authenticPracticeOnly -> "VORBEREITUNG · OHNE WERTUNG"
+                            template.authenticPracticeOnly -> template.adaptation.adaptationBadge
                             lesson.generationState == "READY" -> "KI · GEPRÜFTE LERNAUFGABE"
                             else -> "ORIGINALE LERNAUFGABE"
                         }
@@ -118,7 +118,7 @@ fun DiagnosticController.projectAuthenticLesson(
                         if (template.authenticPracticeOnly) templatePrompt.targetObjectiveDe
                             else payload.optString("objectiveDe", templatePrompt.targetObjectiveDe),
                         lesson.sourceTitle, lesson.sourceUrl,
-                        sourceResourceAccessNote = if (template.authenticPracticeOnly) "Hörvorbereitung ohne Wertung. Die Folge bleibt beim Anbieter."
+                        sourceResourceAccessNote = if (template.authenticPracticeOnly) "Hörarbeit ohne Wertung. Die Folge bleibt beim Anbieter."
                             else "Lernaufgabe: " + payload.optString("provenance") + ". Externe Medienquelle separat prüfen."
                     ))
                 )
@@ -216,8 +216,10 @@ suspend fun DiagnosticController.assessAuthenticLessonStageLocked(lessonId: Stri
         val skill = C1SkillDomain.fromId(stage.skillId)
             ?: return Result.failure(IllegalStateException("Unknown stage skill"))
         val mission = curriculum.getAuthenticListeningMissions().firstOrNull { it.id == lesson.resourceId }
-        if (mission != null && AuthenticLessonEngine.isListenOnlyPreparation(mission, stage.ordinal)) {
-            return Result.failure(IllegalStateException("Diese Hörvorbereitung wird nicht bewertet."))
+        if (lesson.provenance != "AUTHENTIC_ARTICLE" && mission != null &&
+            AuthenticLessonEngine.isListenOnlyPractice(mission, stage.ordinal)
+        ) {
+            return Result.failure(IllegalStateException("Dieser Hörschritt wird nicht bewertet."))
         }
         val publisherText = if (lesson.provenance == "AUTHENTIC_ARTICLE") {
             runCatching { JSONObject(lesson.validatedPayloadJson) }.getOrNull()?.let { config ->

@@ -27,7 +27,7 @@ class AuthenticLessonAssessmentTest {
     private val service = GeminiC1Service(AdaptiveGeminiJsonClient {
         calls++
         """{"assessmentStatus":"complete","scorePercent":75,
-        "dimensionScores":{"grammar":75,"lexicalRange":75,"coherence":75,"taskAchievement":75,"naturalness":75},
+        "dimensionScores":{"grammar":75,"lexicalRange":75,"coherence":75,"communication":75,"naturalness":75},
         "assessmentConfidence":80,"feedbackDe":"Die Antwort ist klar strukturiert.","nextStepDe":"Begründen Sie genauer."}"""
     })
     private val controller = DiagnosticController(db.diagnosticDao(), curriculum, service, lessonDao = db.authenticLessonDao())
@@ -40,28 +40,30 @@ class AuthenticLessonAssessmentTest {
         val stages = owner.stages(lesson.lessonId)
         assertFalse(controller.beginAuthenticLessonStage(lesson.lessonId, stages[1].stageId))
         assertFalse(controller.completeAuthenticLessonPreparation(lesson.lessonId, stages[2].stageId))
-        for (stage in stages.take(3)) {
+        for (stage in stages.take(4)) {
             assertTrue(controller.beginAuthenticLessonStage(lesson.lessonId, stage.stageId))
-            assertTrue(controller.assessAuthenticLessonStage(lesson.lessonId, stage.stageId, "Nicht bewertete Vorbereitung.").isFailure)
+            assertTrue(controller.assessAuthenticLessonStage(lesson.lessonId, stage.stageId, "Nicht bewertete Hörarbeit.").isFailure)
             assertEquals(0, calls)
             assertTrue(controller.completeAuthenticLessonPreparation(lesson.lessonId, stage.stageId))
             assertTrue(controller.completeAuthenticLessonPreparation(lesson.lessonId, stage.stageId))
             assertNull(owner.evidence("lesson-evidence:${stage.stageId}"))
             assertNull(owner.stages(lesson.lessonId)[stage.ordinal].evidenceObservationId)
         }
-        val listening = stages[3]
-        assertFalse(controller.completeAuthenticLessonPreparation(lesson.lessonId, listening.stageId))
-        assertTrue(controller.beginAuthenticLessonStage(lesson.lessonId, listening.stageId))
-        val result = controller.assessAuthenticLessonStage(lesson.lessonId, listening.stageId,
+        val production = stages[4]
+        assertEquals("SPEAKING", production.skillId)
+        assertFalse(controller.completeAuthenticLessonPreparation(lesson.lessonId, production.stageId))
+        assertTrue(controller.beginAuthenticLessonStage(lesson.lessonId, production.stageId))
+        val result = controller.assessAuthenticLessonStage(lesson.lessonId, production.stageId,
             "Der Beitrag stellt unterschiedliche Positionen dar. Entscheidend ist, die Begründungen zu vergleichen und die Grenzen der Aussagen zu berücksichtigen.")
         assertTrue(result.exceptionOrNull()?.message, result.isSuccess)
-        assertEquals("COMPLETED", owner.stages(lesson.lessonId)[3].status)
-        val observation = owner.evidence("lesson-evidence:${listening.stageId}")!!
+        assertEquals("COMPLETED", owner.stages(lesson.lessonId)[4].status)
+        val observation = owner.evidence("lesson-evidence:${production.stageId}")!!
         assertTrue(observation.isValid)
-        assertEquals(listening.stageId, observation.promptId)
+        assertEquals(production.stageId, observation.promptId)
+        assertEquals("SPEAKING", observation.skillId)
         assertEquals(75, observation.scorePercent)
         assertEquals(1, calls)
-        assertTrue(controller.assessAuthenticLessonStage(lesson.lessonId, listening.stageId, "Noch einmal").isFailure)
+        assertTrue(controller.assessAuthenticLessonStage(lesson.lessonId, production.stageId, "Noch einmal").isFailure)
         assertEquals(1, calls)
         assertEquals(1, db.diagnosticDao().getMasteryEvents().count { it.observationId == observation.observationId })
     }
