@@ -6,6 +6,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -39,13 +40,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import androidx.datastore.preferences.core.edit
+import com.example.audio.GermanPhonemeReport
 import com.example.audio.GermanPhonemeAnalyzer
 import com.example.audio.PhonemeStatus
 import com.example.audio.rememberGermanSpeechRecognizerController
@@ -64,9 +70,7 @@ import com.example.domain.engine.ListeningTime
 import com.example.domain.engine.SentenceAttemptStore
 import com.example.domain.engine.SpeakingRetry
 import com.example.ui.ds.DaylightLabel
-import com.example.ui.ds.HeroDecor
 import com.example.ui.ds.Immersive
-import com.example.ui.ds.ImmersiveBackdrop
 import com.example.ui.ds.ImmersiveButton
 import com.example.ui.ds.ImmersiveTopBar
 import com.example.ui.ds.SkillAccent
@@ -81,6 +85,9 @@ import kotlin.random.Random
 import com.example.ui.theme.renderAnimationsStatic
 
 internal const val SHADOWING_SESSION_SIZE = 5
+
+internal fun shadowPronunciationScore(report: GermanPhonemeReport): Int? =
+    report.overallAccuracyPercent?.takeIf { report.hasModelEstimatedPhonemeAlignment }
 
 /**
  * The scored sentences of the running round are persisted as their coverage percents (a plain
@@ -161,7 +168,16 @@ fun HoerbuchShadowingScreen(
         val loaded = withContext(Dispatchers.IO) { attemptStore.load(SpeakingRetry.sentenceKey(text)) }
         if (!previousFromRound) previousAttempt = loaded
     }
-    val player = remember { HoerbuchPlayer(context) }
+    var modelPlaying by remember { mutableStateOf(false) }
+    var modelError by remember { mutableStateOf(false) }
+    val player = remember { HoerbuchPlayer(context, onCompleted = { modelPlaying = false }, onError = {
+        modelError = true; modelPlaying = false
+    }) }
+    fun stopModel() {
+        player.pause()
+        player.clearSegment()
+        modelPlaying = false
+    }
     var loadedClipId by remember { mutableStateOf<String?>(null) }
     DisposableEffect(Unit) { onDispose { player.release() } }
     // Same persisted speed as the other audio players; applied once, unless the learner already picked one.
@@ -187,13 +203,14 @@ fun HoerbuchShadowingScreen(
         LaunchedEffect(Unit) {
             while (true) {
                 delay(60)
-                player.tickSegment()
+                if (player.tickSegment()) modelPlaying = false
             }
         }
     }
     val micLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         hasPerm = granted
-        if (granted && item != null) {
+        if (granted && item != null && consent == true) {
+            stopModel()
             armedFor = index
             speech.startListening()
         }
@@ -228,7 +245,10 @@ fun HoerbuchShadowingScreen(
             haptic(ShadowingResultLogic.hapticFor(result.coverage.coveragePercent))
             results.add(result)
             coverageLog = encodeCoverages(decodeCoverages(coverageLog) + result.coverage.coveragePercent)
-            onPronunciationResult(it.sentence.text, report.overallAccuracyPercent ?: result.coverage.coveragePercent)
+            // Keep transcript coverage on its own ledger. Missing timed phoneme alignment does not yield a pronunciation score.
+            shadowPronunciationScore(report)?.let { score ->
+                onPronunciationResult(it.sentence.text, score)
+            }
             val (feedback, snapshot) = RhythmFeedback.build(
                 target = it.sentence.text,
                 spokenWords = WordAlignment.words(spoken).size,
@@ -249,26 +269,42 @@ fun HoerbuchShadowingScreen(
     }
 
     fun playModel(it: HoerbuchDiktatItem) {
-        if (loadedClipId != it.clip.id) {
-            if (!player.load("${HoerbuchLoader.DIR}/${it.clip.audioFile}")) return
+        if (speech.isListening) return
+        if (modelPlaying) { stopModel(); return }
+        modelError = false
+        if (loadedClipId != it.clip.id || !player.loaded) {
+            if (!player.load("${HoerbuchLoader.DIR}/${it.clip.audioFile}")) { modelError = true; return }
             loadedClipId = it.clip.id
         }
         player.setSpeed(AudioTransportLogic.speedAt(speedIndex))
-        player.playSegment(it.sentence.startMs, it.sentence.endMs)
+        modelPlaying = player.playSegment(it.sentence.startMs, it.sentence.endMs)
+        if (!modelPlaying) modelError = true
     }
 
     fun toggleRecord() {
         when {
             speech.isListening -> speech.stopListening()
             consent != true -> Unit // the inline consent card explains and offers the button
-            hasPerm -> { player.pause(); armedFor = index; speech.startListening() }
+            hasPerm -> { stopModel(); armedFor = index; speech.startListening() }
             else -> micLauncher.launch(Manifest.permission.RECORD_AUDIO)
         }
     }
 
     val finished = coverages.size >= SHADOWING_SESSION_SIZE
-    ImmersiveBackdrop(ac, decor = HeroDecor.Dots) {
-        Column(modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp, vertical = 14.dp).testTag("hoerbuch_shadowing")) {
+    val compact = LocalDensity.current.fontScale > 1.2f
+    val chamber = rememberSonareCinematicChapter(when {
+        finished -> .92f
+        current != null -> .80f
+        speech.isListening -> .61f
+        modelPlaying -> .45f
+        item == null -> .14f
+        else -> .25f + ((index % SHADOWING_SESSION_SIZE) * .03f)
+    })
+    Box(modifier.fillMaxSize().background(Immersive.Base)) {
+        SonareCinematicBay(chamber, if (compact) 186.dp else 239.dp, if (compact) .43f else .71f,
+            modifier = Modifier.statusBarsPadding().padding(top = 58.dp, start = 14.dp, end = 14.dp),
+            photoRes = null, textLegibilityFade = if (compact) .81f else .61f)
+        Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp, vertical = 14.dp).testTag("hoerbuch_shadowing")) {
             ImmersiveTopBar("Nachsprechen", coverages.size.coerceAtMost(SHADOWING_SESSION_SIZE), SHADOWING_SESSION_SIZE, onBack, "hoerbuch_shadowing", accent = ac)
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(top = 18.dp)) {
                 when {
@@ -286,13 +322,16 @@ fun HoerbuchShadowingScreen(
                         )
                     }
                     else -> {
-                        Text("${item.clip.reader} · ${lib?.work(item.clip.workId)?.title.orEmpty()}".uppercase(), style = DaylightLabel, color = AccentText, maxLines = 1)
+                        Text("LibriVox · ${item.clip.reader}", color = AccentText, style = InsightCaptionStyle)
+                        lib?.work(item.clip.workId)?.title?.takeIf { it.isNotBlank() }?.let {
+                            Text(it, color = Color.White, style = InsightBodyStyle, modifier = Modifier.testTag("hoerbuch_shadowing_source"))
+                        }
                         Spacer(Modifier.height(16.dp))
                         if (current != null && currentMarks.isNotEmpty()) {
                             // After an attempt the sentence itself shows what was heard, word by word.
                             MarkedSentenceText(currentMarks, Modifier.testTag("hoerbuch_shadowing_sentence"))
                         } else {
-                            Text(item.sentence.text, style = daylightReading(30.sp, 1.4f), color = Color.White, modifier = Modifier.testTag("hoerbuch_shadowing_sentence"))
+                            Text(item.sentence.text, style = daylightReading(if (compact) 25.sp else 32.sp, 1.33f), color = Color.White, modifier = Modifier.testTag("hoerbuch_shadowing_sentence"))
                         }
                         Spacer(Modifier.height(12.dp))
                         Text(
@@ -300,6 +339,9 @@ fun HoerbuchShadowingScreen(
                             style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 15.sp, lineHeight = 22.sp),
                             color = Color.White.copy(alpha = 0.62f)
                         )
+                        if (modelError) Text("Das Vorbild ließ sich nicht abspielen. Du kannst es erneut versuchen oder den Satz überspringen.",
+                            color = Color.White, style = InsightBodyStyle, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
+                                .testTag("hoerbuch_shadowing_model_error"))
                         if (current == null) {
                             Spacer(Modifier.height(14.dp))
                             SpeedChips(speedIndex, {
@@ -334,6 +376,8 @@ fun HoerbuchShadowingScreen(
                         }
                         current?.let { r ->
                             Spacer(Modifier.height(18.dp))
+                            Text("Erkannter Wortlaut. Keine Lautbewertung ohne passende Audioevidenz.", color = Color.White,
+                                style = InsightCaptionStyle, modifier = Modifier.testTag("hoerbuch_shadowing_evidence_scope"))
                             ShadowingResultCard(r, currentMarks)
                             // Word-level feedback (8 Dec 2026): rule-based, works without any key; KI-Einschätzung only on tap.
                             val spokenText = currentSpoken
@@ -366,9 +410,9 @@ fun HoerbuchShadowingScreen(
             Spacer(Modifier.height(10.dp))
             when {
                 lib == null || item == null -> ImmersiveButton("Zurück", onBack, "hoerbuch_shadowing_back2", accent = ac)
-                finished -> Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    ImmersiveButton("Noch eine Runde", { results.clear(); coverageLog = ""; current = null; currentMarks = emptyList(); index += 1 }, "hoerbuch_shadowing_again", Modifier.weight(1f), accent = ac)
-                    ImmersiveButton("Fertig", onBack, "hoerbuch_shadowing_done", Modifier.weight(1f), primary = false, accent = ac)
+                finished -> Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    ImmersiveButton("Noch eine Runde", { stopModel(); modelError = false; results.clear(); coverageLog = ""; current = null; currentMarks = emptyList(); index += 1 }, "hoerbuch_shadowing_again", accent = ac)
+                    ImmersiveButton("Fertig", onBack, "hoerbuch_shadowing_done", primary = false, accent = ac)
                 }
                 else -> Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     // Live microphone level: fixed height so the layout does not jump when recording starts.
@@ -380,19 +424,27 @@ fun HoerbuchShadowingScreen(
                         enabled = consent == true || speech.isListening,
                         icon = if (speech.isListening) Icons.Rounded.Stop else Icons.Rounded.Mic
                     )
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                        ImmersiveButton("Vorbild anhören", { playModel(item) }, "hoerbuch_shadowing_model", Modifier.weight(1.4f), primary = false, accent = ac, icon = Icons.Rounded.PlayArrow)
-                        // Never a dead end: after an attempt "Nächster Satz", otherwise "Überspringen"
-                        // (also when the recogniser errored or is offline).
+                    val model: @Composable (Modifier) -> Unit = { button ->
+                        ImmersiveButton(if (modelPlaying) "Vorbild pausieren" else "Vorbild anhören", { playModel(item) },
+                            "hoerbuch_shadowing_model", button, primary = false, accent = ac,
+                            icon = if (modelPlaying) Icons.Rounded.Stop else Icons.Rounded.PlayArrow, enabled = !speech.isListening)
+                    }
+                    val next: @Composable (Modifier) -> Unit = { button ->
                         ImmersiveButton(
                             if (current != null) "Nächster Satz" else "Überspringen",
                             {
                                 if (speech.isListening) speech.stopListening()
+                                stopModel(); modelError = false
                                 index += 1; current = null; currentMarks = emptyList(); armedFor = -1
                             },
                             if (current != null) "hoerbuch_shadowing_next" else "hoerbuch_shadowing_skip",
-                            Modifier.weight(1f), primary = false, accent = ac
+                            button, primary = false, accent = ac
                         )
+                    }
+                    if (compact) Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        model(Modifier.fillMaxWidth()); next(Modifier.fillMaxWidth())
+                    } else Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                        model(Modifier.weight(1f)); next(Modifier.weight(1f))
                     }
                 }
             }
