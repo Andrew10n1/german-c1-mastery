@@ -53,15 +53,27 @@ class AuthenticContentSessionLoopTest {
             SessionPhase.LOOP.toSet(),
             plan.beats.map { it.sessionPhase }.toSet()
         )
-        // Source identity is retained in every stage of the lesson.
+        // Internal source identity survives all phases; closed recall alone hides learner-facing hints.
+        val mission = trusted.single { it.id == plan.missionId }
         plan.beats.forEach { beat ->
             assertEquals(plan.missionId, beat.sessionAnchorId)
-            assertTrue(
-                "Prompt must retain the authentic source provenance",
-                beat.adaptiveProductionPrompts.any {
-                    it.sourceResourceTitle == plan.title || it.sourceResourceUrl == plan.beats.first().adaptiveProductionPrompts.first().sourceResourceUrl
-                }
-            )
+            if (beat.sessionPhase == SessionPhase.RETAIN && mission.transcriptOrigin == "NONE") {
+                assertTrue("Unbound closed recall is unscored", beat.authenticPracticeOnly)
+                assertTrue("Closed recall must not surface a quiz key", beat.quizProbes.isEmpty())
+                assertNull(beat.authenticListeningMission)
+                val prompt = beat.adaptiveProductionPrompts.single()
+                assertEquals("", prompt.contextDe)
+                assertNull(prompt.sourceResourceTitle)
+                assertNull(prompt.sourceResourceUrl)
+                assertNull(prompt.sourceResourceAccessNote)
+            } else {
+                assertTrue(
+                    "Prompt must retain the authentic source provenance",
+                    beat.adaptiveProductionPrompts.any {
+                        it.sourceResourceTitle == plan.title || it.sourceResourceUrl == plan.beats.first().adaptiveProductionPrompts.first().sourceResourceUrl
+                    }
+                )
+            }
         }
 
         // 4. Learner evidence on this source changes the next decision: a weak

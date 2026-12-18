@@ -107,6 +107,9 @@ jobs:
 
 workflows:
   debug-apk:
+    when:
+      not:
+        equal: ["qa/sengi-sonare-mic-host-20261218", << pipeline.git.branch >>]
     jobs:
       - build-debug-apk
       # emulator-shots is paused (30 Nov 2026, Instinct): it never completed and
