@@ -285,7 +285,9 @@ fun FullBleedSceneView(
     playbackPositionMs: Int = 0,
     playbackDurationMs: Int = 0,
     activeLineIndex: Int = 0,
-    onAdvanceLine: (() -> Unit)? = null
+    onAdvanceLine: (() -> Unit)? = null,
+    hostProvidesBackdrop: Boolean = false,
+    backgroundTravel: (() -> Float)? = null
 ) {
     val palette = LocalVibePalette.current
     Box(
@@ -312,9 +314,9 @@ fun FullBleedSceneView(
                 // deliberately, not a gap.)
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize()
+                modifier = Modifier.fillMaxSize().storyPhotoTravel(backgroundTravel)
             )
-        } else {
+        } else if (!hostProvidesBackdrop) {
             StoryAurora()
         }
         Box(

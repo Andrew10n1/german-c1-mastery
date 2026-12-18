@@ -2,6 +2,8 @@ package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -18,7 +20,19 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.sp
+import com.example.ui.ds.LocalSonareReveal
+import com.example.ui.ds.daylightSerif
+import com.example.ui.theme.renderAnimationsStatic
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -60,23 +74,29 @@ fun StoryPlayerScreen(
         scenes.getOrNull(pagerState.currentPage)?.let(onSceneActive)
     }
 
-    BackHandler { onClose() }
-
     if (scenes.isEmpty()) {
-        com.example.ui.ds.ImmersiveLoading(
-            accent = com.example.ui.ds.SkillAccent.Lesen,
-            tag = "story_empty",
-            modifier = modifier,
-            label = "Diese Geschichte wird gerade vorbereitet."
-        )
+        StoryPendingFrame("Diese Geschichte wird gerade vorbereitet.", "story_empty", onClose, modifier)
         return
     }
-
+    BackHandler { onClose() }
+    val camera = LocalEditorialCityFrame.current
+    val live = LocalSonareReveal.current && !renderAnimationsStatic
+    val chapter = remember(pagerState, scenes.size, live) {
+        derivedStateOf {
+            val offset = if (live) pagerState.currentPageOffsetFraction else 0f
+            ((pagerState.currentPage + offset) / (scenes.size - 1).coerceAtLeast(1)).coerceIn(0f, 1f)
+        }
+    }
     Box(modifier = modifier.fillMaxSize().background(palette.canvasBg).testTag("story_player")) {
+        if (camera != null) {
+            EditorialCityWindow(camera, Modifier.fillMaxWidth().height(420.dp), ink = palette.canvasBg,
+                grade = .37f, exposeWitnessTag = false, chapterDepth = chapter)
+        } else StoryAurora()
         VerticalPager(
             state = pagerState,
             modifier = Modifier.fillMaxSize()
         ) { page ->
+            val parallax: () -> Float = { if (live) (pagerState.currentPage - page + pagerState.currentPageOffsetFraction).coerceIn(-1f, 1f) else 0f }
             when (val scene = scenes[page]) {
                 is StoryScene.Narration -> FullBleedSceneView(
                     scene = scene,
@@ -86,10 +106,11 @@ fun StoryPlayerScreen(
                     playbackPositionMs = playbackPositionMs,
                     playbackDurationMs = playbackDurationMs,
                     activeLineIndex = activeLineIndex,
-                    onAdvanceLine = onAdvanceLine
+                    onAdvanceLine = onAdvanceLine,
+                    hostProvidesBackdrop = true,
+                    backgroundTravel = if (live) parallax else null
                 )
                 is StoryScene.SpeakPrompt -> Box(modifier = Modifier.fillMaxSize()) {
-                    if (scene.imageUrl == null) StoryAurora()
                     scene.imageUrl?.let {
                         coil.compose.AsyncImage(
                             model = it,
@@ -101,7 +122,7 @@ fun StoryPlayerScreen(
                             // null deliberately, not a gap.)
                             contentDescription = null,
                             contentScale = androidx.compose.ui.layout.ContentScale.Crop,
-                            modifier = Modifier.fillMaxSize()
+                            modifier = Modifier.fillMaxSize().storyPhotoTravel(if (live) parallax else null)
                         )
                     }
                     Box(
@@ -165,30 +186,12 @@ fun StoryPlayerScreen(
             horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
             modifier = Modifier
                 .fillMaxWidth()
+                .statusBarsPadding()
                 .padding(horizontal = DsSpace.md)
                 .padding(top = DsSpace.md)
                 .align(Alignment.TopCenter)
         ) {
-            Surface(
-                shape = CircleShape,
-                // G9 legibility contract: chrome over scene art sits on a
-                // 0.92-opaque surface, never bare over the photo.
-                color = palette.cardSurface.copy(alpha = 0.92f),
-                onClick = onClose,
-                // 28 Nov 2026 (completion run, worker A): 36dp -> 48dp, the
-                // 48dp minimum touch target. The 18dp icon is unchanged; only
-                // the hit area grows.
-                modifier = Modifier.size(48.dp).testTag("story_close_btn")
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    Icon(
-                        Icons.Rounded.Close,
-                        contentDescription = "Schließen",
-                        tint = palette.textPrimary,
-                        modifier = Modifier.size(18.dp)
-                    )
-                }
-            }
+            StoryClose(onClose)
             Row(
                 horizontalArrangement = Arrangement.spacedBy(DsSpace.xs),
                 modifier = Modifier.weight(1f)
@@ -213,4 +216,42 @@ fun StoryPlayerScreen(
             onDismiss = onDismissWordSheet
         )
     }
+}
+
+/** Route loading/failed states keep exactly the same anchored close control as the pager. */
+@Composable
+internal fun StoryPendingFrame(title: String, tag: String, onClose: () -> Unit, modifier: Modifier = Modifier, note: String? = null) {
+    val palette = LocalVibePalette.current
+    BackHandler(onBack = onClose)
+    Box(modifier.fillMaxSize().background(palette.canvasBg).testTag(tag)) {
+        val camera = LocalEditorialCityFrame.current
+        if (camera != null) EditorialCityWindow(camera, Modifier.fillMaxWidth().height(420.dp), ink = palette.canvasBg,
+            grade = .46f, exposeWitnessTag = false)
+        else StoryAurora()
+        Column(Modifier.align(Alignment.Center).widthIn(max = 520.dp).padding(horizontal = 28.dp, vertical = 92.dp)
+            .verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text(title, style = daylightSerif(33.sp), color = palette.textPrimary)
+            if (note != null) Text(note, style = InsightBodyStyle, color = palette.textSecondary)
+        }
+        Box(Modifier.align(Alignment.TopStart).statusBarsPadding().padding(top = DsSpace.md, start = DsSpace.md)) { StoryClose(onClose) }
+    }
+}
+
+@Composable
+private fun StoryClose(onClose: () -> Unit) {
+    val palette = LocalVibePalette.current
+    Surface(shape = CircleShape, color = palette.cardSurface.copy(alpha = .92f), onClick = onClose,
+        modifier = Modifier.size(48.dp).testTag("story_close_btn")) {
+        Box(contentAlignment = Alignment.Center) {
+            Icon(Icons.Rounded.Close, contentDescription = "Schließen", tint = palette.textPrimary, modifier = Modifier.size(18.dp))
+        }
+    }
+}
+
+/** Photo only: the hit targets and subtitles remain on their own plane. */
+internal fun Modifier.storyPhotoTravel(travel: (() -> Float)?): Modifier = if (travel == null) this else graphicsLayer {
+    scaleX = 1.13f
+    scaleY = 1.13f
+    translationY = .052f * size.height * travel()
 }

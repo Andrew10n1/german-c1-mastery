@@ -1,14 +1,6 @@
 package com.example.ui.screens
 
 import com.example.domain.model.userFacingGerman
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -16,10 +8,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.unit.dp
 import com.example.audio.rememberHybridC1AudioController
 import com.example.data.curriculum.C1CurriculumRepository
 import com.example.data.local.AppDatabase
@@ -27,8 +16,6 @@ import com.example.data.resource.GermanLearningResourceDiscovery
 import com.example.data.resource.LiveResourcePool
 import com.example.data.resource.NativeArticleRepository
 import com.example.ui.components.WordLookupUiState
-import com.example.ui.ds.DsGhostAction
-import com.example.ui.theme.LocalVibePalette
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -58,6 +45,11 @@ fun StoryRoute(
     val arc = remember(scenario) { scenario?.let { repo.getTrackStoryArc(it.contextTrack) } }
     val scenes = remember(scenario) {
         scenario?.let { trackScenarioToStoryScenes(it, arc = arc) } ?: emptyList()
+    }
+    if (!bundleReady || scenes.isEmpty()) {
+        StoryPendingFrame(if (bundleReady) "Diese Szene ist nicht verfügbar." else "Diese Geschichte wird geladen …",
+            if (bundleReady) "story_failed" else "story_loading", onClose)
+        return
     }
     StoryPlaybackHost(
         scenes = scenes, characters = characters, wordLookupState = wordLookupState,
@@ -113,34 +105,12 @@ fun PublisherSourceStoryRoute(
             onSaveTappedWord = onSaveTappedWord, onDismissWordSheet = onDismissWordSheet, onClose = onClose
         )
     } else {
-        // 5 Dec 2026 (worker 4, UNCOMPILED): shared Immersive loading and error scenes.
-        if (failureMessage != null) {
-            com.example.ui.ds.ImmersiveStateScreen(
-                scene = com.example.ui.ds.SceneKind.Lesen,
-                accent = com.example.ui.ds.SkillAccent.Lesen,
-                title = "Das hat gerade nicht geklappt.",
-                body = failureMessage ?: "Versuch es gleich nochmal.",
-                tag = "story_failed",
-                actionText = "Zurück",
-                onAction = onClose
-            )
-        } else {
-            Box(Modifier.fillMaxSize()) {
-                com.example.ui.ds.ImmersiveLoading(
-                    accent = com.example.ui.ds.SkillAccent.Lesen,
-                    tag = "story_loading",
-                    label = if (loading) "Originalquelle wird geladen …" else "Quelle wird vorbereitet."
-                )
-                com.example.ui.ds.AppButton(
-                    text = "Zurück",
-                    onClick = onClose,
-                    style = com.example.ui.ds.AppButtonStyle.Tertiary,
-                    tag = "story_loading_back",
-                    modifier = Modifier.align(Alignment.BottomCenter).padding(24.dp),
-                    fullWidth = false
-                )
-            }
-        }
+        val failure = failureMessage
+        StoryPendingFrame(
+            if (failure != null) "Das hat gerade nicht geklappt." else if (loading) "Originalquelle wird geladen …" else "Quelle wird vorbereitet.",
+            if (failure != null) "story_failed" else "story_loading", onClose,
+            note = failure
+        )
     }
 }
 

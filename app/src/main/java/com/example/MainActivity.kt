@@ -916,7 +916,7 @@ fun GermanC1AppRoot(
                             completedUnitIds = completedUnitIds,
                             finishDateEstimate = finishEstimate,
                             onStartMiniPathDay = { day ->
-                                if (day.isRoleplay) openSubScreen(storyRoute(day.contentId))
+                                if (day.isRoleplay) openRoomDetail(storyRoute(day.contentId))
                                 else openSubScreen(ROUTE_ROADMAP)
                             },
                             onOpenAiTraining = { openRoomDetail(ROUTE_AI_TRAINING) },
@@ -2106,7 +2106,7 @@ fun GermanC1AppRoot(
                                         .filter { it.dialogueLines.isNotEmpty() }
                                         .map { it.id to it.sceneTitleDe.ifBlank { it.interlocutorName } }
                                 },
-                                onOpenStory = { id -> openSubScreen(storyRoute(id)) },
+                                onOpenStory = { id -> openRoomDetail(storyRoute(id)) },
                                 onOpenLibraryArea = { area ->
                                     // Bug-scan fix E-P1-5 (29 Nov 2026): navigating to
                                     // ROUTE_PROFILE from the profile screen was a
@@ -2183,6 +2183,7 @@ private val editorialRoomToolEntries = setOf(ROUTE_LESEN_UEBUNG, ROUTE_SPEAK, RO
 
 private fun editorialCityRoom(route: String?): com.example.ui.screens.EditorialCityRoom =
     when (route) {
+        ROUTE_STORY, ROUTE_SOURCE_STORY -> com.example.ui.screens.EditorialCityRoom.STORY_STAGE
         ROUTE_PROFILE, ROUTE_LEGAL -> com.example.ui.screens.EditorialCityRoom.PROFILE
         ROUTE_LESESAAL, ROUTE_LESETEXTE, ROUTE_MEINE_QUELLEN -> com.example.ui.screens.EditorialCityRoom.READING_ROOM
         ROUTE_HOERBUCH -> com.example.ui.screens.EditorialCityRoom.AUDIOBOOK_ROOM
