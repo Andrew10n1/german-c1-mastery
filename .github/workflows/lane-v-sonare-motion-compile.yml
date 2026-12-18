@@ -1,0 +1,97 @@
+name: Sonare exact motion compile only (Sengi)
+on:
+  push:
+    branches: [qa/sengi-sonare-motion-compile-d8b05d07-20261218]
+    paths: [.github/workflows/lane-v-sonare-motion-compile.yml]
+permissions:
+  contents: read
+concurrency:
+  group: sonare-motion-compile-d8b05d07
+  cancel-in-progress: false
+jobs:
+  compile:
+    if: ${{ github.repository == 'Andrew10n1/german-c1-mastery' && github.event.repository.private && github.ref == 'refs/heads/qa/sengi-sonare-motion-compile-d8b05d07-20261218' }}
+    name: Exact app Kotlin + AndroidTest Kotlin compile; no device
+    runs-on: sengi-basic-4-ubuntu-2404
+    timeout-minutes: 40
+    env:
+      LANG: C.UTF-8
+      LC_ALL: C.UTF-8
+      SONARE_EXACT: d8b05d073e4339d1811aba0f4772b3177c300e71
+      SONARE_TREE: f1a90f3dd792991409ac4656df9a3d20e2e36eda
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: d8b05d073e4339d1811aba0f4772b3177c300e71
+          persist-credentials: false
+      - name: Verify frozen source and clean checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SONARE_EXACT"
+          test "$(git rev-parse HEAD^{tree})" = "$SONARE_TREE"
+          test -z "$(git status --porcelain)"
+          printf 'SONARE_COMPILE_SOURCE sha=%s tree=%s\n' "$SONARE_EXACT" "$SONARE_TREE"
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: |
+            25
+            21
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: platform-tools
+      - name: Install exact SDK and preseed verified official native source
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdkmanager --install 'platforms;android-36' 'platforms;android-36.1' 'build-tools;36.0.0' 'build-tools;36.1.0'
+          whisper=app/src/main/cpp/whisper.cpp
+          origin=https://github.com/ggerganov/whisper.cpp.git
+          commit=0b9af32a8b3fa7e2ae5f15a9a08f5b10394993f5
+          tree=24e6dd05be4d4ba1a8c986d633927c22a41d311b
+          test ! -e "$whisper"
+          git clone --depth 1 --branch v1.5.4 -- "$origin" "$whisper"
+          test "$(git -C "$whisper" rev-parse HEAD)" = "$commit"
+          test "$(git -C "$whisper" rev-parse HEAD^{tree})" = "$tree"
+          test -z "$(git -C "$whisper" status --porcelain)"
+          printf 'SONARE_COMPILE_NATIVE sha=%s tree=%s\n' "$commit" "$tree"
+      - name: Compile exact app and Android tests with standard all-ABIs recipe
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          work=$(mktemp -d)
+          cleanup() { rm -rf -- "$work" debug.keystore; }
+          test ! -e debug.keystore
+          trap cleanup EXIT
+          # A temporary key meets the debug configuration check; no signing or packaging task runs.
+          keytool -genkeypair -keystore debug.keystore -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 1 -storepass android -keypass android -dname 'CN=Compile only Android debug,O=Android,C=US' > "$work/keytool.txt" 2>&1
+          rc=0
+          ./gradlew --no-daemon --no-build-cache --no-configuration-cache --console=plain :app:compileDebugKotlin :app:compileDebugAndroidTestKotlin -PallAbis=true > "$work/compile.txt" 2>&1 || rc=$?
+          python3 - "$work/compile.txt" "$rc" <<'PY'
+          import pathlib, re, sys
+          path=pathlib.Path(sys.argv[1]); rc=int(sys.argv[2]); lines=path.read_text(errors='replace').splitlines()
+          tasks=('compileDebugKotlin','compileDebugAndroidTestKotlin')
+          completed=all(f'> Task :app:{task}' in lines for task in tasks)
+          ok=not rc and completed and any(x.startswith('BUILD SUCCESSFUL') for x in lines)
+          for task in tasks:
+              evidence=[x for x in lines if x==f'> Task :app:{task}' or x.startswith(f'> Task :app:{task} ')]
+              value='NOT_REACHED' if not evidence else 'REACHED'
+              if evidence and evidence[-1].endswith((' FAILED',' NO-SOURCE',' SKIPPED',' FROM-CACHE',' UP-TO-DATE')):
+                  value=evidence[-1].rsplit(' ',1)[1].replace('-','_')
+              if ok: value='PASS'
+              print(f'SONARE_COMPILE task={task} result={value}')
+          if rc:
+              kinds=('oom' if any('OutOfMemoryError' in x or 'Java heap space' in x for x in lines) else
+                     'kotlin-diagnostic' if any(re.search(r'^e: ',x) for x in lines) else
+                     'dependency' if any(re.search(r'Could not (resolve|download|find) ',x) for x in lines) else 'unclassified')
+              print(f'SONARE_COMPILE_FAILURE kind={kinds} gradle_exit={rc}')
+          apks=list(pathlib.Path('.').glob('**/build/outputs/apk/**/*.apk'))
+          if apks:
+              for apk in apks: apk.unlink()
+              print('SONARE_COMPILE_UNEXPECTED_APK=FAIL')
+              ok=False
+          print('SONARE_COMPILE_ONLY_RESULT=' + ('PASS' if ok else 'FAIL'))
+          sys.exit(0 if ok else 1)
+          PY
