@@ -205,6 +205,13 @@ class DiagnosticController(
         } finally { lessonAssessmentMutex.unlock() }
     }
 
+    /** Link a committed recorder-backed receipt on cold re-entry, without another take or AI request. */
+    suspend fun recoverAuthenticSpeakingReceipt(lessonId: String, expectedStageId: String? = null): AdaptiveProductionAssessment? {
+        lessonAssessmentMutex.lock()
+        return try { recoverAuthenticSpeakingReceiptLocked(lessonId, expectedStageId) }
+        finally { lessonAssessmentMutex.unlock() }
+    }
+
     /** A lesson stage owns its assessment. A Continue tap cannot create evidence. */
     suspend fun assessAuthenticLessonStage(lessonId: String, stageId: String, response: String,
         speech: AcceptedAuthenticSpeech? = null): Result<AdaptiveProductionAssessment> {

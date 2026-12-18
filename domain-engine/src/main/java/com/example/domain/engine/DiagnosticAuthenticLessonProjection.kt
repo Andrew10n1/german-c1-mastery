@@ -143,6 +143,7 @@ suspend fun DiagnosticController.prepareAuthenticLessonImpl(
         val brief = state.pillarSnapshots.sortedBy { it.pillar.id }
             .joinToString(";") { "${it.pillar.id}:${it.mastery.roundToInt()}:${it.unresolvedMistakesCount}" }
         val existing = owner.forDay(day)
+        existing?.let { recoverAuthenticSpeakingReceipt(it.lessonId) }
         // A persisted article journey owns its day until completion. Never
         // replace it with a different source after process recreation.
         if (existing?.provenance == "AUTHENTIC_ARTICLE") return existing
@@ -197,15 +198,41 @@ suspend fun DiagnosticController.prepareAuthenticLessonImpl(
         return store.generateOnce(lesson.lessonId, mission, brief, geminiService.authenticLessonGenerator())
     }
 
+internal suspend fun DiagnosticController.recoverAuthenticSpeakingReceiptLocked(
+    lessonId: String, expectedStageId: String?
+): AdaptiveProductionAssessment? {
+    val owner = lessonDao ?: return null
+    val next = owner.stages(lessonId).firstOrNull { it.status != "COMPLETED" } ?: return null
+    if (next.skillId != C1SkillDomain.SPEAKING.id || (expectedStageId != null && next.stageId != expectedStageId)) return null
+    val saved = owner.evidence("lesson-evidence:${next.stageId}") ?: return null
+    val score = saved.scorePercent ?: return null
+    if (!saved.isValid || score !in 0..100 || saved.promptId != next.stageId || saved.skillId != next.skillId ||
+        saved.taskType != "AUTHENTIC_LESSON_STAGE") return null
+    val raw = runCatching { JSONObject(saved.rawEvidenceJson) }.getOrNull() ?: return null
+    if (raw.optString("lessonId") != lessonId || raw.optString("stageId") != next.stageId ||
+        raw.optString("responseModality") != "CONFIRMED_MIC_TRANSCRIPT" || (raw.opt("response") as? String).isNullOrBlank()) return null
+    val dims = runCatching { JSONObject(saved.dimensionsJson) }.getOrNull() ?: return null
+    val result = AdaptiveProductionAssessment(score, dims.keys().asSequence()
+        .filter { dims.opt(it) is Number }.associateWith { dims.getInt(it) },
+        raw.optString("feedbackDe"), raw.optString("nextStepDe"), saved.confidence, saved.evaluatorVersion)
+    return result.takeIf { owner.completeNext(lessonId, next.stageId, saved.observationId, System.currentTimeMillis()) }
+}
+
 suspend fun DiagnosticController.assessAuthenticLessonStageLocked(lessonId: String, stageId: String, response: String,
     speech: AcceptedAuthenticSpeech?): Result<AdaptiveProductionAssessment> {
         val owner = lessonDao ?: return Result.failure(IllegalStateException("Lesson storage is unavailable"))
         val lesson = owner.get(lessonId) ?: return Result.failure(IllegalArgumentException("Unknown lesson"))
         val submittedStage = owner.stages(lessonId).firstOrNull { it.stageId == stageId }
             ?: return Result.failure(IllegalArgumentException("Unknown lesson stage"))
-        if (submittedStage.skillId == C1SkillDomain.SPEAKING.id &&
-            (speech?.stageId != stageId || speech.text != response.trim() || speech.text.isBlank())) {
-            return Result.failure(IllegalStateException("Für diese Sprechaufgabe brauchst du eine bestätigte Aufnahme."))
+        if (submittedStage.skillId == C1SkillDomain.SPEAKING.id) {
+            recoverAuthenticSpeakingReceiptLocked(lessonId, stageId)?.let { return Result.success(it) }
+            if (speech?.stageId != stageId || speech.text != response.trim() || speech.text.isBlank()) {
+                return Result.failure(IllegalStateException("Für diese Sprechaufgabe brauchst du eine bestätigte Aufnahme."))
+            }
+            // A receipt that fails the ownership/modality check is not new speaking evidence.
+            if (owner.evidence("lesson-evidence:$stageId") != null) {
+                return Result.failure(IllegalStateException("Die frühere Antwort lässt sich nicht als Sprechwertung übernehmen."))
+            }
         }
         val stage = owner.activateNext(lessonId, stageId)
             ?: return Result.failure(IllegalStateException("Lesson is already complete"))

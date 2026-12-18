@@ -183,6 +183,31 @@ class AuthenticPodcastPreparationHostTest {
         assertEquals(1, f.evaluations)
     }
 
+    @Test fun interruptedSpeakingReceiptRecoversOnceWithoutMicOrRegrading() = runBlocking {
+        val f = Scenario(bundled().first())
+        (0..3).forEach { assertTrue(f.controller.completeAuthenticLessonPreparation(f.lesson.lessonId, f.rows[it].stageId)) }
+        val stage = f.rows[4].copy(skillId = "SPEAKING")
+        f.rows[4] = stage
+        val evidence = LearningObservationEntity("lesson-evidence:${stage.stageId}", null, "AUTHENTIC_LESSON_STAGE",
+            "speech-test", null, 73, "{}", JSONObject().put("lessonId", f.lesson.lessonId)
+                .put("stageId", stage.stageId).put("responseModality", "CONFIRMED_MIC_TRANSCRIPT")
+                .put("response", "Eine getestete eigene Stellungnahme.").put("feedbackDe", "Weiter zum Beleg.").toString(),
+            "test", 0.8f, true, null, stage.stageId, null, 25L, "SPEAKING")
+        f.receipt = evidence.copy(rawEvidenceJson = "{}")
+        assertNull(f.controller.recoverAuthenticSpeakingReceipt(f.lesson.lessonId))
+        assertNull(f.rows[4].evidenceObservationId)
+        f.receipt = evidence
+        assertNull(f.controller.recoverAuthenticSpeakingReceipt(f.lesson.lessonId, f.rows[5].stageId))
+        val recovered = requireNotNull(f.controller.recoverAuthenticSpeakingReceipt(f.lesson.lessonId))
+        assertEquals(73, recovered.scorePercent)
+        assertEquals(evidence.observationId, f.rows[4].evidenceObservationId)
+        assertEquals("PENDING", f.rows[5].status)
+        assertNull(f.controller.recoverAuthenticSpeakingReceipt(f.lesson.lessonId))
+        assertEquals(1, f.scoredWriteLinks)
+        assertEquals(0, f.evaluations)
+        assertEquals(evidence, f.receipt)
+    }
+
     private class Scenario(mission: AuthenticListeningMission) {
         val lesson = AuthenticLessonEntity("lesson", mission.id, 20_001L, "fixture", mission.title,
             mission.externalUrl, "Original repository task", "NOT_REQUESTED", null, "{}", 10L, 10L)
