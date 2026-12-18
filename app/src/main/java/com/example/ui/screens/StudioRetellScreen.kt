@@ -4,7 +4,6 @@ import android.Manifest
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -24,12 +23,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -43,7 +42,11 @@ import com.example.audio.PodcastLocalAsrRepository
 import com.example.audio.StudioRetellAudio
 import com.example.audio.studioRetellTranscript
 import com.example.data.curriculum.HoerbuchLoader
+import com.example.ui.ds.ImmersiveTopBar
+import com.example.ui.ds.SkillAccent
+import com.example.ui.ds.SonareHairlineRule
 import com.example.ui.ds.daylightSerif
+import com.example.ui.ds.screenHeading
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -172,52 +175,71 @@ fun StudioRetellScreen(onBack: () -> Unit, consent: Boolean, onConsent: () -> Un
         }
     }
 
+    val compact = LocalDensity.current.fontScale > 1.2f
+    val chapter = rememberSonareCinematicChapter(when {
+        recording -> .74f
+        showText -> .91f
+        playId != null -> .81f
+        sourcePlaying -> .43f
+        takes.isNotEmpty() -> .66f
+        work != null -> .27f
+        else -> .11f
+    })
     Column(Modifier.fillMaxSize().background(Backdrop).systemBarsPadding().padding(horizontal = 20.dp).testTag("studio_retell")) {
-        Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-            Box(Modifier.size(48.dp).clip(CircleShape).semantics { contentDescription = "Zurück" }
-                .clickable(role = Role.Button, onClick = onBack), contentAlignment = Alignment.Center) {
-                Text("‹", color = Muted, fontSize = 28.sp)
-            }
-            RetellLabel("STUDIO / NACHERZÄHLEN")
+        Box(Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 8.dp)) {
+            ImmersiveTopBar("Nacherzählen", 0, 0, onBack, "studio_retell", accent = SkillAccent.Sprechen, showProgress = false)
         }
-        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        if (recording) {
+            Text("Aufnahme läuft", color = Coral, style = InsightBodyStyle,
+                modifier = Modifier.padding(bottom = 8.dp).semantics { liveRegion = LiveRegionMode.Polite }
+                    .testTag("studio_retell_recording"))
+        }
+        val scroll = rememberScrollState()
+        Column(Modifier.weight(1f).verticalScroll(scroll), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            Box(Modifier.fillMaxWidth().heightIn(min = if (compact) 127.dp else 214.dp)) {
+                SonareCinematicBay(chapter, if (compact) 132.dp else 220.dp, theatreAlpha = if (compact) .65f else .95f,
+                    photoRes = if (work != null) R.drawable.studio_kafka_archive else null,
+                    textLegibilityFade = if (compact) .84f else .62f)
+                Column(Modifier.align(Alignment.BottomStart).padding(start = 5.dp, end = 7.dp, top = if (compact) 48.dp else 94.dp, bottom = 12.dp)) {
+                    RetellLabel(if (work != null) "Hörstelle · ${work.author}" else "Studio", Teal)
+                    Text(work?.title ?: "Nacherzählen", style = daylightSerif(if (compact) 26.sp else 44.sp, lineHeightEm = 1.03f),
+                        color = Ink, modifier = Modifier.screenHeading().testTag("studio_retell_title"))
+                }
+            }
             if (clip == null || work == null || sentence == null) {
-                Text(if (library == null) "Hörstelle wird geladen …" else "Diese Hörstelle ist in diesem Build nicht verfügbar.", color = Ink)
+                Text(if (library == null) "Hörstelle wird geladen …" else "Diese Hörstelle ist in diesem Build nicht verfügbar.",
+                    color = Ink, style = InsightBodyStyle, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
+                        .testTag("studio_retell_source_status"))
             } else {
                 val start = (sentence.startMs + 500) / 1000
                 val end = (sentence.endMs + 500) / 1000
                 val sourceTime = "${start / 60}:${(start % 60).toString().padStart(2, '0')} bis ${end / 60}:${(end % 60).toString().padStart(2, '0')} im Clip"
-                Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(AudioCard)
-                    .border(1.dp, AudioStroke, RoundedCornerShape(18.dp))) {
-                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                        Image(painterResource(R.drawable.studio_kafka_archive), "Archivporträt von Franz Kafka",
-                            Modifier.fillMaxWidth(.41f).height(174.dp), contentScale = ContentScale.Crop)
-                        Column(Modifier.weight(1f).padding(10.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                            RetellLabel("HÖRSTELLE · ${work.author.uppercase()}", Teal)
-                            Text(work.title, style = daylightSerif(25.sp), color = Ink)
-                            Text("${clip.reader} · LibriVox", fontSize = 11.sp, color = Muted)
-                            RetellControl(Modifier.fillMaxWidth().testTag("studio_retell_source"),
-                                if (sourcePlaying) "Pause" else "Stelle anhören", sourceTime,
-                                if (sourcePlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
-                                selected = true, enabled = !recording) {
-                                val wasPlaying = sourcePlaying
-                                stopAllPlayback()
-                                if (!wasPlaying) {
-                                    error = null
-                                    val loaded = source.loaded || source.load("${HoerbuchLoader.DIR}/${clip.audioFile}")
-                                    sourcePlaying = loaded && source.playSegment(sentence.startMs, sentence.endMs)
-                                    if (!sourcePlaying) error = "Die Hörstelle ließ sich nicht abspielen."
-                                }
-                            }
+                val sourceShape = RoundedCornerShape(17.dp)
+                Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                    Text("${clip.reader} · LibriVox", style = InsightBodyStyle, color = Muted)
+                    RetellControl(Modifier.fillMaxWidth().clip(sourceShape).background(AudioCard)
+                        .border(1.dp, AudioStroke, sourceShape).testTag("studio_retell_source"),
+                        if (sourcePlaying) "Pause" else "Stelle anhören", sourceTime,
+                        if (sourcePlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                        selected = true, enabled = !recording) {
+                        val wasPlaying = sourcePlaying
+                        stopAllPlayback()
+                        if (!wasPlaying) {
+                            error = null
+                            val loaded = source.loaded || source.load("${HoerbuchLoader.DIR}/${clip.audioFile}")
+                            sourcePlaying = loaded && source.playSegment(sentence.startMs, sentence.endMs)
+                            if (!sourcePlaying) error = "Die Hörstelle ließ sich nicht abspielen."
                         }
                     }
-                    Text("Kafka, um 1923 · Fotograf unbekannt · Wikimedia Commons, gemeinfrei", modifier = Modifier.padding(9.dp), color = Muted, fontSize = 10.sp)
+                    Text("Kafka, um 1923 · Fotograf unbekannt · Wikimedia Commons, gemeinfrei", color = Muted,
+                        style = InsightCaptionStyle, modifier = Modifier.testTag("studio_retell_portrait_credit"))
                 }
+                SonareHairlineRule()
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     RetellLabel("ERZÄHL IN EIGENEN WORTEN", Coral)
                     Text("Warum hält der Reisende seinen Einfluss für gering?", style = daylightSerif(28.sp), color = Ink)
                     if (!consent) Text("Mit deiner Zustimmung bleiben die Aufnahmen für diese Übung im App-Cache. Beim Verlassen der Übung werden sie gelöscht.",
-                        color = Muted, fontSize = 13.sp)
+                        color = Muted, style = InsightBodyStyle, modifier = Modifier.testTag("studio_retell_consent_notice"))
                     val micLabel = when {
                         !consent -> "Sprachaufnahme erlauben"
                         recording -> "Aufnahme stoppen"
@@ -238,14 +260,15 @@ fun StudioRetellScreen(onBack: () -> Unit, consent: Boolean, onConsent: () -> Un
                         Icon(if (recording) Icons.Rounded.Stop else Icons.Rounded.Mic, null, tint = Backdrop)
                         Text(micLabel, color = Backdrop, fontWeight = FontWeight.Bold)
                     }
-                    error?.let { Text(it, color = Coral, fontSize = 13.sp, modifier = Modifier.testTag("studio_retell_error")) }
+                    error?.let { Text(it, color = Coral, style = InsightBodyStyle,
+                        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }.testTag("studio_retell_error")) }
                 }
                 if (takes.isNotEmpty()) Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     RetellLabel("DEINE AUFNAHMEN ANHÖREN")
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         for (take in visibleTakes) {
                             val playing = playId == take.number
-                            RetellControl(Modifier.weight(1f).border(1.dp, if (playing) AudioStroke else Stroke, RoundedCornerShape(12.dp))
+                            RetellControl(Modifier.fillMaxWidth().border(1.dp, if (playing) AudioStroke else Stroke, RoundedCornerShape(12.dp))
                                 .clip(RoundedCornerShape(12.dp)).background(if (playing) AudioCard else Card)
                                 .testTag("studio_retell_take_${take.number}"),
                                 if (playing) "Versuch ${take.number} stoppen" else "Versuch ${take.number}", null,
@@ -265,7 +288,8 @@ fun StudioRetellScreen(onBack: () -> Unit, consent: Boolean, onConsent: () -> Un
                     Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("studio_retell_text_toggle")
                         .clickable(enabled = !recording, role = Role.Button) { showText = !showText },
                         horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                        Text(if (showText) "Erkannten Text ausblenden" else "Erkannten Text anzeigen", color = Muted)
+                        Text(if (showText) "Erkannten Text ausblenden" else "Erkannten Text anzeigen",
+                            color = Muted, modifier = Modifier.weight(1f).padding(end = 8.dp))
                         Icon(if (showText) Icons.Rounded.KeyboardArrowUp else Icons.Rounded.KeyboardArrowDown, null, tint = Muted)
                     }
                     if (showText) Column(Modifier.testTag("studio_retell_text"), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -281,6 +305,7 @@ fun StudioRetellScreen(onBack: () -> Unit, consent: Boolean, onConsent: () -> Un
                 }
             }
         }
+        SonareHairlineRule()
         TextButton(onClick = onBack, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("studio_retell_finish")) {
             Text("Übung beenden", color = Muted)
         }
@@ -288,7 +313,7 @@ fun StudioRetellScreen(onBack: () -> Unit, consent: Boolean, onConsent: () -> Un
 }
 
 @Composable private fun RetellLabel(text: String, color: Color = Muted) {
-    Text(text, color = color, fontWeight = FontWeight.Bold, fontSize = 10.sp, letterSpacing = .7.sp)
+    Text(text, color = color, fontWeight = FontWeight.Bold, fontSize = 12.sp, letterSpacing = .55.sp)
 }
 
 @Composable private fun RetellControl(modifier: Modifier, text: String, detail: String?, icon: ImageVector,
@@ -299,8 +324,8 @@ fun StudioRetellScreen(onBack: () -> Unit, consent: Boolean, onConsent: () -> Un
             Icon(icon, null, Modifier.size(18.dp), tint = if (selected && enabled) Backdrop else Ink)
         }
         Column(Modifier.weight(1f)) {
-            Text(text, color = if (enabled) Ink else Muted, fontWeight = FontWeight.Bold, fontSize = 13.sp, lineHeight = 16.sp)
-            detail?.let { Text(it, color = Muted, fontSize = 10.sp, lineHeight = 13.sp) }
+            Text(text, color = if (enabled) Ink else Muted, fontWeight = FontWeight.Bold, fontSize = 15.sp, lineHeight = 20.sp)
+            detail?.let { Text(it, color = Muted, fontSize = 12.sp, lineHeight = 17.sp) }
         }
     }
 }
