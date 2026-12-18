@@ -97,7 +97,9 @@ fun ListeningRouteScreen(
     onWordTapped: (String, String, String, String?) -> Unit,
     onRecordMediaMission: (String, Boolean) -> Unit,
     savedVocabularyWords: List<String> = emptyList(),
-    onListeningFreeResponse: (String, String, String) -> Unit = { _, _, _ -> }
+    onListeningFreeResponse: (String, String, String) -> Unit = { _, _, _ -> },
+    suppliedAuthenticMissions: List<AuthenticListeningMission>? = null,
+    suppliedMediaMissions: List<MediaImmersionMission>? = null
 ) {
     val context = LocalContext.current
     val palette = LocalVibePalette.current
@@ -105,16 +107,17 @@ fun ListeningRouteScreen(
     // The session audio stops when the screen leaves composition.
     DisposableEffect(Unit) { onDispose { audioController.stop() } }
 
-    val repository = remember(context) {
-        C1CurriculumRepository.getInstance(context.applicationContext)
+    val repository = remember(context, suppliedAuthenticMissions != null, suppliedMediaMissions != null) {
+        if (suppliedAuthenticMissions != null && suppliedMediaMissions != null) null
+        else C1CurriculumRepository.getInstance(context.applicationContext)
     }
     // N-A-02: the curriculum bundle parses JSON from assets on first access, so
     // the read runs off the composition thread; null means "still loading".
-    val authenticMissions by produceState<List<AuthenticListeningMission>?>(null, repository) {
-        value = withContext(Dispatchers.IO) { repository.getAuthenticListeningMissions() }
+    val authenticMissions by produceState<List<AuthenticListeningMission>?>(suppliedAuthenticMissions, repository, suppliedAuthenticMissions) {
+        value = suppliedAuthenticMissions ?: repository?.let { withContext(Dispatchers.IO) { it.getAuthenticListeningMissions() } }
     }
-    val mediaMissions by produceState<List<MediaImmersionMission>?>(null, repository) {
-        value = withContext(Dispatchers.IO) { repository.getMediaImmersionMissions() }
+    val mediaMissions by produceState<List<MediaImmersionMission>?>(suppliedMediaMissions, repository, suppliedMediaMissions) {
+        value = suppliedMediaMissions ?: repository?.let { withContext(Dispatchers.IO) { it.getMediaImmersionMissions() } }
     }
     // N-A-03: the mission models are not Parcelable, so the selection survives
     // configuration changes and process death as an id instead of an object.
@@ -132,35 +135,34 @@ fun ListeningRouteScreen(
         }
     }
 
-    if (authenticMission == null && mediaMission == null) {
-        val la = authenticMissions
-        val lm = mediaMissions
-        ImmersivePicker(
-            kicker = "HÖREN", title = "Echtes Deutsch, Ohr zuerst.",
-            scene = SceneKind.Hoeren, accent = SkillAccent.Hoeren,
-            backTag = "listening_back_btn", onBack = onBack,
-            loading = la == null || lm == null, loadingText = "Hörmissionen werden geladen …", loadingTag = "listening_loading",
-            emptyText = "Keine Hörmissionen verfügbar.", listTag = "listening_mission_list",
-            rows = if (la == null || lm == null) emptyList() else
-                la.map { m -> Triple(m.title, "${m.sourceName} · ${m.difficulty}", { selectedAuthenticId = m.id }) } +
-                    lm.map { m -> Triple(m.title, "${m.sourceName} · ${m.difficulty}", { selectedMediaId = m.id }) },
-        )
-        return
+    val pickerScroll = rememberScrollState()
+    val position = when {
+        authenticMission != null -> 1f
+        mediaMission != null -> .72f
+        else -> 0f
     }
-    Column(
-        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())
-    ) {
-        DsBackAction(
-            text = "Zurück",
-            onClick = {
-                when {
-                    selectedAuthenticId != null -> selectedAuthenticId = null
-                    selectedMediaId != null -> selectedMediaId = null
-                    else -> onBack()
-                }
-            },
-            testTag = "listening_back_btn"
-        )
+    EditorialListeningRoom(position, onBack = {
+        when {
+            selectedAuthenticId != null -> selectedAuthenticId = null
+            selectedMediaId != null -> selectedMediaId = null
+            else -> onBack()
+        }
+    }) {
+        if (authenticMission == null && mediaMission == null) {
+            val la = authenticMissions
+            val lm = mediaMissions
+            ImmersivePicker(
+                kicker = "HÖREN", title = "Echtes Deutsch, Ohr zuerst.",
+                scene = SceneKind.Hoeren, accent = SkillAccent.Hoeren,
+                backTag = "listening_back_btn", onBack = onBack,
+                loading = la == null || lm == null, loadingText = "Hörmissionen werden geladen …", loadingTag = "listening_loading",
+                emptyText = "Keine Hörmissionen verfügbar.", listTag = "listening_mission_list",
+                rows = if (la == null || lm == null) emptyList() else
+                    la.map { m -> Triple(m.title, "${m.sourceName} · ${m.difficulty}", { selectedAuthenticId = m.id }) } +
+                        lm.map { m -> Triple(m.title, "${m.sourceName} · ${m.difficulty}", { selectedMediaId = m.id }) },
+                embedded = true, scrollState = pickerScroll, showRoomScene = false
+            )
+        } else Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         when {
             // N-A-15: resolve the selection once into a local val, so the null
             // check and the render read the same state.
@@ -223,53 +225,8 @@ fun ListeningRouteScreen(
                     onComplete = { selectedMediaId = null }
                 )
             }
-            else -> {
-                Column(
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md)
-                ) {
-                    com.example.ui.ds.PhotoHeader(
-                        photo = com.example.R.drawable.photo_listen_speicherstadt,
-                        kicker = "HÖREN",
-                        title = "Echtes Deutsch, Ohr zuerst."
-                    )
-                    Spacer(Modifier.height(DsSpace.lg))
-                    val loadedAuthentic = authenticMissions
-                    val loadedMedia = mediaMissions
-                    if (loadedAuthentic == null || loadedMedia == null) {
-                        Text(
-                            "Hörmissionen werden geladen …",
-                            modifier = Modifier.testTag("listening_loading"),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = palette.textSecondary
-                        )
-                    } else if (loadedAuthentic.isEmpty() && loadedMedia.isEmpty()) {
-                        Text(
-                            "Keine Hörmissionen verfügbar.",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = palette.textSecondary
-                        )
-                    } else {
-                        Column(modifier = Modifier.testTag("listening_mission_list")) {
-                            loadedAuthentic.forEach { mission ->
-                                SkillPickerRow(
-                                    title = mission.title,
-                                    meta = "${mission.sourceName} · ${mission.difficulty}",
-                                    onClick = { selectedAuthenticId = mission.id }
-                                )
-                                Spacer(Modifier.height(DsSpace.sm))
-                            }
-                            loadedMedia.forEach { mission ->
-                                SkillPickerRow(
-                                    title = mission.title,
-                                    meta = "${mission.sourceName} · ${mission.difficulty}",
-                                    onClick = { selectedMediaId = mission.id }
-                                )
-                                Spacer(Modifier.height(DsSpace.sm))
-                            }
-                        }
-                    }
-                }
-            }
+            else -> Unit
+        }
         }
     }
 }
@@ -382,7 +339,8 @@ internal fun ImmersivePicker(
     listTag: String,
     rows: List<Triple<String, String, () -> Unit>>,
     embedded: Boolean = false,
-    scrollState: androidx.compose.foundation.ScrollState? = null
+    scrollState: androidx.compose.foundation.ScrollState? = null,
+    showRoomScene: Boolean = true
 ) {
     val scroll = scrollState ?: rememberScrollState()
     val body: @Composable () -> Unit = {
@@ -396,7 +354,8 @@ internal fun ImmersivePicker(
                 Modifier.size(48.dp).clip(RoundedCornerShape(12.dp)).background(Immersive.Surface2).pressScale(onBack).testTag(backTag),
                 contentAlignment = Alignment.Center
             ) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Zurück", tint = Color.White, modifier = Modifier.size(24.dp)) }
-            SkillScene(scene, accent, Modifier.fillMaxWidth().height(168.dp))
+            if (showRoomScene) SkillScene(scene, accent, Modifier.fillMaxWidth().height(168.dp))
+            else Spacer(Modifier.height(152.dp))
             Text(kicker, style = DaylightLabel, color = accent.glow)
             Text(
                 title,
