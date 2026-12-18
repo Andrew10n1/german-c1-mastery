@@ -206,9 +206,10 @@ class DiagnosticController(
     }
 
     /** A lesson stage owns its assessment. A Continue tap cannot create evidence. */
-    suspend fun assessAuthenticLessonStage(lessonId: String, stageId: String, response: String): Result<AdaptiveProductionAssessment> {
+    suspend fun assessAuthenticLessonStage(lessonId: String, stageId: String, response: String,
+        speech: AcceptedAuthenticSpeech? = null): Result<AdaptiveProductionAssessment> {
         lessonAssessmentMutex.lock()
-        return try { assessAuthenticLessonStageLocked(lessonId, stageId, response) }
+        return try { assessAuthenticLessonStageLocked(lessonId, stageId, response, speech) }
         finally { lessonAssessmentMutex.unlock() }
     }
 

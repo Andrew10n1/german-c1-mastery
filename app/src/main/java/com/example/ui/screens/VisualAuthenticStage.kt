@@ -34,7 +34,7 @@ internal fun AuthenticStageResponseCard(
     beat: DailySessionBeat,
     assessmentState: AuthenticAssessmentUiState,
     pillarColor: Color,
-    onSubmit: (String) -> Unit,
+    onSubmit: (String, com.example.domain.engine.AcceptedAuthenticSpeech?) -> Unit,
     onCompletePreparation: () -> Unit,
     onAdvance: () -> Unit
 ) {
@@ -102,7 +102,12 @@ internal fun AuthenticStageResponseCard(
                     )
                 }
                 else -> {
-                    OutlinedTextField(
+                    val speaking = beat.adaptiveProductionPrompts.firstOrNull()?.skill == com.example.domain.model.C1SkillDomain.SPEAKING
+                    if (speaking) {
+                        AuthenticStageMic(stageId, busy = stageState is AuthenticAssessmentUiState.Loading) {
+                            onSubmit(it.text, it)
+                        }
+                    } else OutlinedTextField(
                         value = response,
                         onValueChange = { response = it },
                         modifier = Modifier.fillMaxWidth().height(140.dp),
@@ -126,9 +131,9 @@ internal fun AuthenticStageResponseCard(
                             color = palette.accentFor(DsMood.DANGER)
                         )
                     }
-                    BeatPrimary(
+                    if (!speaking) BeatPrimary(
                         text = if (stageState is AuthenticAssessmentUiState.Error) "Erneut bewerten" else "Antwort bewerten",
-                        onClick = { onSubmit(response.trim()) },
+                        onClick = { onSubmit(response.trim(), null) },
                         mood = pillarMood(beat.targetPillar),
                         enabled = response.isNotBlank() && stageState !is AuthenticAssessmentUiState.Loading
                     )

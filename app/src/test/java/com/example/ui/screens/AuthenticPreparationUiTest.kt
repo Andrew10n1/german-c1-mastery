@@ -37,7 +37,7 @@ class AuthenticPreparationUiTest {
         compose.setContent {
             GermanC1Theme {
                 AuthenticStageResponseCard(beat, state.value, Color.Magenta,
-                    onSubmit = { error("No assessment may be submitted from preparation") },
+                    onSubmit = { _, _ -> error("No assessment may be submitted from preparation") },
                     onCompletePreparation = { unscoredRequests++ },
                     onAdvance = { advances++ })
             }

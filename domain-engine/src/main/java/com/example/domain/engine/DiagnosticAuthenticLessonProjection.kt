@@ -197,9 +197,16 @@ suspend fun DiagnosticController.prepareAuthenticLessonImpl(
         return store.generateOnce(lesson.lessonId, mission, brief, geminiService.authenticLessonGenerator())
     }
 
-suspend fun DiagnosticController.assessAuthenticLessonStageLocked(lessonId: String, stageId: String, response: String): Result<AdaptiveProductionAssessment> {
+suspend fun DiagnosticController.assessAuthenticLessonStageLocked(lessonId: String, stageId: String, response: String,
+    speech: AcceptedAuthenticSpeech?): Result<AdaptiveProductionAssessment> {
         val owner = lessonDao ?: return Result.failure(IllegalStateException("Lesson storage is unavailable"))
         val lesson = owner.get(lessonId) ?: return Result.failure(IllegalArgumentException("Unknown lesson"))
+        val submittedStage = owner.stages(lessonId).firstOrNull { it.stageId == stageId }
+            ?: return Result.failure(IllegalArgumentException("Unknown lesson stage"))
+        if (submittedStage.skillId == C1SkillDomain.SPEAKING.id &&
+            (speech?.stageId != stageId || speech.text != response.trim() || speech.text.isBlank())) {
+            return Result.failure(IllegalStateException("Für diese Sprechaufgabe brauchst du eine bestätigte Aufnahme."))
+        }
         val stage = owner.activateNext(lessonId, stageId)
             ?: return Result.failure(IllegalStateException("Lesson is already complete"))
         if (stage.stageId != stageId) return Result.failure(IllegalStateException("Complete the preceding stage first"))
@@ -277,6 +284,7 @@ suspend fun DiagnosticController.assessAuthenticLessonStageLocked(lessonId: Stri
                 dimensionsJson = JSONObject(result.dimensionScores).toString(),
                 rawEvidenceJson = JSONObject().put("lessonId", lessonId).put("stageId", stageId)
                     .put("response", response).put("feedbackDe", result.feedbackDe)
+                    .put("responseModality", if (skill == C1SkillDomain.SPEAKING) "CONFIRMED_MIC_TRANSCRIPT" else "TEXT")
                     .put("nextStepDe", result.nextStepDe)
                     .put("sourceTitle", lesson.sourceTitle).put("sourceUrl", lesson.sourceUrl)
                     .put("sourceResourceId", json.optString("sourceResourceId").ifBlank { lesson.resourceId })

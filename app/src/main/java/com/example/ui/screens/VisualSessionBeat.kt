@@ -167,7 +167,7 @@ fun VisualSessionBeat(
     postSessionAdaptation: PostSessionAdaptationSummary? = null,
     onBeatCompleted: (String, String) -> Unit,
     onRecordReadingResult: (String, C1Pillar, Map<Int, Boolean>, Int) -> Unit = { _, _, _, _ -> },
-    onSubmitAuthenticStage: (String, String, String) -> Unit = { _, _, _ -> },
+    onSubmitAuthenticStage: (String, String, String, com.example.domain.engine.AcceptedAuthenticSpeech?) -> Unit = { _, _, _, _ -> },
     onCompleteAuthenticPreparation: (String, String) -> Unit = { _, _ -> },
     onEvaluateSpontaneous: (PersonalizedExercise, String) -> Unit,
     onResetSpontaneousEval: () -> Unit,
@@ -412,11 +412,12 @@ fun VisualSessionBeat(
                         beat = beat,
                         assessmentState = authenticAssessmentState,
                         pillarColor = pillarColor,
-                        onSubmit = { response ->
+                        onSubmit = { response, speech ->
                             onSubmitAuthenticStage(
                                 authLessonId,
                                 authStageId,
-                                response
+                                response,
+                                speech
                             )
                         },
                         onCompletePreparation = { onCompleteAuthenticPreparation(authLessonId, authStageId) },

@@ -1419,7 +1419,8 @@ class MainViewModel internal constructor(
         }
     }
 
-    fun submitAuthenticLessonStage(lessonId: String, stageId: String, response: String) {
+    fun submitAuthenticLessonStage(lessonId: String, stageId: String, response: String,
+        speech: com.example.domain.engine.AcceptedAuthenticSpeech?) {
         if (response.isBlank()) {
             _authenticAssessmentState.value = AuthenticAssessmentUiState.Error(stageId, "Bitte gib zuerst eine Antwort ein.")
             return
@@ -1428,7 +1429,7 @@ class MainViewModel internal constructor(
         launchGuarded {
             _authenticAssessmentState.value = AuthenticAssessmentUiState.Loading(stageId)
             val result = try {
-                diagnosticController.assessAuthenticLessonStage(lessonId, stageId, response)
+                diagnosticController.assessAuthenticLessonStage(lessonId, stageId, response, speech)
             } catch (error: CancellationException) {
                 throw error
             } catch (error: Exception) {

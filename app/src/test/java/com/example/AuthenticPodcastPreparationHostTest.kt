@@ -13,6 +13,7 @@ import com.example.domain.engine.GeminiCoachingPort
 import com.example.domain.engine.SessionPhase
 import com.example.domain.model.AuthenticListeningMission
 import com.example.domain.model.AdaptiveProductionPrompt
+import com.example.domain.model.C1SkillDomain
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
 import org.json.JSONArray
@@ -148,6 +149,38 @@ class AuthenticPodcastPreparationHostTest {
         assertEquals(0, f.noScoreWrites)
         assertEquals(1, f.scoredWriteLinks)
         assertEquals(0, f.evaluations)
+    }
+
+    @Test fun speakingCannotBeScoredFromTypedPartialEditedOrWrongStageInput() = runBlocking {
+        val f = Scenario(bundled().first())
+        (0..3).forEach { assertTrue(f.controller.completeAuthenticLessonPreparation(f.lesson.lessonId, f.rows[it].stageId)) }
+        val stage = f.rows[4].copy(skillId = "SPEAKING", payloadJson = JSONObject()
+            .put("titleDe", "Eigenständige Stellungnahme").put("contextDe", "")
+            .put("instructionDe", "Begründe deine Position.").put("objectiveDe", "Zusammenhängend sprechen").toString())
+        f.rows[4] = stage
+        val line = "Ich habe zwei gegensätzliche Argumente gehört und möchte sie kurz einordnen."
+        assertTrue(f.controller.assessAuthenticLessonStage(f.lesson.lessonId, stage.stageId, line).isFailure)
+        val take = com.example.domain.engine.AuthenticSpeechTake(stage.stageId)
+        val old = requireNotNull(take.begin(allowed = true))
+        take.invalidate()
+        val current = requireNotNull(take.begin(allowed = true))
+        assertFalse(take.final(old, line))
+        assertTrue(take.awaitFinal(current))
+        assertNull(take.accept(current, stage.stageId))
+        assertTrue(take.final(current, line))
+        assertNull(take.accept(current, f.rows[5].stageId))
+        val accepted = requireNotNull(take.accept(current, stage.stageId))
+        assertNull(take.accept(current, stage.stageId))
+        assertTrue(f.controller.assessAuthenticLessonStage(f.lesson.lessonId, stage.stageId, "$line Nachtrag", accepted).isFailure)
+        assertEquals(0, f.evaluations)
+        assertEquals("PENDING", f.rows[4].status)
+        assertEquals(0, f.scoredWriteLinks)
+        val terminal = runCatching {
+            f.controller.assessAuthenticLessonStage(f.lesson.lessonId, stage.stageId, line, accepted)
+        }.exceptionOrNull()
+        assertTrue(terminal?.message.orEmpty().startsWith("Evaluator must remain offline: evaluateProductionPrompt"))
+        assertEquals(C1SkillDomain.SPEAKING, f.attemptedAssessment?.skill)
+        assertEquals(1, f.evaluations)
     }
 
     private class Scenario(mission: AuthenticListeningMission) {

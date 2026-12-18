@@ -121,7 +121,7 @@ fun SessionPlayerScreen(
     onEvaluateSituationReply: (String, String, String, String, C1Pillar) -> Unit,
     onEvaluateAdaptiveProduction: (AdaptiveLearningTaskEntity, AdaptiveProductionPrompt, String) -> Unit,
     onBeginAuthenticStage: (String, String) -> Unit = { _, _ -> },
-    onSubmitAuthenticStage: (String, String, String) -> Unit = { _, _, _ -> },
+    onSubmitAuthenticStage: (String, String, String, com.example.domain.engine.AcceptedAuthenticSpeech?) -> Unit = { _, _, _, _ -> },
     onCompleteAuthenticPreparation: (String, String) -> Unit = { _, _ -> },
     onResetAuthenticAssessment: () -> Unit = {},
     onEvaluateWriting: (String, String, Boolean, String?) -> Unit = { _, _, _, _ -> },
