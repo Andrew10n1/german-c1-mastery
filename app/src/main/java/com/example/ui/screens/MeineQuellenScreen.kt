@@ -368,7 +368,7 @@ internal fun MeineQuellenScreen(
         if (reviewed != null && !confirmTranslation && !confirmWordSave) {
             WordMeaningSheet(
                 state = scopedLookup,
-                onSave = { if (scopedLookup is WordLookupUiState.Ready && !scopedLookup.saved) confirmWordSave = true },
+                onSave = { if (scopedLookup is WordLookupUiState.Ready && !scopedLookup.saved && !scopedLookup.saving) confirmWordSave = true },
                 onDismiss = ::clearWordTools,
                 sentenceTranslationState = sentenceTranslationState,
                 onTranslateSentence = onTranslateSentence?.let { { confirmTranslation = true } },
@@ -394,7 +394,7 @@ internal fun MeineQuellenScreen(
                 SheetLine(reviewed.sentence, "meine_quellen_save_excerpt")
                 ImmersiveButton("Wort und Satz speichern", {
                     confirmWordSave = false
-                    if (scopedLookup is WordLookupUiState.Ready && !scopedLookup.saved) onSaveTappedWord()
+                    if (scopedLookup is WordLookupUiState.Ready && !scopedLookup.saved && !scopedLookup.saving) onSaveTappedWord()
                 }, "meine_quellen_save_confirm", accent = ac)
             }
         }

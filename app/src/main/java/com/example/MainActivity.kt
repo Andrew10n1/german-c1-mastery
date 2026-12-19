@@ -790,14 +790,17 @@ fun GermanC1AppRoot(
                             recommendationsLoading = exploreUiState.isLoading,
                             recommendationsError = exploreUiState.error.takeIf { exploreUiState.report == null }
                         )
-                        WordMeaningSheet(
-                            state = wordLookupState,
-                            onSave = viewModel::saveTappedWord,
-                            onDismiss = viewModel::dismissWordLookup,
-                            sentenceTranslationState = sentenceTranslationState,
-                            onTranslateSentence = viewModel::translateActiveSentence,
-                            onSpeakWord = viewModel::speakGermanWord
-                        )
+                        // The open article owns its own word sheet and source-bound retry.
+                        if (articleReaderState == com.example.ui.ArticleReaderUiState.Idle) {
+                            WordMeaningSheet(
+                                state = wordLookupState,
+                                onSave = viewModel::saveTappedWord,
+                                onDismiss = viewModel::dismissWordLookup,
+                                sentenceTranslationState = sentenceTranslationState,
+                                onTranslateSentence = viewModel::translateActiveSentence,
+                                onSpeakWord = viewModel::speakGermanWord
+                            )
+                        }
                         com.example.ui.screens.ArticleReaderOverlay(
                             state = articleReaderState,
                             wordLookupState = wordLookupState,

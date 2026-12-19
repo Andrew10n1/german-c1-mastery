@@ -1294,30 +1294,23 @@ class MainViewModel internal constructor(
     }
 
     fun saveTappedWord() {
-        val current = _wordLookupState.value as? WordLookupUiState.Ready ?: return
-        if (current.saved) return
-        val requestId = wordLookupRequestId
+        val attempt = TappedWordSaveAttempt.begin(wordLookupRequestId, _wordLookupState.value) ?: return
+        // Mark it before launching so repeated taps cannot enqueue another save.
+        _wordLookupState.value = attempt.pending
+        fun finish(result: TappedWordSaveAttempt.Result) {
+            attempt.finish(wordLookupRequestId, _wordLookupState.value, result)?.let { _wordLookupState.value = it }
+        }
         launchGuarded {
             try {
-                personalVocabularyRepository.save(current.meaning)
-                if (requestId == wordLookupRequestId) {
-                    val latest = _wordLookupState.value as? WordLookupUiState.Ready
-                    if (latest?.word == current.word && latest.sentence == current.sentence) {
-                        _wordLookupState.value = latest.copy(saved = true)
-                    }
-                }
+                personalVocabularyRepository.save(attempt.pending.meaning)
+                finish(TappedWordSaveAttempt.Result.Saved)
             } catch (error: CancellationException) {
+                finish(TappedWordSaveAttempt.Result.Cancelled)
                 throw error
             } catch (error: Exception) {
-                if (requestId == wordLookupRequestId) {
-                    val latest = _wordLookupState.value as? WordLookupUiState.Ready
-                    if (latest?.word == current.word && latest.sentence == current.sentence) {
-                        _wordLookupState.value = WordLookupUiState.Failed(
-                            current.word,
-                            error.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal.")
-                        )
-                    }
-                }
+                finish(TappedWordSaveAttempt.Result.Failed(
+                    error.userFacingGerman("Das Wort konnte nicht gespeichert werden. Versuch es noch einmal.")
+                ))
             }
         }
     }

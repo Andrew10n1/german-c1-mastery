@@ -1,6 +1,9 @@
 package com.example.ui.components
 
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -21,6 +24,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.Text
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.animation.core.RepeatMode
@@ -29,12 +33,19 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
@@ -337,7 +348,7 @@ private fun WordMeaningFailedContent(
                     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class, ExperimentalFoundationApi::class)
 @Composable
 private fun WordMeaningReadyContent(
     state: WordLookupUiState.Ready,
@@ -537,16 +548,42 @@ private fun WordMeaningReadyContent(
                             fullWidth = false
                         )
                     }
-                    if (state.saved) {
-                        DsPill(text = "In deinem Wortschatz ✓", mood = DsMood.SUCCESS)
-                    } else {
-                        DsGlowButton(
-                            text = "Zu meinem Wortschatz",
-                            onClick = onSave,
-                            icon = null,
-                            mood = DsMood.PRIMARY
-                        )
+                    val saveStatus = remember { BringIntoViewRequester() }
+                    LaunchedEffect(state.saved, state.saveError) {
+                        if (state.saved || state.saveError != null) saveStatus.bringIntoView()
                     }
+                    Column(Modifier.fillMaxWidth().bringIntoViewRequester(saveStatus).semantics { liveRegion = LiveRegionMode.Polite },
+                        verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                        if (state.saved) {
+                            WordSaveReceipt()
+                        } else {
+                            state.saveError?.let { error ->
+                                Text(error, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary,
+                                    modifier = Modifier.testTag("word_save_error"))
+                            }
+                            DsGlowButton(
+                                text = when {
+                                    state.saving -> "Wort wird gespeichert …"
+                                    state.saveError != null -> "Erneut speichern"
+                                    else -> "Zu meinem Wortschatz"
+                                },
+                                onClick = onSave,
+                                enabled = !state.saving,
+                                testTag = "word_save_action"
+                            )
+                        }
+                    }
+}
+
+/** The complete confirmation stays readable when system text no longer fits a single pill line. */
+@Composable
+fun WordSaveReceipt() {
+    val palette = LocalVibePalette.current
+    Text("In deinem Wortschatz ✓",
+        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
+        color = palette.textPrimary,
+        modifier = Modifier.clip(RoundedCornerShape(14.dp)).background(palette.elevatedSurface)
+            .padding(horizontal = 12.dp, vertical = 8.dp).testTag("word_save_receipt"))
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -565,6 +602,7 @@ fun WordMeaningSheet(
     // Immersive shell (4 Dec 2026, worker 4, UNCOMPILED): dark sheet colour, 34dp top radius, slim white handle.
     ModalBottomSheet(
         onDismissRequest = onDismiss,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = LocalDensity.current.fontScale > 1.2f),
         shape = RoundedCornerShape(topStart = 34.dp, topEnd = 34.dp),
         dragHandle = {
             Box(Modifier.padding(top = 12.dp, bottom = 6.dp).width(44.dp).height(5.dp).clip(RoundedCornerShape(3.dp)).background(androidx.compose.ui.graphics.Color.White.copy(alpha = 0.25f)))

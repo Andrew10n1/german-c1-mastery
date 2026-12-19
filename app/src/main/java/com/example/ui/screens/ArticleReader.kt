@@ -1564,13 +1564,21 @@ private fun DrawerWortschatzSection(
                                 }
                             }
                             if (lookup.saved) {
-                                DsPill(text = "In deinem Wortschatz ✓", mood = DsMood.SUCCESS)
+                                com.example.ui.components.WordSaveReceipt()
                             } else {
-                                DsGhostAction(
-                                    text = "Zu meinem Wortschatz",
+                                lookup.saveError?.let { error ->
+                                    Text(error, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                                }
+                                com.example.ui.ds.AppButton(
+                                    text = when {
+                                        lookup.saving -> "Wort wird gespeichert …"
+                                        lookup.saveError != null -> "Erneut speichern"
+                                        else -> "Zu meinem Wortschatz"
+                                    },
                                     onClick = onSaveTappedWord,
-                                    modifier = Modifier.heightIn(min = 48.dp),
-                                    testTag = "article_context_save_word_btn"
+                                    style = com.example.ui.ds.AppButtonStyle.Secondary,
+                                    enabled = !lookup.saving,
+                                    tag = "article_context_save_word_btn"
                                 )
                             }
                         }

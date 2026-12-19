@@ -10,7 +10,9 @@ sealed interface WordLookupUiState {
         val word: String,
         val sentence: String,
         val meaning: ContextualWordMeaning,
-        val saved: Boolean = false
+        val saved: Boolean = false,
+        val saving: Boolean = false,
+        val saveError: String? = null
     ) : WordLookupUiState
     data class Failed(val word: String, val message: String) : WordLookupUiState
 }
