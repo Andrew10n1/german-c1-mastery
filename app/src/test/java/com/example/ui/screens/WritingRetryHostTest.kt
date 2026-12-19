@@ -6,10 +6,14 @@ import androidx.activity.ComponentActivity
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.unit.Density
+import androidx.datastore.preferences.core.edit
 import com.example.SonareRobolectricTestRunner
+import com.example.data.settings.DraftPrefs
+import com.example.data.settings.draftsDataStore
 import com.example.domain.engine.WritingRevisionAssessment
 import com.example.domain.engine.WritingRevisionLoop
 import com.example.domain.model.AdaptiveProductionAssessment
@@ -24,6 +28,13 @@ import com.example.ui.theme.GermanC1Theme
 import com.example.ui.ds.LocalSonareReveal
 import com.example.ui.theme.forceAnimationsUnderRobolectric
 import java.io.File
+import java.util.UUID
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
@@ -173,6 +184,76 @@ class WritingRetryHostTest {
             compose.mainClock.autoAdvance = true
             forceAnimationsUnderRobolectric = restore
         }
+    }
+
+    @Test fun promptReturnKeepsTheLastEditEvenWhenBackPrecedesDiskWrite() {
+        val suffix = UUID.randomUUID().toString()
+        fun fixture(letter: String) = WritingPromptSpec("host-draft-$letter-$suffix", "1", topic = "Schreibprobe $letter",
+            promptDe = "Schreiben Sie einen Prüftext.", requiredRegister = "formell", minWords = 5,
+            targetCollocations = emptyList(), trapCollocations = emptyList(), modelResponse = "",
+            rubricVersion = "fixture", contextTrack = ContextTrack.GENERAL, difficulty = "Test")
+        val a = fixture("A")
+        val b = fixture("B")
+        val store = compose.activity.applicationContext.draftsDataStore
+        val enteredWriteGate = CompletableDeferred<Unit>()
+        val releaseWriteGate = CompletableDeferred<Unit>()
+        val aKey = "writing:${a.id}:original"
+        val bKey = "writing:${b.id}:original"
+        val aBefore = "Der bisherige Inhalt von A."
+        val aAfter = "Der letzte noch nicht geschriebene Inhalt von A."
+        val bBefore = "Der unabhängige Text von B."
+        runBlocking {
+            withTimeout(5_000) {
+                DraftPrefs.writeDraft(store, aKey, aBefore)
+                DraftPrefs.writeDraft(store, bKey, bBefore)
+            }
+        }
+        var assessments = 0
+        compose.setContent {
+            GermanC1Theme {
+                WritingRouteScreen(AdaptiveProductionEvalUiState.Idle, WritingEvalUiState.Idle,
+                    onEvaluate = { _, _, _ -> }, onReset = {},
+                    onEvaluateWriting = { _, _, _, _ -> assessments++ }, onRetryWriting = null,
+                    onSaveWritingSubmission = { _, _, _, _, _ -> }, onResetWritingEval = {},
+                    onBack = {}, suppliedPrompts = listOf(a, b))
+            }
+        }
+        val input = compose.onNodeWithTag("writing_document_input")
+        val back = compose.onNodeWithTag("writing_back_btn")
+        fun open(prompt: WritingPromptSpec) {
+            compose.onNodeWithText(prompt.topic).performScrollTo().performClick()
+        }
+        fun waitForDraft(expected: String) {
+            compose.waitUntil(timeoutMillis = 5_000) {
+                compose.onAllNodesWithTag("writing_document_input").fetchSemanticsNodes().singleOrNull()
+                    ?.config?.get(SemanticsProperties.EditableText)?.text == expected
+            }
+        }
+        open(a)
+        waitForDraft(aBefore)
+        // Hold the real preferences writer; do not rely on a sleep or race the executor.
+        val writeGate = CoroutineScope(Dispatchers.IO).launch {
+            store.edit {
+                enteredWriteGate.complete(Unit)
+                releaseWriteGate.await()
+            }
+        }
+        try {
+            runBlocking { withTimeout(5_000) { enteredWriteGate.await() } }
+            input.performScrollTo().performTextReplacement(aAfter)
+            waitForDraft(aAfter)
+            back.performClick()
+            input.assertDoesNotExist()
+        } finally {
+            releaseWriteGate.complete(Unit)
+            runBlocking { withTimeout(5_000) { writeGate.join() } }
+        }
+        open(b)
+        waitForDraft(bBefore)
+        back.performClick()
+        open(a)
+        waitForDraft(aAfter)
+        assertEquals(0, assessments)
     }
 
     private fun snap(name: String) {

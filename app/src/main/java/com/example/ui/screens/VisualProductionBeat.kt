@@ -122,7 +122,10 @@ import com.example.ui.theme.DsArticleTitle
 import com.example.ui.theme.DsReadingBody
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.contentColorOnAccent
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import com.example.data.curriculum.C1CurriculumRepository
 import com.example.data.settings.DraftPrefs
 import com.example.data.settings.draftsDataStore
@@ -211,7 +214,13 @@ internal fun renderVisualProductionBeat(
                 firstDraftSaved = false
             }
             val key = if (isRevision) revisedKey else originalKey
-            draftScope.launch { runCatching { DraftPrefs.writeDraft(draftsStore, key, text) } }
+            // Commit only the edit already accepted by this editor. Back can remove
+            // its Compose scope before the serial DataStore writer reaches this key.
+            // Enter the write before returning from the input callback so detach does
+            // not cancel the queued local edit or move it to another prompt.
+            draftScope.launch(start = CoroutineStart.UNDISPATCHED) {
+                withContext(NonCancellable) { runCatching { DraftPrefs.writeDraft(draftsStore, key, text) } }
+            }
         }
 
         val activeText = if (rewriteMode) revisedDraft else originalDraft
