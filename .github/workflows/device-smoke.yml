@@ -1,4 +1,4 @@
-name: Sonare manual synthetic Android walk
+name: Sonare private candidate Android canary
 
 # 2026-12-19, Instinct. Manual, private one-run canary only.
 on:
@@ -27,7 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          ref: d8b05d073e4339d1811aba0f4772b3177c300e71
+          ref: 98c5d3889a94fc4a1f244a1928527a143d96fb86
           persist-credentials: false
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
         with:
@@ -41,9 +41,9 @@ jobs:
       - name: Verify source, KVM and Android build prerequisites
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = d8b05d073e4339d1811aba0f4772b3177c300e71
-          test "$(git rev-parse HEAD^{tree})" = f1a90f3dd792991409ac4656df9a3d20e2e36eda
-          echo 'ANDROID_WALK exact-source=d8b05d073e4339d1811aba0f4772b3177c300e71 tree=f1a90f3dd792991409ac4656df9a3d20e2e36eda'
+          test "$(git rev-parse HEAD)" = 98c5d3889a94fc4a1f244a1928527a143d96fb86
+          test "$(git rev-parse HEAD^{tree})" = 845fbfb6977208eb02ecf005e36525cb9ca9ca4b
+          echo 'ANDROID_WALK exact-source=98c5d3889a94fc4a1f244a1928527a143d96fb86 tree=845fbfb6977208eb02ecf005e36525cb9ca9ca4b'
           test -z "$(git status --porcelain)"
           test -c /dev/kvm
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules >/dev/null
@@ -123,6 +123,7 @@ jobs:
           import re
           import subprocess
           import time
+          import unicodedata
           import xml.etree.ElementTree as ET
 
           PACKAGE = r"[a-zA-Z][A-Za-z0-9_]*(?:\.[A-Za-z0-9_]+)+"
@@ -147,6 +148,10 @@ jobs:
               return bool(box and box[0] < width and box[1] < height)
 
 
+          def norm(s):
+              return " ".join(unicodedata.normalize("NFC", s).split())
+
+
           def matches(root, pkg, where, size):
               attrs = {'label': ('text', 'content-desc'), 'id': ('resource-id',), 'class': ('class',), 'text': ('text',)}
               if not where or set(where) - attrs.keys() - {'region', 'focused'}:
@@ -159,11 +164,19 @@ jobs:
                       continue
                   if where.get('region') == 'dock' and (b[1] + b[3]) / 2 < .70 * h:
                       continue
+                  if where.get('region') == 'non-dock' and (b[1] + b[3]) / 2 >= .70 * h:
+                      continue
                   if 'focused' in where and (n.get('focused') == 'true') != where['focused']:
                       continue
-                  if all(any(n.get(a, '').strip() == str(where[k]) for a in vals) for k, vals in attrs.items() if k in where):
+                  if all(any(norm(n.get(a, '')) == norm(str(where[k])) for a in vals) for k, vals in attrs.items() if k in where):
                       result.append(n)
               return result
+
+
+          def ancestors(node, parents, pkg):
+              while node is not None and node.get('package') == pkg and node.get('enabled') == 'true' and node.get('visible-to-user') != 'false':
+                  yield node
+                  node = parents.get(node)
 
 
           def tap_point(root, candidates, pkg, size):
@@ -172,8 +185,8 @@ jobs:
               targets = {}
               for n in candidates:
                   label = rect(n)
-                  for k in (n, parents.get(n), parents.get(parents.get(n))):
-                      if k is None or k.get('package') != pkg or k.get('enabled') != 'true' or k.get('clickable') != 'true':
+                  for k in ancestors(n, parents, pkg):
+                      if k.get('clickable') != 'true':
                           continue
                       b = rect(k)
                       if not geometry(b, w, h) or (b[2] - b[0]) * (b[3] - b[1]) > .45 * w * h:
@@ -229,27 +242,158 @@ jobs:
               def tap(self, where, root):
                   self.call('shell','input','tap', *map(str, tap_point(root, matches(root, self.pkg, where, self.size), self.pkg, self.size)))
 
-              def onboarding(self, dock, priority):
-                  for _ in range(12):
-                      root = self.snapshot()
-                      if all(matches(root, self.pkg, s, self.size) for s in dock):
-                          return
-                      seen = [({'label':v}) for v in priority if matches(root, self.pkg, {'label':v}, self.size)]
-                      if not seen:
-                          raise WalkError('no-known-onboarding-action')
-                      self.tap(seen[0], root)
-                      time.sleep(.5)
-                  raise WalkError('onboarding-bound')
+              def has(self, root, label, region=None):
+                  selector = {'label': label}
+                  if region:
+                      selector['region'] = region
+                  return bool(matches(root, self.pkg, selector, self.size))
+
+              def is_dock(self, root, dock):
+                  return all(matches(root, self.pkg, s, self.size) for s in dock)
+
+              def click_location(self, root, label, subset=None):
+                  targets = subset if subset is not None else matches(root, self.pkg, {'label': label}, self.size)
+                  if not targets:
+                      return None
+                  try:
+                      return tap_point(root, targets, self.pkg, self.size)
+                  except WalkError:
+                      return None
+
+              def scroll_box(self, root, labels=(), previous=None):
+                  parents = {child: parent for parent in root.iter() for child in parent}
+                  candidates = set()
+                  for label in labels:
+                      for node in matches(root, self.pkg, {'label': label}, self.size):
+                          for anc in ancestors(node, parents, self.pkg):
+                              if anc.get('scrollable') == 'true':
+                                  candidates.add(id(anc))
+                                  break
+                  options = []
+                  w, h = self.size
+                  for node in root.iter('node'):
+                      if node.get('package') != self.pkg or node.get('enabled') != 'true' or node.get('visible-to-user') == 'false' or node.get('scrollable') != 'true':
+                          continue
+                      b = rect(node)
+                      if not b or b[2]-b[0] < .35*w or b[3]-b[1] < .26*h or b[0] >= w or b[1] >= h:
+                          continue
+                      clipped = b[0], b[1], min(b[2], w), min(b[3], h)
+                      if id(node) in candidates or (previous is not None and clipped == previous):
+                          options.append(clipped)
+                  return options[0] if len(options) == 1 else None
+
+              def swipe_in(self, box):
+                  x1,y1,x2,y2=box
+                  x=(x1+x2)//2
+                  start=int(y1+(y2-y1)*.76)
+                  end=int(y1+(y2-y1)*.33)
+                  self.call('shell','input','swipe',str(x),str(start),str(x),str(end),'460')
+
+              def onboarding(self, dock):
+                  started=time.monotonic()
+                  deadline=started+45
+                  dumps=0; welcome=False; personalization=False; slow=False
+                  previous=None; box=None; scrolls=0; stage='startup'
+                  try:
+                      while time.monotonic()<deadline:
+                          dumps+=1
+                          try:
+                              root=self.snapshot()
+                          except (WalkError, subprocess.SubprocessError, ET.ParseError, ValueError):
+                              previous=None
+                              time.sleep(.3)
+                              continue
+                          if self.has(root,'Sicherung gefunden'):
+                              stage='restore-blocked'
+                              raise WalkError('unexpected-backup-restore')
+                          if self.is_dock(root,dock):
+                              if not welcome or not personalization:
+                                  raise WalkError('unexpected-preexisting-dock')
+                              stage='dock'
+                              return
+                          if self.has(root,'Das Laden dauert länger als gewöhnlich.') or self.has(root,'Neu versuchen'):
+                              slow=True; previous=None
+                              time.sleep(.4)
+                              continue
+                          label=None
+                          if not welcome:
+                              if self.has(root,'Sonare öffnen'):
+                                  label='Sonare öffnen'
+                                  stage='welcome'
+                              elif scrolls<3:
+                                  eligible=self.scroll_box(root,('SPRACHEN FÜR DAS ECHTE LEBEN','Eine Sprache. Eine neue Welt.','DEIN TAGESZIEL · OPTIONAL'),box)
+                                  if eligible:
+                                      self.swipe_in(eligible); box=eligible;scrolls+=1;previous=None;stage='welcome-scroll'
+                          elif not personalization and self.has(root,'Dein Deutsch') and self.has(root,'Später'):
+                              label='Später'
+                              stage='personalization'
+                          point=self.click_location(root,label) if label else None
+                          if point and previous==(label,point):
+                              self.call('shell','input','tap',*map(str,point))
+                              if label=='Sonare öffnen': welcome=True
+                              else: personalization=True
+                              previous=None;box=None
+                          else:
+                              previous=(label,point) if point else None
+                          time.sleep(.35)
+                      if not welcome and slow:
+                          raise WalkError('startup-retry-visible')
+                      raise WalkError('startup-known-state-timeout')
+                  finally:
+                      print(f'ANDROID_WALK startup-stage={stage} elapsed-ms={round((time.monotonic()-started)*1000)} dumps={dumps} authorized-swipes={scrolls}',flush=True)
+
+              def tile_location(self, root):
+                  short='Fortschritt'
+                  detail='Serie und Abdeckung'
+                  if not self.has(root,detail,'non-dock') and not self.has(root,short+', '+detail,'non-dock'):
+                      return None
+                  targets=[]
+                  for text in (short,short+', '+detail,short+' '+detail):
+                      targets.extend(matches(root,self.pkg,{'label':text,'region':'non-dock'},self.size))
+                  return self.click_location(root,short,targets)
+
+              def progress_tile(self,dock):
+                  end=time.monotonic()+33; prior=None; box=None; scrolls=0
+                  while time.monotonic()<end:
+                      try:
+                          root=self.snapshot()
+                      except (WalkError,subprocess.SubprocessError,ET.ParseError,ValueError):
+                          prior=None;time.sleep(.3);continue
+                      if not self.is_dock(root,dock):
+                          prior=None;time.sleep(.3);continue
+                      point=self.tile_location(root)
+                      if point and point==prior:
+                          self.call('shell','input','tap',*map(str,point));return
+                      if not point and scrolls<3:
+                          eligible=self.scroll_box(root,('Was willst du heute üben?', 'Werkzeuge', 'Serie und Abdeckung'),box)
+                          if eligible:
+                              self.swipe_in(eligible);box=eligible;scrolls+=1
+                      prior=point
+                      time.sleep(.35)
+                  raise WalkError('exact-progress-tile-not-reachable')
+
+              def studio_restored(self,timeout):
+                  end=time.monotonic()+timeout
+                  while time.monotonic()<end:
+                      try:
+                          root=self.snapshot()
+                          if self.has(root,'Studio','dock') and (self.has(root,'Was willst du heute üben?','non-dock') or self.tile_location(root)) and not self.has(root,'Wo du gerade stehst.','non-dock'):
+                              return
+                      except (WalkError,subprocess.SubprocessError,ET.ParseError,ValueError):
+                          pass
+                      time.sleep(.3)
+                  raise WalkError('studio-content-not-restored')
 
 
           def run_step(g, step):
               op = step['op']
               if op == 'start':
                   g.call('shell','monkey','-p',g.pkg,'-c','android.intent.category.LAUNCHER','1')
-                  time.sleep(3)
-                  g.onboarding(step['ready'], step.get('onboarding', []))
+                  g.onboarding(step['ready'])
               elif op == 'tap':
                   g.tap(step['where'], g.wait_for([step['where']], step.get('wait', 9)))
+              elif op == 'progress-tile':
+                  g.progress_tile(step['dock'])
               elif op == 'type':
                   text = step['value']
                   if not re.fullmatch('[A-Za-z0-9]{1,30}', text):
@@ -268,6 +412,8 @@ jobs:
                   raise WalkError('invalid-op')
               if step.get('expect'):
                   g.wait_for(step['expect'], step.get('wait', 9))
+              if step['id'] == 'back-to-studio':
+                  g.studio_restored(step.get('wait', 12))
               if not g.call('shell','pidof',g.pkg).strip():
                   raise WalkError('app-not-running')
 
@@ -332,15 +478,6 @@ jobs:
                     "label": "Bibliothek",
                     "region": "dock"
                   }
-                ],
-                "onboarding": [
-                  "Sonare öffnen",
-                  "Überspringen",
-                  "Später",
-                  "Fertig",
-                  "Weiter",
-                  "Beginnen",
-                  "Los"
                 ]
               },
               {
@@ -352,23 +489,44 @@ jobs:
                 },
                 "expect": [
                   {
-                    "label": "Fortschritt"
+                    "label": "Was willst du heute üben?",
+                    "region": "non-dock"
                   }
                 ],
-                "wait": 13
+                "wait": 16
               },
               {
                 "id": "open-progress",
-                "op": "tap",
-                "where": {
-                  "label": "Fortschritt"
-                },
+                "op": "progress-tile",
                 "expect": [
                   {
-                    "label": "Wo du gerade stehst."
+                    "label": "Fortschritt",
+                    "region": "non-dock"
+                  },
+                  {
+                    "label": "Wo du gerade stehst.",
+                    "region": "non-dock"
                   }
                 ],
-                "wait": 15
+                "wait": 15,
+                "dock": [
+                  {
+                    "label": "Heute",
+                    "region": "dock"
+                  },
+                  {
+                    "label": "Studio",
+                    "region": "dock"
+                  },
+                  {
+                    "label": "Entdecken",
+                    "region": "dock"
+                  },
+                  {
+                    "label": "Bibliothek",
+                    "region": "dock"
+                  }
+                ]
               },
               {
                 "id": "back-to-studio",
@@ -377,9 +535,6 @@ jobs:
                   {
                     "label": "Studio",
                     "region": "dock"
-                  },
-                  {
-                    "label": "Fortschritt"
                   }
                 ],
                 "wait": 12
@@ -429,9 +584,11 @@ jobs:
           fi
           echo 'ANDROID_WALK install=pass'
           timeout 24 bash "$RUNNER_TEMP/sonare-canary/isolate.sh" check >"$scratch/isolation" 2>&1 || { echo 'ANDROID_WALK postinstall-isolation=fail'; exit 1; }
+          echo 'ANDROID_WALK postinstall-isolation=pass'
           rc=0
           timeout --kill-after=5 205 python3 "$RUNNER_TEMP/sonare-canary/walk.py" "$RUNNER_TEMP/sonare-canary/flow.json" || rc=$?
           timeout 24 bash "$RUNNER_TEMP/sonare-canary/isolate.sh" check >"$scratch/isolation" 2>&1 || { echo 'ANDROID_WALK postwalk-isolation=fail'; exit 1; }
+          echo 'ANDROID_WALK postwalk-isolation=pass'
           (( rc == 0 )) || { echo 'ANDROID_WALK host-walk=fail'; exit 1; }
           echo 'ANDROID_WALK host-walk=pass'
           SONARE_CANARY_BODY_3
