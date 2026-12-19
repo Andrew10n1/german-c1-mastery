@@ -42,6 +42,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -233,7 +234,8 @@ private fun SessionHeader(
                         color = com.example.ui.ds.SonareColor.TextSecondary,
                         modifier = Modifier.testTag("session_step_position")
                     )
-                    if (compactMeta) Text("Ca. $etaMinutes Min. verbleibend", style = MaterialTheme.typography.bodySmall,
+                    if (compactMeta) Text("Ca. $etaMinutes Min.", style = MaterialTheme.typography.bodySmall,
+                        modifier = Modifier.clearAndSetSemantics { contentDescription = "Ca. $etaMinutes Minuten verbleibend" },
                         color = com.example.ui.ds.SonareColor.TextSecondary)
                     phase?.let {
                         Text(it.labelDe, style = com.example.ui.ds.daylightSerif(18.sp, lineHeightEm = 1.15f),

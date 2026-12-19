@@ -264,6 +264,7 @@ internal fun androidx.compose.foundation.layout.ColumnScope.MirrorPane(
     var index by rememberSaveable(clip.id) { mutableIntStateOf(0) }
     var heardSum by rememberSaveable(clip.id) { mutableIntStateOf(0) }
     var totalSum by rememberSaveable(clip.id) { mutableIntStateOf(0) }
+    var comparedLines by rememberSaveable(clip.id) { mutableIntStateOf(0) }
     var speed by rememberSaveable { mutableFloatStateOf(1.0f) }
     var marks by remember(clip.id, index) { mutableStateOf<List<MarkedWord>>(emptyList()) }
     var armedFor by remember(clip.id) { mutableIntStateOf(-1) }
@@ -410,12 +411,13 @@ internal fun androidx.compose.foundation.layout.ColumnScope.MirrorPane(
         if (index != expectedIndex || !activeRoom || armedFor >= 0) return
         val (heard, total) = schnellHoerenHeard(marks)
         cancelCapture(); pauseOriginal()
+        if (total > 0) comparedLines += 1
         heardSum += heard; totalSum += total
         index += 1
     }
     fun restart() {
         cancelCapture(); pauseOriginal()
-        index = 0; heardSum = 0; totalSum = 0
+        index = 0; heardSum = 0; totalSum = 0; comparedLines = 0
         if (failed) requestedReload += 1
     }
 
@@ -444,6 +446,10 @@ internal fun androidx.compose.foundation.layout.ColumnScope.MirrorPane(
                 modifier = Modifier.semantics { heading() }.testTag("${stem}_done_title"))
             if (recorded) {
                 GlassChip("$heardSum von $totalSum Wörtern erkannt", Modifier.testTag("${stem}_done_score"))
+                if (embedded) {
+                    Text("$comparedLines von ${lines.size} Zeilen abgeglichen", style = sLabel(14), color = SchnellMuted,
+                        modifier = Modifier.testTag("tempo_step_recap_line_coverage"))
+                }
                 Text("Abgleich mit dem maschinellen Transkript, keine Aussprachebewertung.", style = sLabel(14), color = SchnellMuted)
             } else {
                 Text("Dieser Durchgang zählt nicht als Nachsprech-Übung.", style = sLabel(14), color = SchnellMuted,
