@@ -128,7 +128,7 @@ internal fun AudioTransportBar(
             Box(Modifier.alpha(if (enabled) 1f else 0.45f)) {
                 GlowDisc(
                     if (playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, SkillAccent.Hoeren, onTogglePlay, "${tagPrefix}_play",
-                    description = if (playing) "Pause" else "Abspielen"
+                    size = 64, description = if (playing) "Pause" else "Abspielen"
                 )
             }
             TransportIconButton(Icons.Rounded.Forward5, "5 Sekunden vor", "${tagPrefix}_fwd5", enabled) { onSkip(AudioTransportLogic.SKIP_MS) }

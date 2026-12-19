@@ -7,6 +7,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -48,6 +51,10 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -57,7 +64,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
-import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.example.data.curriculum.HoerbuchClip
 import com.example.data.curriculum.HoerbuchLibrary
 import com.example.data.curriculum.HoerbuchLoader
@@ -87,7 +94,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * Hörbuch (7 Dec 2026; UNCOMPILED until CI). Real human audio with the real public-domain text:
+ * Hörbuch. Real human audio with the real public-domain text:
  * LibriVox volunteer readings of Project Gutenberg books, cut on sentence boundaries. Flow: a
  * library of clips, then one clip with a blind first listen (text hidden), then the text with the
  * spoken sentence marked, one-sentence repeat and tap-a-word vocabulary. Source, voice
@@ -96,8 +103,8 @@ import kotlinx.coroutines.withContext
  *
  * Editorial pass (7 Dec 2026, UX audit A7/B4): the player is a cover (work, section, reader, a
  * strip of the real sentence timeline) over a live-sentence transcript in the serif reading face,
- * with the [AudioTransportBar] pinned below (speed 0,75-1,25x, 5 s skips, previous/next sentence,
- * loop the current sentence). The backdrop draws no decor, so no pattern bleeds between rows.
+ * with the [AudioTransportBar] below (speed 0,75-1,25x, 5 s skips, previous/next sentence,
+ * loop the current sentence).
  */
 @Composable
 fun HoerbuchScreen(
@@ -126,8 +133,9 @@ fun HoerbuchScreen(
     var retelling by rememberSaveable { mutableStateOf(false) }
     val selected = lib?.clips?.firstOrNull { it.id == selectedId }
     val catalogueScroll = rememberLazyListState()
+    var chapterExposure by remember(selected?.id) { androidx.compose.runtime.mutableFloatStateOf(.61f) }
     val exposure = when {
-        selected != null -> 1f
+        selected != null -> chapterExposure
         dictation || shadowing || retelling -> .66f
         else -> 0f
     }
@@ -164,7 +172,8 @@ fun HoerbuchScreen(
                         lib = lib,
                         clip = selected,
                         onBack = { selectedId = null },
-                        onWordTapped = onWordTapped
+                        onWordTapped = onWordTapped,
+                        onExposure = { chapterExposure = it }
                     )
                 }
             }
@@ -204,7 +213,7 @@ private fun HoerbuchLibraryView(
         LazyColumn(Modifier.weight(1f).testTag("hoerbuch_list"), state = catalogueScroll, verticalArrangement = Arrangement.spacedBy(8.dp)) {
             item {
                 Spacer(Modifier.height(20.dp))
-                Text("Echte Stimmen,\nechter Text", style = daylightSerif(40.sp, lineHeightEm = 1.02f), color = Color.White, modifier = Modifier.testTag("hoerbuch_head"))
+                Text("Echte Stimmen,\nechter Text", style = daylightSerif(40.sp, lineHeightEm = 1.02f), color = Color.White, modifier = Modifier.semantics { heading() }.testTag("hoerbuch_head"))
                 Spacer(Modifier.height(10.dp))
                 Text(
                     "Freiwillige lesen gemeinfreie Bücher vor. Du hörst zuerst ohne Text, liest dann mit und tippst Wörter an, die du behalten willst.",
@@ -212,14 +221,7 @@ private fun HoerbuchLibraryView(
                     color = Color.White.copy(alpha = 0.72f)
                 )
                 Spacer(Modifier.height(16.dp))
-                // Practice modes as an editorial index (12 Dec 2026: no icon+text tile grids): a large serif
-                // word, what it trains, a hairline between. The clips below stay the primary content.
-                Column(Modifier.fillMaxWidth()) {
-                    com.example.ui.ds.SonareIndexRow("Nachsprechen", "Satz für Satz mit der echten Stimme", "hoerbuch_shadowing_open", onShadowing, ink = com.example.ui.ds.SonareRooms.Hoeren.ink)
-                    com.example.ui.ds.SonareIndexRow("Diktat", "Hören und schreiben, was du verstehst", "hoerbuch_diktat", onDictation, ink = com.example.ui.ds.SonareRooms.Hoeren.ink)
-                    com.example.ui.ds.SonareIndexRow("Nacherzählen", "Den Ausschnitt in eigenen Worten", "hoerbuch_retell_open", onRetell, ink = com.example.ui.ds.SonareRooms.Hoeren.ink)
-                }
-                Spacer(Modifier.height(6.dp))
+                Text("DIE SAMMLUNG", style = DaylightLabel, color = AccentText)
             }
             lib.works.forEach { work ->
                 val clips = lib.clipsOf(work.id)
@@ -228,7 +230,7 @@ private fun HoerbuchLibraryView(
                         Column(Modifier.padding(top = 20.dp, bottom = 4.dp)) {
                             Text(work.author.uppercase(), style = DaylightLabel, color = com.example.ui.ds.SonareRooms.Hoeren.ink)
                             Spacer(Modifier.height(2.dp))
-                            Text(work.title, style = daylightSerif(28.sp), color = Color.White)
+                            Text(work.title, style = daylightSerif(28.sp), color = Color.White, modifier = Modifier.semantics { heading() })
                             Spacer(Modifier.height(2.dp))
                             val meta = listOf(work.register, workSummaryDe(clips.size, clips.sumOf { it.durationSec })).filter { it.isNotBlank() }.joinToString(" · ")
                             Text(meta, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 13.sp), color = Color.White.copy(alpha = 0.64f))
@@ -239,7 +241,14 @@ private fun HoerbuchLibraryView(
                     }
                 }
             }
-            item { Spacer(Modifier.height(24.dp)) }
+            item(key = "book-practice") {
+                Column(Modifier.fillMaxWidth().padding(top = 24.dp, bottom = 30.dp)) {
+                    Text("MIT DEN AUFNAHMEN ÜBEN", style = DaylightLabel, color = AccentText, modifier = Modifier.semantics { heading() })
+                    com.example.ui.ds.SonareIndexRow("Nachsprechen", "Satz für Satz mit der echten Stimme", "hoerbuch_shadowing_open", onShadowing, ink = com.example.ui.ds.SonareRooms.Hoeren.ink)
+                    com.example.ui.ds.SonareIndexRow("Diktat", "Hören und schreiben, was du verstehst", "hoerbuch_diktat", onDictation, ink = com.example.ui.ds.SonareRooms.Hoeren.ink)
+                    com.example.ui.ds.SonareIndexRow("Nacherzählen", "Den Ausschnitt in eigenen Worten", "hoerbuch_retell_open", onRetell, ink = com.example.ui.ds.SonareRooms.Hoeren.ink)
+                }
+            }
         }
     }
     ImmersiveSheet(info, "Quelle und Hinweise", { info = false }, "hoerbuch_info") {
@@ -259,27 +268,30 @@ private fun HoerbuchLibraryView(
 private fun HoerbuchClipRow(number: Int, clip: HoerbuchClip, onOpen: (HoerbuchClip) -> Unit) {
     val minutes = (clip.durationSec / 60).toInt()
     val seconds = (clip.durationSec % 60).toInt()
+    val large = LocalDensity.current.fontScale > 1.35f
     val meta = buildString {
+        if (large) append("Ausschnitt $number · ")
         append("${clip.reader} · $minutes:%02d".format(seconds))
         if (clip.hintsDe.isNotEmpty()) append(" · ${clip.hintsDe.joinToString(", ")}")
     }
     Row(
         Modifier.fillMaxWidth().testTag("hoerbuch_clip_${clip.id}").clip(RoundedCornerShape(12.dp)).background(Immersive.Surface1)
-            .clickable(onClickLabel = "Ausschnitt anhören") { onOpen(clip) }.heightIn(min = 72.dp).padding(start = 16.dp, end = 12.dp, top = 12.dp, bottom = 12.dp),
+            .clickable(role = Role.Button, onClickLabel = "Ausschnitt anhören") { onOpen(clip) }
+            .heightIn(min = 72.dp).padding(start = if (large) 10.dp else 16.dp, end = 12.dp, top = 12.dp, bottom = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text("%02d".format(number), style = daylightSerif(26.sp), color = com.example.ui.ds.SonareRooms.Hoeren.ink.copy(alpha = 0.85f), modifier = Modifier.width(40.dp))
+        if (!large) Text("%02d".format(number), style = daylightSerif(26.sp), color = com.example.ui.ds.SonareRooms.Hoeren.ink.copy(alpha = 0.85f), modifier = Modifier.width(40.dp))
         Column(Modifier.weight(1f)) {
             Text(
                 clip.sectionTitle.ifBlank { "Ausschnitt $number" },
                 style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 16.sp, lineHeight = 21.sp), color = Color.White,
-                maxLines = 2, overflow = TextOverflow.Ellipsis
+                maxLines = if (large) Int.MAX_VALUE else 2, overflow = TextOverflow.Ellipsis
             )
             Spacer(Modifier.height(2.dp))
             Text(
                 meta,
                 style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 13.sp, lineHeight = 18.sp),
-                color = Color.White.copy(alpha = 0.66f), maxLines = 2, overflow = TextOverflow.Ellipsis
+                color = Color.White.copy(alpha = 0.66f), maxLines = if (large) Int.MAX_VALUE else 2, overflow = TextOverflow.Ellipsis
             )
         }
         Spacer(Modifier.width(8.dp))
@@ -294,18 +306,32 @@ private fun HoerbuchPlayerView(
     lib: HoerbuchLibrary,
     clip: HoerbuchClip,
     onBack: () -> Unit,
-    onWordTapped: (word: String, sentence: String, sourceTitle: String) -> Unit
+    onWordTapped: (word: String, sentence: String, sourceTitle: String) -> Unit,
+    onExposure: (Float) -> Unit
 ) {
     val context = LocalContext.current
     val ac = SkillAccent.Hoeren
     val work = lib.work(clip.workId)
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val smallRoom = LocalDensity.current.fontScale > 1.35f || androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp < 690
+    var activeWindow by remember(lifecycle) { mutableStateOf(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) }
     var failed by remember { mutableStateOf(false) }
     var playing by remember { mutableStateOf(false) }
+    var seekPending by remember { mutableStateOf(false) }
+    var loadAttempt by remember { mutableIntStateOf(0) }
     var positionMs by remember { mutableLongStateOf(0L) }
     var durationMs by remember { mutableLongStateOf((clip.durationSec * 1000).toLong()) }
     var showText by rememberSaveable { mutableStateOf(false) }
     var speedIndex by rememberSaveable { mutableIntStateOf(AudioTransportLogic.DEFAULT_SPEED_INDEX) }
     var info by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(failed, showText, playing) {
+        onExposure(when {
+            failed -> .42f
+            showText -> .96f
+            playing -> .80f
+            else -> .61f
+        })
+    }
     // Loop-current-sentence: the shared SentenceLoopController owns the state machine; these mirror it for Compose.
     var loopOn by remember { mutableStateOf(false) }
     var loopPass by remember { mutableIntStateOf(0) }
@@ -313,7 +339,8 @@ private fun HoerbuchPlayerView(
     val scope = rememberCoroutineScope()
 
     val player = remember(clip.id) {
-        HoerbuchPlayer(context, onCompleted = { }, onError = { })
+        HoerbuchPlayer(context, onCompleted = { playing = false; positionMs = durationMs },
+            onError = { failed = true; playing = false; seekPending = false })
     }
     val loop = remember(clip.id) {
         SentenceLoopController { ms -> player.seekTo(ms); positionMs = ms }.also { c ->
@@ -330,7 +357,12 @@ private fun HoerbuchPlayerView(
             player.setSpeed(AudioTransportLogic.speedAt(speedIndex))
         }
     }
-    DisposableEffect(clip.id) {
+    DisposableEffect(clip.id, loadAttempt) {
+        seekPending = false
+        playing = false
+        positionMs = 0L
+        loop.disable()
+        syncLoop()
         val ok = player.load("${HoerbuchLoader.DIR}/${clip.audioFile}")
         failed = !ok
         if (ok) {
@@ -339,14 +371,24 @@ private fun HoerbuchPlayerView(
         }
         onDispose { player.release() }
     }
-    // Pause when the app leaves the foreground: a forgotten clip must not keep talking.
-    val lifecycleOwner = context as? LifecycleOwner
-    DisposableEffect(lifecycleOwner, clip.id) {
+    DisposableEffect(lifecycle, clip.id) {
         val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_PAUSE) { player.pause(); playing = false }
+            if (event == Lifecycle.Event.ON_RESUME) activeWindow = true
+            if (event == Lifecycle.Event.ON_PAUSE) {
+                activeWindow = false; player.pause(); player.clearSegment(); seekPending = false; playing = false
+                loop.disable(); syncLoop()
+            }
         }
-        lifecycleOwner?.lifecycle?.addObserver(observer)
-        onDispose { lifecycleOwner?.lifecycle?.removeObserver(observer) }
+        lifecycle.addObserver(observer)
+        onDispose { lifecycle.removeObserver(observer) }
+    }
+    LaunchedEffect(seekPending) {
+        if (seekPending) {
+            delay(3_000)
+            if (seekPending) {
+                player.clearSegment(); player.release(); seekPending = false; failed = true
+            }
+        }
     }
     // Follow the player: position for the bar and the marked sentence, end of clip, end (or loop) of a repeated sentence.
     LaunchedEffect(playing, clip.id) {
@@ -370,7 +412,7 @@ private fun HoerbuchPlayerView(
     }
 
     fun togglePlay() {
-        if (failed) return
+        if (failed || !activeWindow || seekPending) return
         if (player.isPlaying()) {
             player.pause(); playing = false
         } else {
@@ -382,7 +424,7 @@ private fun HoerbuchPlayerView(
 
     /** Plays one sentence from its start; with the loop on, the loop moves to that sentence. */
     fun playSentence(i: Int) {
-        if (failed) return
+        if (failed || !activeWindow || seekPending) return
         val s = clip.sentences.getOrNull(i) ?: return
         positionMs = s.startMs
         if (loop.enabled) {
@@ -392,12 +434,18 @@ private fun HoerbuchPlayerView(
             player.seekTo(s.startMs)
             playing = player.play()
         } else {
-            playing = player.playSegment(s.startMs, s.endMs)
+            player.pause(); player.clearSegment(); playing = false
+            seekPending = true
+            player.playSegmentAfterSeek(s.startMs, minOf(s.endMs, durationMs)) { started ->
+                seekPending = false
+                playing = started
+                if (!started) { player.release(); failed = true }
+            }
         }
     }
 
     fun jumpToSentence(i: Int) {
-        if (failed || i < 0) return
+        if (failed || !activeWindow || seekPending || i < 0) return
         val s = clip.sentences.getOrNull(i) ?: return
         if (loopOn) {
             playSentence(i)
@@ -410,7 +458,7 @@ private fun HoerbuchPlayerView(
     }
 
     fun seekTo(ms: Long) {
-        if (failed) return
+        if (failed || !activeWindow || seekPending) return
         loop.disable(); syncLoop()
         player.clearSegment()
         player.seekTo(ms)
@@ -418,7 +466,7 @@ private fun HoerbuchPlayerView(
     }
 
     fun toggleLoop() {
-        if (failed) return
+        if (failed || !activeWindow || seekPending) return
         if (loop.enabled) {
             loop.disable(); syncLoop()
             player.clearSegment() // keep playing on from here
@@ -433,7 +481,7 @@ private fun HoerbuchPlayerView(
         }
     }
 
-    val active = HoerbuchLoader.activeSentenceIndex(clip.sentences, positionMs)
+    val active = if (failed || seekPending) -1 else HoerbuchLoader.activeSentenceIndex(clip.sentences, positionMs)
     val listState = rememberLazyListState()
     LaunchedEffect(active, showText) {
         if (showText && active >= 0) runCatching { listState.animateScrollToItem(active) }
@@ -442,32 +490,34 @@ private fun HoerbuchPlayerView(
     Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp).padding(top = 14.dp, bottom = 8.dp)) {
         ImmersiveTopBar("Hörbuch", 0, 1, onBack, "hoerbuch_player", onInfo = { info = true }, infoTag = "hoerbuch_info_btn", accent = ac, showProgress = false)
         Spacer(Modifier.height(8.dp))
-        PlayerCover(work, clip, compact = showText, positionMs = positionMs, durationMs = durationMs)
+        PlayerCover(work, clip, compact = showText || smallRoom || failed, positionMs = positionMs, durationMs = durationMs)
         Spacer(Modifier.height(8.dp))
-
-        if (failed) {
-            BeatStatusNote(
-                "Diese Aufnahme lässt sich gerade nicht abspielen. Der Text bleibt les- und antippbar.",
-                isError = true, modifier = Modifier.padding(bottom = 6.dp).testTag("hoerbuch_failed")
-            )
+        val audioFailure: @Composable () -> Unit = {
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                BeatStatusNote("Audio nicht verfügbar. Der Text bleibt lesbar.",
+                    isError = true, modifier = Modifier.testTag("hoerbuch_failed"))
+                ImmersiveButton("Erneut laden", { loadAttempt += 1 }, "hoerbuch_retry", primary = false, accent = ac)
+            }
         }
 
         Box(Modifier.weight(1f).fillMaxWidth()) {
             if (!showText) {
                 Column(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Immersive.Surface1).padding(16.dp),
+                    Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).clip(RoundedCornerShape(12.dp)).background(Immersive.Surface1).padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    Text("ERST NUR HÖREN", style = DaylightLabel, color = AccentText)
-                    Text(
-                        "Hör den Ausschnitt zuerst ohne Text. Verstehst du, worum es geht? Dann blende den Text ein, lies mit und tippe Wörter an.",
-                        style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 16.sp, lineHeight = 24.sp),
-                        color = Color.White.copy(alpha = 0.82f), modifier = Modifier.testTag("hoerbuch_blind_hint")
-                    )
+                    if (failed) audioFailure() else {
+                        Text("ERST NUR HÖREN", style = DaylightLabel, color = AccentText)
+                        Text(
+                            "Hör den Ausschnitt zuerst ohne Text. Verstehst du, worum es geht? Dann blende den Text ein, lies mit und tippe Wörter an.",
+                            style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 16.sp, lineHeight = 24.sp),
+                            color = Color.White.copy(alpha = 0.82f), modifier = Modifier.testTag("hoerbuch_blind_hint")
+                        )
+                    }
                 }
             } else {
                 LazyColumn(Modifier.fillMaxSize().testTag("hoerbuch_transcript"), state = listState, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    itemsIndexed(clip.sentences) { i, s ->
+                    itemsIndexed(clip.sentences, key = { _, sentence -> sentence.startMs }) { i, s ->
                         val isActive = i == active
                         Row(
                             Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
@@ -485,9 +535,9 @@ private fun HoerbuchPlayerView(
                                 style = daylightReading(if (isActive) 22.sp else 17.sp),
                                 color = Color.White.copy(alpha = if (isActive) 1f else 0.62f)
                             )
-                            Box(
+                            if (!failed) Box(
                                 Modifier.size(48.dp).clip(RoundedCornerShape(12.dp))
-                                    .clickable(onClickLabel = "Diesen Satz noch einmal hören") { playSentence(i) }
+                                    .clickable(enabled = !seekPending && activeWindow, role = Role.Button, onClickLabel = "Diesen Satz noch einmal hören") { playSentence(i) }
                                     .testTag("hoerbuch_repeat_$i"),
                                 contentAlignment = Alignment.Center
                             ) {
@@ -507,13 +557,15 @@ private fun HoerbuchPlayerView(
             tag = "hoerbuch_text_toggle"
         )
         Spacer(Modifier.height(8.dp))
-        AudioTransportBar(
+        if (failed && showText) audioFailure()
+        if (!failed) AudioTransportBar(
+            modifier = if (smallRoom && loopOn) Modifier.heightIn(max = 230.dp).verticalScroll(rememberScrollState()) else Modifier,
             playing = playing,
             positionMs = positionMs,
             durationMs = durationMs,
             speedIndex = speedIndex,
             looping = loopOn,
-            enabled = !failed,
+            enabled = activeWindow && !seekPending,
             onTogglePlay = { togglePlay() },
             onSeek = { seekTo(it) },
             onSkip = { seekTo(AudioTransportLogic.skipBy(positionMs, it, durationMs)) },
@@ -549,6 +601,7 @@ private fun HoerbuchPlayerView(
  * The length chip comes before the transport clock on purpose (tools/emulator/rc_walk.py reads
  * the first m:ss label after play).
  */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 private fun PlayerCover(work: HoerbuchWork?, clip: HoerbuchClip, compact: Boolean, positionMs: Long, durationMs: Long) {
     Column(
@@ -560,18 +613,19 @@ private fun PlayerCover(work: HoerbuchWork?, clip: HoerbuchClip, compact: Boolea
             .padding(horizontal = 16.dp, vertical = if (compact) 10.dp else 18.dp)
     ) {
         Text(
-            "${work?.author.orEmpty()} · ${work?.title.orEmpty()}".uppercase(),
-            style = DaylightLabel, color = AccentText, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.testTag("hoerbuch_work")
+            if (compact) work?.title.orEmpty() else listOfNotNull(work?.author, work?.title).joinToString(" · ").uppercase(),
+            style = DaylightLabel, color = AccentText, maxLines = if (compact) 2 else 3, overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.testTag("hoerbuch_work")
         )
         Spacer(Modifier.height(if (compact) 2.dp else 6.dp))
         Text(
             clip.sectionTitle.ifBlank { "Ausschnitt" },
             style = daylightSerif(if (compact) 22.sp else 32.sp, lineHeightEm = if (compact) 1.1f else 1.05f), color = Color.White,
-            maxLines = if (compact) 1 else 3, overflow = TextOverflow.Ellipsis, modifier = Modifier.testTag("hoerbuch_title")
+            maxLines = if (compact) 2 else 3, overflow = TextOverflow.Ellipsis, modifier = Modifier.semantics { heading() }.testTag("hoerbuch_title")
         )
         if (!compact) {
             Spacer(Modifier.height(10.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 GlassChip(clip.reader)
                 GlassChip(formatClock((clip.durationSec * 1000).toLong()))
             }
