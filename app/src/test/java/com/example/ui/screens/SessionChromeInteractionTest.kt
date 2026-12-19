@@ -2,6 +2,9 @@ package com.example.ui.screens
 
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
@@ -202,15 +205,22 @@ class SessionChromeInteractionTest : SessionChromeTestBase() {
     @Test
     fun controllerReasonDisclosureOpensAndClosesOnDemand() = runTest {
         val state = buildState()
-        val reason = state.dailySessionQueue.first().controllerReason
-        assertTrue("first beat must carry a reason", reason.isNotBlank())
+        val beat = state.dailySessionQueue.first()
+        assertTrue("first beat must carry a reason", beat.controllerReason.isNotBlank())
+        // The offline grammar fallback explains the activity the learner actually sees,
+        // not the reading probe that led the controller to schedule it (9f799668ff).
+        assertTrue("fixture must start with the offline grammar fallback", SessionStepTitles.usesGrammarDeckLabel(beat))
+        val expectedReason = "Du übst mit den Grammatikkarten zu ${beat.targetPillar.shortLabel}."
         render(state)
         compose.onNodeWithTag("session_why_step").assertIsDisplayed()
         compose.onNodeWithTag("session_why_step_content").assertDoesNotExist()
         compose.onNodeWithTag("session_why_step").performClick()
         settle()
         compose.onNodeWithTag("session_why_step_content").assertIsDisplayed()
-        compose.onNodeWithText(reason, substring = true).assertExists()
+        compose.onNode(
+            hasText(expectedReason) and hasAnyAncestor(hasTestTag("session_why_step_content")),
+            useUnmergedTree = true
+        ).assertExists()
         compose.onNodeWithTag("session_why_step").performClick()
         settle()
         compose.onNodeWithTag("session_why_step_content").assertDoesNotExist()
