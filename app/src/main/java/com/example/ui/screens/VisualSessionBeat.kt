@@ -477,6 +477,8 @@ internal fun VisualBeatBottomAction(
     onContinue: () -> Unit
 ) {
     val palette = LocalVibePalette.current
+    val listeningWithoutAudio = beat.authenticListeningMission?.let { !missionHasAudioSource(it) } == true
+    val action = if (listeningWithoutAudio) "Ohne Wertung weiter" else "Weiter zum nächsten Schritt"
 
     Box(
         modifier = Modifier
@@ -489,19 +491,19 @@ internal fun VisualBeatBottomAction(
             // (deck, puzzle, quiz), that interaction owns the violet primary and the step exit is glass.
             if (beatHasPracticeInteraction(beat)) {
                 com.example.ui.ds.AppButton(
-                    "Weiter zum nächsten Schritt", onContinue, Modifier,
+                    action, onContinue, Modifier,
                     com.example.ui.ds.AppButtonStyle.Secondary,
                     trailingIcon = androidx.compose.material.icons.Icons.AutoMirrored.Rounded.ArrowForward,
                     tag = "beat_continue_btn"
                 )
             } else {
-                BeatPrimary(text = "Weiter zum nächsten Schritt", onClick = onContinue, testTag = "beat_continue_btn")
+                BeatPrimary(text = action, onClick = onContinue, testTag = "beat_continue_btn")
             }
             // 6 Dec 2026 (worker 3, owner directive P0.1): the generic continue is
             // Viewed-only (P0.1a: it records no practice evidence). A passive beat
             // says so under the button; an interactive beat earns Practised/
             // Assessed through its own interaction, which carries its own state.
-            if (!beatHasPracticeInteraction(beat)) {
+            if (!beatHasPracticeInteraction(beat) && !listeningWithoutAudio) {
                 Text(
                     "Zählt als angesehen, nicht als geübt.",
                     style = MaterialTheme.typography.bodySmall,
@@ -1657,6 +1659,7 @@ internal fun renderVisualMediaBeat(
     val palette = LocalVibePalette.current
     beat.authenticListeningMission?.let { mission ->
         var phase by rememberSaveable(mission.id) { mutableIntStateOf(0) }
+        var listeningNote by rememberSaveable(mission.id) { mutableStateOf("") }
         LaunchedEffect(mission.id, phase) { onPracticePhase?.invoke(phase) }
         val publisherFeed = com.example.audio.PodcastFeedCatalog.feedForId(mission.podcastFeedId) != null
         val synthetic = mission.transcriptOrigin == "AI_GENERATED" && mission.transcriptDe.isNotBlank()
@@ -1711,6 +1714,7 @@ internal fun renderVisualMediaBeat(
                 MediaBeatSpeakingCard(mission = mission, pillarColor = pillarColor, onRecordMission = onRecordMission)
             }
             MediaBeatAudioSection(mission = mission, phase = phase, pillarColor = pillarColor, audioController = audioController, onWordTapped = onWordTapped, savedVocabularyWords = savedVocabularyWords)
+            if (phase == 1) ListeningNotebook(listeningNote, onNoteChange = { listeningNote = it }, hasAudioSource = publisherFeed || synthetic)
         }
         return
     }

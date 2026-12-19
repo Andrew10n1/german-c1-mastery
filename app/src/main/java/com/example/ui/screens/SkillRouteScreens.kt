@@ -50,6 +50,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -139,6 +140,7 @@ fun ListeningRouteScreen(
     }
 
     val pickerScroll = rememberScrollState()
+    val missionUi = rememberSaveableStateHolder()
     var practicePhase by remember(authenticMission?.id) { mutableStateOf(0) }
     val position = when {
         authenticMission != null -> .61f + .13f * practicePhase
@@ -190,17 +192,19 @@ fun ListeningRouteScreen(
                         visualSupport = VisualSupportKind.LISTENING_FOCUS
                     )
                 }
-                renderVisualMediaBeat(
-                    beat = beat,
-                    pillarColor = palette.primaryAccent,
-                    onRecordMission = onRecordMediaMission,
-                    onWordTapped = onWordTapped,
-                    audioController = audioController,
-                    savedVocabularyWords = savedVocabularyWords,
-                    onListeningFreeResponse = onListeningFreeResponse,
-                    onComplete = { selectedAuthenticId = null },
-                    onPracticePhase = { practicePhase = it }
-                )
+                missionUi.SaveableStateProvider("authentic:${mission.id}") {
+                    renderVisualMediaBeat(
+                        beat = beat,
+                        pillarColor = palette.primaryAccent,
+                        onRecordMission = onRecordMediaMission,
+                        onWordTapped = onWordTapped,
+                        audioController = audioController,
+                        savedVocabularyWords = savedVocabularyWords,
+                        onListeningFreeResponse = onListeningFreeResponse,
+                        onComplete = { selectedAuthenticId = null },
+                        onPracticePhase = { practicePhase = it }
+                    )
+                }
             }
             // N-A-15: the same one-read rule as above for the media mission.
             mediaMission != null -> {

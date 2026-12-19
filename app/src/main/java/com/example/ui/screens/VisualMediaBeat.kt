@@ -28,6 +28,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -46,6 +48,37 @@ import com.example.ui.theme.DsArticleTitle
 import com.example.ui.theme.DsReadingBody
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.contentColorOnAccent
+
+internal fun missionHasAudioSource(mission: AuthenticListeningMission): Boolean =
+    com.example.audio.PodcastFeedCatalog.feedForId(mission.podcastFeedId) != null ||
+        (mission.transcriptOrigin == "AI_GENERATED" && mission.transcriptDe.isNotBlank())
+
+/** Notes help the learner listen again. They are never sent to an evaluator or written to the evidence ledger. */
+@Composable
+internal fun ListeningNotebook(note: String, onNoteChange: (String) -> Unit, hasAudioSource: Boolean) {
+    val palette = LocalVibePalette.current
+    Column(Modifier.fillMaxWidth().testTag("listening_notebook"), verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+        Text("Deine Notizen", style = com.example.ui.ds.daylightSerif(26.sp), color = palette.textPrimary,
+            modifier = Modifier.semantics { heading() })
+        Text(if (hasAudioSource) "Was hast du verstanden? Halte Namen, Zahlen und Argumente fest." else "Halte offene Fragen und neue Wörter fest.",
+            style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary)
+        OutlinedTextField(
+            value = note,
+            onValueChange = { onNoteChange(it.take(2_000)) },
+            modifier = Modifier.fillMaxWidth().testTag("listening_notebook_input"),
+            minLines = 3, maxLines = 8,
+            label = { Text("Stichpunkte") },
+            shape = RoundedCornerShape(12.dp),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedContainerColor = palette.elevatedSurface, unfocusedContainerColor = palette.elevatedSurface,
+                focusedTextColor = palette.textPrimary, unfocusedTextColor = palette.textPrimary,
+                focusedLabelColor = palette.primaryAccent, unfocusedLabelColor = palette.textSecondary
+            )
+        )
+        Text("Für diese Übung · keine Bewertung", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary,
+            modifier = Modifier.testTag("listening_notebook_unscored"))
+    }
+}
 
 @Composable
 internal fun MediaBeatAudioSection(
@@ -128,7 +161,7 @@ internal fun MediaBeatAudioSection(
         }
         when (phase) {
             0 -> Text("Hör zuerst blind: Thema, Sprecherrolle, drei Belege und Unsicherheiten.", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary, modifier = Modifier.background(palette.elevatedSurface, RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp)).padding(horizontal = 10.dp, vertical = 6.dp))
-            1 -> Text("Dann hörst du mit Notizen bei normaler Geschwindigkeit. Prüfe Namen, Zahlen und Argumentstruktur.", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary, modifier = Modifier.background(palette.elevatedSurface, RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp)).padding(horizontal = 10.dp, vertical = 6.dp))
+            1 -> Unit // the parent mounts the same notebook for publisher, synthetic, and unavailable sources
             2 -> Text("Antworte jetzt laut – ohne Vorlage. Erst im nächsten Schritt zeigst du dir das Transkript.", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary, modifier = Modifier.background(palette.elevatedSurface, RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp)).padding(horizontal = 10.dp, vertical = 6.dp))
             else -> {
                 if (mission.transcriptDe.isBlank() || (!synthetic && mission.transcriptOrigin != "PUBLISHER")) {
