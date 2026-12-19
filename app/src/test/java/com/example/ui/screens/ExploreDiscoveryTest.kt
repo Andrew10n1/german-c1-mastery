@@ -3,6 +3,7 @@ package com.example.ui.screens
 import com.example.data.resource.GermanLearningResource
 import com.example.data.resource.GermanResourceFormat
 import com.example.data.resource.ResourceOrigin
+import com.example.data.resource.ResourceVerificationState
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -69,4 +70,13 @@ class ExploreDiscoveryTest {
             assertEquals(it, false, text.contains(it))
         }
     }
+
+    @Test fun unavailableMaterialNeverPromisesFullText() {
+        val unavailable = ResourceVerificationState.UNAVAILABLE
+        assertEquals("Gerade nicht erreichbar", verificationLabel(unavailable))
+        val classification = exploreResourceClass(unavailable) { error("Unavailable material must not use the open route") }
+        assertEquals("Nur Vorschau", exploreClassLabelDe(classification))
+        assertEquals("Offline: Gespeichertes bleibt verfügbar.", exploreOfflineBody())
+    }
+
 }

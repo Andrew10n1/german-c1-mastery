@@ -101,7 +101,7 @@ class MeineQuellenScreenTest {
         compose.onNodeWithTag("meine_quellen_reader").assertExists()
         compose.onNodeWithTag("meine_quellen_reader").performScrollToNode(hasTestTag("article_exercises_note"))
         compose.onNodeWithTag("article_exercises_note").assertExists()
-        compose.onNodeWithText("regelbasiert gebildet, ohne KI", substring = true).assertExists()
+        compose.onNodeWithTag("article_exercises_note").assertTextContains("Ohne KI, nach festen Regeln erstellt.", substring = true)
     }
 
     @Test fun listShowsOriginAndAddedByLearnerAndRequiresNamedDeleteConfirmation() {
@@ -183,4 +183,55 @@ class MeineQuellenScreenTest {
         val none = MySourceImporter.fromHtml("<html><body><div>nichts</div></body></html>", "https://www.example.de/a", "example.de")
         assertTrue(none is MySourceImporter.Prepared.Rejected)
     }
+
+    @Test fun localReadFailureIsNotEmptyAndRetryRecoversTheSameCopies() {
+        val s = store()
+        val saved = (s.add("Lokale Lesekopie", null, "eingefügter Text", german, false) as MySourceStore.AddResult.Added).source
+        var attempts = 0
+        var imports = 0
+        compose.setContent {
+            GermanC1Theme {
+                MeineQuellenScreen(onBack = {}, store = s, importer = {
+                    imports++
+                    error("Retry must not invoke import")
+                }, listSources = {
+                    if (++attempts == 1) throw java.io.IOException("Synthetic local read failure")
+                    it.list()
+                })
+            }
+        }
+        compose.onNodeWithTag("meine_quellen_load_error").assertExists()
+        compose.onNodeWithTag("meine_quellen_empty").assertDoesNotExist()
+        compose.onNodeWithTag("meine_quellen_add").assertDoesNotExist()
+        compose.onNodeWithTag("meine_quellen_load_retry").performScrollTo().performClick()
+        val tag = "meine_quellen_item_${saved.id}"
+        compose.onNodeWithTag("meine_quellen_list").performScrollToNode(hasTestTag(tag))
+        compose.onNodeWithTag(tag).performClick()
+        compose.onNodeWithTag("meine_quellen_provenance").assertExists()
+        compose.runOnIdle { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        compose.onNodeWithTag(tag).assertExists()
+        compose.runOnIdle { assertEquals(2, attempts); assertEquals(0, imports) }
+        assertEquals(saved.id, s.list().single().id)
+    }
+
+    @Test fun systemBackAndReaderReturnKeepAnUnsubmittedLocalDraft() {
+        val s = store()
+        val saved = (s.add("Andere Lesekopie", null, "eingefügter Text", german, false) as MySourceStore.AddResult.Added).source
+        show(s, importer = { error("The unsubmitted draft must stay local") })
+        val draft = "Dies bleibt mein Entwurf."
+        val openForm = compose.onNodeWithTag("meine_quellen_open_import")
+        val input = compose.onNodeWithTag("meine_quellen_input")
+        openForm.performClick()
+        input.performTextInput(draft)
+        compose.runOnIdle { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        val tag = "meine_quellen_item_${saved.id}"
+        compose.onNodeWithTag("meine_quellen_list").performScrollToNode(hasTestTag(tag))
+        compose.onNodeWithTag(tag).performClick()
+        compose.onNodeWithTag("meine_quellen_provenance").assertExists()
+        compose.runOnIdle { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        openForm.performClick()
+        input.assertTextContains(draft)
+        assertEquals(saved.id, s.list().single().id)
+    }
+
 }

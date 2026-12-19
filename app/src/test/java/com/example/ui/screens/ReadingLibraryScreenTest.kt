@@ -3,6 +3,8 @@ package com.example.ui.screens
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.activity.ComponentActivity
@@ -13,6 +15,8 @@ import androidx.compose.ui.test.performClick
 import com.example.domain.model.ReadingComprehensionTask
 import com.example.domain.model.C1ReadingPassage
 import com.example.ui.theme.GermanC1Theme
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -26,10 +30,12 @@ class ReadingLibraryScreenTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 
-    private val passage = C1ReadingPassage(
-        id = "test-passage-1",
+    private val passage = testPassage("test-passage-1", "Studienzusammenfassung: Spracherwerb im Erwachsenenalter")
+
+    private fun testPassage(id: String, title: String) = C1ReadingPassage(
+        id = id,
         domain = "WISSENSCHAFT",
-        title = "Studienzusammenfassung: Spracherwerb im Erwachsenenalter",
+        title = title,
         textType = "Studienzusammenfassung",
         cefrLevel = "C1",
         wordCount = 320,
@@ -92,5 +98,24 @@ class ReadingLibraryScreenTest {
         setContent(width = 390, passages = emptyList())
         compose.onNodeWithTag("library_empty").assertExists()
     }
+
+    @Test
+    fun backReturnsToTheExactShelfOffsetAndOneInteractiveSurface() {
+        val passages = (1..6).map { testPassage("shelf-$it", "Übungstext $it") }
+        setContent(width = 320, passages = passages)
+        val target = compose.onNodeWithTag("passage_card_shelf-5")
+        val shelf = compose.onNodeWithTag("reading_library_shelf", useUnmergedTree = true)
+        fun scrollOffset() = shelf.fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].value()
+        target.performScrollTo()
+        val offset = scrollOffset()
+        assertTrue(offset > 0f)
+        target.performClick()
+        shelf.assertDoesNotExist()
+        compose.onNodeWithTag("passage_close_btn").assertExists()
+        compose.runOnIdle { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        compose.onNodeWithTag("passage_close_btn").assertDoesNotExist()
+        assertEquals(offset, scrollOffset(), 0f)
+    }
+
 }
 

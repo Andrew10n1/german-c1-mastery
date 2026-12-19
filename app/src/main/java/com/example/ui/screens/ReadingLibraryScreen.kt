@@ -2,15 +2,12 @@ package com.example.ui.screens
 
 import com.example.ui.ds.screenHeading
 import com.example.domain.model.userFacingGerman
-import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.relocation.BringIntoViewRequester
@@ -55,6 +52,9 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -137,8 +137,6 @@ fun ReadingLibraryScreen(
     onBack: (() -> Unit)? = null,
 ) {
     var openPassageId by rememberSaveable { mutableStateOf<String?>(null) }
-    val close: () -> Unit = { if (openPassageId != null) openPassageId = null else onBack?.invoke() }
-    BackHandler(enabled = openPassageId != null && wordLookupState is WordLookupUiState.Idle, onBack = close)
     var retryKey by remember { mutableStateOf(0) }
     val context = LocalContext.current.applicationContext
     val libraryState: LibraryUiState by produceState<LibraryUiState>(LibraryUiState.Loading, context, retryKey, passagesOverride, practiceOnly) {
@@ -167,11 +165,30 @@ fun ReadingLibraryScreen(
     // Scroll and exact answers belong to the passage, never to the list or the next passage.
     val passageStates = rememberSaveableStateHolder()
     val motion = com.example.ui.ds.LocalSonareReveal.current && !renderAnimationsStatic
+    val openPassage = (libraryState as? LibraryUiState.Ready)?.passages?.firstOrNull { it.id == openPassageId }
+    val close: () -> Unit = { if (openPassage != null) openPassageId = null else onBack?.invoke() }
+    BackHandler(enabled = openPassage != null && wordLookupState is WordLookupUiState.Idle, onBack = close)
+    val depth by animateFloatAsState(
+        if (openPassage != null) 1f else 0f,
+        animationSpec = tween(if (motion) 290 else 0, easing = FastOutSlowInEasing),
+        label = "library_room_depth",
+    )
     DaylightNightScope {
-        EditorialPinnedPracticeRoom("reading_library_back", close, backVisible = onBack != null || openPassageId != null, artwork = {
-            Box(Modifier.matchParentSize().background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(
+        EditorialPinnedPracticeRoom("reading_library_back", close, backVisible = onBack != null || openPassage != null, artwork = {
+            Box(Modifier.matchParentSize().background(Brush.verticalGradient(listOf(
                 DaylightColors.Night, com.example.ui.ds.HubAccent.Wortschatz.deep, DaylightColors.Night,
             ))))
+            // Recessed light behind the shelf. Only this decorative layer moves; the reader and
+            // shelf are mutually exclusive, so fading-out controls cannot steal taps or focus.
+            Box(Modifier.align(Alignment.TopCenter).fillMaxWidth(.82f).height(340.dp)
+                .graphicsLayer {
+                    scaleX = .84f + .16f * depth
+                    translationY = 28.dp.toPx() - 24.dp.toPx() * depth
+                }
+                .clip(RoundedCornerShape(topStart = 48.dp, topEnd = 48.dp))
+                .background(Brush.verticalGradient(listOf(
+                    com.example.ui.ds.HubAccent.Wortschatz.glow.copy(alpha = .12f), Color.Transparent,
+                ))))
             DaylightGrain(modifier = Modifier.matchParentSize())
         }) {
             Box(modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
@@ -184,51 +201,36 @@ fun ReadingLibraryScreen(
                     is LibraryUiState.Error -> Column(page.verticalScroll(rememberScrollState())) {
                         LibraryErrorFrame(state.message, onRetry = { retryKey++ })
                     }
-                    is LibraryUiState.Ready -> AnimatedContent(
-                        targetState = state.passages.firstOrNull { it.id == openPassageId },
-                        transitionSpec = {
-                            val duration = if (motion) 290 else 0
-                            (fadeIn(tween(duration, easing = FastOutSlowInEasing)) +
-                                scaleIn(initialScale = if (motion) .96f else 1f, animationSpec = tween(duration))) togetherWith
-                                fadeOut(tween(if (motion) 165 else 0))
-                        },
-                        contentKey = { it?.id ?: "shelf" },
-                        label = "passage_entry",
-                        modifier = page.fillMaxSize(),
-                    ) { targetPassage ->
-                        if (targetPassage == null) {
-                            Column(Modifier.fillMaxSize().verticalScroll(shelfScroll).padding(bottom = 32.dp),
-                                verticalArrangement = Arrangement.spacedBy(DsSpace.sectionGap)) {
-                                Text("LESEN · ${if (practiceOnly) "STUDIO" else "BIBLIOTHEK"}", style = DaylightLabel,
-                                    color = com.example.ui.ds.HubAccent.Wortschatz.glow, modifier = Modifier.padding(top = 18.dp))
-                                Text(if (practiceOnly) "Lesetraining" else "Lesesaal",
-                                    style = com.example.ui.ds.daylightSerif(if (compact) 30.sp else 44.sp, lineHeightEm = 1.08f),
-                                    color = androidx.compose.ui.graphics.Color.White, modifier = Modifier.screenHeading())
-                                Text(if (practiceOnly) "Wähle einen Übungstext und prüfe dein Verständnis." else "Lies, was Menschen schreiben.",
-                                    style = MaterialTheme.typography.bodyMedium, color = androidx.compose.ui.graphics.Color.White.copy(alpha = .8f))
-                                if (state.anchors.isNotEmpty()) {
-                                    Text("AUTHENTISCHE QUELLEN", style = DaylightLabel, color = androidx.compose.ui.graphics.Color.White,
-                                        modifier = Modifier.testTag("lesesaal_anchor_header"))
-                                    state.anchors.forEach { anchor -> AnchorListCard(anchor) {
-                                        onOpenAnchor(com.example.data.curriculum.AuthenticReadingLoader.resourceIdFor(anchor.unitId))
-                                    } }
-                                }
-                                if (state.passages.isNotEmpty()) {
-                                    Text("ÜBUNGSTEXTE", style = DaylightLabel, color = androidx.compose.ui.graphics.Color.White,
-                                        modifier = Modifier.testTag("lesesaal_ai_header"))
-                                    state.passages.forEach { passage ->
-                                        PassageCard(passage) { if (openPassageId == null) openPassageId = passage.id }
-                                    }
-                                }
+                    is LibraryUiState.Ready -> if (openPassage == null) {
+                        Column(page.fillMaxSize().verticalScroll(shelfScroll).testTag("reading_library_shelf").padding(bottom = 32.dp),
+                            verticalArrangement = Arrangement.spacedBy(DsSpace.sectionGap)) {
+                            Text("LESEN · ${if (practiceOnly) "STUDIO" else "BIBLIOTHEK"}", style = DaylightLabel,
+                                color = com.example.ui.ds.HubAccent.Wortschatz.glow, modifier = Modifier.padding(top = 18.dp))
+                            Text(if (practiceOnly) "Lesetraining" else "Lesesaal",
+                                style = com.example.ui.ds.daylightSerif(if (compact) 30.sp else 44.sp, lineHeightEm = 1.08f),
+                                color = Color.White, modifier = Modifier.screenHeading())
+                            Text(if (practiceOnly) "Wähle einen Übungstext und prüfe dein Verständnis." else "Lies, was Menschen schreiben.",
+                                style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(alpha = .8f))
+                            if (state.anchors.isNotEmpty()) {
+                                Text("AUTHENTISCHE QUELLEN", style = DaylightLabel, color = Color.White,
+                                    modifier = Modifier.testTag("lesesaal_anchor_header"))
+                                state.anchors.forEach { anchor -> AnchorListCard(anchor) {
+                                    onOpenAnchor(com.example.data.curriculum.AuthenticReadingLoader.resourceIdFor(anchor.unitId))
+                                } }
                             }
-                        } else passageStates.SaveableStateProvider(targetPassage.id) {
-                            val textScroll = rememberScrollState()
-                            Column(Modifier.fillMaxSize()) {
-                                ReadingLibraryProgress(textScroll)
-                                Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(textScroll).padding(top = 18.dp, bottom = 34.dp)) {
-                                    PassageReader(targetPassage, savedWordLemmas, onWordTapped,
-                                        onClose = { if (openPassageId == targetPassage.id) openPassageId = null })
-                                }
+                            if (state.passages.isNotEmpty()) {
+                                Text("ÜBUNGSTEXTE", style = DaylightLabel, color = Color.White,
+                                    modifier = Modifier.testTag("lesesaal_ai_header"))
+                                state.passages.forEach { passage -> PassageCard(passage) { openPassageId = passage.id } }
+                            }
+                        }
+                    } else passageStates.SaveableStateProvider(openPassage.id) {
+                        val textScroll = rememberScrollState()
+                        Column(page.fillMaxSize()) {
+                            ReadingLibraryProgress(textScroll)
+                            Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(textScroll).padding(top = 18.dp, bottom = 34.dp)) {
+                                PassageReader(openPassage, savedWordLemmas, onWordTapped,
+                                    onClose = { if (openPassageId == openPassage.id) openPassageId = null })
                             }
                         }
                     }
@@ -622,15 +624,11 @@ private fun AnchorListCard(anchor: com.example.domain.model.AuthenticReadingAnch
                     text = "AUTHENTISCH · ${anchor.primary.publisher.uppercase()}",
                     style = DsKickerStyle,
                     color = com.example.ui.ds.HubAccent.Wortschatz.glow,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
                 )
                 Text(
                     text = anchor.primary.title,
                     style = DsArticleTitle,
                     color = androidx.compose.ui.graphics.Color.White,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
                 )
                 Text(
                     text = buildString {

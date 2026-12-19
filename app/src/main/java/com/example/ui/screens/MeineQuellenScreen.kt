@@ -4,6 +4,8 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.background
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -48,6 +50,8 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -112,11 +116,15 @@ internal fun MeineQuellenScreen(
     store: MySourceStore? = null,
     /** Test seam: replaces the network fetch. */
     importer: suspend (String) -> MySourceImporter.Prepared = { MySourceImporter.fromInput(it) },
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    /** Test seam: supplies the initial local catalogue read, never an import. */
+    listSources: suspend (MySourceStore) -> List<MySource> = { withContext(Dispatchers.IO) { it.list() } },
 ) {
     val context = LocalContext.current
     val sourceStore = remember(store) { store ?: mySourceStore(context) }
-    var items by remember { mutableStateOf<List<MySource>?>(null) }
+    var items by remember(sourceStore) { mutableStateOf<List<MySource>?>(null) }
+    var loadFailed by remember(sourceStore) { mutableStateOf(false) }
+    var loadAttempt by remember(sourceStore) { mutableIntStateOf(0) }
     var selectedId by rememberSaveable { mutableStateOf<String?>(null) }
     var input by rememberSaveable { mutableStateOf("") }
     // The in-flight coroutine is cancelled when this composition is destroyed. Do not
@@ -137,7 +145,16 @@ internal fun MeineQuellenScreen(
     val focus = LocalFocusManager.current
     var importOpen by rememberSaveable { mutableStateOf(false) }
 
-    LaunchedEffect(sourceStore) { items = withContext(Dispatchers.IO) { sourceStore.list() } }
+    LaunchedEffect(sourceStore, loadAttempt) {
+        loadFailed = false
+        try {
+            items = listSources(sourceStore)
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            loadFailed = true
+        }
+    }
     fun clearWordTools() {
         pendingLookup = null
         if (activeLookup != null) onDismissWordSheet()
@@ -259,6 +276,15 @@ internal fun MeineQuellenScreen(
         Box(Modifier.fillMaxSize().navigationBarsPadding().imePadding()) {
             val list = items
             when {
+                loadFailed -> Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp, vertical = 14.dp)) {
+                    ImmersiveTopBar("Meine Quellen", 0, 1, onBack, "meine_quellen", accent = ac, showProgress = false)
+                    Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(vertical = 18.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        SourceRoomTitle("Lesekopien nicht geladen", "meine_quellen_load_error")
+                        SourceRoomNotice("Die Lesekopien auf diesem Gerät konnten nicht geladen werden.", error = true)
+                        ImmersiveButton("Erneut laden", { loadAttempt++ }, "meine_quellen_load_retry", accent = ac)
+                    }
+                }
                 list == null -> Box(Modifier.fillMaxSize()) {
                     ImmersiveLoading(ac, "meine_quellen_loading", Modifier.fillMaxSize(), label = "Quellen werden geladen …")
                     Column(Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 22.dp, vertical = 14.dp)) {
@@ -327,7 +353,7 @@ internal fun MeineQuellenScreen(
                     ImmersiveButton(if (input.isBlank()) "Quelle hinzufügen" else "Entwurf bearbeiten", {
                         message = null
                         importOpen = true
-                        scope.launch { importScroll.scrollToItem(0) }
+                        if (input.isBlank()) scope.launch { importScroll.scrollToItem(0) }
                     }, "meine_quellen_open_import", accent = ac, enabled = deletingId == null,
                         modifier = Modifier.padding(top = 8.dp))
                 }
@@ -421,7 +447,8 @@ private fun SourceRoomTitle(text: String, tag: String) {
 private fun SourceRoomNotice(text: String, error: Boolean) {
     Text(text, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 14.sp, lineHeight = 20.sp),
         color = if (error) Color(0xFFFFB4A8) else Color.White.copy(alpha = .86f),
-        modifier = Modifier.padding(top = 9.dp, bottom = 4.dp).testTag("meine_quellen_message"))
+        modifier = Modifier.padding(top = 9.dp, bottom = 4.dp).testTag("meine_quellen_message")
+            .semantics { liveRegion = LiveRegionMode.Polite })
 }
 
 @Composable

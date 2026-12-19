@@ -3,6 +3,14 @@ package com.example.ui.screens
 import android.app.Application
 import android.graphics.Bitmap
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.platform.LocalDensity
@@ -16,6 +24,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
 import com.example.data.resource.GermanLearningResource
 import com.example.data.resource.GermanResourceFormat
 import com.example.data.resource.ResourceDiscoveryReport
@@ -40,12 +49,13 @@ class ExploreSearchJourneyHostTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
     private val pending = mutableStateOf<GermanLearningResource?>(null)
     private val opened = mutableListOf<String>()
+    private val readerOpen = mutableStateOf(false)
     private var consumed = 0
     private var refreshes = 0
-    private fun article(id: String, title: String) = GermanLearningResource(id = id, title = title,
+    private fun article(id: String, title: String, words: Int = 600) = GermanLearningResource(id = id, title = title,
         sourceName = "Beispielredaktion", url = "https://example.invalid/$id", format = GermanResourceFormat.ARTICLE,
         summaryDe = "Unser Beispiel für die Suche.", publishedAt = null, relatedSkills = emptySet(), accessNoteDe = "",
-        origin = ResourceOrigin.LIVE_FEED)
+        origin = ResourceOrigin.LIVE_FEED, wordCount = words)
     private val transit = article("trams", "Straßenbahnen in der Innenstadt")
     private val civic = article("archive", "Die Öffnungszeiten des Stadtarchivs")
     private val feedState = ExploreUiState(report = ResourceDiscoveryReport(listOf(transit, civic), emptyList()))
@@ -62,15 +72,26 @@ class ExploreSearchJourneyHostTest {
             frame.recycle()
         }
     }
-    private fun show() {
+    private fun show(filteredJourney: Boolean = false) {
+        val state = if (filteredJourney) ExploreUiState(report = ResourceDiscoveryReport(
+            listOf(transit, civic, article("long", "Radwege in der Innenstadt", 4400)), emptyList())) else feedState
         compose.setContent {
             val density = LocalDensity.current
             CompositionLocalProvider(LocalDensity provides Density(density.density, 2f), LocalSonareReveal provides false) {
                 GermanC1Theme {
                     EditorialCityCameraHost(EditorialCityRoom.DISCOVER) {
-                        ExploreScreen(state = feedState, interestTopics = emptySet(), onRefresh = { refreshes++ },
-                            onToggleSave = {}, isSaved = { false }, onOpenArticle = { opened += it.id },
+                        ExploreScreen(state = state, interestTopics = emptySet(), onRefresh = { refreshes++ },
+                            onToggleSave = {}, isSaved = { false }, onOpenArticle = {
+                                opened += it.id
+                                if (filteredJourney) readerOpen.value = true
+                            },
                             resourceToOpen = pending.value, onResourceOpenConsumed = { consumed++; pending.value = null })
+                        // Synthetic reader boundary: use the real shelf callback and platform Back,
+                        // but do not instantiate the article WebView or fetch the fixture URL.
+                        if (readerOpen.value) {
+                            BackHandler { readerOpen.value = false }
+                            Box(Modifier.fillMaxSize().testTag("qa_explore_reader"))
+                        }
                     }
                 }
             }
@@ -113,4 +134,52 @@ class ExploreSearchJourneyHostTest {
         reveal("explore_card_trams")
         node("explore_card_trams").assertIsDisplayed()
     }
+
+    @Test fun articleBackPreservesExactQueryAndDurationFilterWithoutRefetch() {
+        show(filteredJourney = true)
+        node("explore_search_toggle").performClick()
+        node("explore_search_field").performTextInput("Innenstadt")
+        reveal("explore_filter_open")
+        node("explore_filter_open").performClick()
+        node("explore_filter_duration_KURZ").performScrollTo().performClick()
+        node("explore_filter_done").performClick()
+        reveal("explore_result_count")
+        node("explore_result_count").assertTextContains("1 Ressource")
+        reveal("explore_card_trams")
+        node("explore_card_trams").performClick()
+        node("qa_explore_reader").assertExists()
+        compose.runOnIdle { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        node("qa_explore_reader").assertDoesNotExist()
+        reveal("explore_search_field")
+        node("explore_search_field").assertTextContains("Innenstadt")
+        reveal("explore_result_count")
+        node("explore_result_count").assertTextContains("1 Ressource")
+        reveal("explore_filter_open")
+        node("explore_filter_open").performClick()
+        node("explore_filter_duration_KURZ").performScrollTo().assertIsSelected()
+        node("explore_filter_done").performClick()
+        reveal("explore_card_trams")
+        node("explore_card_trams").assertIsDisplayed()
+        assertEquals(listOf(transit.id), opened)
+        assertEquals(0, refreshes)
+    }
+
+    @Test fun filterSortAndCountRemainUsableAt320DpAnd200PercentText() {
+        var filterClicks = 0
+        var sortClicks = 0
+        compose.setContent {
+            val density = LocalDensity.current
+            CompositionLocalProvider(LocalDensity provides Density(density.density, 2f), LocalSonareReveal provides false) {
+                GermanC1Theme {
+                    ExploreFilterBar(activeCount = 3, resultCount = 42, onOpenFilters = { filterClicks++ },
+                        activeChips = emptyList(), modifier = Modifier.width(320.dp), onToggleFitSort = { sortClicks++ })
+                }
+            }
+        }
+        node("explore_filter_open").assertIsDisplayed().performClick()
+        node("explore_sort_fit").assertIsDisplayed().performClick()
+        node("explore_result_count").assertIsDisplayed().assertTextContains("42 Ressourcen")
+        compose.runOnIdle { assertEquals(1, filterClicks); assertEquals(1, sortClicks) }
+    }
+
 }

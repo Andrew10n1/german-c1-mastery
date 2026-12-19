@@ -1,12 +1,12 @@
 package com.example.ui.screens
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.heightIn
@@ -27,12 +27,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.runtime.getValue
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -41,14 +41,15 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.ui.ds.LocalSonareReveal
+import com.example.ui.theme.renderAnimationsStatic
+import kotlinx.coroutines.flow.first
 import com.example.data.resource.GermanLearningResource
 import com.example.data.resource.GermanResourceFormat
 import com.example.data.resource.ResourceVerificationState
-import com.example.ui.ds.DaylightColors
 import com.example.ui.ds.DaylightLabel
 
 /**
@@ -122,7 +123,9 @@ internal fun sourceCredibilityLabel(sourceName: String): String? {
 }
 
 /** Honest status per resource, from its verification lifecycle state. */
-internal fun verificationLabel(resource: GermanLearningResource): String = when (resource.verificationState) {
+internal fun verificationLabel(resource: GermanLearningResource): String = verificationLabel(resource.verificationState)
+
+internal fun verificationLabel(state: ResourceVerificationState): String = when (state) {
     ResourceVerificationState.AVAILABLE -> "Geprüft"
     ResourceVerificationState.VERIFIED -> "Geprüft"
     ResourceVerificationState.DISCOVERED -> "Neu entdeckt"
@@ -141,9 +144,12 @@ internal fun verificationLabel(resource: GermanLearningResource): String = when 
 internal enum class ExploreResourceClass { FULL_IN_APP, EXTERNAL_WITH_SUPPORT, PREVIEW_ONLY }
 
 internal fun exploreResourceClass(resource: GermanLearningResource): ExploreResourceClass =
-    if (resource.verificationState == ResourceVerificationState.UNAVAILABLE) {
+    exploreResourceClass(resource.verificationState) { exploreOpenRoute(resource) }
+
+internal fun exploreResourceClass(state: ResourceVerificationState, route: () -> ExploreOpenRoute): ExploreResourceClass =
+    if (state == ResourceVerificationState.UNAVAILABLE) {
         ExploreResourceClass.PREVIEW_ONLY
-    } else when (exploreOpenRoute(resource)) {
+    } else when (route()) {
         ExploreOpenRoute.READER, ExploreOpenRoute.AUDIO_SHEET, ExploreOpenRoute.YOUTUBE_CHANNEL -> ExploreResourceClass.FULL_IN_APP
         ExploreOpenRoute.STUDY_CARD -> ExploreResourceClass.EXTERNAL_WITH_SUPPORT
         ExploreOpenRoute.EXTERNAL -> ExploreResourceClass.PREVIEW_ONLY
@@ -219,13 +225,17 @@ internal fun ExploreFilterChip(
  */
 @Composable
 private fun ExploreTabItem(tab: ExploreTab, selected: Boolean, onClick: () -> Unit) {
+    val motion = LocalSonareReveal.current && !renderAnimationsStatic
     val grow by androidx.compose.animation.core.animateFloatAsState(
         targetValue = if (selected) 1f else 0f,
-        animationSpec = androidx.compose.animation.core.spring(dampingRatio = 0.7f, stiffness = 420f),
+        animationSpec = if (motion) androidx.compose.animation.core.spring(dampingRatio = 0.7f, stiffness = 420f)
+            else androidx.compose.animation.core.snap(),
         label = "explore_tab_bar"
     )
     val ink by androidx.compose.animation.animateColorAsState(
-        if (selected) SbeColors.TextPrimary else SbeColors.TextTertiary, label = "explore_tab_ink"
+        if (selected) SbeColors.TextPrimary else SbeColors.TextTertiary,
+        animationSpec = if (motion) androidx.compose.animation.core.tween(180) else androidx.compose.animation.core.snap(),
+        label = "explore_tab_ink"
     )
     Box(
         modifier = Modifier
@@ -273,12 +283,14 @@ internal fun ExploreTabRow(
     val listState = rememberLazyListState()
     // Keep the selected tab fully visible, so "Abgeschlossen" never sits half cut off. Scroll only when
     // it is not already fully in view, so an early tab never pushes the first tab off the edge.
-    LaunchedEffect(selected) {
-        val info = listState.layoutInfo
-        if (info.visibleItemsInfo.isEmpty()) return@LaunchedEffect
+    val motion = LocalSonareReveal.current && !renderAnimationsStatic
+    LaunchedEffect(selected, motion) {
+        val info = snapshotFlow { listState.layoutInfo }.first { it.visibleItemsInfo.isNotEmpty() }
         val item = info.visibleItemsInfo.firstOrNull { it.index == selected.ordinal }
         val fullyVisible = item != null && item.offset >= 0 && item.offset + item.size <= info.viewportEndOffset
-        if (!fullyVisible) listState.animateScrollToItem(selected.ordinal)
+        if (!fullyVisible) {
+            if (motion) listState.animateScrollToItem(selected.ordinal) else listState.scrollToItem(selected.ordinal)
+        }
     }
     Column(modifier = modifier.fillMaxWidth()) {
         Box(Modifier.fillMaxWidth()) {
@@ -332,6 +344,7 @@ internal fun exploreResultCountLabel(count: Int): String = if (count == 1) "1 Re
  * Filter entry line: a "Filter" button (with the number of active filters) and the result count,
  * then the active filters as removable chips. Everything else lives in the filter sheet.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun ExploreFilterBar(
     activeCount: Int,
@@ -344,7 +357,7 @@ internal fun ExploreFilterBar(
     fitSort: Boolean = false
 ) {
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        FlowRow(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             val shape = RoundedCornerShape(12.dp)
             Row(
                 modifier = Modifier
@@ -377,9 +390,10 @@ internal fun ExploreFilterBar(
                     Spacer(Modifier.width(8.dp))
                     Box(
                         modifier = Modifier
-                            .size(22.dp)
-                            .clip(RoundedCornerShape(11.dp))
-                            .background(SbeColors.Accent),
+                            .heightIn(min = 22.dp)
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(SbeColors.Accent)
+                            .padding(horizontal = 6.dp),
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
@@ -393,7 +407,6 @@ internal fun ExploreFilterBar(
             }
             // Optional sort (8 Dec 2026): only offered once the learner's own exercises calibrated a comfortable band.
             if (onToggleFitSort != null) {
-                Spacer(Modifier.width(8.dp))
                 ExploreFilterChip(
                     label = "Für mich passend",
                     selected = fitSort,
@@ -402,14 +415,14 @@ internal fun ExploreFilterBar(
                     modifier = Modifier.testTag("explore_sort_fit")
                 )
             }
-            Spacer(Modifier.weight(1f))
-            Text(
-                text = exploreResultCountLabel(resultCount),
-                style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 13.sp, fontWeight = FontWeight.Medium),
-                color = SbeColors.TextTertiary,
-                maxLines = 1,
-                modifier = Modifier.testTag("explore_result_count")
-            )
+            Box(Modifier.heightIn(min = 48.dp), contentAlignment = Alignment.CenterStart) {
+                Text(
+                    text = exploreResultCountLabel(resultCount),
+                    style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 13.sp, fontWeight = FontWeight.Medium),
+                    color = SbeColors.TextTertiary,
+                    modifier = Modifier.testTag("explore_result_count")
+                )
+            }
         }
         if (activeChips.isNotEmpty()) {
             LazyRow(
