@@ -110,6 +110,34 @@ object ErrorJournalStore {
         observation: MistakeObservation,
     ): List<MistakeRecord> = update(dataStore) { ErrorJournalEngine.record(it, observation) }
 
+    internal enum class SuggestionReceipt { Saved, AlreadyThere, Unavailable }
+
+    /** Explicit adoption of a model suggestion is never counted as another observed slip. */
+    internal suspend fun saveOwnTextSuggestion(
+        dataStore: DataStore<Preferences>, observation: MistakeObservation,
+    ): SuggestionReceipt {
+        val key = ErrorJournalEngine.keyOf(observation.category, observation.wrongForm, observation.correctForm)
+        var result = SuggestionReceipt.Unavailable
+        try {
+            dataStore.edit { prefs ->
+                val read = prefs[KEY_JOURNAL]?.let(::decodeJournalRead) ?: JournalRead.Ready(emptyList())
+                if (read !is JournalRead.Ready || read.unreadableRows != 0) return@edit
+                if (read.records.any { it.key == key }) {
+                    result = SuggestionReceipt.AlreadyThere
+                    return@edit
+                }
+                val next = capRecords(ErrorJournalEngine.record(read.records, observation))
+                if (next.any { it.key == key }) {
+                    prefs[KEY_JOURNAL] = encode(next)
+                    result = SuggestionReceipt.Saved
+                }
+            }
+        } catch (_: java.io.IOException) {
+            return SuggestionReceipt.Unavailable
+        }
+        return result
+    }
+
     /** Mark a correct production for [key] and persist. Returns the updated journal. */
     suspend fun markCorrect(
         dataStore: DataStore<Preferences>,

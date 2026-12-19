@@ -3,6 +3,7 @@ package com.example.ui.screens
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performSemanticsAction
@@ -41,7 +42,7 @@ class OwnTextFeedbackScreenTest {
 
     private fun show(
         initial: String = text, key: Boolean = true, ai: (suspend (String) -> String)? = { good },
-        journal: (OwnTextMistake) -> Unit = {}, dir: File = dir(),
+        journal: suspend (OwnTextMistake) -> Boolean = { true }, dir: File = dir(),
     ) {
         compose.setContent {
             GermanC1Theme {
@@ -61,6 +62,18 @@ class OwnTextFeedbackScreenTest {
         compose.waitForIdle()
     }
 
+    private fun checkAndReview() {
+        tap("own_text_check")
+        compose.waitUntil(5_000) { compose.onAllNodesWithTagCount("own_text_ai_start") > 0 }
+        compose.waitUntil(5_000) {
+            val nodes = compose.onAllNodes(androidx.compose.ui.test.hasTestTag("own_text_ai_start"), useUnmergedTree = true).fetchSemanticsNodes()
+            nodes.isNotEmpty() && nodes.none { it.config.contains(androidx.compose.ui.semantics.SemanticsProperties.Disabled) }
+        }
+        tap("own_text_ai_start")
+    }
+
+    private fun checkAndSend() { checkAndReview(); tap("own_text_send_confirm") }
+
     @Test fun shortTextKeepsCheckDisabled() {
         show(initial = "Zu kurz.")
         compose.onNodeWithTag("own_text_check", useUnmergedTree = true).assertIsNotEnabled()
@@ -77,34 +90,37 @@ class OwnTextFeedbackScreenTest {
 
     @Test fun aiResultShowsLabelledCriteriaAndJournalNeedsATap() {
         val taken = ArrayList<OwnTextMistake>()
-        show(journal = { taken += it })
-        tap("own_text_check"); tap("own_text_ai_start")
+        show(journal = { taken += it; true })
+        checkAndSend()
         compose.waitUntil(5_000) { compose.onAllNodesWithTagCount("own_text_criterion_grammatik") > 0 }
         compose.onNodeWithTag("own_text_ai_label", useUnmergedTree = true).assertExists()
         compose.onNodeWithTag("own_text_quote_grammatik_0", useUnmergedTree = true).assertExists()
         assertEquals(0, taken.size)
         tap("own_text_journal_0")
+        assertEquals(0, taken.size)
+        tap("own_text_journal_confirm")
         assertEquals(1, taken.size)
         assertEquals("in einem kleinen Café gegessen", taken[0].quote)
-        compose.onNodeWithTag("own_text_journal_0", useUnmergedTree = true).assertIsNotEnabled()
+        compose.onNodeWithTag("own_text_journal_receipt_0", useUnmergedTree = true).assertExists()
+        compose.onNodeWithTag("own_text_journal_0", useUnmergedTree = true).assertDoesNotExist()
     }
 
     @Test fun noKeyShowsTheGracefulLine() {
         show(key = false)
-        tap("own_text_check"); tap("own_text_ai_start")
+        checkAndSend()
         compose.waitUntil(5_000) { compose.onAllNodesWithTagCount("own_text_error") > 0 }
     }
 
     @Test fun offlineOrMalformedShowsRetryNotMadeUpFeedback() {
         show(ai = { throw java.io.IOException("offline") })
-        tap("own_text_check"); tap("own_text_ai_start")
+        checkAndSend()
         compose.waitUntil(5_000) { compose.onAllNodesWithTagCount("own_text_error") > 0 }
         compose.onNodeWithTag("own_text_criterion_grammatik", useUnmergedTree = true).assertDoesNotExist()
     }
 
     @Test fun malformedReplyIsRejected() {
         show(ai = { """{"criteria":[]}""" })
-        tap("own_text_check"); tap("own_text_ai_start")
+        checkAndSend()
         compose.waitUntil(5_000) { compose.onAllNodesWithTagCount("own_text_error") > 0 }
         compose.onNodeWithTag("own_text_criterion_grammatik", useUnmergedTree = true).assertDoesNotExist()
     }
@@ -121,9 +137,21 @@ class OwnTextFeedbackScreenTest {
     @Test fun successfulCallIsSavedForTheNextVisit() {
         val d = dir()
         show(dir = d)
-        tap("own_text_check"); tap("own_text_ai_start")
+        checkAndSend()
         compose.waitUntil(5_000) { compose.onAllNodesWithTagCount("own_text_criterion_grammatik") > 0 }
         assertEquals(true, com.example.OwnTextFeedbackCache(d).load(text) != null)
+    }
+
+    @Test fun closingTheExactPreviewDoesNotSendTheDraft() {
+        var sends = 0
+        show(ai = { sends++; good })
+        checkAndReview()
+        compose.onNodeWithTag("own_text_send_preview", useUnmergedTree = true)
+            .assert(androidx.compose.ui.test.hasText(text))
+        tap("own_text_send_review_close")
+        assertEquals(0, sends)
+        tap("own_text_edit")
+        compose.onNodeWithTag("own_text_input").assertExists()
     }
 
     private fun androidx.compose.ui.test.junit4.AndroidComposeTestRule<*, *>.onAllNodesWithTagCount(tag: String): Int =

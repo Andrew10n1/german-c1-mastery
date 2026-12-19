@@ -2,6 +2,8 @@ package com.example
 
 import java.io.File
 import java.security.MessageDigest
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
 
 /**
  * On-device store for "KI-Einschätzung" of the learner's own text (8 Dec 2026): one small file per text hash holding the
@@ -22,16 +24,20 @@ class OwnTextFeedbackCache(private val dir: File) {
         return try {
             dir.mkdirs()
             val target = fileFor(text)
-            val tmp = File(dir, target.name + ".tmp")
-            tmp.writeText(rawReply)
-            if (!tmp.renameTo(target)) { target.delete(); tmp.renameTo(target) }
-            true
+            val tmp = Files.createTempFile(dir.toPath(), target.name, ".tmp")
+            try {
+                Files.write(tmp, rawReply.toByteArray(Charsets.UTF_8))
+                Files.move(tmp, target.toPath(), StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE)
+                true
+            } finally {
+                Files.deleteIfExists(tmp)
+            }
         } catch (_: Exception) { false }
     }
 
     internal fun fileFor(text: String): File {
         val digest = MessageDigest.getInstance("SHA-256")
-            .digest((OwnTextFeedback.PROMPT_ID + "\n" + OwnTextFeedback.fold(text)).toByteArray(Charsets.UTF_8))
+            .digest((OwnTextFeedback.PROMPT_ID + "\n" + text.trim().take(OwnTextFeedback.MAX_CHARS)).toByteArray(Charsets.UTF_8))
         return File(dir, digest.take(16).joinToString("") { "%02x".format(it) } + ".json")
     }
 }

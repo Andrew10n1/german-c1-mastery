@@ -106,7 +106,12 @@ class OwnTextFeedbackTest {
 
     @Test fun acceptsFencedJsonAndFoldedQuotes() {
         val r = "```json\n" + reply(listOf("aufgabenerfuellung", "kohaerenz", "wortschatz", "grammatik").map { criterion(it, "OBWOHL das  Wetter schlecht war") }) + "\n```"
-        assertNotNull(OwnTextFeedback.parse(r, text))
+        assertEquals(listOf("obwohl das Wetter schlecht war"), OwnTextFeedback.parse(r, text)?.criteria?.first()?.quotes)
+    }
+
+    @Test fun aQuoteCannotBeJustAFragmentInsideAnUnrelatedWord() {
+        val criteria = OwnTextCriterion.entries.map { criterion(it.key, "chen kennengelernt") }
+        assertNull(OwnTextFeedback.parse(reply(criteria), text))
     }
 
     @Test fun rejectsReplyWhenAnyCriterionQuoteIsNotVerbatim() {
@@ -159,7 +164,8 @@ class OwnTextFeedbackTest {
         assertNull(cache.load(text))
         assertTrue(cache.save(text, reply()))
         assertNotNull(cache.load(text))
-        assertNotNull(cache.load("  " + text.lowercase() + " ")) // folded key: case and outer whitespace do not matter
+        assertNotNull(cache.load("  " + text + " ")) // same trimmed text is sent
+        assertNull(cache.load(text.lowercase())) // capitalization is part of the assessed submission
         assertNull(cache.load("$text Noch ein Satz."))
         dir.deleteRecursively()
     }
