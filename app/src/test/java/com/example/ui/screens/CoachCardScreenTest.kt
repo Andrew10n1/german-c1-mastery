@@ -24,7 +24,7 @@ import org.robolectric.annotation.Config
 
 /** 13 Dec 2026: the coach card is labelled KI, its brief reaches the model, the memory switch really turns it off. */
 @RunWith(SonareRobolectricTestRunner::class)
-@Config(sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [35], application = android.app.Application::class, qualifiers = "w411dp-h891dp-xxhdpi")
 class CoachCardScreenTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
@@ -63,12 +63,12 @@ class CoachCardScreenTest {
         compose.onNodeWithTag("kipartner_coach_label", useUnmergedTree = true).assertExists()
         compose.onNodeWithTag("kipartner_coach_line_0", useUnmergedTree = true).assertExists()
         compose.onNodeWithTag("kipartner_coach_start").performScrollTo().performClick()
-        compose.onNodeWithTag("kipartner_input").performTextInput("Ich bleib länger, weil ich Zeit habe.")
-        compose.onNodeWithTag("kipartner_send").performClick()
+        compose.onNodeWithTag("kipartner_input").performScrollTo().performTextInput("Ich bleib länger, weil ich Zeit habe.")
+        compose.onNodeWithTag("kipartner_send").performScrollTo().performClick()
         compose.waitUntil(5_000) { prompts.isNotEmpty() }
         assertTrue(prompts.single().contains("GEDÄCHTNIS DES COACHES"))
         compose.waitForIdle()
-        compose.onNodeWithTag("kipartner_finish").performClick()
+        compose.onNodeWithTag("kipartner_finish").performScrollTo().performClick()
         compose.waitForIdle()
         assertEquals(1, saved.size)
         assertEquals(plan.focus.map { it.key }, saved.single().focusHits)
@@ -79,12 +79,12 @@ class CoachCardScreenTest {
         show()
         compose.onNodeWithTag("kipartner_coach_toggle", useUnmergedTree = true).performScrollTo().performClick()
         compose.onNodeWithTag("kipartner_scenario_wohnung", useUnmergedTree = true).performScrollTo().performClick()
-        compose.onNodeWithTag("kipartner_input").performTextInput("Guten Tag")
-        compose.onNodeWithTag("kipartner_send").performClick()
+        compose.onNodeWithTag("kipartner_input").performScrollTo().performTextInput("Guten Tag")
+        compose.onNodeWithTag("kipartner_send").performScrollTo().performClick()
         compose.waitUntil(5_000) { prompts.isNotEmpty() }
         assertFalse(prompts.single().contains("GEDÄCHTNIS"))
         compose.waitForIdle()
-        compose.onNodeWithTag("kipartner_finish").performClick()
+        compose.onNodeWithTag("kipartner_finish").performScrollTo().performClick()
         compose.waitForIdle()
         assertTrue(saved.isEmpty())
     }

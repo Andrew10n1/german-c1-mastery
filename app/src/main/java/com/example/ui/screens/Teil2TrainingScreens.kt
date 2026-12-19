@@ -340,7 +340,7 @@ internal fun Sprechen2PartnerRoom(scenarios: List<GoetheSprechen2Partner>?, onBa
 
 /** The mounted voice scene and the Back target stay in place while content scrolls. */
 @Composable
-private fun SpeakingRehearsalFrame(backTag: String, onBack: () -> Unit, showPhoto: Boolean = false, content: @Composable () -> Unit) {
+internal fun SpeakingRehearsalFrame(backTag: String, onBack: () -> Unit, showPhoto: Boolean = false, content: @Composable () -> Unit) {
     val backdrop = LocalEditorialWorldBackdropSlot.current
     val compact = LocalDensity.current.fontScale > 1.2f
     EditorialPinnedPracticeRoom(backTag = backTag, onBack = onBack, artwork = {
