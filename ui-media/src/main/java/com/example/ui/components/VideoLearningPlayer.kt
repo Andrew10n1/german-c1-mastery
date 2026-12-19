@@ -462,7 +462,7 @@ fun VideoLearningPlayer(
                         actionLabel = "Erneut versuchen",
                         onAction = { resolutionTick++ }
                     )
-                    DsGhostAction(text = "Beim Anbieter öffnen", onClick = onOpenOriginal)
+                    if (showOpenLink) DsGhostAction(text = "Beim Anbieter öffnen", onClick = onOpenOriginal)
                 }
             }
             decision.mode == VideoSourcePolicy.PlaybackMode.NATIVE_DIRECT && player != null -> {
@@ -692,21 +692,19 @@ private fun VideoFallbackCover(
                 modifier = Modifier.fillMaxSize()
             )
             else -> {
-                // Lane J (3 Dec 2026 Berlin, Instinct): drawn play mark replaces the ghost "VIDEO" word.
-                androidx.compose.foundation.Canvas(Modifier.align(Alignment.TopCenter).padding(top = 36.dp).size(80.dp).testTag("video_fallback_play")) {
-                    val c = center
-                    val r = size.minDimension / 2f
-                    drawCircle(
-                        color = DaylightColors.Cream.copy(alpha = 0.92f),
-                        radius = r
-                    )
-                    val tri = androidx.compose.ui.graphics.Path().apply {
-                        moveTo(c.x - r * 0.22f, c.y - r * 0.38f)
-                        lineTo(c.x + r * 0.42f, c.y)
-                        lineTo(c.x - r * 0.22f, c.y + r * 0.38f)
-                        close()
-                    }
-                    drawPath(tri, DaylightColors.Ink)
+                // This is source artwork, not an in-app play control.
+                androidx.compose.foundation.Canvas(Modifier.align(Alignment.TopEnd).padding(24.dp).size(34.dp).testTag("video_fallback_external_mark")) {
+                    val d = size.minDimension
+                    val tint = DaylightColors.Cream
+                    val line = d * .065f
+                    fun point(x: Float, y: Float) = androidx.compose.ui.geometry.Offset(d * x, d * y)
+                    drawLine(tint, point(.14f, .84f), point(.14f, .23f), line)
+                    drawLine(tint, point(.14f, .23f), point(.45f, .23f), line)
+                    drawLine(tint, point(.14f, .84f), point(.76f, .84f), line)
+                    drawLine(tint, point(.76f, .84f), point(.76f, .54f), line)
+                    drawLine(tint, point(.44f, .56f), point(.86f, .14f), line)
+                    drawLine(tint, point(.56f, .14f), point(.86f, .14f), line)
+                    drawLine(tint, point(.86f, .14f), point(.86f, .44f), line)
                 }
             }
         }
