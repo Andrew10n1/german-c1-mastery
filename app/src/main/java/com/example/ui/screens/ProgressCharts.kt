@@ -13,6 +13,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
@@ -21,6 +23,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -38,6 +41,7 @@ import com.example.domain.engine.PlacementCat
 import com.example.domain.engine.ProgressSeries
 import com.example.domain.engine.SpeakingAttemptStore
 import com.example.domain.engine.SpeakingProgress
+import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.SonareColor
 import com.example.ui.ds.SonareSpace
 import com.example.ui.ds.SonareType
@@ -88,6 +92,19 @@ internal fun weekLabel(epochDay: Long): String {
 
 internal fun percentText(share: Double): String = "${Math.round(share * 100)} %"
 
+private fun weekDate(epochDay: Long): String {
+    val calendar = Calendar.getInstance(TimeZone.getTimeZone("UTC"))
+    calendar.timeInMillis = epochDay * ProgressSeries.DAY_MS
+    return "${weekLabel(epochDay)}${calendar.get(Calendar.YEAR)}"
+}
+
+private fun listeningDuration(seconds: Int): String = when {
+    seconds == 0 -> "0 Min."
+    seconds < 60 -> "$seconds Sek."
+    seconds % 60 == 0 -> "${seconds / 60} Min."
+    else -> "${seconds / 60} Min. ${seconds % 60} Sek."
+}
+
 @Composable
 internal fun VerlaufSection(modifier: Modifier = Modifier) {
     val context = LocalContext.current
@@ -131,8 +148,11 @@ private fun ChartPanel(
     series: ProgressSeries.Series,
     summary: String?,
     extra: String? = null,
+    valueText: (ProgressSeries.WeekPoint) -> String,
     chart: @Composable () -> Unit
 ) {
+    var showWeeks by rememberSaveable(tag) { mutableStateOf(false) }
+    val largeText = LocalDensity.current.fontScale > 1.2f
     InsightSection(title, modifier = Modifier.testTag("verlauf_${tag}_panel")) {
         Column(verticalArrangement = Arrangement.spacedBy(SonareSpace.sm), modifier = Modifier.padding(top = SonareSpace.xs)) {
             Text(
@@ -148,9 +168,21 @@ private fun ChartPanel(
             if (series.state == ProgressSeries.State.OK) {
                 chart()
                 val firstLabel = weekLabel(series.points.first().weekStartEpochDay)
-                Row(Modifier.fillMaxWidth()) {
+                if (largeText) Text("Von $firstLabel bis zur aktuellen Woche", style = InsightCaptionStyle, color = SonareColor.TextTertiary)
+                else Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("Woche ab $firstLabel", style = InsightCaptionStyle, color = SonareColor.TextTertiary, modifier = Modifier.weight(1f))
                     Text("aktuelle Woche", style = InsightCaptionStyle, color = SonareColor.TextTertiary)
+                }
+                DsGhostAction(if (showWeeks) "Wochenwerte ausblenden" else "Wochenwerte lesen",
+                    { showWeeks = !showWeeks }, testTag = "verlauf_${tag}_weeks_toggle")
+                if (showWeeks) Column(Modifier.testTag("verlauf_${tag}_weeks"), verticalArrangement = Arrangement.spacedBy(SonareSpace.sm)) {
+                    series.points.asReversed().forEach { point ->
+                        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Text("Woche ab ${weekDate(point.weekStartEpochDay)}", style = InsightCaptionStyle, color = SonareColor.TextTertiary)
+                            Text(if (point.value == null) "Kein Wert" else valueText(point), style = InsightBodyStyle,
+                                color = SonareColor.TextPrimary, modifier = Modifier.testTag("verlauf_${tag}_value_${point.weekStartEpochDay}"))
+                        }
+                    }
                 }
             } else {
                 Text(
@@ -174,7 +206,8 @@ private fun RetentionPanel(r: ProgressSeries.Retention) {
         label = "Schätzung",
         tag = "retention",
         series = r.series,
-        summary = line(r.last30) + "\n" + line(r.last90)
+        summary = if (r.series.state == ProgressSeries.State.NO_DATA) null else line(r.last30) + "\n" + line(r.last90),
+        valueText = { "${percentText(requireNotNull(it.value))} geschätzt · ${it.sample} Wiederholungen" }
     ) {
         WeeklyLineChart(
             points = r.series.points,
@@ -189,17 +222,18 @@ private fun RetentionPanel(r: ProgressSeries.Retention) {
 
 @Composable
 private fun ListeningPanel(s: ProgressSeries.Series) {
-    val thisWeek = s.points.lastOrNull()?.value
+    val thisWeek = s.points.lastOrNull()?.takeIf { it.value != null }
     ChartPanel(
         title = "Hörzeit pro Woche",
         label = "Gemessen",
         tag = "listening",
         series = s,
-        summary = if (s.state == ProgressSeries.State.OK && thisWeek != null) "Diese Woche: ${thisWeek.toInt()} Minuten" else null
+        summary = if (s.state == ProgressSeries.State.OK && thisWeek != null) "Diese Woche: ${listeningDuration(thisWeek.sample)}" else null,
+        valueText = { listeningDuration(it.sample) }
     ) {
         WeeklyBarChart(
             points = s.points,
-            description = "Hörminuten pro Woche. " + describe(s.points) { "${it.toInt()} Minuten" },
+            description = "Hörzeit pro Woche. " + describe(s.points) { listeningDuration(Math.round(it * 60).toInt()) },
             modifier = Modifier.testTag("verlauf_listening_chart")
         )
     }
@@ -215,7 +249,8 @@ private fun LevelPanel(s: ProgressSeries.Series, latest: ProgressSeries.LevelMea
         tag = "level",
         series = s,
         summary = latest?.let { "Letzte Einstufung: ${ProgressSeries.bandLabelFor(it.theta)} (Schätzung)" },
-        extra = latest?.let { com.example.domain.engine.CheckIn.rangeSentence(it.theta, it.standardError) }
+        extra = latest?.let { com.example.domain.engine.CheckIn.rangeSentence(it.theta, it.standardError) },
+        valueText = { "${ProgressSeries.bandLabelFor(requireNotNull(it.value))} (Schätzung)" }
     ) {
         WeeklyLineChart(
             points = s.points,
@@ -254,22 +289,24 @@ internal fun WeeklyLineChart(
     val labelStyle = TextStyle(fontSize = 12.sp, color = SonareColor.TextTertiary)
     val line = SonareColor.Accent
     val grid = SonareColor.Hairline
+    val labels = gridLines.map { (value, text) -> value to measurer.measure(text, labelStyle) }
+    val chartHeight = if (LocalDensity.current.fontScale > 1.2f) 175.dp else 150.dp
     Canvas(
         modifier = modifier
             .fillMaxWidth()
-            .height(150.dp)
+            .height(chartHeight)
             .semantics { contentDescription = description }
     ) {
-        val left = 44.dp.toPx()
+        val left = maxOf(44.dp.toPx(), (labels.maxOfOrNull { it.second.size.width } ?: 0) + 8.dp.toPx())
         val pad = 8.dp.toPx()
         val w = size.width - left - pad
+        if (w <= 0) return@Canvas
         val h = size.height - 2 * pad
         fun y(v: Double): Float = (pad + h * (1.0 - ((v - yMin) / (yMax - yMin)).coerceIn(0.0, 1.0))).toFloat()
         fun x(i: Int): Float = left + if (points.size <= 1) w / 2 else w * i / (points.size - 1)
-        gridLines.forEach { (v, text) ->
+        labels.forEach { (v, m) ->
             val gy = y(v)
             drawLine(grid, Offset(left, gy), Offset(size.width - pad, gy), strokeWidth = 1.dp.toPx())
-            val m = measurer.measure(text, labelStyle)
             drawText(m, topLeft = Offset(0f, (gy - m.size.height / 2f).coerceIn(0f, size.height - m.size.height)))
         }
         var prev: Offset? = null
@@ -299,21 +336,24 @@ internal fun WeeklyBarChart(
     val barLatest = SonareColor.AccentText
     val grid = SonareColor.Hairline
     val maxValue = niceMax(points.mapNotNull { it.value }.maxOrNull() ?: 0.0)
+    val labels = listOf(0.0, maxValue).map { v -> v to measurer.measure("${v.toInt()} min", labelStyle) }
+    val largeText = LocalDensity.current.fontScale > 1.2f
+    val chartHeight = if (largeText) 175.dp else 150.dp
     Canvas(
         modifier = modifier
             .fillMaxWidth()
-            .height(150.dp)
+            .height(chartHeight)
             .semantics { contentDescription = description }
     ) {
-        val left = 44.dp.toPx()
+        val left = maxOf(44.dp.toPx(), labels.maxOf { it.second.size.width } + 8.dp.toPx())
         val pad = 8.dp.toPx()
         val w = size.width - left - pad
+        if (w <= 0) return@Canvas
         val h = size.height - 2 * pad
         val base = pad + h
-        listOf(0.0, maxValue).forEach { v ->
+        labels.forEach { (v, m) ->
             val gy = (base - h * (v / maxValue)).toFloat()
             drawLine(grid, Offset(left, gy), Offset(size.width - pad, gy), strokeWidth = 1.dp.toPx())
-            val m = measurer.measure("${v.toInt()} min", labelStyle)
             drawText(m, topLeft = Offset(0f, (gy - m.size.height / 2f).coerceIn(0f, size.height - m.size.height)))
         }
         val slot = w / points.size.coerceAtLeast(1)
@@ -327,9 +367,13 @@ internal fun WeeklyBarChart(
             } else if (v > 0) {
                 val bh = (h * (v / maxValue)).toFloat().coerceAtLeast(2.dp.toPx())
                 drawRoundRect(if (i == lastIndex) barLatest else bar, Offset(bx, base - bh), Size(barW, bh), CornerRadius(3.dp.toPx()))
-                if (i == lastIndex) {
-                    val m = measurer.measure("${v.toInt()}", labelStyle.copy(color = SonareColor.TextPrimary))
-                    drawText(m, topLeft = Offset((bx + barW / 2 - m.size.width / 2f).coerceIn(left, size.width - m.size.width.toFloat()), (base - bh - m.size.height - 2.dp.toPx()).coerceAtLeast(0f)))
+                if (i == lastIndex && !largeText) {
+                    val m = measurer.measure(listeningDuration(p.sample), labelStyle.copy(color = SonareColor.TextPrimary))
+                    val far = size.width - pad - m.size.width
+                    if (far >= left) drawText(m, topLeft = Offset(
+                        (bx + barW / 2 - m.size.width / 2f).coerceIn(left, far),
+                        (base - bh - m.size.height - 2.dp.toPx()).coerceAtLeast(0f)
+                    ))
                 }
             }
         }
