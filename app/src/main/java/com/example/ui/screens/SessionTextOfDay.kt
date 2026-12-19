@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
-import androidx.activity.ComponentActivity
+import com.example.MainActivity
+import android.net.Uri
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -17,6 +18,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -39,6 +43,8 @@ import com.example.ui.ds.AppButton
 import com.example.ui.ds.AppButtonStyle
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsSpace
+import com.example.ui.ds.daylightSerif
+import androidx.compose.ui.unit.sp
 import com.example.ui.journalCorrectForm
 import com.example.ui.journalMistake
 import com.example.ui.theme.LocalVibePalette
@@ -50,8 +56,8 @@ internal const val SESSION_TEXT_EXERCISES = 3
  * "Text des Tages" in the daily session (8 Dec 2026): one real text (cached article or Originaltext), collapsed to title and source.
  * A tap opens up to [SESSION_TEXT_EXERCISES] exercises built through the [picker] seam from the text's own sentences, no model and
  * no invented German. Wrong answers go to the Fehler-Journal through the same path as the article exercises; every answer is
- * followed by the one-tap difficulty feedback. If the picker yields nothing (no ranks, all items flagged) the card renders
- * nothing at all, so the session is unchanged. Nothing is fetched here.
+ * followed by one-tap difficulty feedback. Source controls stay separate from exercises. The attached player does not
+ * mount or fetch provider content before the learner opens it.
  */
 @Composable
 internal fun RealTextAttachmentCard(
@@ -84,6 +90,10 @@ private fun RealTextAttachmentBody(
     // Diagnostic-chosen kinds (Fehler-Journal + recent accuracy), read once and applied only while the card is still closed.
     var pickedKinds by remember(text.id) { mutableStateOf(setOf(ArticleExerciseKind.GAP)) }
     var open by rememberSaveable(text.id) { mutableStateOf(false) }
+    var sourceOpen by rememberSaveable(text.id) { mutableStateOf(false) }
+    var sourceError by remember(text.id) { mutableStateOf(false) }
+    val uriHandler = LocalUriHandler.current
+    val sourceUri = remember(text.sourceUrl) { Uri.parse(text.sourceUrl).takeIf { it.scheme.equals("https", ignoreCase = true) && !it.host.isNullOrBlank() } }
     val kindsContext = LocalContext.current.applicationContext
     LaunchedEffect(text.id, picker) {
         if (picker != null) return@LaunchedEffect
@@ -97,10 +107,9 @@ private fun RealTextAttachmentBody(
     }
     val effectivePicker = picker ?: remember(ranks, pickedKinds) { SessionExercisePicker.default(ranks, pickedKinds) }
     val exercises = remember(text.id, effectivePicker) { LiveTextPool.exercisesFor(text.text, effectivePicker, SESSION_TEXT_EXERCISES) }
-    if (exercises.isEmpty()) return
-    val activity = LocalActivity.current as? ComponentActivity
+    val activity = LocalActivity.current as? MainActivity
     // The beat renderer has no view model parameter; the activity-scoped instance is the one MainActivity uses.
-    val vm: MainViewModel? = activity?.let { viewModel(viewModelStoreOwner = it) }
+    val vm: MainViewModel? = if (open || sourceOpen) activity?.let { viewModel(viewModelStoreOwner = it) } else null
     val appContext = LocalContext.current.applicationContext
     val counted = remember(text.id) { mutableSetOf<Int>() }
     var index by rememberSaveable(text.id) { mutableIntStateOf(0) }
@@ -112,7 +121,8 @@ private fun RealTextAttachmentBody(
         verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
     ) {
         Text(text.media.headerDe, style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
-        Text(text.title, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary, modifier = Modifier.testTag("session_real_text_title"))
+        Text(text.title, style = daylightSerif(26.sp), color = palette.textPrimary,
+            modifier = Modifier.testTag("session_real_text_title").semantics { heading() })
         Text(
             "Quelle: ${text.sourceName}" + (text.band?.let { " · Niveau (Schätzung): ${it.labelDe}" } ?: ""),
             style = MaterialTheme.typography.labelSmall,
@@ -124,19 +134,32 @@ private fun RealTextAttachmentBody(
             Text(notice, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary, modifier = Modifier.testTag("session_real_text_notice"))
         }
         // In-app playback: a video transcript plays its video in the app's own player before the exercises.
-        if (text.media == StudyMediaKind.VIDEO && text.youTubeId != null) {
+        if (text.media == StudyMediaKind.VIDEO && !text.youTubeId.isNullOrBlank()) {
             RealVideoAttachmentCard(
                 RealVideoAttachment(
                     id = text.id, title = text.title, sourceName = text.sourceName, pageUrl = text.sourceUrl,
                     videoUrl = com.example.youtube.YouTubeEmbed.embedUrl(text.youTubeId.orEmpty()), youTubeId = text.youTubeId
                 )
             )
-        } else if (text.media == StudyMediaKind.PODCAST && text.mediaUrl != null) {
-            SessionPodcastPlayer(text, onWordTapped = { word, sentence, title, url -> vm?.lookupTappedWord(word, sentence, title, url) })
-        } else if (text.media == StudyMediaKind.VIDEO && text.mediaUrl != null) {
+        } else if (text.media == StudyMediaKind.PODCAST && !text.mediaUrl.isNullOrBlank()) {
+            AppButton(
+                text = if (sourceOpen) "Originalaufnahme ausblenden" else "Originalaufnahme einblenden",
+                onClick = { sourceOpen = !sourceOpen }, style = AppButtonStyle.Secondary, tag = "session_real_text_audio_toggle"
+            )
+            if (sourceOpen && !LocalDailyTempoPaused.current) SessionPodcastPlayer(text, onWordTapped = { word, sentence, title, url ->
+                vm?.lookupTappedWord(word, sentence, title, url)
+            })
+        } else if (text.media == StudyMediaKind.VIDEO && !text.mediaUrl.isNullOrBlank()) {
             RealVideoAttachmentCard(
                 RealVideoAttachment(id = text.id, title = text.title, sourceName = text.sourceName, pageUrl = text.sourceUrl, videoUrl = text.mediaUrl.orEmpty())
             )
+        }
+        if (sourceUri != null) {
+            DsGhostAction(text = "Beim Anbieter öffnen", onClick = {
+                sourceError = runCatching { uriHandler.openUri(sourceUri.toString()) }.isFailure
+            }, testTag = "session_real_text_source_link")
+            if (sourceError) Text("Der Link lässt sich gerade nicht öffnen.", style = MaterialTheme.typography.bodySmall,
+                color = palette.textSecondary, modifier = Modifier.testTag("session_real_text_source_error"))
         }
         // Resource pipeline (12 Dec 2026): why the ranker picked this text, from real counts only.
         text.whyDe?.let { why ->
@@ -147,7 +170,7 @@ private fun RealTextAttachmentBody(
                 modifier = Modifier.testTag("session_real_text_why")
             )
         }
-        if (open) {
+        if (open && exercises.isNotEmpty()) {
             Text(
                 "Originalsätze aus diesem Text. Lücke und Antworten sind regelbasiert gebildet, ohne KI; manchmal passt mehr als ein Wort.",
                 style = MaterialTheme.typography.labelSmall,
@@ -210,11 +233,16 @@ private fun RealTextAttachmentBody(
                 }
             }
         }
-        DsGhostAction(
-            text = if (open) "Übungen ausblenden" else "${exercises.size} Übungen zum Text",
-            onClick = { open = !open },
-            testTag = "session_real_text_toggle"
-        )
+        if (exercises.isNotEmpty()) {
+            DsGhostAction(
+                text = if (open) "Übungen ausblenden" else if (exercises.size == 1) "Eine Übung zum Text" else "${exercises.size} Übungen zum Text",
+                onClick = { open = !open },
+                testTag = "session_real_text_toggle"
+            )
+        } else {
+            Text("Für diese Quelle gibt es gerade keine Übungen.", style = MaterialTheme.typography.bodySmall,
+                color = palette.textSecondary, modifier = Modifier.testTag("session_real_text_no_exercises"))
+        }
     }
 }
 

@@ -1608,6 +1608,7 @@ private fun MediaBeatSpeakingCard(
 internal fun RealVideoAttachmentCard(video: com.example.domain.engine.RealVideoAttachment) {
     val palette = LocalVibePalette.current
     var open by rememberSaveable(video.id) { mutableStateOf(false) }
+    val showPlayer = open && !LocalDailyTempoPaused.current
     Column(
         modifier = Modifier.fillMaxWidth().testTag("session_real_video"),
         verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
@@ -1619,14 +1620,14 @@ internal fun RealVideoAttachmentCard(video: com.example.domain.engine.RealVideoA
             style = MaterialTheme.typography.labelSmall,
             color = palette.textSecondary
         )
-        if (open && video.youTubeId != null) {
+        if (showPlayer && !video.youTubeId.isNullOrBlank()) {
             com.example.ui.components.YouTubeLearningPlayer(
                 videoId = video.youTubeId.orEmpty(),
                 title = video.title,
                 sourceName = video.sourceName,
                 modifier = Modifier.fillMaxWidth().testTag("session_real_video_player")
             )
-        } else if (open) {
+        } else if (showPlayer) {
             com.example.ui.components.VideoLearningPlayer(
                 resourceUrl = video.pageUrl,
                 title = video.title,
