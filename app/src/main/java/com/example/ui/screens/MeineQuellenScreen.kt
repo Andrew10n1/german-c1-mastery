@@ -81,7 +81,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-/** The on-device folder of "Meine Quellen" (own files, outside every backup path; wiped by "Alle Lerndaten löschen"). */
+/** The on-device folder of "Meine Quellen". Included in learner backups; cleared by "Alle Lerndaten löschen". */
 internal fun mySourceStore(context: android.content.Context): MySourceStore =
     MySourceStore(File(context.applicationContext.filesDir, "my-sources"))
 
@@ -294,7 +294,7 @@ internal fun MeineQuellenScreen(
                             message?.let { SourceRoomNotice(it, messageIsError) }
                         }
                         item {
-                            Text("Die Lesekopie bleibt auf diesem Gerät. Links werden im Netz geöffnet. KI-Hilfe sendet Ausschnitte erst nach deiner Bestätigung.",
+                            Text("Links werden im Netz geöffnet. Lesekopien können in Lerndaten-Sicherungen enthalten sein, auch über Android. Gemini erhält Ausschnitte erst nach deiner Bestätigung.",
                                 style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 13.sp, lineHeight = 18.sp),
                                 color = Color.White.copy(alpha = .68f), modifier = Modifier.testTag("meine_quellen_privacy"))
                             Spacer(Modifier.height(24.dp))
@@ -347,7 +347,7 @@ internal fun MeineQuellenScreen(
         ImmersiveSheet(deleting != null, "Quelle löschen?", { if (deletingId == null) confirmDeleteId = null }, "meine_quellen_delete_review") {
             if (deleting != null) {
                 SheetLine(deleting.title, "meine_quellen_delete_title")
-                SheetLine("Die Lesekopie wird entfernt. Wörter und Sätze, die du in deinem Wortschatz gespeichert hast, bleiben dort erhalten.", "meine_quellen_delete_disclosure")
+                SheetLine("Die Lesekopie wird von diesem Gerät entfernt. Vorhandene Sicherungen und separat gespeicherte Wörter und Sätze werden nicht geändert.", "meine_quellen_delete_disclosure")
                 ImmersiveButton(if (deletingId == null) "Lesekopie löschen" else "Wird gelöscht …",
                     { delete(deleting.id) }, "meine_quellen_delete_confirm", accent = ac, enabled = deletingId == null)
             }
@@ -552,7 +552,7 @@ private fun MeineQuelleReaderView(
     ImmersiveSheet(info, "Herkunft", { info = false }, "meine_quellen_info") {
         SheetLine(provenance, "meine_quellen_info_line_0")
         SheetLine(source.url ?: "Dieser Text wurde von dir eingefügt.", "meine_quellen_info_line_1")
-        SheetLine("Hinzugefügt am ${addedOnDe(source.addedAt)}. Die Lesekopie liegt auf diesem Gerät. Übungen und Wortliste sind regelbasiert; das Niveau ist eine Schätzung. KI-Worthilfe und Übersetzung fragen vorher, ob Gemini den ausgewählten Ausschnitt erhalten darf.", "meine_quellen_info_line_2")
+        SheetLine("Hinzugefügt am ${addedOnDe(source.addedAt)}. Lesekopien können in Lerndaten-Sicherungen enthalten sein, auch bei Android-Sicherung oder Gerätewechsel. Übungen und Wortliste sind regelbasiert, das Niveau ist geschätzt. Gemini erhält Ausschnitte nur nach deiner Bestätigung.", "meine_quellen_info_line_2")
     }
 }
 

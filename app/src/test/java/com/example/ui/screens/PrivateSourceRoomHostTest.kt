@@ -210,6 +210,8 @@ class PrivateSourceRoomHostTest {
         waitFor("meine_quellen_open_import")
         node("meine_quellen_open_import").performClick()
         waitFor("meine_quellen_input")
+        node("meine_quellen_privacy").performScrollTo()
+        snap("08-source-backup-disclosure-200")
         node("meine_quellen_input").performScrollTo().performTextInput(draft)
         node("meine_quellen_add").performScrollTo().performClick()
         waitFor("meine_quellen_message")

@@ -144,6 +144,24 @@ class MeineQuellenScreenTest {
         assertEquals("https://example.de/a", s.list().single().url)
     }
 
+    @Test fun backupDisclosureMatchesTheSourceDirectoryAndDeletionScope() {
+        assertTrue("my-sources" in com.example.data.backup.BackupScope.ALL_FILE_DIRS)
+        assertTrue(com.example.data.backup.BackupScope.includesFile("my-sources", "reading-copy.src"))
+        val s = store()
+        val item = (s.add("Private Lesekopie", null, "eingefügter Text", german, false) as MySourceStore.AddResult.Added).source
+        show(s)
+        compose.onNodeWithTag("meine_quellen_open_import").performClick()
+        compose.onNodeWithTag("meine_quellen_privacy").performScrollTo().assertTextContains("auch über Android", substring = true)
+        compose.onNodeWithTag("meine_quellen_back").performClick()
+        compose.onNodeWithTag("meine_quellen_list").performScrollToNode(hasTestTag("meine_quellen_item_${item.id}"))
+        compose.onNodeWithTag("meine_quellen_delete_${item.id}").performClick()
+        compose.onNodeWithTag("meine_quellen_delete_disclosure").assertTextContains("Vorhandene Sicherungen", substring = true)
+        compose.onNodeWithTag("meine_quellen_delete_review_close").performClick()
+        compose.onNodeWithTag("meine_quellen_item_${item.id}").performClick()
+        compose.onNodeWithTag("meine_quellen_info_btn").performClick()
+        compose.onNodeWithTag("meine_quellen_info_line_2").assertTextContains("Android-Sicherung oder Gerätewechsel", substring = true)
+    }
+
     @Test fun importerRejectsEnglishShortAndBadLinksWithGermanMessages() {
         val english = "The government decided yesterday that the cities will receive more money for the expansion of cycle paths. " +
             "According to the experts this is not enough, because the traffic in the cities is growing very fast and the people " +
