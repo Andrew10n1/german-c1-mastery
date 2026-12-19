@@ -1,8 +1,15 @@
 package com.example.ui.screens
 
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -15,6 +22,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.domain.engine.ArticleExercise
@@ -72,6 +81,7 @@ fun TextLevelLabel(text: String, modifier: Modifier = Modifier, color: Color = C
  * `exercise.mistakeCategory`. Nothing here is AI-written; the label says so.
  */
 @Composable
+@OptIn(ExperimentalFoundationApi::class)
 fun ArticleExercisesSection(
     paragraphs: List<String>,
     seedKey: String,
@@ -131,6 +141,16 @@ fun ArticleExercisesSection(
     var tappedChunks by rememberSaveable(seedKey, index) { mutableStateOf("") }
     var correctCount by rememberSaveable(seedKey) { mutableIntStateOf(0) }
     val haptic = rememberResultHaptics()
+    val roundHeading = remember(seedKey) { BringIntoViewRequester() }
+    // Only explicit round navigation moves the parent reader. Returning to a
+    // restored answer, browsing the source or picking a chunk must not steal scroll.
+    var jumpToHeading by remember(seedKey) { mutableStateOf(false) }
+    LaunchedEffect(jumpToHeading, plan, index) {
+        if (jumpToHeading) {
+            roundHeading.bringIntoView()
+            jumpToHeading = false
+        }
+    }
 
     fun report(e: ArticleExercise, answer: String, ok: Boolean) {
         if (ok) correctCount++
@@ -143,33 +163,42 @@ fun ArticleExercisesSection(
     }
 
     Column(modifier = modifier.fillMaxWidth().testTag("article_exercises"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(title, fontSize = 20.sp, color = contentColor, modifier = Modifier.testTag("article_exercises_title"))
-        Text(
-            "$sourceNote Lücken, Satzteile und Antworten sind regelbasiert gebildet, ohne KI; manchmal passt mehr als ein Wort.",
-            fontSize = 13.sp, color = contentColor, modifier = Modifier.testTag("article_exercises_note")
-        )
+        if (plan.isEmpty() || exercises.isEmpty()) {
+            Column(Modifier.bringIntoViewRequester(roundHeading), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(title, style = MaterialTheme.typography.headlineSmall, color = contentColor,
+                    modifier = Modifier.semantics { heading() }.testTag("article_exercises_title"))
+                Text("$sourceNote Ohne KI, nach festen Regeln erstellt. Gesucht ist jeweils die Form aus der Quelle.",
+                    fontSize = 13.sp, color = contentColor, modifier = Modifier.testTag("article_exercises_note"))
+            }
+        }
         if (exercises.isEmpty()) {
             Text(if (plan.isEmpty()) "Für diesen Text sind gerade keine passenden regelbasierten Übungen verfügbar."
                 else "Diese Übungen lassen sich nicht sicher fortsetzen. Starte eine neue Runde, wenn du weiterüben möchtest.",
                 fontSize = 15.sp, color = contentColor, modifier = Modifier.testTag("article_exercises_unavailable"))
             if (plan.isNotEmpty()) AppButton(text = "Neue Runde", onClick = {
                 index = 0; picked = -1; tappedChunks = ""; correctCount = 0; countedExercises.clear(); plan = ""
+                jumpToHeading = true
             }, tag = "article_exercises_reset")
             return@Column
         }
         if (plan.isEmpty()) {
             AppButton(text = "${exercises.size} Übungen starten", onClick = {
-                if (plan.isEmpty()) plan = effectiveKinds.joinToString(",") { it.name } + "/" + exercises.joinToString(",", transform = ::articleExerciseIdentity)
+                if (plan.isEmpty()) {
+                    plan = effectiveKinds.joinToString(",") { it.name } + "/" + exercises.joinToString(",", transform = ::articleExerciseIdentity)
+                    jumpToHeading = true
+                }
             }, tag = "article_exercises_start")
             return@Column
         }
         if (index >= exercises.size) {
-            Text("Geschafft: $correctCount von ${exercises.size} richtig.", fontSize = 16.sp, color = contentColor, modifier = Modifier.testTag("article_exercises_done"))
+            Text("$correctCount von ${exercises.size} wie in der Quelle", style = MaterialTheme.typography.headlineSmall,
+                color = contentColor, modifier = Modifier.bringIntoViewRequester(roundHeading).semantics { heading() }.testTag("article_exercises_done"))
             AppButton(
                 text = "Neue Runde",
                 onClick = {
                     if (index >= exercises.size) {
                         index = 0; correctCount = 0; picked = -1; tappedChunks = ""; countedExercises.clear(); plan = ""
+                        jumpToHeading = true
                     }
                 },
                 style = AppButtonStyle.Tertiary, tag = "article_exercises_again"
@@ -179,25 +208,38 @@ fun ArticleExercisesSection(
         val visibleIndex = index
         val e = exercises[visibleIndex]
         val answered = picked >= 0
-        Text("Übung ${index + 1} von ${exercises.size}", fontSize = 13.sp, color = contentColor)
+        val wordOrder = e.kind == ArticleExerciseKind.WORD_ORDER
+        fun currentOrder() = tappedChunks.split(",").mapNotNull { it.toIntOrNull()?.takeIf(e.options.indices::contains) }.distinct()
+        val order = if (wordOrder) currentOrder() else emptyList()
+        val built = order.joinToString(" ") { e.options[it] }
+        val instruction = when (e.kind) {
+            ArticleExerciseKind.WORD_ORDER -> "Setze den Satz wie in der Quelle zusammen. Tippe die Satzteile der Reihe nach an."
+            ArticleExerciseKind.CONNECTOR -> "Welches Bindewort steht in der Quelle?"
+            ArticleExerciseKind.PREPOSITION -> "Welche Präposition steht in der Quelle?"
+            ArticleExerciseKind.GAP -> "Welches Wort steht in der Quelle?"
+        }
+        val lineColor = if (contentColor == Color.Unspecified) MaterialTheme.colorScheme.onSurface else contentColor
+        Column(Modifier.bringIntoViewRequester(roundHeading).testTag("article_exercise_prompt_head"),
+            verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Box(Modifier.fillMaxWidth(.25f).height(1.dp).background(lineColor.copy(alpha = .45f)))
+            Text("ÜBUNG ${index + 1} / ${exercises.size}", style = MaterialTheme.typography.labelMedium,
+                color = contentColor, modifier = Modifier.semantics { heading() }.testTag("article_exercise_number"))
+            Text(instruction, fontSize = 13.sp, color = contentColor, modifier = Modifier.testTag("article_exercise_kind_label"))
+            if (!wordOrder) Text(e.gapSentence, style = MaterialTheme.typography.titleLarge, color = contentColor,
+                modifier = Modifier.testTag("article_exercise_sentence"))
+        }
         when (e.kind) {
             ArticleExerciseKind.WORD_ORDER -> {
-                fun currentOrder() = tappedChunks.split(",").mapNotNull { it.toIntOrNull()?.takeIf(e.options.indices::contains) }.distinct()
-                val order = currentOrder()
-                val built = order.joinToString(" ") { e.options[it] }
-                Text(
-                    "Bringe die Satzteile in die richtige Reihenfolge: tippe sie nacheinander an.",
-                    fontSize = 13.sp, color = contentColor, modifier = Modifier.testTag("article_exercise_kind_label")
-                )
                 Text(
                     when {
                         order.isEmpty() -> "…"
-                        answered -> (if (built == e.sentence) "✓ " else "✗ ") + built
+                        answered && built == e.sentence -> "Die Reihenfolge stimmt mit der Quelle überein."
+                        answered -> "Deine Reihenfolge: $built"
                         else -> built
                     },
                     fontSize = 17.sp, color = contentColor, modifier = Modifier.testTag("article_exercise_built")
                 )
-                e.options.forEachIndexed { i, chunk ->
+                if (!answered) e.options.forEachIndexed { i, chunk ->
                     AppButton(
                         text = chunk,
                         onClick = {
@@ -229,13 +271,6 @@ fun ArticleExercisesSection(
                 }
             }
             else -> {
-                if (e.kind == ArticleExerciseKind.CONNECTOR || e.kind == ArticleExerciseKind.PREPOSITION) {
-                    Text(
-                        if (e.kind == ArticleExerciseKind.CONNECTOR) "Welches Bindewort passt?" else "Welche Präposition passt?",
-                        fontSize = 13.sp, color = contentColor, modifier = Modifier.testTag("article_exercise_kind_label")
-                    )
-                }
-                Text(e.gapSentence, fontSize = 17.sp, color = contentColor, modifier = Modifier.testTag("article_exercise_sentence"))
                 e.options.forEachIndexed { i, option ->
                     val label = when {
                         !answered -> option
@@ -259,11 +294,18 @@ fun ArticleExercisesSection(
             }
         }
         if (answered) {
-            Text(e.sentence, fontSize = 15.sp, color = contentColor, modifier = Modifier.testTag("article_exercise_solution"))
+            Text("IN DER QUELLE", style = MaterialTheme.typography.labelMedium, color = contentColor)
+            Text(e.sentence, style = MaterialTheme.typography.bodyLarge, color = contentColor,
+                modifier = Modifier.testTag("article_exercise_solution"))
             ExerciseFeedbackRow(itemId = e.id, band = articleBand, contentColor = contentColor)
             AppButton(
                 text = if (index + 1 < exercises.size) "Weiter" else "Fertig",
-                onClick = { if (index == visibleIndex && picked >= 0) { picked = -1; tappedChunks = ""; index++ } }, tag = "article_exercise_next"
+                onClick = {
+                    if (index == visibleIndex && picked >= 0) {
+                        picked = -1; tappedChunks = ""; index++
+                        jumpToHeading = true
+                    }
+                }, tag = "article_exercise_next"
             )
         }
     }
