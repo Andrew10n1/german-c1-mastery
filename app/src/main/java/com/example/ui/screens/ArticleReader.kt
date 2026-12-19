@@ -1,5 +1,9 @@
 package com.example.ui.screens
 
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+
 import android.util.Log
 import android.app.Activity
 import androidx.compose.animation.AnimatedVisibility
@@ -160,7 +164,9 @@ private fun ArticleOpeningStage(
 ) {
     val palette = LocalVibePalette.current
     val world = LocalEditorialCityFrame.current.takeIf { useCityCamera }
-    val artCameraPx = with(androidx.compose.ui.platform.LocalDensity.current) { 1850.dp.toPx() }
+    val density = LocalDensity.current
+    val largeText = density.fontScale > 1.2f
+    val artCameraPx = with(density) { 1850.dp.toPx() }
     val artLayer = Modifier.graphicsLayer {
         if (world != null) {
             // A physical, softly rolled photograph. Credit, body and progress are not painted on this layer.
@@ -201,7 +207,7 @@ private fun ArticleOpeningStage(
                 text = title,
                 style = titleStyle,
                 color = palette.imprintStageText,
-                maxLines = 4,
+                maxLines = if (largeText) Int.MAX_VALUE else 4,
                 overflow = TextOverflow.Ellipsis
             )
             if (!dateLine.isNullOrBlank()) {
@@ -216,6 +222,7 @@ private fun ArticleOpeningStage(
         }
         // The photograph sits in the reading measure as a credited band - part
         // of the article, not a cover in front of it.
+        if (publisherImageFailed && appHero == null) return@Column
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -244,7 +251,7 @@ private fun ArticleOpeningStage(
                 )
             }
             // Quiet floor scrim so the label and credit read on any photograph.
-            Box(
+            if (!largeText) Box(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .fillMaxWidth()
@@ -256,7 +263,7 @@ private fun ArticleOpeningStage(
                         )
                     )
             )
-            Column(
+            if (!largeText) Column(
                 modifier = Modifier
                     .align(Alignment.BottomStart)
                     .padding(12.dp),
@@ -282,6 +289,13 @@ private fun ArticleOpeningStage(
                     )
                 }
             }
+        }
+        if (largeText) Column(Modifier.fillMaxWidth().widthIn(max = 680.dp).align(Alignment.CenterHorizontally)
+            .padding(horizontal = DsSpace.screenX).padding(top = DsSpace.sm), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(label, style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                color = palette.textPrimary, modifier = Modifier.testTag("article_art_provenance"))
+            if (!credit.isNullOrBlank()) Text(credit, style = MaterialTheme.typography.labelSmall,
+                color = palette.textSecondary, modifier = Modifier.testTag("article_art_credit"))
         }
     }
 }
@@ -336,6 +350,7 @@ private fun articleStageVisualFor(
  * away. No invented content — failure shows the honest reason and the
  * external fallback.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ArticleReaderHeader(
     state: ArticleReaderUiState,
@@ -361,59 +376,33 @@ private fun ArticleReaderHeader(
                         .padding(vertical = DsSpace.sm),
                     verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
                 ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = DsSpace.screenX),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
-                    ) {
-                        DsGhostAction(
-                            text = "Zurück",
-                            onClick = onClose,
-                            modifier = Modifier
-                                .weight(1f)
-                                .heightIn(min = 48.dp),
-                            testTag = "article_close_btn"
-                        )
-                        // The only other control in the header: the contextual
-                        // drawer. Text size, bookmark, notes and immersion
-                        // live in the drawer now — no persistent toolbar
-                        // competes with the text (§3.4).
-                        DsGhostAction(
-                            text = "Kontext",
-                            onClick = onOpenContextDrawer,
-                            modifier = Modifier
-                                .weight(1f)
-                                .heightIn(min = 48.dp),
-                            testTag = "article_context_btn"
-                        )
-                        val openOriginal = when (state) {
-                            is ArticleReaderUiState.Ready -> state.article.sourceUrl
-                            is ArticleReaderUiState.Failed -> state.resource.url
-                            else -> null
-                        }
-                        if (openOriginal != null) {
-                            DsGhostAction(
-                                text = "Original",
-                                description = "Original öffnen",
-                                onClick = { onOpenOriginal(openOriginal) },
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .heightIn(min = 48.dp),
-                                testTag = "article_open_original_btn"
-                            )
-                        } else {
-                            // Hold the two real controls still while the source is loading. No fake action.
-                            Spacer(Modifier.weight(1f).heightIn(min = 48.dp))
-                        }
+                    val openOriginal = when (state) {
+                        is ArticleReaderUiState.Ready -> state.article.sourceUrl
+                        is ArticleReaderUiState.Failed -> state.resource.url
+                        else -> null
+                    }
+                    val largeText = LocalDensity.current.fontScale > 1.2f
+                    @Composable fun ReadingActions(actionSize: Modifier) {
+                        DsGhostAction("Zurück", onClose, actionSize, testTag = "article_close_btn", allowWrap = largeText)
+                        DsGhostAction("Kontext", onOpenContextDrawer, actionSize, testTag = "article_context_btn", allowWrap = largeText)
+                        if (openOriginal != null) DsGhostAction("Original", { onOpenOriginal(openOriginal) }, actionSize,
+                            testTag = "article_open_original_btn", description = "Original öffnen", allowWrap = largeText)
+                        else if (!largeText) Spacer(actionSize.heightIn(min = 48.dp))
+                    }
+                    if (largeText) FlowRow(Modifier.fillMaxWidth().padding(horizontal = DsSpace.screenX),
+                        horizontalArrangement = Arrangement.spacedBy(DsSpace.sm), verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+                        ReadingActions(Modifier)
+                    } else Row(Modifier.fillMaxWidth().padding(horizontal = DsSpace.screenX),
+                        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                        ReadingActions(Modifier.weight(1f))
                     }
                     if (readyState != null && onOpenSourceStory != null) {
                         DsGhostAction(
-                            text = "Story aus diesem Artikel erleben",
+                            text = if (largeText) "Story zum Artikel" else "Story aus diesem Artikel erleben",
                             onClick = { onOpenSourceStory(readyState.resource.id) },
                             modifier = Modifier.fillMaxWidth().padding(horizontal = DsSpace.screenX).heightIn(min = 48.dp),
-                            testTag = "article_source_story_btn"
+                            testTag = "article_source_story_btn",
+                            allowWrap = largeText
                         )
                     }
                     Box(
@@ -439,7 +428,7 @@ private fun ArticleReaderHeader(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
                         ) {
-                            Text(
+                            if (!largeText) Text(
                                 text = "IM TEXT",
                                 style = com.example.ui.ds.DaylightLabel,
                                 color = nightPalette.textSecondary,
@@ -451,7 +440,7 @@ private fun ArticleReaderHeader(
                                 text = "$paragraphsRead / $totalParagraphs Absätze",
                                 style = com.example.ui.ds.DaylightLabel,
                                 color = nightPalette.textPrimary,
-                                maxLines = 1,
+                                maxLines = if (largeText) 2 else 1,
                                 modifier = Modifier.testTag("article_reading_progress")
                             )
                         }
@@ -551,7 +540,7 @@ private fun ArticleReaderBody(
                                     )
                                 } else {
                                     Text(
-                                        text = "Die Quelle erlaubt keinen Abruf in der App.",
+                                        text = "Der Volltext konnte in Sonare nicht geladen werden.",
                                         style = MaterialTheme.typography.bodyMedium,
                                         color = palette.textSecondary,
                                         textAlign = androidx.compose.ui.text.style.TextAlign.Center
@@ -906,6 +895,13 @@ fun ArticleReaderOverlay(
     // The last tapped word/sentence survive the word sheet being dismissed,
     // so the analysis stays available after the sheet is gone.
     var contextDrawerOpen by remember { mutableStateOf(false) }
+    BackHandler {
+        when {
+            wordLookupState !is WordLookupUiState.Idle -> onDismissWordSheet()
+            contextDrawerOpen -> contextDrawerOpen = false
+            else -> onClose()
+        }
+    }
     var lastTappedWord by remember { mutableStateOf<String?>(null) }
     var lastTappedSentence by remember { mutableStateOf<String?>(null) }
     // One tap handler for the article body and the drawer sentence: records
@@ -1424,7 +1420,8 @@ private fun DsGhostAction(
     testTag: String? = null,
     onLight: Boolean = false,
     description: String? = null,
-    glyph: ReaderGlyph = ReaderGlyph.None
+    glyph: ReaderGlyph = ReaderGlyph.None,
+    allowWrap: Boolean = false
 ) {
     val fg = if (onLight) Color(0xFF1B2333) else Color.White.copy(alpha = 0.94f)
     val bg = if (onLight) Color(0xFF1B2333).copy(alpha = 0.08f) else Color.White.copy(alpha = 0.10f)
@@ -1451,8 +1448,8 @@ private fun DsGhostAction(
                 text = text,
                 style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
                 color = fg,
-                maxLines = 1,
-                softWrap = false,
+                maxLines = if (allowWrap) 3 else 1,
+                softWrap = allowWrap,
                 overflow = TextOverflow.Clip
             )
         } else {
