@@ -3357,7 +3357,7 @@ class MainViewModel internal constructor(
         sessionStartedAtMs: Long,
         plannedDurationMinutes: Int
     ) {
-        com.example.ui.sound.FocusStageSoundManager.play(
+        if (completedSectorsCount > 0) com.example.ui.sound.FocusStageSoundManager.play(
             com.example.ui.sound.FocusStageSoundManager.Cue.SESSION_COMPLETE
         )
         val assessmentWindowStartMs = sessionRestorePlan(

@@ -279,18 +279,14 @@ class LearningLoopEvaluatePersistDebriefTest {
     }
 
     @Test
-    fun debrief_withoutEvidenceInventsNoSkillAssessment() = runBlocking {
+    fun debrief_navigationOnlyDoesNotProduceANewReview() = runBlocking {
         controller.ensureInitialized()
-        val start = System.currentTimeMillis()
-        Thread.sleep(5)
-        val debrief = checkNotNull(
-            controller.concludeDailyStintAndAdapt(
-                completedSectorsCount = 0, nextStintOffset = 1,
-                sessionStartedAtMs = start, plannedDurationMinutes = 10
-            ).coachDebrief
+        val summary = controller.concludeDailyStintAndAdapt(
+            completedSectorsCount = 0, nextStintOffset = 1,
+            sessionStartedAtMs = System.currentTimeMillis(), plannedDurationMinutes = 10
         )
-        assertTrue(debrief.assessedSkills.isEmpty())
-        assertTrue(debrief.skillScores.isEmpty())
+        assertEquals(0, summary.scoredAssessmentCount)
+        assertNull(summary.coachDebrief)
     }
 
     // ----------------------------------------------------------------- Continue

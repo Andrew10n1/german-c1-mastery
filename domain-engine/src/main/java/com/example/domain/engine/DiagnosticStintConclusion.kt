@@ -1,6 +1,7 @@
 package com.example.domain.engine
 
 import com.example.domain.model.C1Pillar
+import com.example.domain.model.ControllerStrategyMode
 import com.example.domain.model.PostSessionAdaptationSummary
 import kotlin.math.roundToInt
 
@@ -13,13 +14,39 @@ suspend fun DiagnosticController.concludeDailyStintAndAdaptImpl(
         lastSessionPillars: Set<C1Pillar> = emptySet(),
         assessmentWindowStartMs: Long = sessionStartedAtMs
     ): PostSessionAdaptationSummary {
-        ensureInitialized()
         require(sessionStartedAtMs > 0L) { "Session start time must be valid." }
         require(plannedDurationMinutes in 5..60) { "Session duration must be between 5 and 60 minutes." }
         val now = System.currentTimeMillis()
         // Earlier observations from this restored session still count; offline time does not become practice time.
         val assessmentStart = assessmentWindowStartMs.takeIf { it in 1L..sessionStartedAtMs } ?: sessionStartedAtMs
         val stintLogs = dao.getSessionLogsSince(assessmentStart)
+        val scoredObservations = dao.getScoredLearningObservationsSince(assessmentStart)
+            .filter { it.isValid && it.scorePercent != null }
+        val elapsedMinutes = ((now - sessionStartedAtMs).coerceAtLeast(0L) / 60_000f).roundToInt()
+        // Advancing past every beat can end the player without any completed
+        // task or recorded assessment. A navigation-only wrap-up must not award
+        // activity, advance strategy counters, calibrate practice time, or
+        // replace the last coach debrief. Existing observations are left intact.
+        if (completedSectorsCount == 0 && stintLogs.isEmpty() && scoredObservations.isEmpty()) {
+            val strategyId = dao.getControllerConfigOnce()?.strategyModeId
+            val strategy = ControllerStrategyMode.entries.firstOrNull { it.id == strategyId }
+                ?: ControllerStrategyMode.PARETO_80_20
+            return PostSessionAdaptationSummary(
+                completedSectorsCount = 0,
+                sessionAccuracyPercent = null,
+                medianLatencySeconds = null,
+                strategyModeAfter = strategy,
+                strategyChanged = false,
+                adjustedPillarsSummary = emptyList(),
+                prunedLowRoiCount = 0,
+                primaryAdaptationReasonDe = "",
+                nextStintPreviewTitles = emptyList(),
+                aiOptimizationTriggered = false,
+                plannedDurationMinutes = plannedDurationMinutes,
+                elapsedDurationMinutes = elapsedMinutes,
+            )
+        }
+        ensureInitialized()
         val sessionAcc = stintLogs.takeIf { it.isNotEmpty() }?.let {
             ((it.count { log -> log.isCorrect }.toFloat() / it.size) * 100f).roundToInt()
         }
@@ -33,8 +60,6 @@ suspend fun DiagnosticController.concludeDailyStintAndAdaptImpl(
             }
             ((middle / 100f).roundToInt() / 10f).coerceIn(0.1f, 120.0f)
         }
-        val scoredObservations = dao.getScoredLearningObservationsSince(assessmentStart)
-            .filter { it.isValid && it.scorePercent != null }
         val sessionAverageScore = scoredObservations
             .mapNotNull { it.scorePercent }
             .takeIf { it.isNotEmpty() }
@@ -73,8 +98,6 @@ suspend fun DiagnosticController.concludeDailyStintAndAdaptImpl(
         val transferAverage = transferObservations
             .takeIf { it.isNotEmpty() }
             ?.let { group -> group.mapNotNull { it.scorePercent }.average().roundToInt() }
-        val elapsedMinutes = ((now - sessionStartedAtMs).coerceAtLeast(0L) / 60_000f)
-            .roundToInt()
         // §7.9 duration calibration (record-only): persist the observed elapsed
         // time against the planned estimate so a later pass can calibrate the
         // planner. No estimate is changed here; the record lives in the
