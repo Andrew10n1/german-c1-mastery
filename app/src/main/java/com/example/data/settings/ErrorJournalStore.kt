@@ -63,6 +63,43 @@ object ErrorJournalStore {
         return JournalRead.Ready(records, array.length() - records.size)
     }
 
+    internal enum class WeakSpotChange { CorrectPair, IncorrectPair, MarkMastered }
+
+    internal sealed interface WeakSpotWrite {
+        data class Saved(val record: MistakeRecord) : WeakSpotWrite
+        data class Changed(val current: MistakeRecord?) : WeakSpotWrite
+        data object Unavailable : WeakSpotWrite
+    }
+
+    /** Update the observed journal record only. A stale tap or a partial recovery cannot rewrite the notebook. */
+    internal suspend fun writeWeakSpot(
+        dataStore: DataStore<Preferences>, expected: MistakeRecord, change: WeakSpotChange,
+    ): WeakSpotWrite {
+        var result: WeakSpotWrite = WeakSpotWrite.Unavailable
+        try {
+            dataStore.edit { prefs ->
+                val raw = prefs[KEY_JOURNAL]
+                val read = if (raw == null) JournalRead.Ready(emptyList()) else decodeJournalRead(raw)
+                if (read !is JournalRead.Ready || read.unreadableRows != 0) return@edit
+                val current = read.records.firstOrNull { it.key == expected.key }
+                if (current == null || current != expected || current.mastered) {
+                    result = WeakSpotWrite.Changed(current)
+                    return@edit
+                }
+                val updated = when (change) {
+                    WeakSpotChange.CorrectPair -> ErrorJournalEngine.markCorrect(read.records, current.key).first { it.key == current.key }
+                    WeakSpotChange.IncorrectPair -> current.copy(consecutiveCorrect = 0)
+                    WeakSpotChange.MarkMastered -> current.copy(mastered = true)
+                }
+                prefs[KEY_JOURNAL] = encode(read.records.map { if (it.key == current.key) updated else it })
+                result = WeakSpotWrite.Saved(updated)
+            }
+        } catch (_: java.io.IOException) {
+            return WeakSpotWrite.Unavailable
+        }
+        return result
+    }
+
     /**
      * Record a mistake sighting and persist. The read-merge-write runs inside one
      * [DataStore.edit] transaction so concurrent callers cannot lose updates.

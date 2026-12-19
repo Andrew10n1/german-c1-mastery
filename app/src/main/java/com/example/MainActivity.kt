@@ -1064,7 +1064,6 @@ fun GermanC1AppRoot(
 
                     composable(ROUTE_SCHWACHSTELLEN) {
                         val context = LocalContext.current
-                        val scope = androidx.compose.runtime.rememberCoroutineScope()
                         val groups by produceState<List<com.example.domain.errorjournal.WeakSpotGroup>?>(null) {
                             value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                                 val records = com.example.data.settings.ErrorJournalStore.load(context.errorJournalDataStore)
@@ -1091,7 +1090,7 @@ fun GermanC1AppRoot(
                         groups?.let { g ->
                             com.example.ui.screens.SchwachstellenScreen(
                                 groups = g,
-                                texts = com.example.data.resource.LiveTextPool.snapshot().map { it.text },
+                                texts = com.example.data.resource.LiveTextPool.snapshot(),
                                 // GAP, CONNECTOR and PREPOSITION are multiple choice; WORD_ORDER is not rendered in this round. Clause kinds work without ranks.
                                 picker = com.example.domain.engine.SessionExercisePicker.default(
                                     ranks,
@@ -1101,12 +1100,9 @@ fun GermanC1AppRoot(
                                         com.example.domain.engine.ArticleExerciseKind.GAP,
                                     ),
                                 ),
-                                onMastered = { key ->
-                                    scope.launch(kotlinx.coroutines.Dispatchers.IO) {
-                                        runCatching { com.example.data.settings.ErrorJournalStore.markMastered(context.errorJournalDataStore, key) }
-                                    }
+                                persist = { record, change ->
+                                    com.example.data.settings.ErrorJournalStore.writeWeakSpot(context.errorJournalDataStore, record, change)
                                 },
-                                onCorrectForm = { form -> viewModel.journalCorrectForm(form) },
                                 onBack = { popOrGoHome() },
                             )
                         }
