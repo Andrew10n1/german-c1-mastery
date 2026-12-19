@@ -13,10 +13,10 @@ internal interface FastDictationAudio {
 
 internal data class FastDictationSample(val positionMs: Long, val playing: Boolean, val naturalEndMs: Long? = null)
 
-internal class AndroidFastDictationAudio(context: Context) : FastDictationAudio {
+internal class AndroidFastDictationAudio(context: Context, listeningKey: String = "hoerbuch") : FastDictationAudio {
     private var reportError: () -> Unit = {}
     private var naturalEndMs: Long? = null
-    private val player = HoerbuchPlayer(context, onError = { reportError() }, onCompleted = { naturalEndMs = finishedAtMs() })
+    private val player = HoerbuchPlayer(context, onError = { reportError() }, onCompleted = { naturalEndMs = finishedAtMs() }, listeningKey = listeningKey)
 
     private fun finishedAtMs(): Long? = player.durationMs().takeIf { it > 0L }
 

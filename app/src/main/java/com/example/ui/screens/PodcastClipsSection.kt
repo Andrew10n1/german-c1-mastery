@@ -1,12 +1,13 @@
 package com.example.ui.screens
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -18,21 +19,32 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.audio.HybridC1AudioController
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.example.audio.PodcastClipCutter
 import com.example.audio.PodcastEpisodeItem
 import com.example.audio.PodcastLocalAsrRepository
+import com.example.audio.PodcastOfflineStore
 import com.example.audio.PublishedTranscriptCue
-import com.example.audio.rememberHybridC1AudioController
 import com.example.ui.ds.AppButton
 import com.example.ui.ds.AppButtonStyle
 import com.example.ui.ds.DaylightLabel
+import com.example.ui.ds.SonareRooms
+import com.example.ui.ds.daylightReading
+import com.example.ui.ds.daylightSerif
+import java.util.Locale
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
 /** Result of looking for clips of one episode. */
@@ -47,7 +59,7 @@ internal sealed interface PodcastClipsState {
 
 internal fun clipTimeDe(ms: Long): String {
     val s = (ms / 1000).toInt()
-    return "%d:%02d".format(s / 60, s % 60)
+    return String.format(Locale.GERMANY, "%d:%02d", s / 60, s % 60)
 }
 
 internal fun clipSuitabilityDe(score: Int): String = when {
@@ -58,11 +70,9 @@ internal fun clipSuitabilityDe(score: Int): String = when {
 
 /**
  * "Hörclips aus dieser Folge" (9 Dec 2026): 45 to 120 s clips cut from the on-device Whisper transcript at pauses and sentence ends.
- * Listen first; the transcript text is revealed only on tap after a clip was started, always with the transcript's own
- * label (KI-generiert, lokal). Nothing is stored here: clips are recomputed from the transcript cache. Questions are not offered:
- * machine transcripts never feed question generation (recognition errors must not become answers).
- *
- * Test seams: [cues] replaces the cache lookup, [ranks] the frequency list, [onPlay] the real stream.
+ * Listen first. Only a completed bounded playback reveals the option to read the machine transcript.
+ * Nothing is stored here: clips are recomputed from the transcript cache. Production questions stay closed.
+ * [cues], [ranks] and [audioPort] are injection points for local tests.
  */
 @Composable
 internal fun PodcastClipsSection(
@@ -70,14 +80,17 @@ internal fun PodcastClipsSection(
     modifier: Modifier = Modifier,
     cues: List<PublishedTranscriptCue>? = null,
     ranks: Map<String, Int>? = null,
-    onPlay: ((PodcastClipCutter.Clip) -> Unit)? = null,
+    audioPort: FastDictationAudio? = null,
+    episodePlaying: Boolean = false,
+    onStartClip: () -> Unit = {},
+    transcriptRefresh: Boolean = false,
     questionGenerate: (suspend (String) -> String)? = null,
     questionHasKey: suspend () -> Boolean = { false },
     questionCacheDir: java.io.File? = null
 ) {
     val context = LocalContext.current
     val rankMap = ranks ?: rememberFrequencyRanks()
-    val state by produceState<PodcastClipsState>(PodcastClipsState.Loading, episode.audioUrl, cues, rankMap) {
+    val state by produceState<PodcastClipsState>(PodcastClipsState.Loading, episode.audioUrl, cues, rankMap, transcriptRefresh) {
         value = withContext(Dispatchers.Default) {
             val transcript = if (cues != null) cues to PodcastLocalAsrRepository.NOTICE_DE
             else PodcastLocalAsrRepository(context).cached(episode)?.let { it.cues to it.noticeDe }
@@ -88,18 +101,11 @@ internal fun PodcastClipsSection(
             }
         }
     }
-    val shape = RoundedCornerShape(16.dp)
-    Column(
-        modifier
-            .fillMaxWidth()
-            .clip(shape)
-            .background(SbeColors.Surface1)
-            .border(1.dp, SbeColors.Hairline, shape)
-            .padding(16.dp)
-            .testTag("podcast_clips"),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
-    ) {
-        ClipText("Hörclips aus dieser Folge", 20.sp, SbeColors.TextPrimary, "podcast_clips_title")
+    Column(modifier.fillMaxWidth().padding(vertical = 12.dp).testTag("podcast_clips"),
+        verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Box(Modifier.fillMaxWidth(.15f).height(2.dp).background(SonareRooms.Hoeren.ink))
+        Text("Hörclips aus dieser Folge", style = daylightSerif(32.sp, lineHeightEm = 1.08f), color = SbeColors.TextPrimary,
+            modifier = Modifier.semantics { heading() }.testTag("podcast_clips_title"))
         when (val s = state) {
             PodcastClipsState.Loading -> ClipText("Clips werden gesucht …", 14.sp, SbeColors.TextSecondary, "podcast_clips_loading")
             PodcastClipsState.NoTranscript -> ClipText(
@@ -110,66 +116,172 @@ internal fun PodcastClipsSection(
                 "Aus diesem Transkript lassen sich keine passenden Clips schneiden (zu kurz oder zu viele Pausen).",
                 14.sp, SbeColors.TextSecondary, "podcast_clips_none"
             )
-            is PodcastClipsState.Ready -> ClipList(episode, s, onPlay, questionGenerate, questionHasKey, questionCacheDir)
+            is PodcastClipsState.Ready -> androidx.compose.runtime.key(episode.audioUrl, s.clips) {
+                ClipList(episode, s, audioPort, episodePlaying, onStartClip, questionGenerate, questionHasKey, questionCacheDir)
+            }
         }
     }
 }
+
+private enum class PodcastClipPhase { Idle, Loading, Seeking, Playing }
 
 @Composable
 private fun ClipList(
     episode: PodcastEpisodeItem,
     ready: PodcastClipsState.Ready,
-    onPlay: ((PodcastClipCutter.Clip) -> Unit)?,
+    audioPort: FastDictationAudio?,
+    episodePlaying: Boolean,
+    onStartClip: () -> Unit,
     questionGenerate: (suspend (String) -> String)?,
     questionHasKey: suspend () -> Boolean,
     questionCacheDir: java.io.File?
 ) {
-    ClipText(
-        "Erst hören, dann lesen. Die Eignung ist ein automatisches Maß aus Tempo, Satzlänge und seltenen Wörtern, keine Niveauangabe.",
-        13.sp, SbeColors.TextSecondary, "podcast_clips_note"
-    )
-    // The real controller is only created when no test seam replaces playback.
-    val audio: HybridC1AudioController? = if (onPlay == null) rememberHybridC1AudioController() else null
-    var playing by remember { mutableStateOf(-1) }
-    val heard = remember(episode.audioUrl) { mutableStateListOf<Int>() }
-    val shown = remember(episode.audioUrl) { mutableStateListOf<Int>() }
-    DisposableEffect(Unit) { onDispose { audio?.stop() } }
-    // Stop at the end of the clip: the stream plays the whole episode otherwise.
-    val position = audio?.positionMs ?: 0
-    LaunchedEffect(position, playing) {
-        val clip = ready.clips.firstOrNull { it.index == playing } ?: return@LaunchedEffect
-        if (audio != null && audio.isPlaying && position >= clip.endMs) { audio.pause(); playing = -1 }
+    val context = LocalContext.current.applicationContext
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val audio = remember(episode.audioUrl, audioPort) { audioPort ?: PodcastClipAudio(context) }
+    val heard = remember { mutableStateListOf<Int>() }
+    val shown = remember { mutableStateListOf<Int>() }
+    var requested by remember { mutableStateOf<PodcastClipCutter.Clip?>(null) }
+    var phase by remember { mutableStateOf(PodcastClipPhase.Idle) }
+    var generation by remember { mutableStateOf(0L) }
+    var issue by remember { mutableStateOf<Pair<Int, String>?>(null) }
+    var receipt by remember { mutableStateOf<TempoCueReceipt?>(null) }
+    var elapsedSeconds by remember { mutableStateOf(0L) }
+    val notComplete = "Der Clip wurde nicht vollständig abgespielt. Versuch es erneut."
+    fun end(problem: String? = null) {
+        issue = requested?.index?.let { i -> problem?.let { i to it } }
+        generation++
+        requested = null
+        phase = PodcastClipPhase.Idle
+        receipt = null
+        audio.stopCue()
+        audio.release()
     }
+    DisposableEffect(audio, lifecycle) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_STOP) end()
+        }
+        lifecycle.addObserver(observer)
+        onDispose { lifecycle.removeObserver(observer); end() }
+    }
+    LaunchedEffect(episodePlaying) { if (episodePlaying && requested != null) end() }
+
+    LaunchedEffect(requested, generation) {
+        val clip = requested ?: return@LaunchedEffect
+        val ticket = generation
+        val source = if (audioPort == null) withContext(Dispatchers.IO) {
+            PodcastOfflineStore(context).fileFor(episode.audioUrl)?.absolutePath ?: episode.audioUrl
+        } else episode.audioUrl
+        if (ticket != generation) return@LaunchedEffect
+        audio.prepare(source, ready = {
+            if (generation == ticket && phase == PodcastClipPhase.Loading) {
+                phase = PodcastClipPhase.Seeking
+                audio.playCue(clip.startMs, clip.endMs, 1f) { started ->
+                    if (generation == ticket && phase == PodcastClipPhase.Seeking) {
+                        val first = audio.sample()
+                        if (!started || first.positionMs !in (clip.startMs - 260).coerceAtLeast(0)..(clip.startMs + 420)) end(notComplete)
+                        else {
+                            receipt = TempoCueReceipt(clip.startMs, clip.endMs).also { it.sample(first.positionMs, first.playing) }
+                            phase = PodcastClipPhase.Playing
+                        }
+                    }
+                }
+            }
+        }, error = { if (generation == ticket) end("Der Clip lässt sich gerade nicht abspielen. Versuch es erneut.") })
+    }
+    LaunchedEffect(phase, generation) {
+        val clip = requested ?: return@LaunchedEffect
+        val ticket = generation
+        when (phase) {
+            PodcastClipPhase.Loading, PodcastClipPhase.Seeking -> {
+                val waiting = phase
+                delay(if (waiting == PodcastClipPhase.Loading) 15_000L else 7_500L)
+                if (generation == ticket && phase == waiting) end(notComplete)
+            }
+            PodcastClipPhase.Playing -> {
+                var ticks = 0L
+                var stalled = 0
+                var boundaryWaits = 0
+                var last = clip.startMs
+                while (generation == ticket && phase == PodcastClipPhase.Playing) {
+                    delay(60)
+                    val sample = audio.sample()
+                    val eof = sample.naturalEndMs?.takeIf { it in clip.endMs..(clip.endMs + 140) }
+                    val cursor = eof ?: sample.positionMs
+                    val reached = if (cursor >= clip.endMs && !sample.playing && eof == null) false
+                        else receipt?.sample(cursor, sample.playing || eof != null) == true
+                    if (reached) {
+                        if (clip.index !in heard) heard.add(clip.index)
+                        end()
+                    } else if (cursor >= clip.endMs && !sample.playing && eof == null && boundaryWaits++ < 4) {
+                        // MediaPlayer can deliver the natural completion callback after its final position.
+                        // Wait briefly for that exact callback, without treating a paused sample as proof.
+                    } else if (cursor >= clip.endMs || ++ticks > clip.durationMs / 40 + 150) {
+                        end(notComplete)
+                    } else {
+                        if (cursor > last) { last = cursor; stalled = 0 } else stalled++
+                        if (stalled >= 125) end(notComplete)
+                        elapsedSeconds = ((cursor - clip.startMs).coerceIn(0L, clip.durationMs) / 1000L)
+                    }
+                }
+            }
+            PodcastClipPhase.Idle -> Unit
+        }
+    }
+
+    ClipText("Erst hören, dann lesen. Die Eignung schätzt Tempo, Satzlänge und seltene Wörter, nicht dein Sprachniveau.",
+        13.sp, SbeColors.TextSecondary, "podcast_clips_note")
     ready.clips.forEach { clip ->
         val i = clip.index
-        val shape = RoundedCornerShape(12.dp)
-        Column(
-            Modifier.fillMaxWidth().clip(shape).border(1.dp, SbeColors.Hairline, shape).padding(12.dp).testTag("podcast_clip_$i"),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            ClipText("Clip $i · ${clipTimeDe(clip.startMs)} bis ${clipTimeDe(clip.endMs)} · ${clip.durationMs / 1000} s", 15.sp, SbeColors.TextPrimary, "podcast_clip_${i}_title")
-            ClipText(
-                "${clipSuitabilityDe(clip.score)} · ${clip.wordsPerMinute} Wörter/Min. · ${"%.0f".format(clip.avgSentenceWords)} Wörter/Satz",
-                13.sp, SbeColors.TextSecondary, "podcast_clip_${i}_meta"
-            )
+        val active = requested?.index == i
+        Column(Modifier.fillMaxWidth().testTag("podcast_clip_$i"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            HorizontalDivider(color = SbeColors.Hairline)
+            Text("Clip $i · ${clipTimeDe(clip.durationMs)}", style = daylightSerif(25.sp, lineHeightEm = 1.12f),
+                color = SbeColors.TextPrimary, modifier = Modifier.semantics { heading() }.testTag("podcast_clip_${i}_title"))
+            ClipText("${clipTimeDe(clip.startMs)} bis ${clipTimeDe(clip.endMs)} in der Folge", 14.sp,
+                SbeColors.TextSecondary, "podcast_clip_${i}_source_range")
+            ClipText("${clipSuitabilityDe(clip.score)} · ${clip.wordsPerMinute} Wörter/Min. · ${String.format(Locale.GERMANY, "%.0f", clip.avgSentenceWords)} Wörter/Satz",
+                13.sp, SbeColors.TextSecondary, "podcast_clip_${i}_meta")
+            if (active) {
+                val status = when (phase) {
+                    PodcastClipPhase.Loading -> "Audio lädt …"
+                    PodcastClipPhase.Seeking -> "Clipanfang wird gesucht …"
+                    PodcastClipPhase.Playing -> "${clipTimeDe(elapsedSeconds * 1000)} / ${clipTimeDe(clip.durationMs)}"
+                    PodcastClipPhase.Idle -> ""
+                }
+                Text(status, style = DaylightLabel, color = SbeColors.TextPrimary,
+                    modifier = Modifier.then(if (phase == PodcastClipPhase.Playing) Modifier else Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+                        .testTag("podcast_clip_${i}_status"))
+            }
+            issue?.takeIf { it.first == i }?.let { (_, message) ->
+                Text(message, style = DaylightLabel, color = SbeColors.TextPrimary,
+                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }.testTag("podcast_clip_${i}_error"))
+            }
             AppButton(
-                text = if (i in heard) "Clip nochmal hören" else "Clip hören",
+                text = if (active) "Clip stoppen" else if (i in heard) "Clip nochmal hören" else "Clip hören",
                 onClick = {
-                    heard.takeIf { i !in it }?.add(i)
-                    playing = i
-                    if (onPlay != null) onPlay(clip) else audio?.playPodcastFrom(episode, clip.startMs.toInt())
+                    end()
+                    if (!active && lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
+                        onStartClip()
+                        elapsedSeconds = 0
+                        requested = clip
+                        phase = PodcastClipPhase.Loading
+                    }
                 },
                 style = AppButtonStyle.Secondary,
                 tag = "podcast_clip_${i}_play"
             )
             if (i in heard) {
-                if (i in shown) {
-                    ClipText(clip.text, 15.sp, SbeColors.TextPrimary, "podcast_clip_${i}_text")
+                val visible = i in shown
+                AppButton(text = if (visible) "Transkript ausblenden" else "Transkript zeigen",
+                    onClick = { if (visible) shown.remove(i) else shown.add(i) },
+                    style = AppButtonStyle.Tertiary, tag = "podcast_clip_${i}_reveal")
+                if (visible) {
                     ClipText(ready.noticeDe, 12.sp, SbeColors.TextSecondary, "podcast_clip_${i}_notice")
-                } else {
-                    AppButton(text = "Transkript zeigen", onClick = { shown.add(i) }, style = AppButtonStyle.Tertiary, tag = "podcast_clip_${i}_reveal")
+                    Text(clip.text, style = daylightReading(20.sp, 1.43f), color = SbeColors.TextPrimary,
+                        modifier = Modifier.testTag("podcast_clip_${i}_text"))
                 }
-                // The production AI route stays closed while no free-only service is confirmed. Tests supply a local generator.
+                // Only a test supplies a generator; machine captions never feed production questions.
                 if (questionGenerate != null && com.example.FeatureFlags.isEnabled(com.example.Feature.CLIP_QUESTIONS)) {
                     ClipQuestionsBlock(episode.audioUrl, clip, generate = questionGenerate, hasKey = questionHasKey, cacheDir = questionCacheDir)
                 }
@@ -182,7 +294,7 @@ private fun ClipList(
 private fun ClipText(text: String, size: androidx.compose.ui.unit.TextUnit, color: androidx.compose.ui.graphics.Color, tag: String) {
     Text(
         text,
-        style = DaylightLabel.copy(fontSize = size, lineHeight = (size.value * 1.4f).sp, letterSpacing = 0.sp),
+        style = DaylightLabel.copy(fontSize = size, lineHeight = (size.value * 1.4f).sp, letterSpacing = 0.sp, fontWeight = FontWeight.Normal),
         color = color,
         modifier = Modifier.testTag(tag)
     )

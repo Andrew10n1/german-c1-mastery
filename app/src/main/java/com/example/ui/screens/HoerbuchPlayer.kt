@@ -16,7 +16,8 @@ import android.widget.Toast
 internal class HoerbuchPlayer(
     private val context: Context,
     private val onCompleted: () -> Unit = {},
-    private val onError: () -> Unit = {}
+    private val onError: () -> Unit = {},
+    private val listeningKey: String = "hoerbuch"
 ) {
     private var mp: MediaPlayer? = null
     private var seekGeneration = 0
@@ -26,7 +27,7 @@ internal class HoerbuchPlayer(
         runCatching { com.example.domain.engine.ListeningTime.attach(context.applicationContext.filesDir) }
     }
 
-    private fun counting(playing: Boolean) = com.example.domain.engine.ListeningTime.setPlaying("hoerbuch", playing)
+    private fun counting(playing: Boolean) = com.example.domain.engine.ListeningTime.setPlaying(listeningKey, playing)
 
     var speed: Float = 1f
         private set

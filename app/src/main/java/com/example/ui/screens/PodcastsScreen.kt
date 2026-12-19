@@ -808,17 +808,23 @@ private fun PodcastDetail(
                     )
                 }
                 val showTranscript = rememberTranscriptVisibility(entry, episode, previewTranscript != null)
+                val episodeAudio = if (player == null) androidx.compose.runtime.key(episode.audioUrl) { rememberHybridC1AudioController() } else null
                 if (player != null) {
                     player(entry, episode, showTranscript.value)
-                } else {
-                    DefaultPlayer(entry, episode, showTranscript.value, previewTranscript, onWordTapped)
+                } else if (episodeAudio != null) {
+                    DefaultPlayer(entry, episode, showTranscript.value, previewTranscript, episodeAudio, onWordTapped)
                 }
                 if (podcastCanOfferAsr(entry) && !showTranscript.value) {
                     TranscriptActionCard(entry, episode, asrAvailable, online, onStart = { showTranscript.request() })
                 }
                 OfflineDownloadCard(entry, episode, offlineCopyState, download.state, download.available)
                 // 9 Dec 2026: practice clips cut from the on-device transcript (empty state says to create one first).
-                if (podcastCanOfferAsr(entry)) PodcastClipsSection(episode, modifier = Modifier.testTag("podcast_clips_slot"))
+                if (podcastCanOfferAsr(entry)) androidx.compose.runtime.key(episode.audioUrl) {
+                    PodcastClipsSection(episode, modifier = Modifier.testTag("podcast_clips_slot"),
+                        episodePlaying = episodeAudio?.let { it.isPlaying || it.isLoading } == true,
+                        onStartClip = { episodeAudio?.let { if (it.isLoading) it.stop() else it.pause() } },
+                        transcriptRefresh = showTranscript.value)
+                }
                 // 10 Dec 2026: curated colloquial clips with exercises (renders nothing when the episode has none).
                 HoerenUebungClipsSection(entry, episode)
             } else if (entry.isPlayableVideo) {
@@ -875,10 +881,9 @@ private fun DefaultPlayer(
     episode: PodcastEpisodeItem,
     showTranscript: Boolean,
     previewTranscript: PublishedTranscript?,
+    audio: HybridC1AudioController,
     onWordTapped: (String, String, String, String?) -> Unit
 ) {
-    val audio: HybridC1AudioController = rememberHybridC1AudioController()
-    DisposableEffect(Unit) { onDispose { audio.stop() } }
     val mission = remember(entry.id) {
         MediaImmersionMission(
             id = "podcast_${entry.id}", title = entry.title, sourceName = entry.publisher,
