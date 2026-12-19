@@ -5,6 +5,9 @@ import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -44,6 +47,7 @@ class MeineQuellenScreenTest {
         compose.waitUntil(10_000) {
             compose.onAllNodes(androidx.compose.ui.test.hasTestTag("meine_quellen_empty")).fetchSemanticsNodes().isNotEmpty() ||
                 compose.onAllNodes(androidx.compose.ui.test.hasTestTag("meine_quellen_list")).fetchSemanticsNodes().isNotEmpty() ||
+                compose.onAllNodes(androidx.compose.ui.test.hasTestTag("meine_quellen_import")).fetchSemanticsNodes().isNotEmpty() ||
                 compose.onAllNodes(androidx.compose.ui.test.hasTestTag("meine_quellen_message")).fetchSemanticsNodes().isNotEmpty()
         }
         compose.waitForIdle()
@@ -55,7 +59,7 @@ class MeineQuellenScreenTest {
         compose.setContent {
             GermanC1Theme { MeineQuellenScreen(onBack = {}, store = s, initialInput = "https://example.org/a", onInitialInputConsumed = { consumed++ }) }
         }
-        compose.waitForIdle()
+        compose.waitUntil(5_000) { compose.onAllNodes(hasTestTag("meine_quellen_input")).fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithTag("meine_quellen_input").assertTextContains("https://example.org/a")
         compose.onNodeWithTag("meine_quellen_message").assertExists()
         compose.onNodeWithTag("meine_quellen_add").assertIsEnabled()
@@ -92,22 +96,28 @@ class MeineQuellenScreenTest {
         }
         val item = (s.add("Eigener Text", null, "eingefügter Text", long, false) as MySourceStore.AddResult.Added).source
         show(s)
+        compose.onNodeWithTag("meine_quellen_list").performScrollToNode(hasTestTag("meine_quellen_item_${item.id}"))
         compose.onNodeWithTag("meine_quellen_item_${item.id}").performClick()
         compose.onNodeWithTag("meine_quellen_reader").assertExists()
+        compose.onNodeWithTag("meine_quellen_reader").performScrollToNode(hasTestTag("article_exercises_note"))
         compose.onNodeWithTag("article_exercises_note").assertExists()
         compose.onNodeWithText("regelbasiert gebildet, ohne KI", substring = true).assertExists()
     }
 
-    @Test fun listShowsOriginAndAddedByLearnerAndDeleteNeedsASecondTap() {
+    @Test fun listShowsOriginAndAddedByLearnerAndRequiresNamedDeleteConfirmation() {
         val s = store()
         val a = (s.add("Radwege", "https://www.zeit.de/a", "zeit.de", german, false) as MySourceStore.AddResult.Added).source
         show(s)
+        compose.onNodeWithTag("meine_quellen_list").performScrollToNode(hasTestTag("meine_quellen_item_${a.id}"))
         compose.onNodeWithText("ZEIT.DE").assertExists()
         compose.onNodeWithText("Vom Lernenden hinzugefügt", substring = true).assertExists()
         compose.onNodeWithTag("meine_quellen_delete_${a.id}").performClick()
         assertEquals(1, s.list().size)
-        compose.onNodeWithText("Wirklich?").assertExists()
+        compose.onNodeWithTag("meine_quellen_delete_title").assertTextContains("Radwege")
+        compose.onNodeWithTag("meine_quellen_delete_review_close").performClick()
+        assertEquals(1, s.list().size)
         compose.onNodeWithTag("meine_quellen_delete_${a.id}").performClick()
+        compose.onNodeWithTag("meine_quellen_delete_confirm").performScrollTo().performClick()
         compose.waitUntil(5_000) { s.list().isEmpty() }
         // The store empties first; the screen recomposes a frame later, so wait for the node itself.
         compose.waitUntil(5_000) { compose.onAllNodes(androidx.compose.ui.test.hasTestTag("meine_quellen_empty")).fetchSemanticsNodes().isNotEmpty() }

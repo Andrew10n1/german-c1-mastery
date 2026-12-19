@@ -81,33 +81,46 @@ fun ArticleExercisesSection(
     title: String = "Übungen aus diesem Text",
     sourceNote: String = "Originalsätze aus dem Artikel.",
     kinds: Set<ArticleExerciseKind>? = null,
+    /** Short private texts can have no suitable original sentences. */
+    explainEmpty: Boolean = false,
     onAnswered: ((ArticleExercise, String, Boolean) -> Unit)? = null
 ) {
     val ranks = rememberFrequencyRanks()
     val appContext = LocalContext.current.applicationContext
-    var started by rememberSaveable(seedKey) { mutableStateOf(false) }
+    // Only rule kinds and compact exercise identities go into saved UI state, never excerpts.
+    var plan by rememberSaveable(seedKey) { mutableStateOf("") }
     var autoKinds by remember(seedKey) { mutableStateOf(setOf(ArticleExerciseKind.GAP)) }
-    LaunchedEffect(seedKey, kinds) {
-        if (kinds != null) return@LaunchedEffect
+    LaunchedEffect(seedKey, kinds, plan.isEmpty()) {
+        if (kinds != null || plan.isNotEmpty()) return@LaunchedEffect
         val picked = withContext(Dispatchers.IO) {
             runCatching {
                 val records = ErrorJournalStore.load(appContext.errorJournalDataStore)
                 ExerciseTypeSelector.pick(ExerciseTypeSelector.categoryCounts(records), ExerciseKindStatsStore.accuracies(appContext))
             }.getOrDefault(listOf(ArticleExerciseKind.GAP))
         }
-        if (!started) autoKinds = picked.toCollection(LinkedHashSet())
+        if (plan.isEmpty()) autoKinds = picked.toCollection(LinkedHashSet())
     }
-    val effectiveKinds = kinds ?: autoKinds
-    val exercises = remember(paragraphs, ranks, seedKey, effectiveKinds) {
-        // Items the learner flagged "Unklar" are not offered again (8 Dec 2026); ask for a few more so the round stays full.
-        val headroom = minOf(com.example.domain.engine.ExerciseFeedbackStore.flaggedCount(), 10)
-        val list = ArticleExerciseExtractor.extract(paragraphs, ranks, effectiveKinds, max = 5 + headroom, seed = seedKey.hashCode().toLong())
-            .filterNot { com.example.domain.engine.ExerciseFeedbackStore.isFlagged(it.id) }
-            .take(5)
-        val g = list.indexOfFirst { it.kind == ArticleExerciseKind.GAP }
-        if (g > 0) listOf(list[g]) + list.filterIndexed { i, _ -> i != g } else list
+    val plannedKinds = remember(plan) {
+        plan.substringBefore('/').split(',').mapNotNull { value -> ArticleExerciseKind.entries.firstOrNull { it.name == value } }
+            .toCollection(LinkedHashSet())
     }
-    if (exercises.isEmpty()) return
+    val effectiveKinds = plannedKinds.takeIf { it.isNotEmpty() } ?: kinds ?: autoKinds
+    val pool = remember(paragraphs, ranks, seedKey, effectiveKinds) {
+        ArticleExerciseExtractor.extract(paragraphs, ranks, effectiveKinds, max = 15, seed = seedKey.hashCode().toLong())
+    }
+    val exercises = remember(plan, pool) {
+        if (plan.isNotEmpty()) {
+            // An already started set survives a changed learner profile, flag, rotation and resume.
+            val byIdentity = pool.associateBy(::articleExerciseIdentity)
+            val expected = plan.substringAfter('/').split(',')
+            expected.mapNotNull(byIdentity::get).takeIf { expected.size == it.size }.orEmpty()
+        } else {
+            val available = pool.filterNot { com.example.domain.engine.ExerciseFeedbackStore.isFlagged(it.id) }.take(5)
+            val firstGap = available.indexOfFirst { it.kind == ArticleExerciseKind.GAP }
+            if (firstGap > 0) listOf(available[firstGap]) + available.filterIndexed { i, _ -> i != firstGap } else available
+        }
+    }
+    if (exercises.isEmpty() && plan.isEmpty() && !explainEmpty) return
     // Learner-relative calibration (8 Dec 2026): count each gap exercise once per composition under the article's estimated band.
     val articleBand = remember(paragraphs, ranks) {
         if (ranks.isEmpty()) null else TextLevelEstimator.estimate(paragraphs.joinToString("\n"), ranks)?.band
@@ -135,25 +148,42 @@ fun ArticleExercisesSection(
             "$sourceNote Lücken, Satzteile und Antworten sind regelbasiert gebildet, ohne KI; manchmal passt mehr als ein Wort.",
             fontSize = 13.sp, color = contentColor, modifier = Modifier.testTag("article_exercises_note")
         )
-        if (!started) {
-            AppButton(text = "${exercises.size} Übungen starten", onClick = { started = true }, tag = "article_exercises_start")
+        if (exercises.isEmpty()) {
+            Text(if (plan.isEmpty()) "Für diesen Text sind gerade keine passenden regelbasierten Übungen verfügbar."
+                else "Diese Übungen lassen sich nicht sicher fortsetzen. Starte eine neue Runde, wenn du weiterüben möchtest.",
+                fontSize = 15.sp, color = contentColor, modifier = Modifier.testTag("article_exercises_unavailable"))
+            if (plan.isNotEmpty()) AppButton(text = "Neue Runde", onClick = {
+                index = 0; picked = -1; tappedChunks = ""; correctCount = 0; countedExercises.clear(); plan = ""
+            }, tag = "article_exercises_reset")
+            return@Column
+        }
+        if (plan.isEmpty()) {
+            AppButton(text = "${exercises.size} Übungen starten", onClick = {
+                if (plan.isEmpty()) plan = effectiveKinds.joinToString(",") { it.name } + "/" + exercises.joinToString(",", transform = ::articleExerciseIdentity)
+            }, tag = "article_exercises_start")
             return@Column
         }
         if (index >= exercises.size) {
             Text("Geschafft: $correctCount von ${exercises.size} richtig.", fontSize = 16.sp, color = contentColor, modifier = Modifier.testTag("article_exercises_done"))
             AppButton(
-                text = "Nochmal",
-                onClick = { index = 0; correctCount = 0; picked = -1; tappedChunks = "" },
+                text = "Neue Runde",
+                onClick = {
+                    if (index >= exercises.size) {
+                        index = 0; correctCount = 0; picked = -1; tappedChunks = ""; countedExercises.clear(); plan = ""
+                    }
+                },
                 style = AppButtonStyle.Tertiary, tag = "article_exercises_again"
             )
             return@Column
         }
-        val e = exercises[index]
+        val visibleIndex = index
+        val e = exercises[visibleIndex]
         val answered = picked >= 0
         Text("Übung ${index + 1} von ${exercises.size}", fontSize = 13.sp, color = contentColor)
         when (e.kind) {
             ArticleExerciseKind.WORD_ORDER -> {
-                val order = tappedChunks.split(",").filter { it.isNotEmpty() }.map { it.toInt() }
+                fun currentOrder() = tappedChunks.split(",").mapNotNull { it.toIntOrNull()?.takeIf(e.options.indices::contains) }.distinct()
+                val order = currentOrder()
                 val built = order.joinToString(" ") { e.options[it] }
                 Text(
                     "Bringe die Satzteile in die richtige Reihenfolge: tippe sie nacheinander an.",
@@ -171,8 +201,9 @@ fun ArticleExercisesSection(
                     AppButton(
                         text = chunk,
                         onClick = {
-                            if (!answered && i !in order) {
-                                val next = order + i
+                            val latestOrder = currentOrder()
+                            if (index == visibleIndex && picked < 0 && i !in latestOrder) {
+                                val next = latestOrder + i
                                 tappedChunks = next.joinToString(",")
                                 if (next.size == e.options.size) {
                                     val sentence = next.joinToString(" ") { e.options[it] }
@@ -190,7 +221,7 @@ fun ArticleExercisesSection(
                 if (!answered) {
                     AppButton(
                         text = "Rückgängig",
-                        onClick = { tappedChunks = order.dropLast(1).joinToString(",") },
+                        onClick = { if (index == visibleIndex && picked < 0) tappedChunks = currentOrder().dropLast(1).joinToString(",") },
                         style = AppButtonStyle.Tertiary,
                         enabled = order.isNotEmpty(),
                         tag = "article_exercise_undo"
@@ -215,7 +246,7 @@ fun ArticleExercisesSection(
                     AppButton(
                         text = label,
                         onClick = {
-                            if (!answered) {
+                            if (index == visibleIndex && picked < 0) {
                                 picked = i
                                 report(e, option, i == e.answerIndex)
                             }
@@ -232,10 +263,17 @@ fun ArticleExercisesSection(
             ExerciseFeedbackRow(itemId = e.id, band = articleBand, contentColor = contentColor)
             AppButton(
                 text = if (index + 1 < exercises.size) "Weiter" else "Fertig",
-                onClick = { index++ }, tag = "article_exercise_next"
+                onClick = { if (index == visibleIndex && picked >= 0) { picked = -1; tappedChunks = ""; index++ } }, tag = "article_exercise_next"
             )
         }
     }
+}
+
+/** The extractor's ID names the gap; this also fixes the displayed option order for restoration. */
+private fun articleExerciseIdentity(exercise: ArticleExercise): String {
+    val signature = listOf(exercise.sentence, exercise.gapSentence, exercise.options, exercise.answer,
+        exercise.answerIndex, exercise.correctOrder).hashCode().toUInt().toString(16)
+    return "${exercise.id}:$signature"
 }
 
 /**

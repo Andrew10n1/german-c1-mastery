@@ -1,11 +1,22 @@
 package com.example.ui.screens
 
 import androidx.activity.ComponentActivity
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.Column
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import com.example.domain.engine.ArticleExercise
+import com.example.domain.engine.ArticleExerciseKind
 import com.example.ui.theme.GermanC1Theme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -66,4 +77,30 @@ class ArticleExercisesSectionTest {
         assertEquals(true, answers.first().third)
         assertEquals(com.example.domain.engine.ArticleExerciseKind.WORD_ORDER, answers.first().first.kind)
     }
+
+    @Test fun anAnsweredOriginalItemRestoresExactlyEvenIfTheSuggestedKindsChanged() {
+        val answers = mutableListOf<Triple<ArticleExercise, String, Boolean>>()
+        val restoration = StateRestorationTester(compose)
+        var suggested by mutableStateOf(setOf(ArticleExerciseKind.GAP, ArticleExerciseKind.WORD_ORDER))
+        restoration.setContent {
+            GermanC1Theme {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    ArticleExercisesSection(paragraphs, seedKey = "resume-pinned-round", kinds = suggested,
+                        onAnswered = { e, p, ok -> answers += Triple(e, p, ok) })
+                }
+            }
+        }
+        compose.onNodeWithTag("article_exercises_start").performClick()
+        compose.onNodeWithTag("article_exercise_option_0").performScrollTo().performClick()
+        val original = answers.single().first
+        compose.onNodeWithTag("article_exercise_solution").assertTextEquals(original.sentence)
+        compose.runOnIdle { suggested = setOf(ArticleExerciseKind.WORD_ORDER) }
+        restoration.emulateSavedInstanceStateRestore()
+        compose.onNodeWithTag("article_exercise_sentence").assertTextEquals(original.gapSentence)
+        compose.onNodeWithTag("article_exercise_solution").assertTextEquals(original.sentence)
+        assertEquals(1, answers.size)
+        compose.onNodeWithTag("article_exercise_next").performScrollTo().performClick()
+        assertEquals(1, answers.size)
+    }
+
 }
