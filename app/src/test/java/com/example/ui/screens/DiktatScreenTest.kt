@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import android.app.Application
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.activity.ComponentActivity
@@ -17,7 +18,7 @@ import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 
 @RunWith(SonareRobolectricTestRunner::class)
-@Config(sdk = [35])
+@Config(sdk = [35], application = Application::class)
 class DiktatScreenTest {
 
     @get:Rule

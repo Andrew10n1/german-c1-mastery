@@ -1,8 +1,6 @@
 package com.example.ui.screens
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -16,10 +14,8 @@ import com.example.data.curriculum.HoerbuchLibrary
 import com.example.data.curriculum.HoerbuchLoader
 import com.example.data.curriculum.HoerbuchSentence
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import kotlin.random.Random
-import com.example.ui.theme.renderAnimationsStatic
 
 /** One dictation sentence: its clip (for the audio file) and the sentence with its time span. */
 internal data class HoerbuchDiktatItem(val clip: HoerbuchClip, val sentence: HoerbuchSentence)
@@ -37,16 +33,22 @@ internal fun hoerbuchDiktatItems(lib: HoerbuchLibrary): List<HoerbuchDiktatItem>
         }.map { HoerbuchDiktatItem(c, it) }
     }.shuffled(Random(7))
 
-/**
- * Diktat with real voices (7 Dec 2026; UNCOMPILED until CI): plays one sentence cut from a LibriVox
- * clip, the learner types it, DiktatScreen scores it word by word. Misses go to [onMiss].
- */
+/** Original sentence, recording and alignment from the bundled audiobook catalogue. */
 @Composable
 fun HoerbuchDiktatScreen(
     onBack: () -> Unit,
     library: HoerbuchLibrary? = null,
     onMiss: (wrong: String, correct: String) -> Unit = { _, _ -> },
     modifier: Modifier = Modifier
+) = HoerbuchDiktatRoom(onBack, library, onMiss, modifier)
+
+@Composable
+internal fun HoerbuchDiktatRoom(
+    onBack: () -> Unit,
+    library: HoerbuchLibrary? = null,
+    onMiss: (String, String) -> Unit = { _, _ -> },
+    modifier: Modifier = Modifier,
+    audio: DiktatAudio? = null,
 ) {
     val context = LocalContext.current
     val lib by produceState(library, library) {
@@ -55,37 +57,23 @@ fun HoerbuchDiktatScreen(
     val items = remember(lib) { lib?.let { hoerbuchDiktatItems(it) }.orEmpty() }
     var index by rememberSaveable { mutableStateOf(0) }
     val item = items.getOrNull(index % items.size.coerceAtLeast(1))
-    val player = remember { HoerbuchPlayer(context) }
-    var loadedClipId by remember { mutableStateOf<String?>(null) }
-    DisposableEffect(Unit) { onDispose { player.release() } }
-    // Parked under Robolectric (10 Dec 2026): the endless 60 ms ticker keeps the main
-    // scheduler busy forever, so Compose never idles and the fork hangs for the next test.
-    if (!renderAnimationsStatic) {
-        LaunchedEffect(Unit) {
-            while (true) {
-                delay(60)
-                player.tickSegment()
-            }
-        }
-    }
-
-    fun play(it: HoerbuchDiktatItem) {
-        if (loadedClipId != it.clip.id) {
-            if (!player.load("${HoerbuchLoader.DIR}/${it.clip.audioFile}")) return
-            loadedClipId = it.clip.id
-        }
-        player.playSegment(it.sentence.startMs, it.sentence.endMs)
-    }
-
-    androidx.compose.runtime.key(item?.sentence?.text) {
+    val cue = remember(item) { item?.let {
+        DiktatAudioCue("${HoerbuchLoader.DIR}/${it.clip.audioFile}", it.sentence.startMs, it.sentence.endMs)
+    } }
+    val transport = rememberDiktatTransport(cue, audio)
+    androidx.compose.runtime.key(cue) {
         DiktatScreen(
             reference = item?.sentence?.text.orEmpty(),
-            onBack = onBack,
+            onBack = { transport.stop(reset = true); onBack() },
             modifier = modifier,
-            onPlayAudio = { item?.let { play(it) } },
             onMiss = onMiss,
             attributionDe = item?.let { lib?.attributionDe(it.clip) },
-            onNext = if (items.size > 1) ({ index = (index + 1) % items.size }) else null
+            onNext = if (items.size > 1) ({ transport.stop(reset = true); index = (index + 1) % items.size }) else null,
+            emptyMessage = if (lib == null) "Hörbuch wird geladen …" else "In diesem Hörbuch ist kein Diktatsatz verfügbar.",
+            sourceLabel = if (item != null) "Hörbuch · ${item.clip.reader} · LibriVox" else "Hörbuch",
+            sourceNote = lib?.labels?.alignDe,
+            transport = transport,
+            sentencePosition = if (item != null) "Satz ${index + 1} von ${items.size}" else null,
         )
     }
 }
