@@ -73,21 +73,20 @@ object WordSightingsEngine {
      * match too. The returned pair is sentence to the surface form as it
      * actually appears in the text.
      */
-    fun sentencesContaining(word: SavedWord, item: FeedItem): List<Pair<String, String>> {
+    fun sentencesContaining(word: SavedWord, item: FeedItem): List<Pair<String, String>> =
+        matchingForms(word)?.let { findMatches(it, splitSentences(item.text)) }.orEmpty()
+
+    private fun matchingForms(word: SavedWord): Regex? {
         val forms = (word.forms + word.lemma)
             .flatMap { GermanInflection.formsFor(it) }
             .map { it.trim() }
             .filter { it.isNotEmpty() }
             .distinct()
-        if (forms.isEmpty()) return emptyList()
-        val regex = formsRegex(forms)
-        val out = mutableListOf<Pair<String, String>>()
-        for (sentence in splitSentences(item.text)) {
-            val hit = regex.find(sentence) ?: continue
-            out += sentence to hit.value
-        }
-        return out
+        return forms.takeIf { it.isNotEmpty() }?.let(::formsRegex)
     }
+
+    private fun findMatches(regex: Regex, sentences: List<String>): List<Pair<String, String>> =
+        sentences.mapNotNull { sentence -> regex.find(sentence)?.let { sentence to it.value } }
 
     /**
      * Find sightings of every saved word across the feed.
@@ -103,11 +102,13 @@ object WordSightingsEngine {
         perWordLimit: Int = 3,
     ): Map<String, List<WordSighting>> {
         val usable = feed.filter { it.text.isNotBlank() }.sortedByDescending { it.publishedEpochSec }
+            .map { item -> item to splitSentences(item.text) }
         val result = LinkedHashMap<String, List<WordSighting>>()
         for (word in words) {
+            val regex = matchingForms(word) ?: continue
             val candidates = mutableListOf<WordSighting>()
-            for (item in usable) {
-                for ((sentence, form) in sentencesContaining(word, item)) {
+            for ((item, sentences) in usable) {
+                for ((sentence, form) in findMatches(regex, sentences)) {
                     candidates += WordSighting(
                         lemma = word.lemma,
                         matchedForm = form,

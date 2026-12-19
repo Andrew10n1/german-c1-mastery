@@ -1107,57 +1107,25 @@ fun GermanC1AppRoot(
                     }
 
                     composable(ROUTE_WORT_SICHTUNGEN) {
-                        val context = LocalContext.current
                         val savedWords by viewModel.savedWords.collectAsStateWithLifecycle()
                         val exploreState by viewModel.exploreState.collectAsStateWithLifecycle()
-                        // Loaded off the main path (3 Dec 2026, Instinct): the full cached
-                        // article body is used when one was fetched, otherwise the
-                        // title/summary/context fallback. Published dates that fail to
-                        // parse stay 0 and the screen hides them instead of showing 1970.
-                        val sightings by produceState<List<com.example.domain.wordsightings.WordSighting>?>(
-                            null,
-                            savedWords,
-                            exploreState.report,
-                        ) {
-                            val words = savedWords.map {
+                        val words = remember(savedWords) {
+                            savedWords.map {
                                 com.example.domain.wordsightings.SavedWord(
                                     lemma = it.word.lemma.ifBlank { it.word.word },
-                                    forms = listOf(it.word.lemma, it.word.word).filter { f -> f.isNotBlank() }.distinct(),
+                                    forms = listOf(it.word.lemma, it.word.word).filter(String::isNotBlank).distinct()
                                 )
-                            }
-                            val resources = exploreState.report?.resources.orEmpty()
-                            val articleDao = runCatching {
-                                com.example.data.local.AppDatabase.getInstance(context).cachedArticleDao()
-                            }.getOrNull()
-                            val feedItems = resources.map { res ->
-                                val body = articleDao?.let { dao ->
-                                    runCatching { dao.get(res.url)?.body }.getOrNull()
-                                }
-                                com.example.domain.wordsightings.FeedItem(
-                                    id = res.id,
-                                    source = res.sourceName,
-                                    title = res.title,
-                                    text = if (!body.isNullOrBlank()) {
-                                        body
-                                    } else {
-                                        listOf(res.title, res.summaryDe, res.sourceTextContextDe.orEmpty()).joinToString("\n")
-                                    },
-                                    publishedEpochSec = res.publishedAt?.let { p ->
-                                        runCatching { java.time.OffsetDateTime.parse(p).toEpochSecond() }.getOrNull()
-                                            ?: runCatching { java.time.LocalDate.parse(p).atStartOfDay(java.time.ZoneOffset.UTC).toEpochSecond() }.getOrNull()
-                                    } ?: 0L,
-                                    url = res.url.ifBlank { null },
-                                )
-                            }
-                            value = com.example.domain.wordsightings.WordSightingsEngine
-                                .findSightings(words, feedItems).values.flatten()
+                            }.filter { it.lemma.isNotBlank() }
                         }
-                        sightings?.let {
-                            com.example.ui.screens.WortSichtungenScreen(
-                                sightings = it,
-                                onBack = { popOrGoHome() },
-                            )
+                        val publicationDates = remember(exploreState.report) {
+                            exploreState.report?.resources.orEmpty().mapNotNull { resource ->
+                                val raw = resource.publishedAt ?: return@mapNotNull null
+                                val date = runCatching { java.time.OffsetDateTime.parse(raw).toEpochSecond() }.getOrNull()
+                                    ?: runCatching { java.time.LocalDate.parse(raw).atStartOfDay(java.time.ZoneId.of("Europe/Berlin")).toEpochSecond() }.getOrNull()
+                                date?.let { resource.url to it }
+                            }.toMap()
                         }
+                        com.example.ui.screens.WordSightingsRoute(words, publicationDates, onBack = { popOrGoHome() })
                     }
 
                     composable(ROUTE_EXAM_TRAINING) {

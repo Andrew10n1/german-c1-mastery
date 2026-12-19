@@ -1,6 +1,10 @@
 package com.example.ui.screens
 
+import android.app.Application
 import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import com.example.domain.wordsightings.WordSighting
@@ -12,7 +16,7 @@ import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 
 @RunWith(SonareRobolectricTestRunner::class)
-@Config(sdk = [35])
+@Config(sdk = [35], application = Application::class)
 class WortSichtungenScreenTest {
 
     @get:Rule
@@ -47,6 +51,7 @@ class WortSichtungenScreenTest {
                 WortSichtungenScreen(sightings = sightings, onBack = {})
             }
         }
+        compose.onNodeWithTag("sighting_row_0").performScrollTo().performClick()
         compose.onNodeWithText("Reform").assertExists()
         compose.onNodeWithText("Die Reform kommt erst nächstes Jahr.").assertExists()
         compose.onNodeWithText("ZEIT · Politik heute", substring = true).assertExists()
@@ -93,6 +98,7 @@ class WortSichtungenScreenTest {
                 WortSichtungenScreen(sightings = sightings, onBack = {})
             }
         }
+        compose.onNodeWithTag("sighting_row_0").performScrollTo().performClick()
         compose.onNodeWithText("Quelle öffnen", substring = true).assertExists()
     }
 }
