@@ -61,6 +61,8 @@ import com.example.domain.model.WritingDiagnosticResult
 import com.example.domain.engine.WeeklyProgressReport
 import com.example.domain.engine.DiscussionTopic
 import com.example.domain.engine.SimulationTurn
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -369,6 +371,10 @@ class MainViewModel internal constructor(
     // 12 Dec 2026: progress is kept per length (Kurz / Standard / Lang), so switching length never overwrites it.
     private val _sessionProgress = MutableStateFlow<Map<com.example.domain.engine.SessionLength, SessionResumePlanner.StoredProgress>>(emptyMap())
     internal val sessionProgress = _sessionProgress.asStateFlow()
+    private val sessionPlaceWrites = SessionPlaceWrites()
+    private val sessionPlaceWriter = Mutex()
+    private val _sessionPlaceWriteStates = MutableStateFlow<Map<com.example.domain.engine.SessionLength, SessionPlaceWriteState>>(emptyMap())
+    internal val sessionPlaceWriteStates = _sessionPlaceWriteStates.asStateFlow()
     private val _commanderConfig = MutableStateFlow(CommanderOverrideConfig())
 
     /** Latest persisted EVPM predictions, used to calibrate stint selection (feedback loop). */
@@ -642,7 +648,7 @@ class MainViewModel internal constructor(
         }
         launchGuarded {
             sessionProgressDataStore.data.collect { prefs ->
-                _sessionProgress.value = com.example.domain.engine.SessionLength.entries.associateWith { length ->
+                val observed = com.example.domain.engine.SessionLength.entries.associateWith { length ->
                     val suffix = SessionResumePlanner.storageSuffix(length)
                     SessionResumePlanner.StoredProgress(
                         epochDay = prefs[SessionProgressPrefs.epochDay(suffix)] ?: -1L,
@@ -652,6 +658,8 @@ class MainViewModel internal constructor(
                         startedAtMs = prefs[SessionProgressPrefs.startedAt(suffix)] ?: 0L
                     )
                 }
+                sessionPlaceWrites.observe(observed)
+                publishSessionPlace()
             }
         }
     }
@@ -2066,38 +2074,65 @@ class MainViewModel internal constructor(
         val before = _sessionProgress.value
         val after = SessionResumePlanner.record(before, length, queue, beatId, skipped, localEpochDay())
         if (after === before) return
-        persistState(length, SessionResumePlanner.forLength(after, length), after, queue.size)
+        persistState(length, SessionResumePlanner.forLength(after, length), queue.size)
     }
 
-    private fun persistState(
-        length: com.example.domain.engine.SessionLength,
-        updated: SessionResumePlanner.StoredProgress,
-        all: Map<com.example.domain.engine.SessionLength, SessionResumePlanner.StoredProgress>,
-        queueSize: Int
-    ) {
-        _sessionProgress.value = all
-        val suffix = SessionResumePlanner.storageSuffix(length)
+    private fun publishSessionPlace() {
+        _sessionProgress.value = sessionPlaceWrites.visible
+        _sessionPlaceWriteStates.value = sessionPlaceWrites.writeStates
+    }
+
+    private fun persistState(length: com.example.domain.engine.SessionLength, updated: SessionResumePlanner.StoredProgress, queueSize: Int) {
+        val ticket = sessionPlaceWrites.stage(length, updated, queueSize) ?: return
+        publishSessionPlace()
+        persistSessionPlace(ticket)
+    }
+
+    internal fun retrySessionPlace(length: com.example.domain.engine.SessionLength) {
+        val ticket = sessionPlaceWrites.retry(length) ?: return
+        publishSessionPlace()
+        persistSessionPlace(ticket)
+    }
+
+    private fun persistSessionPlace(ticket: SessionPlaceWrites.Ticket) {
         launchGuarded {
-            sessionProgressDataStore.edit {
-                it[SessionProgressPrefs.epochDay(suffix)] = updated.epochDay
-                it[SessionProgressPrefs.queueSignature(suffix)] = updated.queueSignature
-                it[SessionProgressPrefs.completedBeatIds(suffix)] = updated.completedBeatIds
-                it[SessionProgressPrefs.skippedBeatIds(suffix)] = updated.skippedBeatIds
-                it[SessionProgressPrefs.startedAt(suffix)] = updated.startedAtMs
-                it[SessionProgressPrefs.TODAY_PHASE_PROGRESS] = "${updated.completedBeatIds.size}/${queueSize}"
+            sessionPlaceWriter.withLock {
+                if (!sessionPlaceWrites.owns(ticket)) return@withLock
+                val updated = ticket.progress
+                val suffix = SessionResumePlanner.storageSuffix(ticket.length)
+                try {
+                    sessionProgressDataStore.edit {
+                        it[SessionProgressPrefs.epochDay(suffix)] = updated.epochDay
+                        it[SessionProgressPrefs.queueSignature(suffix)] = updated.queueSignature
+                        it[SessionProgressPrefs.completedBeatIds(suffix)] = updated.completedBeatIds
+                        it[SessionProgressPrefs.skippedBeatIds(suffix)] = updated.skippedBeatIds
+                        it[SessionProgressPrefs.startedAt(suffix)] = updated.startedAtMs
+                        it[SessionProgressPrefs.TODAY_PHASE_PROGRESS] = "${updated.completedBeatIds.size}/${ticket.queueSize}"
+                    }
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (error: Exception) {
+                    sessionPlaceWrites.fail(ticket)
+                    publishSessionPlace()
+                    throw error
+                }
+                com.example.widget.TodayWidgetRefresher.requestRefresh(getApplication())
             }
-            com.example.widget.TodayWidgetRefresher.requestRefresh(getApplication())
         }
     }
 
     fun clearSessionBeatProgress() {
-        launchGuarded {
-            sessionProgressDataStore.edit {
-                it.clear()
-                it[SessionProgressPrefs.TODAY_PHASE_PROGRESS] = "0/0"
-            }
-            com.example.widget.TodayWidgetRefresher.requestRefresh(getApplication())
+        launchGuarded { wipeSessionPlace(resetWidget = true) }
+    }
+
+    private suspend fun wipeSessionPlace(resetWidget: Boolean) = sessionPlaceWriter.withLock {
+        sessionPlaceWrites.abandonPending()
+        publishSessionPlace()
+        sessionProgressDataStore.edit {
+            it.clear()
+            if (resetWidget) it[SessionProgressPrefs.TODAY_PHASE_PROGRESS] = "0/0"
         }
+        if (resetWidget) com.example.widget.TodayWidgetRefresher.requestRefresh(getApplication())
     }
 
     fun toggleContentInterest(topic: String) {
@@ -2203,7 +2238,7 @@ class MainViewModel internal constructor(
                 listOf("flashcards_v1", "sonare_library", "vocab_srs_rollout", "sonare_reading_state", "sonare_level_calibration", "sonare_exercise_feedback", "sonare_exercise_kind_stats", "hoerbuch_recency", com.example.ui.screens.SessionLengthPrefs.FILE).forEach { name ->
                     getApplication<Application>().getSharedPreferences(name, android.content.Context.MODE_PRIVATE).edit().clear().commit()
                 }
-                sessionProgressDataStore.edit { it.clear() }
+                wipeSessionPlace(resetWidget = false)
                 videoPlaybackDataStore.edit { it.clear() }
                 commanderDataStore.edit { it.clear() }
                 // Reader bookmarks/notes live in their own DataStore; deleting them
@@ -2751,7 +2786,7 @@ class MainViewModel internal constructor(
         val initialProgress = _sessionProgress.value
         val withWindow = SessionResumePlanner.recordAssessmentWindowStart(initialProgress, length, queue, localEpochDay(), startedAtMs)
         if (withWindow !== initialProgress) {
-            persistState(length, SessionResumePlanner.forLength(withWindow, length), withWindow, queue.size)
+            persistState(length, SessionResumePlanner.forLength(withWindow, length), queue.size)
         }
         val scope = "daily_${day}_${offset}_${beat.id}"
         launchGuarded {

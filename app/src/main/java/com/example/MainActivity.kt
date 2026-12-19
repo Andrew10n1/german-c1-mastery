@@ -1634,7 +1634,13 @@ fun GermanC1AppRoot(
                         val progress by viewModel.sessionProgress.collectAsStateWithLifecycle()
                         val length by viewModel.sessionLength.collectAsStateWithLifecycle()
                         val restore = viewModel.sessionRestorePlan(state.dailySessionQueue, length, progress)
+                        val placeWrites by viewModel.sessionPlaceWriteStates.collectAsStateWithLifecycle()
+                        val placeNotice = com.example.ui.screens.SessionPlaceNotice(
+                            placeWrites[length] ?: com.example.ui.SessionPlaceWriteState.Settled,
+                            { viewModel.retrySessionPlace(length) },
+                        )
                         Box(modifier = Modifier.fillMaxSize()) {
+                        androidx.compose.runtime.CompositionLocalProvider(com.example.ui.screens.LocalSessionPlaceNotice provides placeNotice) {
                         SessionPlayerScreen(
                             controlState = state,
                             initialBeatIndex = startIndex,
@@ -1759,6 +1765,7 @@ fun GermanC1AppRoot(
                             },
                             onOpenLessonArticle = viewModel::openLessonArticle
                         )
+                        }
                         // Native article reader overlay for lesson-anchored reading beats
                         com.example.ui.screens.ArticleReaderOverlay(
                             state = articleReaderState,

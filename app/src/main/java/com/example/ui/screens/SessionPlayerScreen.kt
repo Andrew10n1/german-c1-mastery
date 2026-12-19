@@ -147,6 +147,7 @@ fun SessionPlayerScreen(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
+    val placeNotice = LocalSessionPlaceNotice.current
     val queue = controlState.dailySessionQueue
 
     // --- Controller layer (state machine moved out of UI) ---
@@ -274,12 +275,14 @@ fun SessionPlayerScreen(
         onDispose { com.example.ui.sound.FocusStageSoundManager.stopAmbience() }
     }
 
-    // Hardware Back mid-session asks first. The cover and a finished stint
-    // leave immediately. Progress is already persisted per resolved beat.
-    BackHandler {
+    // Both exits disclose a pending or failed place-keeping write before leaving.
+    fun requestExit(fromSystemBack: Boolean = false) {
         stopSessionSound()
-        if (showCover || session.isStintCompleted) onExitToHome() else confirmExit = true
+        if (placeNotice.state != com.example.ui.SessionPlaceWriteState.Settled ||
+            (fromSystemBack && !showCover && !session.isStintCompleted)) confirmExit = true
+        else onExitToHome()
     }
+    BackHandler { requestExit(fromSystemBack = true) }
     if (confirmExit) {
         com.example.ui.ds.ImmersiveDialog(
             title = "Sitzung verlassen?",
@@ -287,12 +290,17 @@ fun SessionPlayerScreen(
             tag = "session_exit_dialog"
         ) {
             Column {
-                com.example.ui.ds.DialogText("Schon erledigte Schritte bleiben gespeichert. Auf Heute kannst du die Sitzung fortsetzen.")
+                com.example.ui.ds.DialogText(sessionExitPlaceMessage(placeNotice.state))
+                if (placeNotice.state == com.example.ui.SessionPlaceWriteState.Failed) {
+                    androidx.compose.foundation.layout.Spacer(Modifier.height(10.dp))
+                    com.example.ui.ds.ImmersiveButton("Erneut speichern", placeNotice.retry, "session_exit_save_retry")
+                }
                 androidx.compose.foundation.layout.Spacer(Modifier.height(20.dp))
-                com.example.ui.ds.ImmersiveButton("Weitermachen", { confirmExit = false }, "session_exit_stay")
+                com.example.ui.ds.ImmersiveButton("Weitermachen", { confirmExit = false }, "session_exit_stay",
+                    primary = placeNotice.state != com.example.ui.SessionPlaceWriteState.Failed)
                 androidx.compose.foundation.layout.Spacer(Modifier.height(10.dp))
                 com.example.ui.ds.ImmersiveButton(
-                    "Verlassen",
+                    if (placeNotice.state == com.example.ui.SessionPlaceWriteState.Settled) "Verlassen" else "Trotzdem verlassen",
                     {
                         confirmExit = false
                         stopSessionSound()
@@ -387,10 +395,7 @@ fun SessionPlayerScreen(
         queue = queue,
         etaMinutes = session.etaMinutes,
         modifier = modifier,
-        onExit = {
-            stopSessionSound()
-            onExitToHome()
-        },
+        onExit = { requestExit() },
         // While the cover is up the header stays hidden, so the cover is the
         // first screen with no dashboard chrome above it.
         showHeader = !showCover,
@@ -455,7 +460,7 @@ fun SessionPlayerScreen(
                         // once, as soon as the coach debrief exists. Back returns to this card, which keeps
                         // its buttons; it does not re-open (saved flag).
                         var debriefAutoOpened by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
-                        val debriefReady = postSessionAdaptation?.coachDebrief != null
+                        val debriefReady = postSessionAdaptation?.coachDebrief != null && placeNotice.state == com.example.ui.SessionPlaceWriteState.Settled
                         LaunchedEffect(debriefReady) {
                             if (debriefReady && !debriefAutoOpened) {
                                 debriefAutoOpened = true
@@ -463,6 +468,7 @@ fun SessionPlayerScreen(
                             }
                         }
                         Column(modifier = Modifier.fillMaxSize().drawBehind { drawRect(androidx.compose.ui.graphics.Brush.radialGradient(listOf(com.example.ui.ds.PaletteB.AccentViolet.copy(alpha = 0.30f), androidx.compose.ui.graphics.Color.Transparent), center = androidx.compose.ui.geometry.Offset(size.width * 0.5f, size.height * 0.18f), radius = size.width)) }.verticalScroll(scrollState).sonareSettle()) {
+                            SessionPlaceSaveWarning(placeNotice)
                             StintCompletedCard(
                                 completedCount = session.completedCount,
                                 totalSectorsCount = session.totalCount,
@@ -479,7 +485,7 @@ fun SessionPlayerScreen(
                                 keyCorrectionDe = controlState.dominantErrorArchetype?.labelDe
                                     ?: postSessionAdaptation?.weakestPillarLabel?.takeIf { it.isNotBlank() }
                                     ?: "",
-                                onBackToHome = onExitToHome,
+                                onBackToHome = { requestExit() },
                                 onNextStint = {
                                     onAdvanceStintCycle()
                                 },
@@ -530,6 +536,7 @@ fun SessionPlayerScreen(
                             }
                             action
                         }
+                        if (!session.paused) SessionPlaceSaveWarning(placeNotice)
                         if (!session.paused) SessionActionLayout(
                             pause = {
                                 SessionControlChip(
