@@ -1,5 +1,7 @@
 package com.example.ui.screens
 
+import android.content.Context
+import android.media.AudioAttributes
 import android.media.MediaPlayer
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -10,9 +12,14 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.widthIn
@@ -24,6 +31,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.Stop
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -35,12 +43,20 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -51,6 +67,7 @@ import com.example.ui.ds.AppButtonStyle
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import com.example.ui.ds.DaylightColors
+import com.example.ui.ds.DaylightLabel
 import com.example.ui.ds.GlassPanel
 import com.example.ui.ds.daylightSerif
 
@@ -70,7 +87,7 @@ internal sealed interface AusspracheLoadState {
 fun AussprachePracticeRoute(onBack: () -> Unit, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     var attempt by remember { mutableIntStateOf(0) }
-    val state by produceState<AusspracheLoadState>(AusspracheLoadState.Loading, attempt) {
+    val state by produceState<AusspracheLoadState>(AusspracheLoadState.Loading, context, attempt) {
         value = AusspracheLoadState.Loading
         value = withContext<AusspracheLoadState>(Dispatchers.IO) {
             val list = runCatching { AussprachePracticeLoader.load(context.applicationContext) }.getOrNull()
@@ -79,13 +96,7 @@ fun AussprachePracticeRoute(onBack: () -> Unit, modifier: Modifier = Modifier) {
     }
     when (val st = state) {
         is AusspracheLoadState.Ready -> AussprachePracticeScreen(items = st.items, onBack = onBack, modifier = modifier)
-        else -> LaneHDaylightScreen(
-            kicker = "Aussprache",
-            hero = LaneHHero.DIKTAT,
-            title = "Wörter hören, Laute lesen.",
-            onBack = onBack,
-            modifier = modifier,
-        ) {
+        else -> PronunciationFrame(.24f, onBack, modifier) {
             GlassPanel {
                 if (st is AusspracheLoadState.Loading) {
                     CircularProgressIndicator(color = DaylightColors.Ivory, modifier = Modifier.testTag("aussprache_loading"))
@@ -112,6 +123,54 @@ fun AussprachePracticeRoute(onBack: () -> Unit, modifier: Modifier = Modifier) {
     }
 }
 
+internal enum class PronunciationAudioEvent { STARTED, FINISHED, FAILED }
+
+/** A single local asset at a time; no microphone or fallback voice. */
+internal interface PronunciationAudio {
+    fun play(path: String, onEvent: (PronunciationAudioEvent) -> Unit)
+    fun stop()
+}
+
+private class LocalPronunciationAudio(private val context: Context) : PronunciationAudio {
+    private var current: MediaPlayer? = null
+
+    override fun play(path: String, onEvent: (PronunciationAudioEvent) -> Unit) {
+        stop()
+        val player = runCatching { MediaPlayer() }.getOrElse {
+            onEvent(PronunciationAudioEvent.FAILED)
+            return
+        }
+        current = player
+        fun finish(event: PronunciationAudioEvent) {
+            if (current !== player) return
+            stop()
+            onEvent(event)
+        }
+        runCatching {
+            player.setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
+                .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
+            context.assets.openFd(path).use { asset ->
+                player.setDataSource(asset.fileDescriptor, asset.startOffset, asset.length)
+            }
+            player.setOnPreparedListener {
+                if (current === player) {
+                    if (runCatching { player.start() }.isSuccess) onEvent(PronunciationAudioEvent.STARTED)
+                    else finish(PronunciationAudioEvent.FAILED)
+                }
+            }
+            player.setOnErrorListener { _, _, _ -> finish(PronunciationAudioEvent.FAILED); true }
+            player.setOnCompletionListener { finish(PronunciationAudioEvent.FINISHED) }
+            player.prepareAsync()
+        }.onFailure { finish(PronunciationAudioEvent.FAILED) }
+    }
+
+    override fun stop() {
+        val prior = current
+        current = null
+        runCatching { prior?.release() }
+    }
+}
+
 /**
  * Aussprache: listen to a word, read its IPA, repeat it aloud. Data is script-derived from
  * Wiktionary and Wikimedia Commons; the audio was checked by speech recognition only, and the
@@ -123,40 +182,53 @@ fun AussprachePracticeScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val context = LocalContext.current
-    var focusFilter by remember { mutableStateOf<String?>(null) }
-    var visibleCount by remember { mutableIntStateOf(15) }
-    var playingId by remember { mutableStateOf<String?>(null) }
-    var error by remember { mutableStateOf<String?>(null) }
-    val player = remember { arrayOfNulls<MediaPlayer>(1) }
-    DisposableEffect(Unit) {
-        onDispose {
-            runCatching { player[0]?.release() }
-            player[0] = null
+    val context = LocalContext.current.applicationContext
+    val audio = remember(context) { LocalPronunciationAudio(context) }
+    PronunciationBankRoom(items, onBack, audio, modifier)
+}
+
+@Composable
+internal fun PronunciationBankRoom(
+    items: List<AussprachePracticeItem>,
+    onBack: () -> Unit,
+    audio: PronunciationAudio,
+    modifier: Modifier = Modifier,
+) {
+    var focusFilter by rememberSaveable { mutableStateOf<String?>(null) }
+    var visibleCount by rememberSaveable { mutableIntStateOf(15) }
+    var activeId by remember { mutableStateOf<String?>(null) }
+    var playing by remember { mutableStateOf(false) }
+    var errorId by remember { mutableStateOf<String?>(null) }
+    var audioTurn by remember { mutableIntStateOf(0) }
+    fun stop() {
+        audioTurn++
+        audio.stop()
+        activeId = null
+        playing = false
+    }
+    DisposableEffect(audio) { onDispose { stop() } }
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { stop() }
+    fun selectFilter(value: String?) {
+        if (focusFilter != value) {
+            stop()
+            errorId = null
+            focusFilter = value
+            visibleCount = 15
         }
     }
-    fun play(item: AussprachePracticeItem) {
-        runCatching { player[0]?.release() }
-        player[0] = null
-        error = null
-        var created: MediaPlayer? = null
-        try {
-            // Bug sweep 8 Dec 2026: a failed prepare() used to leak the MediaPlayer and the
-            // asset descriptor; both are released on every path now.
-            val mp = MediaPlayer()
-            created = mp
-            context.assets.openFd(item.assetPath).use { afd ->
-                mp.setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
+    fun toggle(item: AussprachePracticeItem) {
+        val wasActive = activeId == item.id
+        stop()
+        errorId = null
+        if (wasActive) return
+        val turn = audioTurn
+        activeId = item.id
+        audio.play(item.assetPath) { event ->
+            if (turn == audioTurn && activeId == item.id) when (event) {
+                PronunciationAudioEvent.STARTED -> playing = true
+                PronunciationAudioEvent.FINISHED -> stop()
+                PronunciationAudioEvent.FAILED -> { stop(); errorId = item.id }
             }
-            mp.setOnCompletionListener { playingId = null }
-            mp.prepare()
-            mp.start()
-            player[0] = mp
-            playingId = item.id
-        } catch (e: Exception) {
-            runCatching { created?.release() }
-            playingId = null
-            error = "Wiedergabe nicht möglich."
         }
     }
     val focuses = remember(items) { items.map { it.focus }.distinct().sorted() }
@@ -167,16 +239,8 @@ fun AussprachePracticeScreen(
     val filtered = remember(items, focusFilter) {
         items.filter { focusFilter == null || it.focus == focusFilter }
     }
-    LaneHDaylightScreen(
-        kicker = "Aussprache",
-        hero = LaneHHero.DIKTAT,
-        // Honest copy (7 Dec 2026): this screen plays words and shows IPA. It records and scores
-        // nothing; the real shadowing round with scoring is "Nachsprechen" in Studio.
-        title = "Wörter hören, Laute lesen.",
-        subtitle = "Tippe auf ein Wort, höre es und lies die Lautschrift (IPA). Aufnehmen und Auswerten gibt es unter Nachsprechen.",
-        onBack = onBack,
-        modifier = modifier,
-    ) {
+    val chapter = when { playing -> .66f; activeId != null -> .53f; focusFilter != null -> .43f; else -> .24f }
+    PronunciationFrame(chapter, onBack = { stop(); onBack() }, modifier = modifier) {
         if (items.isEmpty()) {
             GlassPanel {
                 Text(
@@ -185,17 +249,18 @@ fun AussprachePracticeScreen(
                     color = DaylightColors.Ivory,
                 )
             }
-            return@LaneHDaylightScreen
+            return@PronunciationFrame
         }
-        LazyRow(modifier = Modifier.selectableGroup(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text("Nach Laut filtern", style = MaterialTheme.typography.labelLarge, color = DaylightColors.Ivory)
+        LazyRow(modifier = Modifier.selectableGroup().testTag("aussprache_filters"), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             item {
                 FocusChip("Alle", focusFilter == null, "aussprache_filter_all") {
-                    focusFilter = null; visibleCount = 15
+                    selectFilter(null)
                 }
             }
             items(focuses) { f ->
                 FocusChip(ausspracheFocusLabel(f), focusFilter == f, "aussprache_filter_$f") {
-                    focusFilter = f; visibleCount = 15
+                    selectFilter(f)
                 }
             }
         }
@@ -207,24 +272,19 @@ fun AussprachePracticeScreen(
                 modifier = Modifier.testTag("aussprache_qa_note")
             )
         }
-        error?.let {
-            Text(it, style = MaterialTheme.typography.bodyMedium, color = DaylightColors.Ivory)
-        }
-        // 11 Dec 2026: bare rows on the canvas (no box per word). The play disc is the one action of a row; IPA is the
-        // violet-lit line, the focus sits beside it, the credit is one quiet footer line.
         filtered.take(visibleCount).forEach { item ->
-            val playing = playingId == item.id
-            Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            val active = activeId == item.id
+            Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.Top) {
                 Box(
                     Modifier.size(52.dp).clip(androidx.compose.foundation.shape.CircleShape)
-                        .background(Color(0xFF8B7CF6).copy(alpha = if (playing) 0.34f else 0.18f))
-                        .clickable(role = Role.Button, onClickLabel = "Anhören") { play(item) }
+                        .background(Color(0xFF8B7CF6).copy(alpha = if (active) 0.34f else 0.18f))
+                        .clickable(role = Role.Button, onClickLabel = if (active) "Stoppen" else "Anhören") { toggle(item) }
                         .testTag("aussprache_play_${item.id}"),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.PlayArrow,
-                        contentDescription = if (playing) "Läuft: ${item.wordDe}" else "Anhören: ${item.wordDe}",
+                        imageVector = if (active) Icons.Rounded.Stop else Icons.Rounded.PlayArrow,
+                        contentDescription = if (active) "Stoppen: ${item.wordDe}" else "Anhören: ${item.wordDe}",
                         tint = Color(0xFFB4A9FA),
                         modifier = Modifier.size(28.dp)
                     )
@@ -237,6 +297,10 @@ fun AussprachePracticeScreen(
                         style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium, letterSpacing = 0.5.sp),
                         color = Color(0xFFB4A9FA),
                     )
+                    if (active) Text(if (playing) "Wird abgespielt" else "Audio lädt …", color = Color(0xFFB4A9FA),
+                        modifier = Modifier.testTag("aussprache_status_${item.id}").semantics { liveRegion = LiveRegionMode.Polite })
+                    if (errorId == item.id) Text("Audio nicht verfügbar. Die Lautschrift bleibt lesbar.",
+                        color = DaylightColors.Ivory, modifier = Modifier.testTag("aussprache_audio_error_${item.id}").semantics { liveRegion = LiveRegionMode.Polite })
                     Text(
                         text = ausspracheFocusLabel(item.focus),
                         style = MaterialTheme.typography.labelSmall,
@@ -256,7 +320,8 @@ fun AussprachePracticeScreen(
                             }
                         },
                         style = MaterialTheme.typography.labelSmall,
-                        color = DaylightColors.Ivory.copy(alpha = 0.5f),
+                        color = DaylightColors.Ivory.copy(alpha = 0.69f),
+                        modifier = Modifier.testTag("aussprache_audio_credit_${item.id}"),
                     )
                 }
             }
@@ -274,6 +339,34 @@ fun AussprachePracticeScreen(
                     .padding(vertical = 14.dp)
                     .testTag("aussprache_more")
             )
+        }
+    }
+}
+
+@Composable
+private fun PronunciationFrame(chapter: Float, onBack: () -> Unit, modifier: Modifier, content: @Composable ColumnScope.() -> Unit) {
+    val compact = LocalDensity.current.fontScale > 1.2f
+    val camera = rememberSonareCinematicChapter(chapter)
+    EditorialPinnedPracticeRoom("laneh-back", onBack, artwork = {
+        SonareCinematicBay(camera, if (compact) 168.dp else 212.dp, theatreAlpha = if (compact) .43f else .63f,
+            modifier = Modifier.align(Alignment.TopCenter).widthIn(max = 620.dp).statusBarsPadding()
+                .padding(top = 56.dp, start = 12.dp, end = 12.dp),
+            photoRes = com.example.R.drawable.photo_speak_munich, textLegibilityFade = .63f,
+            surfaceTag = "aussprache_room_scene")
+    }) {
+        Box(modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+            Column(Modifier.widthIn(max = 620.dp).fillMaxWidth().verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp).padding(top = if (compact) 24.dp else 58.dp, bottom = 36.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                Text("SPRECHEN · AUSSPRACHE", style = DaylightLabel, color = Color(0xFFB4A9FA))
+                Text("Wörter hören, Laute lesen.", style = daylightSerif(if (compact) 30.sp else 41.sp, lineHeightEm = 1.12f),
+                    color = DaylightColors.Ivory, modifier = Modifier.semantics { heading() })
+                Text("Hör ein Wort und lies die Lautschrift (IPA). Hier wird keine Stimme aufgenommen oder bewertet.",
+                    style = MaterialTheme.typography.bodyMedium, color = DaylightColors.Ivory.copy(alpha = .8f))
+                Text("Foto: Bahnfrend · CC BY-SA\u00A04.0", style = MaterialTheme.typography.bodySmall,
+                    color = DaylightColors.Ivory.copy(alpha = .70f), modifier = Modifier.testTag("aussprache_room_photo_credit"))
+                content()
+            }
         }
     }
 }
