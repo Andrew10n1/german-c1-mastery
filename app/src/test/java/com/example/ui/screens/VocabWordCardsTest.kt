@@ -2,6 +2,8 @@ package com.example.ui.screens
 
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -88,4 +90,22 @@ class VocabWordCardsTest {
         compose.onNodeWithText("eine Untersuchung durchführen").assertIsDisplayed()
         compose.runOnIdle { assertTrue(ratings.isEmpty()) }
     }
+    @Test fun noGlossCannotBecomeALearningReportAndFinalRatingIsOneLocalChoice() {
+        val ratings = mutableListOf<Pair<String, Int>>()
+        val missing = VocabWord("Ohne Erklärung", null, "Test")
+        compose.setContent {
+            GermanC1Theme { VocabWordCards(listOf(missing, words.last()), {}, onRate = { w, r -> ratings += w.phrase to r }) }
+        }
+        compose.onNodeWithTag("vocab_word_no_gloss").assertIsDisplayed()
+        compose.onNodeWithTag("vocab_rate_known").assertDoesNotExist()
+        compose.onNodeWithTag("vocab_prev").assertIsNotEnabled()
+        compose.onNodeWithTag("vocab_next").performClick()
+        compose.onNodeWithTag("vocab_reveal").performClick()
+        compose.onNodeWithTag("vocab_rate_known").performClick()
+        compose.onNodeWithTag("vocab_word_self_rating").assertTextEquals("Selbsteinschätzung: Gewusst")
+        compose.onNodeWithTag("vocab_rate_known").assertDoesNotExist()
+        compose.onNodeWithTag("vocab_next").assertIsNotEnabled()
+        compose.runOnIdle { assertEquals(listOf(words.last().phrase to 3), ratings) }
+    }
+
 }

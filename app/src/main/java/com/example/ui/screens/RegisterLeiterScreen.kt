@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -38,7 +39,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -138,7 +142,8 @@ fun RegisterLeiterScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                                 RegisterTitle("QUIZ · ERGEBNIS", "Deine Runde")
                                 GlassPanel {
                                     Text("$correctCount von ${questions.size} passend", style = daylightSerif(27.sp),
-                                        color = SonareColor.TextPrimary, modifier = Modifier.testTag("register-quiz-total"))
+                                        color = SonareColor.TextPrimary, modifier = Modifier.testTag("register-quiz-total")
+                                            .semantics { liveRegion = LiveRegionMode.Polite })
                                     Text("Nur dieses Quiz. Keine Niveauwertung.", style = MaterialTheme.typography.bodyMedium,
                                         color = SonareColor.TextSecondary)
                                 }
@@ -154,7 +159,9 @@ fun RegisterLeiterScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                                 if (item != null) Text(
                                     if (chosen == item.correctOption) "Richtig." else "Passend wäre: ${item.correctOption}",
                                     style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
-                                    color = SonareColor.TextPrimary, modifier = Modifier.testTag("register-feedback"),
+                                    color = SonareColor.TextPrimary, modifier = Modifier.heightIn(max = 112.dp)
+                                        .verticalScroll(rememberScrollState()).testTag("register-feedback")
+                                        .semantics { liveRegion = LiveRegionMode.Polite },
                                 )
                                 AppButton(when {
                                     done -> "Zurück zur Leiter"
@@ -213,12 +220,19 @@ private fun RegisterCard(entry: RegisterLadderEntry) {
                         Text(entry.expressionFor(level), style = daylightSerif(19.sp, lineHeightEm = 1.15f),
                             color = SonareColor.TextPrimary, modifier = phraseModifier.testTag("register-phrase-${entry.id}-${level.name}"))
                     }
-                    if (stacked) Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        title(Modifier)
-                        phrase(Modifier)
-                    } else Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Top) {
-                        title(Modifier.weight(.42f))
-                        phrase(Modifier.weight(.58f))
+                    val edge = SonareColor.Accent.copy(alpha = .28f + .22f * level.ordinal)
+                    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(Immersive.Surface2)
+                        .padding(horizontal = 10.dp, vertical = 8.dp),
+                        horizontalArrangement = Arrangement.spacedBy(9.dp), verticalAlignment = Alignment.Top) {
+                        Box(Modifier.padding(top = 5.dp).width(3.dp).heightIn(min = 24.dp)
+                            .clip(RoundedCornerShape(2.dp)).background(edge))
+                        if (stacked) Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            title(Modifier)
+                            phrase(Modifier)
+                        } else {
+                            title(Modifier.weight(.42f))
+                            phrase(Modifier.weight(.58f))
+                        }
                     }
                 }
             }

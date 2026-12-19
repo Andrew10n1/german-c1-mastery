@@ -86,7 +86,7 @@ class FlashcardUiTest {
                 SessionSummary(queueWasEmpty = true, newWords = 0, cards = 0, retention = 0, elapsedMs = 0, before = "40%", after = "40%", onFinished = {})
             }
         }
-        compose.onNodeWithText("Heute ist alles wiederholt").assertExists()
+        compose.onNodeWithText("Keine Karten für diese Runde").assertExists()
         compose.onNodeWithTag("flashcards_stats").assertDoesNotExist()
         compose.onNodeWithText("Weiter").assertExists()
     }

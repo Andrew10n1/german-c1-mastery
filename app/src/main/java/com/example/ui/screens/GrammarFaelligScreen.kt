@@ -1,10 +1,12 @@
 package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
@@ -28,6 +30,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.curriculum.GrammarClozeItem
@@ -50,6 +56,7 @@ import com.example.ui.ds.AppButtonStyle
 import com.example.ui.ds.DaylightColors
 import com.example.ui.ds.DaylightLabel
 import com.example.ui.ds.GlassPanel
+import com.example.ui.ds.Immersive
 import com.example.ui.ds.daylightSerif
 import com.example.ui.ds.SonareColor
 import com.example.ui.ds.SonareSpace
@@ -69,22 +76,30 @@ internal data class GrammarFaelligData(
     val items: List<GrammarClozeItem>,
     val states: Map<String, GrammarCardState>,
     val seeds: Set<String>,
-    val nowMs: Long
+    val nowMs: Long,
+    val scheduleAvailable: Boolean = true,
 ) {
     val available: Set<String> get() = GrammarRoundBuilder.availablePatterns(items)
     val due: List<DueGrammarPattern> get() = GrammarDueQueue.due(states, seeds, nowMs, available = available)
 }
 
-/** Reads the cloze bank, the card states and the Fehler-Journal off the main thread. Never throws: failures give empty data. */
+/** Reads examples and scheduling inputs independently; unavailable history is not an empty history. */
 internal suspend fun loadGrammarFaelligData(context: android.content.Context): GrammarFaelligData = withContext(Dispatchers.IO) {
     val app = context.applicationContext
     val items = runCatching { GrammarClozeLoader.load(app) }.getOrDefault(emptyList())
-    val states = runCatching { GrammarPatternStore(File(app.filesDir, "fsrs")).load() }.getOrDefault(emptyMap())
-    val journalSeeds = runCatching { GrammarDueQueue.seedsFromJournal(ErrorJournalStore.load(app.errorJournalDataStore)) }
-        .getOrDefault(emptySet())
+    val states = runCatching { GrammarPatternStore(File(app.filesDir, "fsrs")).load() }
+    val journal = try {
+        Result.success(GrammarDueQueue.seedsFromJournal(ErrorJournalStore.load(app.errorJournalDataStore)))
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (error: Exception) {
+        Result.failure(error)
+    }
+    val journalSeeds = journal.getOrDefault(emptySet())
     // The learner's own list of recurring weaknesses (Feature.KNOWN_WEAKNESSES) seeds the queue next to the journal.
     val seeds = if (com.example.FeatureFlags.isEnabled(com.example.Feature.KNOWN_WEAKNESSES)) journalSeeds + GrammarDueQueue.SELF_REPORTED_SEEDS else journalSeeds
-    GrammarFaelligData(items, states, seeds, System.currentTimeMillis())
+    GrammarFaelligData(items, states.getOrDefault(emptyMap()), seeds, System.currentTimeMillis(),
+        scheduleAvailable = states.isSuccess && journal.isSuccess)
 }
 
 /**
@@ -99,7 +114,7 @@ internal suspend fun grammarDueCount(context: android.content.Context): Int =
 fun GrammarFaelligRoute(targetRetention: Float, onBack: () -> Unit) {
     val context = LocalContext.current
     var reload by remember { mutableIntStateOf(0) }
-    val data by produceState<GrammarFaelligData?>(null, reload) { value = null; value = loadGrammarFaelligData(context) }
+    val data by produceState<GrammarFaelligData?>(null, context, reload) { value = null; value = loadGrammarFaelligData(context) }
     GrammarFaelligScreen(
         data = data,
         onBack = onBack,
@@ -161,10 +176,32 @@ internal fun GrammarFaelligScreen(
     val step = run?.step ?: -1
     val chapter = rememberSonareCinematicChapter(when {
         run == null -> .24f
-        step >= run.exercises.size -> .88f
-        else -> .42f + .39f * step / run.exercises.size.coerceAtLeast(1)
+        step >= run.exercises.size -> when (run.save) {
+            RoundSave.Ready -> .83f
+            RoundSave.Saving -> .88f
+            RoundSave.Failed -> .83f
+            RoundSave.Saved -> .96f
+        }
+        else -> .42f + .34f * step / run.exercises.size.coerceAtLeast(1) + (if (run.picked >= 0) .07f else 0f)
     })
     val compact = LocalDensity.current.fontScale > 1.2f
+    val finish: () -> Unit = {
+        if (run != null && round === run && run.exercises.isNotEmpty() && run.step >= run.exercises.size &&
+            (run.save == RoundSave.Ready || run.save == RoundSave.Failed)) {
+            val tally = run.tally()
+            run.save = RoundSave.Saving
+            scope.launch {
+                try {
+                    if (persist != null) persist(tally) else onRoundFinished(tally)
+                    run.save = RoundSave.Saved
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (_: Exception) {
+                    run.save = RoundSave.Failed
+                }
+            }
+        }
+    }
     val leave = {
         when {
             run == null -> onBack()
@@ -182,41 +219,36 @@ internal fun GrammarFaelligScreen(
                     surfaceTag = "grammar-faellig-scene", textLegibilityFade = .85f)
             }
         }) {
-            key(run, step) {
-                Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())
-                    .padding(horizontal = 20.dp).padding(top = 9.dp, bottom = 30.dp),
-                    verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                    if (run == null) {
-                        Text("GRAMMATIK", style = DaylightLabel, color = DaylightColors.Cream)
-                        Text("Grammatik fällig", style = daylightSerif(40.sp), color = DaylightColors.Ivory)
-                    }
-                    when {
-                        run != null -> GrammarRoundRunner(run, onFinished = {
-                            if (run.save == RoundSave.Ready || run.save == RoundSave.Failed) {
-                                run.save = RoundSave.Saving
-                                scope.launch {
-                                    try {
-                                        val tally = run.tally()
-                                        if (persist != null) persist(tally) else onRoundFinished(tally)
-                                        run.save = RoundSave.Saved
-                                    } catch (cancelled: CancellationException) {
-                                        throw cancelled
-                                    } catch (_: Exception) {
-                                        run.save = RoundSave.Failed
-                                    }
-                                }
-                            }
-                        }, onExit = { round = null })
-                        data == null -> InsightLoading(label = "Lädt …", tag = "grammar_faellig_loading")
-                        data.items.isEmpty() -> InsightEmpty(
-                            title = "Die Satzsammlung fehlt.",
-                            body = "Die Sätze für die Grammatikrunden konnten nicht geladen werden.",
-                            tag = "grammar_faellig_unavailable",
-                            action = onRetryLoad?.let { retry -> { AppButton("Erneut laden", retry, tag = "grammar_faellig_retry") } },
-                        )
-                        else -> GrammarOverview(data) { patterns -> round = GrammarRoundRun(buildRound(data, patterns)) }
+            Column(Modifier.fillMaxSize().navigationBarsPadding()) {
+                key(run, step) {
+                    Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())
+                        .padding(horizontal = 20.dp).padding(top = 9.dp, bottom = 18.dp),
+                        verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                        if (run == null) {
+                            Text("GRAMMATIK", style = DaylightLabel, color = DaylightColors.Cream)
+                            Text("Grammatik fällig", style = daylightSerif(40.sp), color = DaylightColors.Ivory,
+                                modifier = Modifier.semantics { heading() })
+                        }
+                        when {
+                            run != null -> GrammarRoundBody(run)
+                            data == null -> InsightLoading(label = "Lädt …", tag = "grammar_faellig_loading")
+                            data.items.isEmpty() -> InsightEmpty(
+                                title = "Die Satzsammlung fehlt.",
+                                body = "Die Sätze für die Grammatikrunden konnten nicht geladen werden.",
+                                tag = "grammar_faellig_unavailable",
+                                action = onRetryLoad?.let { retry -> { AppButton("Erneut laden", retry, tag = "grammar_faellig_retry") } },
+                            )
+                            !data.scheduleAvailable -> InsightEmpty(
+                                title = "Grammatiktermine nicht verfügbar.",
+                                body = "Was fällig ist, konnte nicht geprüft werden.",
+                                tag = "grammar_faellig_schedule_error",
+                                action = onRetryLoad?.let { retry -> { AppButton("Erneut laden", retry, tag = "grammar_faellig_retry") } },
+                            )
+                            else -> GrammarOverview(data) { patterns -> round = GrammarRoundRun(buildRound(data, patterns)) }
+                        }
                     }
                 }
+                if (run != null) GrammarRoundActions(run, onFinished = finish, onExit = { round = null })
             }
         }
     }
@@ -224,7 +256,8 @@ internal fun GrammarFaelligScreen(
         com.example.ui.ds.ImmersiveDialog("Runde verlassen?", { confirmDiscard = false }, "grammar_round_discard_dialog",
             accent = com.example.ui.ds.HubAccent.Grammatik, scrollBody = true) {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                com.example.ui.ds.DialogText("Die Antworten dieser Runde wurden noch nicht gespeichert.")
+                com.example.ui.ds.DialogText(if (run?.save == RoundSave.Failed) "Das Speichern wurde nicht bestätigt. Du kannst es vor dem Verlassen erneut versuchen."
+                    else "Die Antworten dieser Runde wurden noch nicht gespeichert.")
                 AppButton("Weiter üben", { confirmDiscard = false }, tag = "grammar_round_stay")
                 AppButton("Runde verlassen", { confirmDiscard = false; round = null },
                     style = AppButtonStyle.Secondary, tag = "grammar_round_discard")
@@ -302,11 +335,7 @@ private fun GrammarOverview(data: GrammarFaelligData, start: (List<GrammarPatter
 }
 
 @Composable
-private fun GrammarRoundRunner(
-    run: GrammarRoundRun,
-    onFinished: () -> Unit,
-    onExit: () -> Unit,
-) {
+private fun GrammarRoundBody(run: GrammarRoundRun) {
     val exercises = run.exercises
     val index = run.step
     val picked = run.picked
@@ -316,15 +345,15 @@ private fun GrammarRoundRunner(
             title = "Keine Sätze.",
             body = "Für dieses Muster gibt es gerade keine Sätze.",
             tag = "grammar_round_empty",
-            action = { AppButton(text = "Zurück", onClick = onExit, style = AppButtonStyle.Tertiary, tag = "grammar_round_exit") },
+            action = null,
         )
         return
     }
     if (index >= exercises.size) {
         val right = results.values.sumOf { it.first }
         InsightLead(
-            kicker = "Runde beendet",
-            headline = "Geschafft: $right von ${exercises.size} richtig.",
+            kicker = "ERGEBNIS DIESER RUNDE",
+            headline = "$right von ${exercises.size} richtig.",
             headlineTag = "grammar_round_done",
         )
         InsightSection("Nach Muster") {
@@ -332,18 +361,6 @@ private fun GrammarRoundRunner(
                 val name = GrammarPatternCatalog.byId(id)?.nameDe ?: id
                 GrammarPatternMetric("$name: ${ct.first} von ${ct.second} richtig", ct.first.toFloat() / ct.second)
             }
-        }
-        when (run.save) {
-            RoundSave.Saved -> {
-                InsightNote("Runde gespeichert.", Modifier.testTag("grammar_round_saved"))
-                AppButton("Zur Übersicht", onExit, tag = "grammar_round_overview")
-            }
-            RoundSave.Failed -> {
-                InsightNote("Speichern nicht möglich. Dein Ergebnis ist noch da.", Modifier.testTag("grammar_round_save_error"))
-                AppButton("Erneut speichern", onFinished, tag = "grammar_round_finish")
-            }
-            RoundSave.Saving -> InsightLoading("Wird gespeichert …", tag = "grammar_round_saving")
-            RoundSave.Ready -> AppButton("Runde speichern", onFinished, tag = "grammar_round_finish")
         }
         return
     }
@@ -354,7 +371,10 @@ private fun GrammarRoundRunner(
         Text("Übung ${index + 1} von ${exercises.size}", style = InsightCaptionStyle, color = SonareColor.TextTertiary)
         pattern?.let { Text(it.nameDe, style = SonareType.kicker, color = SonareColor.AccentText, modifier = Modifier.testTag("grammar_round_pattern")) }
         Text("Welches Wort stand im Originalsatz?", style = MaterialTheme.typography.bodyMedium, color = SonareColor.TextSecondary)
-        Text(e.gapSentence, style = daylightSerif(34.sp), color = SonareColor.TextPrimary, modifier = Modifier.testTag("grammar_round_sentence"))
+        GlassPanel {
+            Text(e.gapSentence, style = daylightSerif(34.sp), color = SonareColor.TextPrimary,
+                modifier = Modifier.testTag("grammar_round_sentence").semantics { heading() })
+        }
         if (picked < 0) e.options.forEachIndexed { i, option ->
             AppButton(option, { run.answer(index, i) }, style = AppButtonStyle.Secondary, tag = "grammar_round_option_$i")
         }
@@ -362,7 +382,8 @@ private fun GrammarRoundRunner(
             GlassPanel {
                 val chosen = e.options[picked]
                 Text(if (picked == e.answerIndex) "Richtig: $chosen" else "Deine Wahl: $chosen", style = MaterialTheme.typography.titleMedium,
-                    color = SonareColor.TextPrimary, modifier = Modifier.testTag("grammar_round_choice"))
+                    color = SonareColor.TextPrimary, modifier = Modifier.testTag("grammar_round_choice")
+                        .semantics { liveRegion = LiveRegionMode.Polite })
                 Text(e.solutionSentence, style = SonareType.readingSm, color = SonareColor.TextPrimary,
                     modifier = Modifier.testTag("grammar_round_solution"))
             }
@@ -370,7 +391,35 @@ private fun GrammarRoundRunner(
             GrammarExampleCredit(e.sourceLabel, e.author, e.licence, e.sourceUrl, e.licenceUrl,
                 tag = "grammar_round_source", onOpenUrl = { runCatching { uri.openUri(it) } })
             ExerciseFeedbackRow(itemId = e.id, band = null, contentColor = SonareColor.TextPrimary)
-            AppButton(text = if (index + 1 < exercises.size) "Weiter" else "Ergebnis", onClick = { run.advance(index) }, tag = "grammar_round_next")
+        }
+    }
+}
+
+@Composable
+private fun GrammarRoundActions(run: GrammarRoundRun, onFinished: () -> Unit, onExit: () -> Unit) {
+    val index = run.step
+    if (index < run.exercises.size && run.picked < 0) return
+    Column(Modifier.fillMaxWidth().background(Immersive.Base).padding(horizontal = 20.dp, vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        when {
+            run.exercises.isEmpty() -> AppButton("Zurück", onExit, style = AppButtonStyle.Secondary, tag = "grammar_round_exit")
+            index < run.exercises.size -> AppButton(if (index + 1 < run.exercises.size) "Weiter" else "Ergebnis",
+                { run.advance(index) }, tag = "grammar_round_next")
+            else -> when (run.save) {
+                RoundSave.Ready -> AppButton("Runde speichern", onFinished, tag = "grammar_round_finish")
+                RoundSave.Saving -> AppButton("Wird gespeichert …", {}, enabled = false, tag = "grammar_round_saving",
+                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+                RoundSave.Failed -> {
+                    Text("Speichern nicht bestätigt.", style = MaterialTheme.typography.bodyMedium, color = SonareColor.TextPrimary,
+                        modifier = Modifier.testTag("grammar_round_save_error").semantics { liveRegion = LiveRegionMode.Polite })
+                    AppButton("Erneut speichern", onFinished, tag = "grammar_round_finish")
+                }
+                RoundSave.Saved -> {
+                    Text("Runde gespeichert.", style = MaterialTheme.typography.bodyMedium, color = SonareColor.TextPrimary,
+                        modifier = Modifier.testTag("grammar_round_saved").semantics { liveRegion = LiveRegionMode.Polite })
+                    AppButton("Zur Übersicht", onExit, tag = "grammar_round_overview")
+                }
+            }
         }
     }
 }

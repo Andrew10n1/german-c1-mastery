@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -13,18 +14,24 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -47,21 +54,36 @@ import com.example.ui.ds.DaylightColors
 import com.example.ui.ds.DaylightLabel
 import com.example.ui.ds.GlassPanel
 import com.example.ui.ds.daylightSerif
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.withContext
 
 @Composable
 internal fun GrammatikBibliothekRoute(openTopicId: String?, onBack: () -> Unit) {
     val context = LocalContext.current.applicationContext
     val uri = LocalUriHandler.current
-    val bank by produceState<List<GrammarClozeItem>?>(null, context) {
-        value = withContext(Dispatchers.IO) { GrammarClozeLoader.load(context) }
+    var reload by remember { mutableIntStateOf(0) }
+    val bank by produceState<Result<List<GrammarClozeItem>>?>(null, context, reload) {
+        value = null
+        value = withContext(Dispatchers.IO) {
+            try {
+                val items = GrammarClozeLoader.load(context)
+                check(items.isNotEmpty())
+                Result.success(items)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                Result.failure(error)
+            }
+        }
     }
     val entries = remember(bank) {
-        GrammarLibraryTopics.all.map { topic -> GrammarLibraryTopics.entry(topic, bank.orEmpty()) }
+        GrammarLibraryTopics.all.map { topic -> GrammarLibraryTopics.entry(topic, bank?.getOrNull().orEmpty()) }
     }
     GrammatikBibliothekScreen(entries, onBack, openTopicId = openTopicId, onOpenUrl = uri::openUri,
-        loadingExamples = bank == null)
+        loadingExamples = bank == null, onRetryExamples = if (bank?.isFailure == true) { { reload++ } } else null)
 }
 
 /** Topic and reference library. A link from a mistake returns directly to that mistake. */
@@ -73,6 +95,7 @@ fun GrammatikBibliothekScreen(
     openTopicId: String? = null,
     onOpenUrl: (String) -> Unit = {},
     loadingExamples: Boolean = false,
+    onRetryExamples: (() -> Unit)? = null,
 ) {
     var topicId by rememberSaveable(openTopicId) { mutableStateOf(openTopicId) }
     var fromMistake by rememberSaveable(openTopicId) { mutableStateOf(openTopicId != null) }
@@ -80,7 +103,9 @@ fun GrammatikBibliothekScreen(
     val focus = LocalFocusManager.current
     val shelf = rememberLazyListState()
     val filteredShelf = rememberLazyListState()
-    LaunchedEffect(query.trim()) { if (query.isNotBlank()) filteredShelf.scrollToItem(0) }
+    LaunchedEffect(filteredShelf) {
+        snapshotFlow { query.trim() }.drop(1).collect { if (it.isNotBlank()) filteredShelf.scrollToItem(0) }
+    }
     val pages = rememberSaveableStateHolder()
     val selected = entries.firstOrNull { it.topic.id == topicId }
     val visible = remember(entries, query) { entries.filter { it.topic.titleDe.contains(query.trim(), ignoreCase = true) } }
@@ -99,7 +124,7 @@ fun GrammatikBibliothekScreen(
             }
         }) {
             if (selected == null) {
-                LazyColumn(Modifier.fillMaxSize().padding(horizontal = 20.dp).testTag("grammar_library_shelf"),
+                LazyColumn(Modifier.fillMaxSize().imePadding().padding(horizontal = 20.dp).testTag("grammar_library_shelf"),
                     state = if (query.isBlank()) shelf else filteredShelf, verticalArrangement = Arrangement.spacedBy(14.dp)) {
                     item("introduction") {
                         Column(Modifier.padding(top = 10.dp), verticalArrangement = Arrangement.spacedBy(11.dp)) {
@@ -107,7 +132,11 @@ fun GrammatikBibliothekScreen(
                             Text("Kurz erklärt.", style = daylightSerif(40.sp), color = DaylightColors.Ivory,
                                 modifier = Modifier.semantics { heading() })
                             OutlinedTextField(query, { query = it.take(100) }, singleLine = true,
-                                label = { Text("Thema suchen") }, modifier = Modifier.fillMaxWidth().testTag("grammar_library_search"))
+                                label = { Text("Thema suchen") }, trailingIcon = {
+                                    if (query.isNotEmpty()) IconButton({ query = "" }, modifier = Modifier.testTag("grammar_library_clear")) {
+                                        Icon(Icons.Rounded.Close, "Suche löschen")
+                                    }
+                                }, modifier = Modifier.fillMaxWidth().testTag("grammar_library_search"))
                             Text(if (visible.size == 1) "1 Thema" else "${visible.size} Themen", style = MaterialTheme.typography.bodyMedium,
                                 color = DaylightColors.Ivory)
                             if (visible.isEmpty()) InsightNote(if (entries.isEmpty()) "Keine Themen verfügbar." else "Kein Thema passt zu deiner Suche.",
@@ -127,7 +156,7 @@ fun GrammatikBibliothekScreen(
                     Text("GRAMMATIK-BIBLIOTHEK", style = DaylightLabel, color = DaylightColors.Cream)
                     Text(selected.topic.titleDe, style = daylightSerif(37.sp), color = DaylightColors.Ivory,
                         modifier = Modifier.semantics { heading() })
-                    GrammarTopicDetail(selected, loadingExamples, onOpenUrl)
+                    GrammarTopicDetail(selected, loadingExamples, onRetryExamples, onOpenUrl)
                     AppButton("Alle Themen", { topicId = null; fromMistake = false }, style = AppButtonStyle.Secondary,
                         tag = "grammar_topic_all")
                 }
@@ -137,7 +166,7 @@ fun GrammatikBibliothekScreen(
 }
 
 @Composable
-private fun GrammarTopicDetail(entry: GrammarTopicEntry, loadingExamples: Boolean, onOpenUrl: (String) -> Unit) {
+private fun GrammarTopicDetail(entry: GrammarTopicEntry, loadingExamples: Boolean, onRetryExamples: (() -> Unit)?, onOpenUrl: (String) -> Unit) {
     val topic = entry.topic
     var linkError by rememberSaveable(topic.id) { mutableStateOf(false) }
     val open: (String) -> Unit = { url ->
@@ -169,7 +198,11 @@ private fun GrammarTopicDetail(entry: GrammarTopicEntry, loadingExamples: Boolea
             }
         }
     } else if (loadingExamples) InsightLoading("Beispiele werden geladen …", tag = "grammar_topic_examples_loading")
-    else if (topic.patternIds.isNotEmpty()) InsightNote("Für dieses Thema sind gerade keine Beispielsätze verfügbar.")
+    else if (topic.patternIds.isNotEmpty() && onRetryExamples != null) {
+        Text("Beispielsätze konnten nicht geladen werden.", style = MaterialTheme.typography.bodyMedium, color = DaylightColors.Ivory,
+            modifier = Modifier.testTag("grammar_topic_examples_error").semantics { liveRegion = LiveRegionMode.Polite })
+        AppButton("Beispielsätze erneut laden", onRetryExamples, style = AppButtonStyle.Secondary, tag = "grammar_topic_examples_retry")
+    } else if (topic.patternIds.isNotEmpty()) InsightNote("Für dieses Thema sind gerade keine Beispielsätze verfügbar.")
 }
 
 /** Credit remains visible beside a sourced sentence; source and license are separate optional links. */

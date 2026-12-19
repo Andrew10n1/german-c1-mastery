@@ -1,27 +1,21 @@
 package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.ExpandLess
 import androidx.compose.material.icons.rounded.ExpandMore
-import androidx.compose.material.icons.rounded.Lightbulb
-import androidx.compose.material.icons.rounded.Replay
-import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -34,15 +28,16 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.collectAsState
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -54,32 +49,30 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
@@ -110,24 +103,15 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.withContext
 
-/**
- * Vokabelkarten (Lane M, 3 Dec 2026, Instinct). Lingvist mechanics in Sonare's look:
- * full-bleed session, the sentence is the hero, the cloze blank is a drawn underline that fills
- * as you type, icon actions only, and results land as full-screen wash moments. Real repo
- * vocabulary only.
- *
- * Editorial pass (7 Dec 2026, UX audit B5): one accent (violet), Material icons with spoken names
- * instead of hand-drawn ones, self-rating buttons Nochmal / Schwer / Gut / Leicht with the scheduler's next
- * interval ([SelfGrade]), a sticky "Üben" bar on the overview with the
- * coverage chart collapsed, a quit confirmation once cards were answered, and a session summary
- * (cards, retention, time).
- */
+/** The vocabulary shelf and a review room whose result appears only after the scheduler confirms. */
 private val OnDark = PaletteB.TextPrimary
 private val Ember = AccentText
 private val Soft = Color.White.copy(alpha = 0.84f)
 private val Acc = HubAccent.Wortschatz
 
 internal class FlashData(val deck: List<Flashcard>, val ranker: VocabularyFrequencyRanker?, val corpusTokens: List<String>, val byId: Map<String, com.example.domain.model.C1VocabCard>)
+
+private data class FlashDeckRun(val onlyColloquial: Boolean, val schedule: Map<String, Long>)
 
 private val CURVE_POINTS = listOf(100, 250, 500, 1000, 2000, 3000, 5000, 7500, 10000)
 
@@ -140,23 +124,27 @@ fun FlashcardScreen(
     onEnroll: (suspend (Set<String>, Int) -> Int)? = null
 ) {
     val context = LocalContext.current
-    val store = remember { FlashcardStore(context) }
-    val sharedSchedule: Map<String, Long>? by remember(context, onEnroll != null) {
-        if (onEnroll == null) kotlinx.coroutines.flow.flowOf(emptyMap<String, Long>()) else
-            com.example.data.local.AppDatabase.getInstance(context).diagnosticDao().observeSrsStates()
-                .map { rows -> rows.associate { it.cardId to it.nextReviewAt } }
+    val store = remember(context) { FlashcardStore(context) }
+    var reload by remember { mutableIntStateOf(0) }
+    val sharedSchedule: Result<Map<String, Long>>? by remember(context, onEnroll != null, reload) {
+        val schedules = if (onEnroll == null) flowOf(emptyMap<String, Long>()) else flow {
+            emitAll(com.example.data.local.AppDatabase.getInstance(context).diagnosticDao().observeSrsStates()
+                .map { rows -> rows.associate { it.cardId to it.nextReviewAt } })
+        }
+        schedules.map { Result.success(it) }.catch {
+            if (it is CancellationException) throw it
+            emit(Result.failure(it))
+        }
     }.collectAsState(initial = null)
-    var data by remember { mutableStateOf<FlashData?>(null) }
-    LaunchedEffect(Unit) {
-        data = withContext(Dispatchers.IO) {
-            runCatching {
+    var load by remember(context, reload) { mutableStateOf<Result<FlashData>?>(null) }
+    LaunchedEffect(context, reload) {
+        load = withContext(Dispatchers.IO) {
+            try {
                 val bundle = com.example.data.curriculum.RepoBundleLoader.load(context)
                 val expansion = com.example.data.curriculum.YearExpansionLoader.load(context)
                 // His own words first: every word saved from the reader, video or audio is a card.
-                val mine = runCatching {
-                    com.example.data.local.AppDatabase.getInstance(context).savedVocabularyDao().getAllOnce()
-                        .mapNotNull { FlashcardEngine.fromSavedWord(it.id, it.word, it.translation, it.contextSentence, it.exampleDe) }
-                }.getOrDefault(emptyList())
+                val mine = com.example.data.local.AppDatabase.getInstance(context).savedVocabularyDao().getAllOnce()
+                    .mapNotNull { FlashcardEngine.fromSavedWord(it.id, it.word, it.translation, it.contextSentence, it.exampleDe) }
                 val libraryCards = bundle.repoVocabCards + expansion.extraVocabCards
                 val deck = FlashcardEngine.mergeDecks(
                     mine,
@@ -166,8 +154,12 @@ fun FlashcardScreen(
                 val ranker = runCatching {
                     VocabularyFrequencyRanker.fromAssetJson(context.assets.open("de_frequency_ranks.json").bufferedReader().use { it.readText() })
                 }.getOrNull()
-                FlashData(deck, ranker, deck.flatMap { VocabCoverage.tokenize(it.exampleDe) }, libraryCards.associateBy { it.id })
-            }.getOrDefault(FlashData(emptyList(), null, emptyList(), emptyMap()))
+                Result.success(FlashData(deck, ranker, deck.flatMap { VocabCoverage.tokenize(it.exampleDe) }, libraryCards.associateBy { it.id }))
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                Result.failure(error)
+            }
         }
     }
     val now = System.currentTimeMillis()
@@ -175,40 +167,39 @@ fun FlashcardScreen(
     // 01:00/02:00 in Germany, so late-evening reviews counted for the previous day.
     val today = com.example.domain.engine.ProgressSeries.epochDay(now, java.util.TimeZone.getDefault())
     var tool by rememberSaveable { mutableStateOf(VocabTool.None) }
-    var running by remember { mutableStateOf(false) }
-    var colloquialOnly by remember { mutableStateOf(false) }
+    var session by remember { mutableStateOf<FlashDeckRun?>(null) }
+    val active = session
+    val pages = rememberSaveableStateHolder()
     var round by remember { mutableIntStateOf(0) }
     var roundChapter by remember(round) { mutableStateOf(.48f) }
     var toolChapter by remember(tool) { mutableStateOf(VocabToolChapter.PROMPT) }
     val focus = rememberSonareCinematicChapter(when {
-        running -> roundChapter
+        active != null -> roundChapter
         tool != VocabTool.None -> toolChapter.position
-        data == null || sharedSchedule == null -> .12f
+        load?.isSuccess != true || sharedSchedule?.isSuccess != true -> .12f
         else -> .29f
     })
     val compact = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.25f ||
         androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp < 650
     Box(modifier.fillMaxSize().background(Immersive.Base).statusBarsPadding()) {
-        SonareCinematicBay(focus, if (running || compact) 178.dp else 260.dp,
-            theatreAlpha = if (running || tool != VocabTool.None) .33f else .80f,
+        SonareCinematicBay(focus, if (active != null || compact) 178.dp else 260.dp,
+            theatreAlpha = if (active != null || tool != VocabTool.None) .33f else .80f,
             modifier = Modifier.padding(start = 14.dp, end = 14.dp, top = 48.dp))
-        val d = data
-        val schedule = sharedSchedule
+        val d = load?.getOrNull()
+        val schedule = sharedSchedule?.getOrNull()
+        val finishRound: () -> Unit = { session = null; round++ }
         when {
-            d == null || schedule == null -> {
-                VocabOverviewBack(onBack)
-                Text("Karten werden vorbereitet", style = DaylightLabel, color = Soft, modifier = Modifier.align(Alignment.Center)
-                    .semantics { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite }.testTag("flashcards_loading"))
+            active != null && d != null -> androidx.compose.runtime.key(round) {
+                FlashcardSession(
+                    if (active.onlyColloquial) FlashData(d.deck.filter { it.slice != null }, d.ranker, d.corpusTokens, d.byId) else d,
+                    store, today, onFinished = finishRound, onBack = finishRound, onSaveReview = onSaveReview,
+                    translation = translation, onTranslateSentence = onTranslateSentence, sharedDueAt = active.schedule,
+                    now = now, onChapter = { value -> roundChapter = value }
+                )
             }
-            d.deck.isEmpty() -> {
-                VocabOverviewBack(onBack)
-                Text("Noch keine Karten", style = daylightSerif(28.sp), color = OnDark,
-                    modifier = Modifier.align(Alignment.Center).padding(24.dp).testTag("flashcards_empty"))
-            }
-            running -> androidx.compose.runtime.key(round) { FlashcardSession(if (colloquialOnly) FlashData(d.deck.filter { it.slice != null }, d.ranker, d.corpusTokens, d.byId) else d, store, today, onFinished = { running = false; round++ }, onBack = { running = false; round++ }, onSaveReview = onSaveReview, translation = translation, onTranslateSentence = onTranslateSentence, sharedDueAt = schedule, now = now, onChapter = { value -> roundChapter = value }) }
-            else -> {
+            d != null && tool != VocabTool.None -> {
                 val library = remember(d) { d.deck.filter { !it.mine && it.id in d.byId } }
-                val closeTool: () -> Unit = { tool = VocabTool.None; round += 1 }
+                val closeTool: () -> Unit = { tool = VocabTool.None; round++ }
                 val enroll: suspend (Set<String>, Int) -> Int = { ids, days ->
                     // Local-only legacy history keeps its date; the shared DAO also refuses to replace a row.
                     requireNotNull(onEnroll)(ids - store.load().keys, days)
@@ -216,11 +207,19 @@ fun FlashcardScreen(
                 when (tool) {
                     VocabTool.Placement -> VocabPlacementScreen(library, d.ranker, enroll, closeTool, closeTool) { toolChapter = it }
                     VocabTool.Import -> VocabImportScreen(library, enroll, closeTool, closeTool) { toolChapter = it }
-                    VocabTool.None -> androidx.compose.runtime.key(round) {
-                        Overview(d, store, today, schedule, now, onStart = { onlyColloquial -> colloquialOnly = onlyColloquial; running = true },
-                            onBack = onBack, onTool = if (onEnroll != null) { chosen -> tool = chosen } else null)
-                    }
+                    VocabTool.None -> Unit
                 }
+            }
+            load?.isFailure == true || sharedSchedule?.isFailure == true -> FlashcardShelfStatus(
+                if (load?.isFailure == true) "Karten konnten nicht geladen werden." else "Wiederholungstermine konnten nicht geladen werden.",
+                "flashcards_load_error", onBack, onRetry = { reload++ }
+            )
+            d == null || schedule == null -> FlashcardShelfStatus("Karten werden vorbereitet", "flashcards_loading", onBack)
+            d.deck.isEmpty() -> FlashcardShelfStatus("Noch keine Karten", "flashcards_empty", onBack)
+            else -> pages.SaveableStateProvider("flashcards-shelf") {
+                Overview(d, store, today, schedule, now, refreshKey = round, onStart = { onlyColloquial ->
+                    if (session == null) session = FlashDeckRun(onlyColloquial, schedule)
+                }, onBack = onBack, onTool = if (onEnroll != null) { chosen -> tool = chosen } else null)
             }
         }
     }
@@ -233,14 +232,27 @@ private fun VocabOverviewBack(onBack: () -> Unit) {
     }
 }
 
+@Composable
+private fun FlashcardShelfStatus(message: String, tag: String, onBack: () -> Unit, onRetry: (() -> Unit)? = null) {
+    Column(Modifier.fillMaxSize().navigationBarsPadding()) {
+        VocabOverviewBack(onBack)
+        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(24.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            Text(message, style = daylightSerif(30.sp), color = OnDark,
+                modifier = Modifier.testTag(tag).semantics { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite })
+            if (onRetry != null) com.example.ui.ds.AppButton("Erneut laden", onRetry, tag = "flashcards_load_retry")
+        }
+    }
+}
+
 private enum class VocabTool { None, Placement, Import }
 
 internal fun practicedVocabularyExpressions(deck: List<Flashcard>, states: Map<String, CardState>): List<String> =
     deck.filter { (states[it.id]?.box ?: 0) > 0 }.map { it.expression }
 
 @Composable
-private fun Overview(d: FlashData, store: FlashcardStore, today: Long, sharedDueAt: Map<String, Long>, now: Long, onStart: (Boolean) -> Unit, onBack: () -> Unit, onTool: ((VocabTool) -> Unit)?) {
-    val states = remember { store.load() }
+private fun Overview(d: FlashData, store: FlashcardStore, today: Long, sharedDueAt: Map<String, Long>, now: Long, refreshKey: Int, onStart: (Boolean) -> Unit, onBack: () -> Unit, onTool: ((VocabTool) -> Unit)?) {
+    val states = remember(store, refreshKey) { store.load() }
     val inTraining = d.deck.count { it.id in states || it.id in sharedDueAt }
     val sure = d.deck.count { (states[it.id]?.box ?: 0) >= 3 }
     val due = FlashcardEngine.dueCount(d.deck, states, today, sharedDueAt, now)
@@ -249,20 +261,21 @@ private fun Overview(d: FlashData, store: FlashcardStore, today: Long, sharedDue
     val sampleCoverage = remember(known, sample) { VocabCoverage.knownCoverage(VocabCoverage.tokenize(sample), known) }
     val corpusCoverage = remember(known) { VocabCoverage.knownCoverage(d.corpusTokens, known) }
     val curve = remember(d) { d.ranker?.let { r -> VocabCoverage.curve(d.corpusTokens, r::rankOf, CURVE_POINTS) } }
-    var slider by remember { mutableStateOf(2000f) }
+    var slider by rememberSaveable { mutableStateOf(2000f) }
     // The coverage chart is a deep-dive: collapsed by default so the start button stays in reach.
     var showCurve by rememberSaveable { mutableStateOf(false) }
     val colloquial = d.deck.count { it.slice != null }
 
-    val compact = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.25f
-    Column(Modifier.fillMaxSize().testTag("flashcards_overview")) {
+    val compact = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.25f ||
+        androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp < 560
+    Column(Modifier.fillMaxSize().navigationBarsPadding().testTag("flashcards_overview")) {
         VocabOverviewBack(onBack)
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 16.dp)) {
             SbeTitle("Wortschatz", size = if (compact) 34.sp else 46.sp)
             Spacer(Modifier.height(8.dp))
             // Editorial rebuild (12 Dec 2026): the word count is the cover, a giant outlined numeral over the
             // violet stage, like Profil's numbers. Same value, same tag.
-            Box(Modifier.fillMaxWidth().height(if (compact) 112.dp else 135.dp)) {
+            Box(Modifier.fillMaxWidth().heightIn(min = if (compact) 0.dp else 135.dp)) {
                 Text(
                     "$inTraining",
                     style = daylightSerif(if (compact) 52.sp else 108.sp, lineHeightEm = 0.95f).copy(
@@ -324,6 +337,10 @@ private fun Overview(d: FlashData, store: FlashcardStore, today: Long, sharedDue
                 }
                 Spacer(Modifier.height(24.dp))
             }
+            if (colloquial > 0 && compact) {
+                com.example.ui.ds.ImmersiveButton("Nur Umgangssprache · $colloquial", { onStart(true) }, "flashcards_start_colloquial", primary = false, accent = Acc)
+                Spacer(Modifier.height(16.dp))
+            }
             if (onTool != null) {
                 com.example.ui.ds.ImmersiveButton("Wortschatz einstufen", { onTool(VocabTool.Placement) }, "flashcards_placement", primary = false, accent = Acc)
                 Spacer(Modifier.height(12.dp))
@@ -340,7 +357,7 @@ private fun Overview(d: FlashData, store: FlashcardStore, today: Long, sharedDue
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             com.example.ui.ds.ImmersiveButton(if (due > 0) "Üben · $due fällig" else "Üben", { onStart(false) }, "flashcards_start", accent = Acc)
-            if (colloquial > 0) {
+            if (colloquial > 0 && !compact) {
                 com.example.ui.ds.ImmersiveButton("Nur Umgangssprache · $colloquial", { onStart(true) }, "flashcards_start_colloquial", primary = false, accent = Acc)
             }
         }
@@ -405,6 +422,7 @@ internal fun FlashcardSession(
     val deck = d.deck
     val reviewer = remember(store, onSaveReview) { ConfirmedFlashcardReviewer(store, onSaveReview) }
     val scope = rememberCoroutineScope()
+    val focusManager = LocalFocusManager.current
     val states = remember(store) { store.load().toMutableMap() }
     val before = remember { VocabCoverage.knownCoverage(d.corpusTokens, VocabCoverage.knownTokens(practicedVocabularyExpressions(deck, states))) }
     val trainedBefore = remember { states.size }
@@ -418,6 +436,7 @@ internal fun FlashcardSession(
     val haptic = rememberResultHaptics()
 
     if (queue.isEmpty() || position >= queue.size) {
+        BackHandler(onBack = onFinished)
         androidx.compose.runtime.SideEffect { onChapter(.96f) }
         val after = VocabCoverage.knownCoverage(d.corpusTokens, VocabCoverage.knownTokens(practicedVocabularyExpressions(deck, states)))
         val newWords = states.size - trainedBefore
@@ -438,6 +457,7 @@ internal fun FlashcardSession(
     var saving by remember(position) { mutableStateOf(false) }
     var failed by remember(position) { mutableStateOf<FlashReviewAttempt?>(null) }
     var revealed by remember(position) { mutableStateOf(false) }
+    var repeatInRound by remember(position) { mutableStateOf(false) }
     val answer = card.clozeAnswer ?: card.expression
 
     androidx.compose.runtime.SideEffect {
@@ -455,6 +475,7 @@ internal fun FlashcardSession(
         if (saving || result != null || attempt.position != position) return
         saving = true
         failed = null
+        focusManager.clearFocus()
         val previous = states[card.id]
         scope.launch {
             try {
@@ -471,6 +492,7 @@ internal fun FlashcardSession(
                 if (attempt.grade == CardGrade.MISSED && card.id !in requeued) {
                     requeued = requeued + card.id
                     queue.add(card)
+                    repeatInRound = true
                 }
             } catch (_: TimeoutCancellationException) {
                 if (position == attempt.position) failed = attempt
@@ -497,7 +519,7 @@ internal fun FlashcardSession(
     LaunchedEffect(typed, position) {
         if (result == null && !revealed && typed.isNotBlank() && FlashcardEngine.checkAnswer(typed, answer) == CardGrade.KNEW) finish(CardGrade.KNEW)
     }
-    Box(Modifier.fillMaxSize()) {
+    Box(Modifier.fillMaxSize().imePadding()) {
         if (!saving && failed == null && !revealed && result == null) {
             val context = LocalContext.current
             val speech = com.example.audio.rememberGermanSpeechRecognizerController()
@@ -536,9 +558,9 @@ internal fun FlashcardSession(
             } ?: com.example.ui.components.SentenceTranslationUiState.Hidden
             VocabClozeCard(
                 content = VocabClozeContent(card.clozeSentence, answer, card.meaningEn, metadata?.grammarTag,
-                    contextDe = otherExample),
+                    contextDe = otherExample, meaningFromSavedWord = card.mine),
                 position = position + 1, total = queue.size, typed = typed, onTyped = { typed = it },
-                onCheck = { if (typed.isNotBlank()) check() }, onLearn = { revealed = true }, onHome = ::requestQuit,
+                onCheck = { if (typed.isNotBlank()) check() }, onLearn = { focusManager.clearFocus(); revealed = true }, onHome = ::requestQuit,
                 onMic = {
                     when {
                         speech.isListening -> speech.stopListening()
@@ -555,65 +577,60 @@ internal fun FlashcardSession(
                 insideEditorialRoom = true
             )
         }
-        if (!saving && failed == null && revealed && result == null) {
-            Column(Modifier.fillMaxSize()) {
-                Box(Modifier.fillMaxWidth().padding(horizontal = 5.dp, vertical = 6.dp)) {
-                    IconAction("flashcards_back", "Sitzung beenden", ::requestQuit, Icons.Rounded.Close)
-                }
-                Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(24.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                    Text(answer, style = daylightSerif(40.sp), color = OnDark, textAlign = TextAlign.Center,
-                        modifier = Modifier.testTag("flashcards_answer"))
-                    if (card.exampleDe.isNotBlank()) Text(card.exampleDe, style = daylightSerif(25.sp), color = OnDark)
-                    Text("Wie gut wusstest du es?", style = DaylightLabel, color = Soft)
-                    val useLocalIntervals = onSaveReview == null
-                    fun hint(sg: SelfGrade) = if (useLocalIntervals) FlashcardSessionLogic.hintFor(sg.grade, states[card.id], today) else ""
-                    if (androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.25f) {
-                        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            SelfGrade.entries.forEach { sg -> GradeButton(sg, hint(sg),
-                                { finish(sg.grade, self = true) }, Modifier.fillMaxWidth()) }
-                        }
-                    } else {
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            SelfGrade.entries.forEach { sg -> GradeButton(sg, hint(sg),
-                                { finish(sg.grade, self = true) }, Modifier.weight(1f)) }
-                        }
-                    }
-                }
-            }
-        }
-        if (saving || failed != null) {
+        if (revealed || saving || failed != null || result != null) {
             val retry = failed
-            Column(Modifier.fillMaxSize()) {
-                if (retry != null) Box(Modifier.fillMaxWidth().padding(horizontal = 5.dp, vertical = 6.dp)) {
-                    IconAction("flashcards_back", "Sitzung beenden", ::requestQuit, Icons.Rounded.Close)
-                }
-                Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(28.dp),
-                    verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                    Text(if (saving) "Wiederholung wird gespeichert …" else "Speichern nicht bestätigt.",
-                        style = daylightSerif(31.sp), color = OnDark,
-                        modifier = Modifier.testTag(if (saving) "flashcards_saving" else "flashcards_save_error")
-                            .semantics { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite })
-                    Text(answer, style = daylightSerif(26.sp), color = OnDark)
-                    if (retry != null) {
-                        Text("Beim erneuten Speichern bleibt deine Antwort gleich.", color = Soft)
-                        com.example.ui.ds.AppButton("Erneut speichern", { write(retry) }, tag = "flashcards_save_retry")
+            val g = result
+            val stored = receipt
+            val confirmed = g != null && stored != null
+            val phaseScroll = androidx.compose.runtime.key(saving, confirmed, retry != null) { rememberScrollState() }
+            Column(Modifier.fillMaxSize().navigationBarsPadding()) {
+                FlashcardRoundHeader(position + 1, queue.size, ::requestQuit, enabled = !saving)
+                Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(phaseScroll).padding(24.dp),
+                    verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                    when {
+                        g != null && stored != null -> {
+                            val nextDue = stored.sharedDueAt?.let {
+                                FlashcardSessionLogic.confirmedDueLabelDe(it, System.currentTimeMillis(), java.util.TimeZone.getDefault())
+                            } ?: FlashcardSessionLogic.intervalLabelDe(stored.localState.dueDay - today)
+                            FlashcardResult(g, selfRated, answer, nextDue, mirrored = stored.mirrorSaved, repeatInRound = repeatInRound)
+                        }
+                        saving || retry != null -> {
+                            Text(if (saving) "Wiederholung wird gespeichert …" else "Speichern nicht bestätigt.",
+                                style = daylightSerif(31.sp), color = OnDark,
+                                modifier = Modifier.testTag(if (saving) "flashcards_saving" else "flashcards_save_error")
+                                    .semantics { heading(); liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite })
+                            Text(answer, style = daylightSerif(26.sp), color = OnDark)
+                            if (retry != null) Text("Beim erneuten Speichern bleibt deine Antwort gleich.", color = Soft)
+                        }
+                        else -> {
+                            Text(answer, style = daylightSerif(38.sp), color = OnDark,
+                                modifier = Modifier.testTag("flashcards_answer").semantics { heading() })
+                            if (card.exampleDe.isNotBlank()) Text(card.exampleDe, style = daylightSerif(24.sp), color = OnDark)
+                            Text("Wie gut wusstest du es?", style = DaylightLabel, color = Soft)
+                            fun hint(sg: SelfGrade) = if (onSaveReview == null) FlashcardSessionLogic.hintFor(sg.grade, states[card.id], today) else ""
+                            BoxWithConstraints(Modifier.fillMaxWidth()) {
+                                val stack = maxWidth < 400.dp || androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.25f
+                                if (stack) Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    SelfGrade.entries.forEach { sg -> GradeButton(sg, hint(sg), { finish(sg.grade, self = true) }, Modifier.fillMaxWidth()) }
+                                } else Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    SelfGrade.entries.forEach { sg -> GradeButton(sg, hint(sg), { finish(sg.grade, self = true) }, Modifier.weight(1f)) }
+                                }
+                            }
+                        }
                     }
                 }
-            }
-        }
-        val g = result
-        val stored = receipt
-        if (g != null && stored != null) {
-            val nextDue = stored.sharedDueAt?.let {
-                FlashcardSessionLogic.confirmedDueLabelDe(it, System.currentTimeMillis(), java.util.TimeZone.getDefault())
-            } ?: FlashcardSessionLogic.intervalLabelDe(stored.localState.dueDay - today)
-            val reviewedIndex = position
-            ResultWash(g, selfRated, answer, nextDue, mirrored = stored.mirrorSaved) {
-                if (position == reviewedIndex) position++
-            }
-            Box(Modifier.align(Alignment.TopStart).padding(horizontal = 5.dp, vertical = 6.dp)) {
-                IconAction("flashcards_back", "Sitzung beenden", ::requestQuit, Icons.Rounded.Close)
+                if (saving || retry != null || confirmed) {
+                    val reviewedIndex = position
+                    Column(Modifier.fillMaxWidth().background(Immersive.Base).padding(horizontal = 20.dp, vertical = 8.dp)) {
+                        when {
+                            confirmed -> com.example.ui.ds.AppButton("Weiter", {
+                                if (position == reviewedIndex) position++
+                            }, tag = "flashcards_next")
+                            retry != null -> com.example.ui.ds.AppButton("Erneut speichern", { write(retry) }, tag = "flashcards_save_retry")
+                            else -> com.example.ui.ds.AppButton("Weiter", {}, enabled = false, tag = "flashcards_next_pending")
+                        }
+                    }
+                }
             }
         }
         if (showQuit) {
@@ -647,8 +664,9 @@ internal fun GradeButton(grade: SelfGrade, hint: String, onClick: () -> Unit, mo
 /** End of a session: headline, retention ring and three numbers (cards, retained, time), then "Weiter". */
 @Composable
 internal fun SessionSummary(queueWasEmpty: Boolean, newWords: Int, cards: Int, retention: Int, elapsedMs: Long, before: String, after: String, onFinished: () -> Unit) {
-    val large = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.25f
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(28.dp),
+    val large = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.25f ||
+        androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp <= 360
+    Column(Modifier.fillMaxSize().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(28.dp),
         verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
         Text(FlashcardSessionLogic.headlineDe(queueWasEmpty, newWords), style = daylightSerif(40.sp), color = OnDark, textAlign = TextAlign.Center, modifier = Modifier.testTag("flashcards_done"))
         Spacer(Modifier.height(14.dp))
@@ -687,7 +705,7 @@ private fun Stat(value: String, label: String, tag: String) {
 internal fun QuitDialog(onContinue: () -> Unit, onQuit: () -> Unit, unsavedReview: Boolean = false) {
     Dialog(onDismissRequest = onContinue) {
         Column(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Immersive.Surface2).padding(24.dp).testTag("flashcards_quit_dialog"),
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Immersive.Surface2).verticalScroll(rememberScrollState()).padding(24.dp).testTag("flashcards_quit_dialog"),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             Text("Sitzung beenden?", style = daylightSerif(24.sp), color = Color.White)
@@ -703,42 +721,21 @@ internal fun QuitDialog(onContinue: () -> Unit, onQuit: () -> Unit, unsavedRevie
     }
 }
 
-/** Full-screen result moment: a violet glow for a hit, a soft dim for a miss. Tap to continue. */
+/** A confirmed grade is a receipt, never an advance or a prediction. */
 @Composable
-private fun ResultWash(grade: CardGrade, selfRated: Boolean, answer: String, nextDue: String, mirrored: Boolean, onContinue: () -> Unit) {
-    val glow = when (grade) {
-        CardGrade.EASY, CardGrade.KNEW -> Brush.radialGradient(listOf(Immersive.Violet.copy(alpha = 0.16f), Color.Transparent), radius = 1100f)
-        CardGrade.ALMOST -> Brush.radialGradient(listOf(Immersive.Violet.copy(alpha = 0.08f), Color.Transparent), radius = 1100f)
-        CardGrade.MISSED -> Brush.radialGradient(listOf(Color.White.copy(alpha = 0.05f), Color.Transparent), radius = 1300f)
-    }
-    val headline = when (grade) {
-        CardGrade.EASY -> "Leicht gemerkt"
-        CardGrade.KNEW -> if (selfRated) "Gut gemerkt" else "Richtig"
-        CardGrade.ALMOST -> if (selfRated) "Schwer, kommt bald wieder" else "Fast, achte auf die Schreibung"
-        CardGrade.MISSED -> "Kommt gleich nochmal"
-    }
-    val icon: ImageVector = if (grade == CardGrade.MISSED) Icons.Rounded.Replay else Icons.Rounded.Check
-    Box(
-        Modifier.fillMaxSize()
-            .background(Immersive.Base.copy(alpha = 0.73f))
-            .background(glow),
-        contentAlignment = Alignment.Center
-    ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 28.dp, vertical = 64.dp)) {
-            Icon(icon, contentDescription = null, tint = if (grade == CardGrade.MISSED) OnDark.copy(alpha = 0.7f) else Ember, modifier = Modifier.size(44.dp))
-            Spacer(Modifier.height(18.dp))
-            Text(headline, style = daylightSerif(34.sp), color = Color.White, textAlign = TextAlign.Center, modifier = Modifier.testTag("flashcards_result"))
-            Spacer(Modifier.height(10.dp))
-            Text(answer, style = daylightSerif(48.sp), color = if (grade == CardGrade.MISSED) Color.White else Ember, textAlign = TextAlign.Center, modifier = Modifier.testTag("flashcards_answer"))
-            if (nextDue.isNotBlank()) {
-                Spacer(Modifier.height(12.dp))
-                Text("Wiederholen: $nextDue", style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 15.sp), color = Soft, modifier = Modifier.testTag("flashcards_next_due"))
-            }
-            Spacer(Modifier.height(26.dp))
-            if (!mirrored) Text("Termin gespeichert. Die Kartenübersicht ist noch nicht aktualisiert.", color = Soft)
-            com.example.ui.ds.AppButton("Weiter", onContinue, tag = "flashcards_next")
-        }
+private fun FlashcardResult(grade: CardGrade, selfRated: Boolean, answer: String, nextDue: String, mirrored: Boolean, repeatInRound: Boolean) {
+    val shape = RoundedCornerShape(16.dp)
+    Column(Modifier.fillMaxWidth().clip(shape)
+        .background(Brush.verticalGradient(listOf(Immersive.Violet.copy(alpha = .22f), Immersive.Surface2)))
+        .border(1.dp, Color.White.copy(alpha = .14f), shape).padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text("WIEDERHOLUNG", style = DaylightLabel, color = Ember)
+        Text(FlashcardSessionLogic.resultHeadlineDe(grade, selfRated, repeatInRound), style = daylightSerif(32.sp), color = OnDark,
+            modifier = Modifier.testTag("flashcards_result").semantics { heading(); liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite })
+        Text(answer, style = daylightSerif(36.sp), color = OnDark, modifier = Modifier.testTag("flashcards_answer"))
+        if (nextDue.isNotBlank()) Text("Wiederholen: $nextDue", style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 15.sp),
+            color = Soft, modifier = Modifier.testTag("flashcards_next_due"))
+        if (!mirrored) Text("Termin gespeichert. Die Kartenübersicht ist noch nicht aktualisiert.", color = Soft)
     }
 }
 

@@ -69,9 +69,16 @@ internal object FlashcardSessionLogic {
     /** Label under the card count: "Karte" or "Karten". */
     fun cardsLabelDe(count: Int): String = if (count == 1) "Karte" else "Karten"
 
+    fun resultHeadlineDe(grade: CardGrade, selfRated: Boolean, repeatInRound: Boolean): String = when (grade) {
+        CardGrade.EASY -> "Leicht gemerkt"
+        CardGrade.KNEW -> if (selfRated) "Gut gemerkt" else "Richtig"
+        CardGrade.ALMOST -> if (selfRated) "Schwer gemerkt" else "Fast, achte auf die Schreibung"
+        CardGrade.MISSED -> if (repeatInRound) "Kommt in dieser Runde nochmal" else "Noch nicht gemerkt"
+    }
+
     /** Headline of the finished session; plural-correct, and honest when nothing new was started. */
     fun headlineDe(queueWasEmpty: Boolean, newWords: Int): String = when {
-        queueWasEmpty -> "Heute ist alles wiederholt"
+        queueWasEmpty -> "Keine Karten für diese Runde"
         newWords == 1 -> "1 neue Karte bearbeitet"
         newWords > 1 -> "$newWords neue Karten bearbeitet"
         else -> "Sitzung geschafft"

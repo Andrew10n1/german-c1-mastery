@@ -36,7 +36,7 @@ import org.robolectric.annotation.GraphicsMode
 
 @RunWith(SonareRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], application = Application::class, qualifiers = "w360dp-h820dp-xxhdpi")
+@Config(sdk = [35], application = Application::class, qualifiers = "w320dp-h820dp-xxhdpi")
 class FlashcardReviewHostTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
 
@@ -82,17 +82,23 @@ class FlashcardReviewHostTest {
                 }
             }
             fun tag(tag: String) = compose.onNodeWithTag(tag)
+            val backAnchor = tag("flashcards_back").assertIsDisplayed().fetchSemanticsNode().boundsInRoot
             tag("vocab_learn").assertIsDisplayed().performClick()
             tag("flashcards_knew").performScrollTo().performClick()
             tag("flashcards_saving").assertIsDisplayed()
+            tag("flashcards_back").assertIsDisplayed().assertIsNotEnabled()
+            tag("flashcards_next_pending").assertIsDisplayed().assertIsNotEnabled()
+            assertEquals(backAnchor, tag("flashcards_back").fetchSemanticsNode().boundsInRoot)
+            compose.runOnIdle { compose.activity.onBackPressedDispatcher.onBackPressed(); assertEquals(0, exits) }
             tag("flashcards_result").assertDoesNotExist()
             assertTrue(prefs.load().isEmpty())
             compose.runOnIdle { releaseWrite.complete(Unit) }
             compose.waitUntil(8_000) { compose.onAllNodesWithTag("flashcards_save_error").fetchSemanticsNodes().isNotEmpty() }
             tag("flashcards_next").assertDoesNotExist()
+            assertEquals(backAnchor, tag("flashcards_back").assertIsEnabled().fetchSemanticsNode().boundsInRoot)
             assertTrue(prefs.load().isEmpty())
             snap("01-flashcard-save-unconfirmed-200")
-            tag("flashcards_save_retry").performScrollTo().performClick()
+            tag("flashcards_save_retry").assertIsDisplayed().performClick()
             compose.waitUntil(8_000) { compose.onAllNodesWithTag("flashcards_result").fetchSemanticsNodes().isNotEmpty() }
             tag("flashcards_result").assertTextEquals("Gut gemerkt")
             tag("flashcards_next_due").assertExists()
@@ -105,7 +111,7 @@ class FlashcardReviewHostTest {
             assertTrue(prefs.load().containsKey(reviews.single().cardId))
             synchronized(appended) { assertEquals(listOf(reviews.single().cardId), appended) }
             compose.runOnIdle { assertEquals(2, calls.size); assertEquals(calls[0], calls[1]); assertEquals(0, exits) }
-            tag("flashcards_next").performScrollTo().performClick()
+            tag("flashcards_next").assertIsDisplayed().performClick()
             tag("flashcards_result").assertDoesNotExist()
             tag("vocab_learn").assertExists()
             println("SONARE_FLASHCARD_HOST_OK roomCommitOnce=true retrySameAttempt=true nextExplicit=true font=200")
@@ -148,11 +154,15 @@ class FlashcardReviewHostTest {
         compose.waitUntil(15_000) { compose.onAllNodesWithTag("flashcards_overview").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithTag("flashcards_start").assertIsDisplayed()
         snap("03-flashcard-bundled-overview")
+        val sample = compose.onNodeWithTag("flashcards_sample")
+        sample.performScrollTo().assertIsDisplayed()
+        val sampleAnchor = sample.fetchSemanticsNode().boundsInRoot
         compose.onNodeWithTag("flashcards_start").performClick()
         compose.onNodeWithTag("vocab_learn").assertIsDisplayed()
         snap("04-flashcard-bundled-cloze")
         compose.onNodeWithTag("flashcards_back").performClick()
         compose.onNodeWithTag("flashcards_overview").assertIsDisplayed()
+        assertEquals(sampleAnchor, sample.assertIsDisplayed().fetchSemanticsNode().boundsInRoot)
         compose.runOnIdle { assertEquals(0, exits) }
     }
 

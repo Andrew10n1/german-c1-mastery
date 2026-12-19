@@ -74,6 +74,12 @@ class FlashcardSessionLogicTest {
         }
     }
 
+    @Test fun aMissOnlyPromisesAnInRoundRepeatWhenOneWasActuallyQueued() {
+        assertEquals("Kommt in dieser Runde nochmal", FlashcardSessionLogic.resultHeadlineDe(CardGrade.MISSED, true, true))
+        assertEquals("Noch nicht gemerkt", FlashcardSessionLogic.resultHeadlineDe(CardGrade.MISSED, true, false))
+        assertEquals("Gut gemerkt", FlashcardSessionLogic.resultHeadlineDe(CardGrade.KNEW, true, false))
+    }
+
     @Test fun gradeDescriptionNamesTheNextReview() {
         assertEquals("Gut. Nächste Wiederholung: morgen", FlashcardSessionLogic.gradeDescriptionDe(SelfGrade.GOOD, "morgen"))
     }
@@ -101,7 +107,7 @@ class FlashcardSessionLogicTest {
         assertEquals("Karte", FlashcardSessionLogic.cardsLabelDe(1))
         assertEquals("Karten", FlashcardSessionLogic.cardsLabelDe(0))
         assertEquals("Karten", FlashcardSessionLogic.cardsLabelDe(12))
-        assertEquals("Heute ist alles wiederholt", FlashcardSessionLogic.headlineDe(true, 0))
+        assertEquals("Keine Karten für diese Runde", FlashcardSessionLogic.headlineDe(true, 0))
         assertEquals("1 neue Karte bearbeitet", FlashcardSessionLogic.headlineDe(false, 1))
         assertEquals("4 neue Karten bearbeitet", FlashcardSessionLogic.headlineDe(false, 4))
         assertEquals("Sitzung geschafft", FlashcardSessionLogic.headlineDe(false, 0))
