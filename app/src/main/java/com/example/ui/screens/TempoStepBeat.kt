@@ -27,6 +27,13 @@ import kotlinx.coroutines.withContext
 /** The session's pause sheet also pauses the isolated tempo player and cancels its mic. */
 internal val LocalDailyTempoPaused = staticCompositionLocalOf { false }
 
+/** Camera marks for the interaction, not learner progress or evidence. */
+internal enum class TempoEchoStage(val offset: Float) {
+    Waiting(-.09f), Playing(.04f), ReadyToSpeak(.10f), Recording(.15f), Compared(.18f), Recap(.23f), Limited(-.12f), Paused(-.15f)
+}
+internal val LocalTempoStageDispatch = staticCompositionLocalOf<((String, TempoEchoStage) -> Unit)?> { null }
+
+
 /** Clip -> planner candidate. Only the lines the loop would really offer count as usable. */
 internal fun tempoCandidates(clips: NativeSpeedClips): List<TempoClipCandidate> =
     clips.clips.map { clip ->
@@ -56,16 +63,19 @@ internal fun renderVisualTempoBeat(
     onComplete: () -> Unit
 ) {
     val context = LocalContext.current
+    val onStage = LocalTempoStageDispatch.current
     val loaded by produceState<NativeSpeedClips?>(initialValue = suppliedCatalogue, beat.id, suppliedCatalogue) {
         if (suppliedCatalogue == null) value = withContext(Dispatchers.IO) { NativeSpeedClipsLoader.load(context).getOrNull() ?: NativeSpeedClips.EMPTY }
     }
     val data = loaded ?: run {
+        androidx.compose.runtime.LaunchedEffect(beat.id) { onStage?.invoke(beat.id, TempoEchoStage.Waiting) }
         Text("Der Originalausschnitt wird vorbereitet …", modifier = Modifier.padding(DsSpace.lg).testTag("tempo_step_loading"),
             color = LocalVibePalette.current.textPrimary)
         return
     }
     val clip: NativeSpeedClip? = remember(data, beat.nativeSpeedClipId) { data.clips.firstOrNull { it.id == beat.nativeSpeedClipId } }
     if (clip == null) {
+        androidx.compose.runtime.LaunchedEffect(beat.id) { onStage?.invoke(beat.id, TempoEchoStage.Limited) }
         VisualBeatEmptyCard(beat = beat, pillarColor = pillarColor, onSkipStep = onSkipStep)
         return
     }
@@ -77,6 +87,7 @@ internal fun renderVisualTempoBeat(
             embedded = true,
             lineLimit = TempoStepPlanner.LINES,
             paused = LocalDailyTempoPaused.current,
+            onStage = { stage -> onStage?.invoke(beat.id, stage) },
             onFinish = { _, total -> if (total > 0) onComplete() else onSkipStep?.invoke() }
         )
     }

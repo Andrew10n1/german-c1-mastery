@@ -253,6 +253,7 @@ internal fun androidx.compose.foundation.layout.ColumnScope.MirrorPane(
     embedded: Boolean = false,
     lineLimit: Int = SCHNELL_HOEREN_LINES,
     paused: Boolean = false,
+    onStage: ((TempoEchoStage) -> Unit)? = null,
     onFinish: ((heard: Int, total: Int) -> Unit)? = null
 ) {
     val context = LocalContext.current
@@ -419,6 +420,17 @@ internal fun androidx.compose.foundation.layout.ColumnScope.MirrorPane(
     }
 
     val finished = line == null
+    val stage = when {
+        !activeRoom -> TempoEchoStage.Paused
+        finished -> TempoEchoStage.Recap
+        marks.isNotEmpty() -> TempoEchoStage.Compared
+        speech.isListening || armedFor >= 0 -> TempoEchoStage.Recording
+        failed || (ready && !audioPlayable) -> TempoEchoStage.Limited
+        playing -> TempoEchoStage.Playing
+        playbackReachedCue -> TempoEchoStage.ReadyToSpeak
+        else -> TempoEchoStage.Waiting
+    }
+    if (onStage != null) LaunchedEffect(stage) { onStage(stage) }
     if (!embedded) {
         ImmersiveTopBar(clip.show, if (finished) lines.size else index + 1, lines.size.coerceAtLeast(1), onClose,
             "schnell_hoeren_mirror", accent = SkillAccent.Sprechen)
@@ -438,6 +450,8 @@ internal fun androidx.compose.foundation.layout.ColumnScope.MirrorPane(
                     modifier = Modifier.testTag("${stem}_no_evidence"))
             }
         }
+        if (embedded) Text("Original: ${clip.show}", style = sLabel(13), color = SchnellMuted,
+            modifier = Modifier.testTag("tempo_step_recap_source"))
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             ImmersiveButton("Nochmal", ::restart, if (embedded) "tempo_step_restart" else "schnell_hoeren_again",
                 Modifier.fillMaxWidth(), primary = false, accent = SkillAccent.Sprechen)
@@ -521,16 +535,36 @@ internal fun androidx.compose.foundation.layout.ColumnScope.MirrorPane(
             SchnellPill("Quelle", "Folge beim Anbieter öffnen", "schnell_hoeren_source") { cancelCapture(); pauseOriginal(); uri.openUri(clip.episodeUrl) }
         }
     }
-    Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.Bottom) {
-        SchnellRoundAction(if (playing || seeking) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, if (seeking) "Abbrechen" else if (playing) "Pause" else "Original",
-            56.dp, "schnell_hoeren_original", enabled = activeRoom && audioPlayable && armedFor < 0) { if (playing || seeking) pauseOriginal() else { captureError = null; playLine() } }
-        SchnellRoundAction(
-            when { speech.isListening -> Icons.Rounded.Stop; marks.isNotEmpty() -> Icons.Rounded.Refresh; else -> Icons.Rounded.Mic },
-            when { speech.isListening -> "Stopp"; marks.isNotEmpty() -> "Nochmal"; else -> "Sprechen" },
-            80.dp, "schnell_hoeren_record", primary = true, enabled = speech.isListening || (canCapture && armedFor < 0 && permissionRequestedFor < 0)
-        ) { toggleRecord() }
-        SchnellRoundAction(Icons.AutoMirrored.Rounded.ArrowForward, if (marks.isNotEmpty()) "Weiter" else "Auslassen", 56.dp, "schnell_hoeren_next",
-            enabled = activeRoom && armedFor < 0) { next(shownIndex) }
+    val originalCaption = if (seeking) "Abbrechen" else if (playing) "Pause" else "Original"
+    val originalIcon = if (playing || seeking) Icons.Rounded.Pause else Icons.Rounded.PlayArrow
+    val originalEnabled = activeRoom && audioPlayable && armedFor < 0
+    val recordCaption = when { speech.isListening -> "Stopp"; marks.isNotEmpty() -> "Nochmal"; else -> "Sprechen" }
+    val recordIcon = when { speech.isListening -> Icons.Rounded.Stop; marks.isNotEmpty() -> Icons.Rounded.Refresh; else -> Icons.Rounded.Mic }
+    val recordEnabled = speech.isListening || (canCapture && armedFor < 0 && permissionRequestedFor < 0)
+    val nextCaption = if (marks.isNotEmpty()) "Weiter" else "Auslassen"
+    val nextEnabled = activeRoom && armedFor < 0
+    val original = { if (playing || seeking) pauseOriginal() else { captureError = null; playLine() } }
+    if (embedded) {
+        val primary = com.example.ui.ds.AppButtonStyle.Primary
+        val secondary = com.example.ui.ds.AppButtonStyle.Secondary
+        val cueAction = if (originalEnabled && (!playbackReachedCue || playing || seeking)) primary else secondary
+        val speechAction = if (recordEnabled && (marks.isEmpty() || speech.isListening)) primary else secondary
+        val progressAction = if (marks.isNotEmpty() && nextEnabled && !speech.isListening && !playing && !seeking) primary else secondary
+        FlowRow(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            com.example.ui.ds.AppButton(originalCaption, original, style = cueAction, icon = originalIcon,
+                enabled = originalEnabled, fullWidth = false, tag = "schnell_hoeren_original")
+            com.example.ui.ds.AppButton(recordCaption, ::toggleRecord, style = speechAction, icon = recordIcon,
+                enabled = recordEnabled, fullWidth = false, tag = "schnell_hoeren_record")
+            com.example.ui.ds.AppButton(nextCaption, { next(shownIndex) }, style = progressAction,
+                trailingIcon = Icons.AutoMirrored.Rounded.ArrowForward, enabled = nextEnabled, fullWidth = false, tag = "schnell_hoeren_next")
+        }
+    } else {
+        Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.Bottom) {
+            SchnellRoundAction(originalIcon, originalCaption, 56.dp, "schnell_hoeren_original", enabled = originalEnabled, onClick = original)
+            SchnellRoundAction(recordIcon, recordCaption, 80.dp, "schnell_hoeren_record", primary = true, enabled = recordEnabled) { toggleRecord() }
+            SchnellRoundAction(Icons.AutoMirrored.Rounded.ArrowForward, nextCaption, 56.dp, "schnell_hoeren_next", enabled = nextEnabled) { next(shownIndex) }
+        }
     }
 }
 

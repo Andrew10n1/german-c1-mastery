@@ -80,8 +80,14 @@ fun SessionShell(
     showHeader: Boolean = true
 ) {
     val eta = etaMinutes ?: controlState.directive.estimatedMinutes
+    val activeId = activeBeat?.id
+    val stages = remember(activeId) { mutableStateOf<TempoEchoStage?>(null) }
+    val setStage: (String, TempoEchoStage) -> Unit = remember(activeId) {
+        { owner, stage -> if (owner == activeId) stages.value = stage }
+    }
+    val tempo = stages.value.takeIf { showHeader && activeBeat?.beatType == com.example.domain.engine.DailyBeatType.NATIVE_SPEED_ECHO }
     val stageContent: @Composable () -> Unit = {
-        CompositionLocalProvider(LocalSessionDepthStage provides true) { content() }
+        CompositionLocalProvider(LocalSessionDepthStage provides true, LocalTempoStageDispatch provides setStage) { content() }
     }
 
     Box(
@@ -90,12 +96,17 @@ fun SessionShell(
     ) {
         val stageIndex = queue.indexOfFirst { it.id == activeBeat?.id }
             .let { if (it < 0) (queue.size - 1).coerceAtLeast(0) else it }
-        SessionDepthStage(SessionDepthCamera.frame(cover = !showHeader, index = stageIndex, total = queue.size))
-        val subject = rememberSonareCinematicChapter(SessionDepthCamera.sculptureChapter(!showHeader, stageIndex, queue.size))
+        val base = SessionDepthCamera.frame(cover = !showHeader, index = stageIndex, total = queue.size)
+        val offset = tempo?.offset ?: 0f
+        SessionDepthStage(if (tempo == null) base else base.copy(
+            centerX = base.centerX + offset * .30f, centerY = base.centerY - offset * .12f,
+            zoom = base.zoom + offset * .40f, tilt = base.tilt - offset * 20f))
+        val subject = rememberSonareCinematicChapter(
+            (SessionDepthCamera.sculptureChapter(!showHeader, stageIndex, queue.size) + offset * .60f).coerceIn(0f, 1f))
         val viewport = LocalConfiguration.current
         val compact = viewport.screenHeightDp < 685 || androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.25f
         SonareCinematicBay(subject, if (compact) 170.dp else 232.dp,
-            theatreAlpha = if (showHeader) .24f else .74f,
+            theatreAlpha = if (!showHeader) .74f else if (tempo == null) .24f else .34f + offset * .23f,
             modifier = Modifier.align(Alignment.TopCenter).widthIn(max = 605.dp)
                 .padding(top = if (compact) 44.dp else 60.dp, start = 16.dp, end = 16.dp),
             surfaceTag = "session_sound_object_pane")
