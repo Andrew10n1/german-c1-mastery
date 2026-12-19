@@ -1,0 +1,23 @@
+# Sonare development handoff
+
+2026-12-19 · Instinct
+
+## What is ready to resume
+
+The local product checkpoint is `f5e424e03fd7cd26ca5f24f6cf14ece404f17898` (tree `82d9957e33fc4183c283edc377915c0a581154a5`). It is a development candidate, not a release or a verified 20/20 result. Its incremental source starts from `d8b05d073e4339d1811aba0f4772b3177c300e71`.
+
+- **Daily practice:** The listening step separates playback, an optional mic permission request and the next explicit capture tap. Results distinguish exact evidence from comparison-only or unavailable practice. The current task can restart without scoring it, and skipping everything no longer updates XP, streak or calibration. The reason panel scrolls without displacing the main action. Local checks used controlled playback and input, plus real in-memory Room for the skip-only accounting case; they did not use a device microphone or a live assessment provider.
+- **Reading, listening and progress:** The checkpoint includes large-text control and credit layouts, local word-save retry and confirmation, reading and listening resumes, and clearer labels for weekly and curriculum evidence. Scoped checks covered the changed paths; they do not replace whole-app device checks.
+- **Private stage photos:** Profil lets the learner choose, replace or remove device-local images for the two Heute stage slots, Studio Hören and eligible urban or architecture reading without publisher imagery. Missing slots use stock; publisher art and credits take priority. Images use metadata-stripped copies in Android's app-local `noBackupFilesDir`. Original files are not modified or sent anywhere by the feature. The local tests used synthetic pixels and checked import, cancel, removal, placement and stock fallback. No real private photo entered the repository, build, test artifact or screenshot. The real device picks have not been performed or verified. The prior backup policy is unchanged.
+
+## Last emulator check
+
+[Canary run 50468186102](https://github.com/Andrew10n1/german-c1-mastery/actions/runs/50468186102) used a cardless BuildPulse 4× runner and app source `d8b05d073e4339d1811aba0f4772b3177c300e71` (tree `f1a90f3dd792991409ac4656df9a3d20e2e36eda`). KVM, build, isolated install and cleanup passed. The walk failed at the first startup-to-dock checkpoint with `no-known-onboarding-action`. It did not reach Studio or Fortschritt and produced no artifacts. This is runner evidence, not a product walkthrough or the official RC verdict.
+
+Exact startup source distinguishes three states. The startup skeleton has no immediate action; after 10 seconds it can show **Neu versuchen**, which is a retry, not progress. Welcome offers **Sonare öffnen** with or without an optional goal, then fresh installs can tap **Später** in the personalisation screen to reach the dock. The welcome button may need a scroll on smaller viewports. For a future walkthrough, allow startup to settle, find the exact visible button text or its enabled app-owned clickable parent and verify the dock independently. Compose test tags are not guaranteed to appear as UIAutomator resource IDs on this source. A backup restore prompt is a separate state and should not be confirmed in a clean-install run. The carrier currently makes its first dump after a three-second delay and stops on the first unmatched tree. That timeout policy is a confirmed driver defect; the exact failed UI tree was not retained, so the screen or node it failed on is still unknown. Keep the next check bounded and report only elapsed time, dump count and fixed state codes, never raw UI trees, screenshots or learner data.
+
+## Before a release
+
+- Require the full official CI and official RC smoke on the exact final code commit, including `RESULT: PASS` and notes in `emulator-smoke/rc_verdict.txt`. Follow the existing rollback-branch and fast-forward rules for `main`. Doc-only changes still require green CI on the exact candidate.
+- Walk actual first open, normal navigation, sustained use, motion and accessibility, failure and return states, and the daily listen → mic → supported or limited result → restart → next route on the final commit. A real cloud-emulator interaction walk is acceptable; a host test or successful install is not a substitute. Compare motion and interaction with both supplied references, without copying their assets or branding.
+- Watch mode with sentence mining and Anki import are not part of acceptance. Do not expand those paths as follow-up to this checkpoint. Keep the repository private. Leave the actual private photos on the device and do not put them in source, CI, artifacts, builds or hosting.
