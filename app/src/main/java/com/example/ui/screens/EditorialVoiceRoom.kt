@@ -31,25 +31,25 @@ private fun VoiceRoomChapter.lateral(): Float = when (this) {
     VoiceRoomChapter.PARTNER -> -.22f
     VoiceRoomChapter.CONVERSATION -> .18f
 }
-private data class VoiceRoomPose(val chapter: VoiceRoomChapter, val studying: Boolean)
-private val LocalVoiceArtworkFocus = staticCompositionLocalOf<((Boolean) -> Unit)?> { null }
+private data class VoiceRoomPose(val chapter: VoiceRoomChapter, val focus: Float)
+private val LocalVoiceArtworkFocus = staticCompositionLocalOf<((Float) -> Unit)?> { null }
 
 /** The orb is recognition of the room, not an indication that the microphone is listening. */
 @Composable
 internal fun EditorialVoiceRoom(chapter: VoiceRoomChapter, homeScrollPx: () -> Int = { 0 }, content: @Composable () -> Unit) {
-    val close = remember { mutableStateOf(false) }
+    val close = remember { mutableStateOf(0f) }
     val motion = LocalSonareReveal.current && !renderAnimationsStatic
     val scene = updateTransition(VoiceRoomPose(chapter, close.value), label = "speaking_room_camera")
     val timing = tween<Float>(if (motion) 460 else 0, easing = SonareMotion.EaseEnter)
-    val x = scene.animateFloat({ timing }, label = "speaking_room_lateral") { it.chapter.lateral() }
+    val x = scene.animateFloat({ timing }, label = "speaking_room_lateral") { it.chapter.lateral() - it.focus * .048f }
     val y = scene.animateFloat({ timing }, label = "speaking_room_vertical") {
-        if (it.chapter == VoiceRoomChapter.HOME) .25f else if (it.studying) -.05f else .09f
+        if (it.chapter == VoiceRoomChapter.HOME) .25f else .09f - .18f * it.focus
     }
     val scale = scene.animateFloat({ timing }, label = "speaking_room_depth") {
-        if (it.chapter == VoiceRoomChapter.HOME) 1f else if (it.studying) .46f else .74f
+        if (it.chapter == VoiceRoomChapter.HOME) 1f else .74f - .36f * it.focus
     }
     val grade = scene.animateFloat({ timing }, label = "speaking_room_grade") {
-        if (it.chapter == VoiceRoomChapter.HOME) .83f else if (it.studying) .24f else .45f
+        if (it.chapter == VoiceRoomChapter.HOME) .83f else .45f - .25f * it.focus
     }
     val homeWeight = scene.animateFloat({ timing }, label = "speaking_home_scroll_weight") {
         if (it.chapter == VoiceRoomChapter.HOME) 1f else 0f
@@ -70,16 +70,20 @@ internal fun EditorialVoiceRoom(chapter: VoiceRoomChapter, homeScrollPx: () -> I
             })
         }
     }
-    val focus: (Boolean) -> Unit = remember { { visible -> close.value = visible } }
+    val focus: (Float) -> Unit = remember { { amount -> close.value = amount } }
     CompositionLocalProvider(LocalEditorialWorldBackdropSlot provides backdrop, LocalVoiceArtworkFocus provides focus, content = content)
 }
 
 /** Mounting an actual preparation panel moves the artwork, not the input or any assessment. */
 @Composable
-internal fun FocusVoiceRoomArtwork() {
+internal fun FocusVoiceRoomArtwork() = FocusVoiceRoomArtwork(.78f)
+
+/** Each visible part of a rehearsal has a different camera mark. It is not a level meter. */
+@Composable
+internal fun FocusVoiceRoomArtwork(position: Float) {
     val focus = LocalVoiceArtworkFocus.current
+    androidx.compose.runtime.SideEffect { focus?.invoke(position.coerceIn(0f, 1f)) }
     DisposableEffect(focus) {
-        focus?.invoke(true)
-        onDispose { focus?.invoke(false) }
+        onDispose { focus?.invoke(0f) }
     }
 }

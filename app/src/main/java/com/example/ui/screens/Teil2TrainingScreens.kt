@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -30,10 +31,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
@@ -53,6 +59,9 @@ import com.example.ui.ds.AppButtonStyle
 import com.example.ui.ds.DaylightLabel
 import com.example.ui.ds.Immersive
 import com.example.ui.ds.ImmersiveBackdrop
+import com.example.ui.ds.LocalEditorialWorldBackdropSlot
+import com.example.ui.ds.SonareVoiceOrb
+import com.example.ui.ds.SonareRooms
 import com.example.ui.ds.SceneKind
 import com.example.ui.ds.SkillAccent
 import com.example.ui.ds.daylightSerif
@@ -242,80 +251,130 @@ private fun schreiben2GapContexts(letter: String): Map<Int, String> {
     }.toMap()
 }
 
-/** Sprechen Teil 2 Gespräch: Partner. Situation first, then six scripted partner turns with a model reply each. */
+/** Scripted partner preparation. It has no microphone, live agent, or assessment. */
 @Composable
 fun Sprechen2PartnerRoute(onBack: () -> Unit) {
     val context = LocalContext.current
     val scenarios by produceState<List<GoetheSprechen2Partner>?>(null, context) {
         value = withContext(Dispatchers.IO) { GoetheMockLoader.loadSprechen2Partner(context.applicationContext) }
     }
+    Sprechen2PartnerRoom(scenarios, onBack)
+}
+
+@Composable
+internal fun Sprechen2PartnerRoom(scenarios: List<GoetheSprechen2Partner>?, onBack: () -> Unit) {
     var selectedId by rememberSaveable { mutableStateOf<String?>(null) }
-    var turnIndex by rememberSaveable(selectedId) { mutableStateOf(-1) }
-    val loaded = scenarios
-    val selected = loaded?.firstOrNull { it.id == selectedId }
+    val selected = scenarios?.firstOrNull { it.id == selectedId && it.turns.isNotEmpty() }
+    val drafts = rememberSaveableStateHolder()
+    val shelfScroll = rememberScrollState()
     if (selected == null) {
-        ImmersivePicker(
-            kicker = "SPRECHEN · TEIL 2", title = "Teil 2 Gespräch: Partner",
-            scene = SceneKind.Sprechen, accent = SkillAccent.Sprechen,
-            backTag = "s2p_back_btn", onBack = onBack,
-            loading = loaded == null, loadingText = "Szenarien werden geladen …", loadingTag = "s2p_loading",
-            emptyText = "Keine Szenarien verfügbar.", listTag = "s2p_list",
-            rows = loaded.orEmpty().mapIndexed { i, s ->
-                Triple(s.topicDe.ifBlank { "Szenario ${i + 1}" }, "${s.turns.size} Gesprächszüge · KI-entworfen (modellgeschätzt)", { selectedId = s.id })
-            },
-        )
+        SpeakingRehearsalFrame("s2p_back_btn", onBack) {
+            ImmersivePicker(
+                kicker = "SPRECHEN · TEIL 2", title = "Gespräch proben",
+                scene = SceneKind.Sprechen, accent = SkillAccent.Sprechen,
+                backTag = "s2p_back_btn", onBack = onBack,
+                loading = scenarios == null, loadingText = "Szenarien werden geladen …", loadingTag = "s2p_loading",
+                emptyText = "Keine Szenarien verfügbar.", listTag = "s2p_list",
+                rows = scenarios.orEmpty().filter { it.turns.isNotEmpty() }.mapIndexed { i, s ->
+                    Triple(s.topicDe.ifBlank { "Szenario ${i + 1}" }, "${s.turns.size} Gesprächszüge · KI-entworfen (modellgeschätzt)", { selectedId = s.id })
+                },
+                embedded = true, scrollState = shelfScroll, showRoomScene = false,
+            )
+        }
         return
     }
-    val t = selected.task
-    T2Page(backTag = "s2p_back_btn", onBack = { selectedId = null }) {
-        if (turnIndex < 0) {
-            Text("GESPRÄCH · ${selected.turns.size} ZÜGE", style = DaylightLabel, color = Immersive.Violet)
-            Text(
-                selected.topicDe,
-                style = daylightSerif(28.sp).copy(fontWeight = FontWeight.Normal, lineHeight = 32.sp),
-                color = Color.White
-            )
-            // One body style and one 10dp rhythm for situation, options, instruction and points.
-            T2Panel {
-                Text(t.situationDe, style = T2Body, color = Color.White, modifier = Modifier.testTag("s2p_situation"))
-                t.options.forEachIndexed { i, o -> Text("${i + 1}. $o", style = T2Body, color = Color.White) }
-                Text(t.instructionDe, style = T2Body, color = Color.White)
-                if (t.contentPoints.isNotEmpty()) {
-                    Text("Sprechen Sie über: ${t.contentPoints.joinToString(", ")}", style = T2Body, color = Color.White, modifier = Modifier.testTag("s2p_points"))
+    drafts.SaveableStateProvider("partner:${selected.id}") {
+        var activeTurn by rememberSaveable { mutableStateOf(-1) }
+        var answers by rememberSaveable { mutableStateOf(ArrayList(List(selected.turns.size) { "" })) }
+        var revealed by rememberSaveable { mutableStateOf(arrayListOf<Int>()) }
+        val index = activeTurn.coerceIn(-1, selected.turns.lastIndex)
+        val setup = index < 0
+        val goBack = { if (setup) selectedId = null else activeTurn = index - 1 }
+        val compact = LocalDensity.current.fontScale > 1.2f
+        val isRevealed = index in revealed
+        BackHandler(onBack = goBack)
+        FocusVoiceRoomArtwork(if (setup) .44f else (.61f + .23f * index / selected.turns.size + if (isRevealed) .08f else 0f))
+        androidx.compose.runtime.key(index) {
+          val scroll = rememberScrollState()
+          SpeakingRehearsalFrame("s2p_back_btn", goBack, showPhoto = true) {
+            Column(
+                Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = 20.dp)
+                    .padding(top = if (compact) 52.dp else 78.dp, bottom = 32.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                if (setup) {
+                    Text("GESPRÄCH · ${selected.turns.size} ZÜGE", style = DaylightLabel, color = Immersive.Violet)
+                    Text(selected.topicDe, style = daylightSerif(32.sp).copy(lineHeight = 37.sp), color = Color.White,
+                        modifier = Modifier.semantics { heading() })
+                } else {
+                    Text("ZUG ${index + 1} VON ${selected.turns.size}", style = DaylightLabel, color = Immersive.Violet, modifier = Modifier.testTag("s2p_counter"))
+                    Text(selected.turns[index].moveDe.ifBlank { selected.topicDe }, style = daylightSerif(30.sp).copy(lineHeight = 36.sp), color = Color.White,
+                        modifier = Modifier.semantics { heading() })
+                }
+                Text("KI-entworfen (modellgeschätzt), nicht von Menschen geprüft. Keine Aufnahme oder Bewertung.",
+                    style = T2Small, color = Color.White.copy(alpha = .74f), modifier = Modifier.testTag("s2p_authorship"))
+                Text("Foto: Bahnfrend · CC BY-SA 4.0", style = T2Small, color = Color.White.copy(alpha = .65f), modifier = Modifier.testTag("s2p_room_photo_credit"))
+                if (setup) {
+                    val task = selected.task
+                    T2Panel {
+                        Text(task.situationDe, style = T2Body, color = Color.White, modifier = Modifier.testTag("s2p_situation"))
+                        task.options.forEachIndexed { i, option -> Text("${i + 1}. $option", style = T2Body, color = Color.White) }
+                        Text(task.instructionDe, style = T2Body, color = Color.White)
+                        if (task.contentPoints.isNotEmpty()) {
+                            Text("Sprechen Sie über: ${task.contentPoints.joinToString(", ")}", style = T2Body, color = Color.White,
+                                modifier = Modifier.testTag("s2p_points"))
+                        }
+                    }
+                    AppButton("Gespräch starten", { activeTurn = 0 }, tag = "s2p_start")
+                } else {
+                    val turn = selected.turns[index]
+                    T2Panel {
+                        Text("GEGENÜBER · VORGEGEBENER ZUG", style = DaylightLabel, color = Color.White.copy(alpha = .75f))
+                        Text(turn.partnerDe, style = T2Body.copy(fontSize = 17.sp), color = Color.White, modifier = Modifier.testTag("s2p_partner"))
+                    }
+                    Text("Antworten Sie laut oder halten Sie Ihre Antwort hier fest.", style = T2Small, color = Color.White.copy(alpha = .74f))
+                    T2Input(answers.getOrNull(index).orEmpty(), "Ihre Antwort", "s2p_input", 92, label = "Ihre eigene Antwort") { answer ->
+                        answers = ArrayList(List(selected.turns.size) { i -> if (i == index) answer.take(2_000) else answers.getOrNull(i).orEmpty() })
+                    }
+                    val hasNext = index < selected.turns.lastIndex
+                    AppButton(if (hasNext) "Nächster Zug" else "Gespräch beenden", {
+                        if (hasNext) activeTurn = index + 1 else { drafts.removeState("partner:${selected.id}"); selectedId = null }
+                    }, tag = if (hasNext) "s2p_next" else "s2p_done")
+                    if (turn.modelDe.isNotBlank()) {
+                        AppButton(if (isRevealed) "Musterantwort ausblenden" else "Musterantwort zeigen", {
+                            revealed = ArrayList(if (isRevealed) revealed - index else revealed + index)
+                        }, style = AppButtonStyle.Secondary, tag = "s2p_reveal")
+                        if (isRevealed) {
+                            T2Panel {
+                                Text("MUSTERANTWORT · MODELLGESCHÄTZT", style = DaylightLabel, color = Immersive.Violet)
+                                Text(turn.modelDe, style = T2Body, color = Color.White, modifier = Modifier.testTag("s2p_model"))
+                            }
+                        }
+                    }
+                    AppButton("Zu den Szenarien", { selectedId = null }, style = AppButtonStyle.Tertiary, tag = "s2p_scenarios")
                 }
             }
-            AppButton("Gespräch starten", { turnIndex = 0 }, Modifier.fillMaxWidth(), AppButtonStyle.Primary, tag = "s2p_start")
-            Text(T2_SOURCE_NOTE.replace("Aufgaben und Lösungen", "Szenarien und Musterantworten"), style = T2Small, color = Color.White.copy(alpha = 0.6f), modifier = Modifier.testTag("s2p_authorship"))
-            return@T2Page
         }
-        val turn = selected.turns[turnIndex.coerceIn(0, selected.turns.lastIndex)]
-        var answer by remember(selected.id, turnIndex) { mutableStateOf("") }
-        var revealed by remember(selected.id, turnIndex) { mutableStateOf(false) }
-        Text("ZUG ${turnIndex + 1} VON ${selected.turns.size}", style = DaylightLabel, color = Immersive.Violet, modifier = Modifier.testTag("s2p_counter"))
-        if (turn.moveDe.isNotBlank()) {
-            Text(turn.moveDe, style = T2Small, color = Color.White.copy(alpha = 0.65f))
         }
-        T2Panel {
-            Text("Gesprächspartner", style = DaylightLabel, color = Color.White.copy(alpha = 0.7f))
-            Text(turn.partnerDe, style = T2Body.copy(fontSize = 17.sp), color = Color.White, modifier = Modifier.testTag("s2p_partner"))
-        }
-        Text("Antworten Sie laut oder tippen Sie Ihre Antwort.", style = T2Small, color = Color.White.copy(alpha = 0.65f))
-        T2Input(answer, "Ihre Antwort", "s2p_input", 96) { answer = it }
-        if (!revealed) {
-            AppButton("Musterantwort zeigen", { revealed = true }, Modifier.fillMaxWidth(), AppButtonStyle.Secondary, tag = "s2p_reveal")
-        } else {
-            T2Panel {
-                Text("Musterantwort", style = DaylightLabel, color = Color.White.copy(alpha = 0.7f))
-                Text(turn.modelDe, style = T2Body, color = Color.White, modifier = Modifier.testTag("s2p_model"))
-            }
-            if (turnIndex < selected.turns.lastIndex) {
-                AppButton("Nächster Zug", { turnIndex += 1 }, Modifier.fillMaxWidth(), AppButtonStyle.Primary, tag = "s2p_next")
-            } else {
-                AppButton("Gespräch beenden", { selectedId = null }, Modifier.fillMaxWidth(), AppButtonStyle.Primary, tag = "s2p_done")
-            }
-        }
-        Spacer(Modifier.height(4.dp))
     }
+}
+
+/** The mounted voice scene and the Back target stay in place while content scrolls. */
+@Composable
+private fun SpeakingRehearsalFrame(backTag: String, onBack: () -> Unit, showPhoto: Boolean = false, content: @Composable () -> Unit) {
+    val backdrop = LocalEditorialWorldBackdropSlot.current
+    val compact = LocalDensity.current.fontScale > 1.2f
+    EditorialPinnedPracticeRoom(backTag = backTag, onBack = onBack, artwork = {
+        Box(Modifier.align(Alignment.TopEnd).fillMaxWidth(.78f).height(if (compact) 185.dp else 260.dp).padding(top = 42.dp, end = 8.dp)) {
+            if (showPhoto) Box(Modifier.align(Alignment.TopEnd).fillMaxWidth(.74f).height(if (compact) 138.dp else 205.dp).clip(RoundedCornerShape(24.dp))) {
+                Image(painterResource(com.example.R.drawable.photo_speak_munich), contentDescription = null,
+                    contentScale = ContentScale.Crop, modifier = Modifier.matchParentSize().alpha(if (compact) .22f else .38f))
+                Box(Modifier.matchParentSize().background(Brush.verticalGradient(listOf(Color.Transparent, Immersive.Base))))
+            }
+            if (backdrop != null) backdrop(Modifier.matchParentSize(), Immersive.Base)
+            else SonareVoiceOrb(SonareRooms.Sprechen, active = false, modifier = Modifier.matchParentSize())
+        }
+    }, content = content)
 }
 
 // 9 Dec 2026 (Instinct): Sprechen Teil 1 Vortrag training, wired to the
