@@ -74,10 +74,6 @@ internal fun EditorialVoiceRoom(chapter: VoiceRoomChapter, homeScrollPx: () -> I
     CompositionLocalProvider(LocalEditorialWorldBackdropSlot provides backdrop, LocalVoiceArtworkFocus provides focus, content = content)
 }
 
-/** Mounting an actual preparation panel moves the artwork, not the input or any assessment. */
-@Composable
-internal fun FocusVoiceRoomArtwork() = FocusVoiceRoomArtwork(.78f)
-
 /** Each visible part of a rehearsal has a different camera mark. It is not a level meter. */
 @Composable
 internal fun FocusVoiceRoomArtwork(position: Float) {

@@ -8,15 +8,11 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.shape.CircleShape
@@ -58,7 +54,6 @@ import com.example.ui.ds.AppButton
 import com.example.ui.ds.AppButtonStyle
 import com.example.ui.ds.DaylightLabel
 import com.example.ui.ds.Immersive
-import com.example.ui.ds.ImmersiveBackdrop
 import com.example.ui.ds.LocalEditorialWorldBackdropSlot
 import com.example.ui.ds.SonareVoiceOrb
 import com.example.ui.ds.SonareRooms
@@ -111,22 +106,6 @@ private fun T2Input(
             }
         }
     )
-}
-
-@Composable
-private fun T2Page(backTag: String, onBack: () -> Unit, content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {
-    FocusVoiceRoomArtwork()
-    // Dots draws nothing: the Waves bars must not show through between panels.
-    ImmersiveBackdrop(accent = SkillAccent.Schreiben, decor = com.example.ui.ds.HeroDecor.Dots) {
-        Column(
-            Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().imePadding()
-                .verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(top = 16.dp, bottom = 32.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
-        ) {
-            com.example.ui.ds.DsBackAction(text = "Zurück", onClick = onBack, testTag = backTag)
-            content()
-        }
-    }
 }
 
 /** Schreiben Teil 2: read the two letters, fill the gaps, then check locally. */
@@ -377,77 +356,94 @@ private fun SpeakingRehearsalFrame(backTag: String, onBack: () -> Unit, showPhot
     }, content = content)
 }
 
-// 9 Dec 2026 (Instinct): Sprechen Teil 1 Vortrag training, wired to the
-// c1_sprechen_teil1_vortrag.json bank. Mirrors Sprechen2PartnerRoute: picker ->
-// prep page with stimulus, points, phase Redemittel and revealable idea bullets.
+/** Presentation rehearsal from the bundled topic bank. The learner's notes never leave the room. */
 @Composable
 fun Sprechen1VortragRoute(onBack: () -> Unit) {
     val context = LocalContext.current
     val bank by produceState<GoetheSprechen1VortragBank?>(null, context) {
         value = withContext(Dispatchers.IO) { GoetheMockLoader.loadSprechen1Vortrag(context.applicationContext) }
     }
+    Sprechen1VortragRoom(bank, onBack)
+}
+
+@Composable
+internal fun Sprechen1VortragRoom(bank: GoetheSprechen1VortragBank?, onBack: () -> Unit) {
     var selectedId by rememberSaveable { mutableStateOf<String?>(null) }
-    val loaded = bank
-    val selected = loaded?.topics?.firstOrNull { it.id == selectedId }
-    if (selected == null) {
-        ImmersivePicker(
-            kicker = "SPRECHEN · TEIL 1", title = "Teil 1 Vortrag: Themen",
-            scene = SceneKind.Sprechen, accent = SkillAccent.Sprechen,
-            backTag = "s1v_back_btn", onBack = onBack,
-            loading = loaded == null, loadingText = "Themen werden geladen …", loadingTag = "s1v_loading",
-            emptyText = "Keine Vortragsthemen verfügbar.", listTag = "s1v_list",
-            rows = loaded?.topics.orEmpty().mapIndexed { i, t ->
-                Triple(t.topicDe.ifBlank { "Thema ${i + 1}" }, "${t.points.size} Inhaltspunkte · KI-entworfen (modellgeschätzt)", { selectedId = t.id })
-            },
-        )
+    val selected = bank?.topics?.firstOrNull { it.id == selectedId }
+    val shelfScroll = rememberScrollState()
+    val drafts = rememberSaveableStateHolder()
+    if (bank == null || selected == null) {
+        SpeakingRehearsalFrame("s1v_back_btn", onBack) {
+            ImmersivePicker(
+                kicker = "SPRECHEN · TEIL 1", title = "Vortrag vorbereiten",
+                scene = SceneKind.Sprechen, accent = SkillAccent.Sprechen,
+                backTag = "s1v_back_btn", onBack = onBack,
+                loading = bank == null, loadingText = "Themen werden geladen …", loadingTag = "s1v_loading",
+                emptyText = "Keine Vortragsthemen verfügbar.", listTag = "s1v_list",
+                rows = bank?.topics.orEmpty().mapIndexed { i, topic ->
+                    Triple(topic.topicDe.ifBlank { "Thema ${i + 1}" }, "${topic.points.size} Inhaltspunkte · KI-entworfen (modellgeschätzt)", { selectedId = topic.id })
+                },
+                embedded = true, scrollState = shelfScroll, showRoomScene = false,
+            )
+        }
         return
     }
-    T2Page(backTag = "s1v_back_btn", onBack = { selectedId = null }) {
-        var ideasShown by remember(selected.id) { mutableStateOf(false) }
-        var notes by remember(selected.id) { mutableStateOf("") }
-        Text("VORTRAG · CA. 3-4 MINUTEN", style = DaylightLabel, color = Immersive.Violet)
-        Text(
-            selected.topicDe,
-            style = daylightSerif(28.sp).copy(fontWeight = FontWeight.Normal, lineHeight = 32.sp),
-            color = Color.White
-        )
-        T2Panel {
-            Text(selected.stimulusDe, style = T2Body, color = Color.White, modifier = Modifier.testTag("s1v_stimulus"))
-            Text("Vorbereitung: ${selected.prepMinutes} Minuten", style = T2Small, color = Color.White.copy(alpha = 0.65f), modifier = Modifier.testTag("s1v_prep"))
-            selected.points.forEachIndexed { i, p -> Text("${i + 1}. $p", style = T2Body, color = Color.White) }
-        }
-        loaded?.redemittel.orEmpty().forEach { (phase, phrases) ->
-            if (phrases.isNotEmpty()) {
+    drafts.SaveableStateProvider("vortrag:${selected.id}") {
+        var showIdeas by rememberSaveable { mutableStateOf(false) }
+        var showPhrases by rememberSaveable { mutableStateOf(false) }
+        var showModel by rememberSaveable { mutableStateOf(false) }
+        var notes by rememberSaveable { mutableStateOf("") }
+        val hasPhrases = bank.redemittel.values.any { it.isNotEmpty() }
+        val close = { selectedId = null }
+        val compact = LocalDensity.current.fontScale > 1.2f
+        BackHandler(onBack = close)
+        FocusVoiceRoomArtwork(when { showModel -> .94f; showPhrases || showIdeas -> .74f; else -> .5f })
+        SpeakingRehearsalFrame("s1v_back_btn", close, showPhoto = true) {
+            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp)
+                .padding(top = if (compact) 52.dp else 78.dp, bottom = 32.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                Text("VORTRAG · CA. 3–4 MINUTEN", style = DaylightLabel, color = Immersive.Violet)
+                Text(selected.topicDe, style = daylightSerif(32.sp).copy(lineHeight = 38.sp), color = Color.White,
+                    modifier = Modifier.semantics { heading() })
+                Text("KI-entworfen (modellgeschätzt), nicht von Menschen geprüft. Keine Aufnahme oder Bewertung.", style = T2Small,
+                    color = Color.White.copy(alpha = .74f), modifier = Modifier.testTag("s1v_authorship"))
+                Text("Foto: Bahnfrend · CC BY-SA 4.0", style = T2Small, color = Color.White.copy(alpha = .65f), modifier = Modifier.testTag("s1v_room_photo_credit"))
                 T2Panel {
-                    Text(phaseLabelDe(phase), style = DaylightLabel, color = Color.White.copy(alpha = 0.7f))
-                    phrases.forEach { Text("· $it", style = T2Small, color = Color.White, modifier = Modifier.testTag("s1v_redemittel_$phase")) }
+                    Text("Vorbereitung: ${selected.prepMinutes} Minuten", style = T2Small, color = Immersive.Violet, modifier = Modifier.testTag("s1v_prep"))
+                    Text(selected.stimulusDe, style = T2Body, color = Color.White, modifier = Modifier.testTag("s1v_stimulus"))
+                    selected.points.forEachIndexed { i, item -> Text("${i + 1}. $item", style = T2Body, color = Color.White) }
                 }
-            }
-        }
-        Text("Notieren Sie Stichpunkte für Ihren Vortrag.", style = T2Small, color = Color.White.copy(alpha = 0.65f))
-        T2Input(notes, "Ihre Stichpunkte", "s1v_input", 96) { notes = it }
-        if (!ideasShown) {
-            AppButton("Ideen zu den Punkten zeigen", { ideasShown = true }, Modifier.fillMaxWidth(), AppButtonStyle.Secondary, tag = "s1v_reveal")
-        } else {
-            T2Panel {
-                Text("Ideen (modellgeschätzt)", style = DaylightLabel, color = Color.White.copy(alpha = 0.7f))
-                selected.ideas.forEach { Text("· $it", style = T2Body, color = Color.White, modifier = Modifier.testTag("s1v_ideas")) }
-            }
-        }
-        val model = selected.modelVortragDe
-        if (!model.isNullOrBlank()) {
-            var modelShown by remember(selected.id) { mutableStateOf(false) }
-            if (!modelShown) {
-                AppButton("Muster-Vortrag zeigen", { modelShown = true }, Modifier.fillMaxWidth(), AppButtonStyle.Secondary, tag = "s1v_model_reveal")
-            } else {
-                T2Panel {
-                    Text("Muster-Vortrag (modellgeschätzt)", style = DaylightLabel, color = Color.White.copy(alpha = 0.7f))
-                    Text(model, style = T2Body, color = Color.White, modifier = Modifier.testTag("s1v_model"))
+                Text("Ihre Stichpunkte", style = daylightSerif(25.sp), color = Color.White,
+                    modifier = Modifier.semantics { heading() })
+                T2Input(notes, "Notizen für den Vortrag", "s1v_input", 96, label = "Ihre Stichpunkte") { notes = it.take(2_000) }
+                if (selected.ideas.isNotEmpty()) {
+                    AppButton(if (showIdeas) "Ideen ausblenden" else "Ideen zu den Punkten zeigen", { showIdeas = !showIdeas },
+                        style = AppButtonStyle.Secondary, tag = "s1v_reveal")
+                    if (showIdeas) T2Panel {
+                        Text("IDEEN · MODELLGESCHÄTZT", style = DaylightLabel, color = Immersive.Violet)
+                        selected.ideas.forEach { Text("· $it", style = T2Body, color = Color.White, modifier = Modifier.testTag("s1v_ideas")) }
+                    }
                 }
+                if (hasPhrases) {
+                    AppButton(if (showPhrases) "Redemittel ausblenden" else "Redemittel zeigen", { showPhrases = !showPhrases },
+                        style = AppButtonStyle.Secondary, tag = "s1v_phrase_toggle")
+                    if (showPhrases) bank.redemittel.forEach { (phase, phrases) ->
+                        if (phrases.isNotEmpty()) T2Panel {
+                            Text(phaseLabelDe(phase), style = DaylightLabel, color = Immersive.Violet)
+                            phrases.forEach { Text("· $it", style = T2Body, color = Color.White, modifier = Modifier.testTag("s1v_redemittel_$phase")) }
+                        }
+                    }
+                }
+                selected.modelVortragDe?.takeIf { it.isNotBlank() }?.let { model ->
+                    AppButton(if (showModel) "Muster-Vortrag ausblenden" else "Muster-Vortrag zeigen", { showModel = !showModel },
+                        style = AppButtonStyle.Secondary, tag = "s1v_model_reveal")
+                    if (showModel) T2Panel {
+                        Text("MUSTER-VORTRAG · MODELLGESCHÄTZT", style = DaylightLabel, color = Immersive.Violet)
+                        Text(model, style = T2Body, color = Color.White, modifier = Modifier.testTag("s1v_model"))
+                    }
+                }
+                AppButton("Zu den Themen", close, style = AppButtonStyle.Tertiary, tag = "s1v_topics")
             }
         }
-        Text(T2_SOURCE_NOTE.replace("Aufgaben und Lösungen", "Themen, Punkte und Redemittel"), style = T2Small, color = Color.White.copy(alpha = 0.6f), modifier = Modifier.testTag("s1v_authorship"))
-        Spacer(Modifier.height(4.dp))
     }
 }
 
