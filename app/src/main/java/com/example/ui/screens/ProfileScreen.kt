@@ -9,6 +9,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.border
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -67,6 +68,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.KeyboardType
 import com.example.ai.GeminiApiClient
 import com.example.ai.GeminiApiKeyStore
 import com.example.data.local.SavedWordReviewItem
@@ -89,6 +91,7 @@ import com.example.ui.ds.accentFor
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.VibePalette
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -203,7 +206,8 @@ fun ProfileScreen(
         if (granted) onToggleRemindersEnabled(true)
     }
     val coroutineScope = rememberCoroutineScope()
-    var geminiApiKeyDraft by rememberSaveable { mutableStateOf("") }
+    // Unlike an ordinary profile draft, an unsubmitted credential must never enter saved instance state.
+    var geminiApiKeyDraft by remember { mutableStateOf("") }
     var hasGeminiApiKey by remember { mutableStateOf(false) }
     var geminiKeyBusy by remember { mutableStateOf(false) }
     var geminiKeyMessage by remember { mutableStateOf<String?>(null) }
@@ -360,7 +364,10 @@ fun ProfileScreen(
             subtitle = "Klang, Erinnerungen, Datenschutz",
             accent = SkillAccent.Hoeren,
             tag = "archive_settings_toggle",
-            onClick = { settingsExpanded = !settingsExpanded },
+            onClick = {
+                if (settingsExpanded) geminiApiKeyDraft = ""
+                settingsExpanded = !settingsExpanded
+            },
             sectionExpanded = settingsExpanded,
             trailing = { ArchiveChevron(expanded = settingsExpanded) }
         )
@@ -377,7 +384,7 @@ fun ProfileScreen(
                 OutlinedTextField(
                     value = learnerProfileDraft,
                     onValueChange = { if (it.length <= 500) learnerProfileDraft = it },
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().testTag("settings_learner_context"),
                     colors = settingsFieldColors(),
                     minLines = 2,
                     maxLines = 4,
@@ -395,15 +402,16 @@ fun ProfileScreen(
                 // storage fact. The Firebase/billing sentences were cut here;
                 // restore them if the key-cost note is wanted back.
                 Text(
-                    text = "Dein Key liegt verschlüsselt auf diesem Gerät.",
+                    text = "Gespeicherte API-Keys bleiben verschlüsselt auf diesem Gerät.",
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.textSecondary
                 )
                 OutlinedTextField(
                     value = geminiApiKeyDraft,
                     onValueChange = { geminiApiKeyDraft = it.trim() },
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().testTag("settings_gemini_key_field"),
                     singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, autoCorrectEnabled = false),
                     visualTransformation = PasswordVisualTransformation(),
                     colors = settingsFieldColors(SkillAccent.Hoeren),
                     label = { Text(if (hasGeminiApiKey) "Neuen API-Key eingeben" else "Gemini API-Key") },
@@ -426,23 +434,27 @@ fun ProfileScreen(
                 DsGlowButton(
                     text = if (geminiKeyBusy) "Bitte warten ..." else "API-Key speichern",
                     onClick = {
-                        coroutineScope.launch {
+                        val submitted = geminiApiKeyDraft
+                        if (!geminiKeyBusy && submitted.length >= 20) {
                             geminiKeyBusy = true
                             geminiKeyMessage = null
-                            try {
-                                withContext(Dispatchers.IO) {
-                                    GeminiApiKeyStore.saveApiKey(geminiApiKeyDraft)
+                            coroutineScope.launch {
+                                try {
+                                    withContext(Dispatchers.IO) { GeminiApiKeyStore.saveApiKey(submitted) }
+                                    hasGeminiApiKey = true
+                                    geminiApiKeyDraft = ""
+                                    geminiKeyMessage = "OK. API-Key sicher gespeichert."
+                                } catch (error: CancellationException) {
+                                    throw error
+                                } catch (error: Exception) {
+                                    geminiKeyMessage = "API-Key nicht gespeichert. Bitte noch einmal versuchen."
+                                } finally {
+                                    geminiKeyBusy = false
                                 }
-                                hasGeminiApiKey = true
-                                geminiApiKeyDraft = ""
-                                geminiKeyMessage = "OK — API-Key sicher gespeichert."
-                            } catch (error: Exception) {
-                                geminiKeyMessage = "API-Key nicht gespeichert. Bitte noch einmal versuchen."
-                            } finally {
-                                geminiKeyBusy = false
                             }
                         }
                     },
+                    modifier = Modifier.testTag("settings_save_gemini_key"),
                     enabled = !geminiKeyBusy && geminiApiKeyDraft.length >= 20
                 )
                 com.example.ui.ds.ImmersiveMenuRow(label = "Verbindung testen", tag = "settings_row_verbindung_testen", onClick = {
