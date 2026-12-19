@@ -1,180 +1,450 @@
-name: Android device smoke (emulator)
+name: Sonare manual synthetic Android walk
 
-# Evidence label: emulator (real Android runtime, not physical hardware).
-# Manual trigger only for now: emulator jobs are heavier on Actions minutes
-# than the plain CI jobs; enable push-trigger deliberately, not by default.
+# 2026-12-19, Instinct. Manual, private one-run canary only.
 on:
   workflow_dispatch:
     inputs:
       personal_apk:
-        description: "Also build the stable-signed Personal APK artifact (private repo only)"
+        description: Must remain off for this disposable no-upload workflow
         type: boolean
         default: false
 
-jobs:
-  smoke:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
+permissions:
+  contents: read
 
-      - uses: actions/setup-java@v4
+concurrency:
+  group: sonare-human-walk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  walk:
+    if: ${{ github.repository == 'Andrew10n1/german-c1-mastery' && github.event.repository.private && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/qa/sengi-sonare-motion-compile-d8b05d07-20261218' && !inputs.personal_apk }}
+    runs-on: [bp-ubuntu-24-x64-4x, bp-kvm]
+    timeout-minutes: 30
+    env:
+      LANG: C.UTF-8
+      LC_ALL: C.UTF-8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: d8b05d073e4339d1811aba0f4772b3177c300e71
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
         with:
           distribution: temurin
-          java-version: 17
-
-      - uses: gradle/actions/setup-gradle@v4
-
-      - name: Enable KVM (hardware acceleration for the emulator)
+          java-version: |
+            25
+            21
+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4
+        with:
+          packages: platform-tools
+      - name: Verify source, KVM and Android build prerequisites
         run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = d8b05d073e4339d1811aba0f4772b3177c300e71
+          test "$(git rev-parse HEAD^{tree})" = f1a90f3dd792991409ac4656df9a3d20e2e36eda
+          echo 'ANDROID_WALK exact-source=d8b05d073e4339d1811aba0f4772b3177c300e71 tree=f1a90f3dd792991409ac4656df9a3d20e2e36eda'
+          test -z "$(git status --porcelain)"
+          test -c /dev/kvm
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules >/dev/null
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
+          test -r /dev/kvm && test -w /dev/kvm
+          echo 'ANDROID_WALK source-kvm=pass'
+          sdkmanager --install 'platforms;android-36' 'platforms;android-36.1' 'build-tools;36.0.0' 'build-tools;36.1.0' 'ndk;27.0.12077973' 'cmake;3.22.1'
+          whisper=app/src/main/cpp/whisper.cpp
+          test ! -e "$whisper"
+          git clone --quiet --depth 1 --branch v1.5.4 https://github.com/ggerganov/whisper.cpp.git "$whisper"
+          test "$(git -C "$whisper" rev-parse HEAD)" = 0b9af32a8b3fa7e2ae5f15a9a08f5b10394993f5
+          test "$(git -C "$whisper" rev-parse HEAD^{tree})" = 24e6dd05be4d4ba1a8c986d633927c22a41d311b
+          test -z "$(git -C "$whisper" status --porcelain)"
+          echo 'ANDROID_WALK native-dependency=pass'
+      - name: Assemble disposable debug app without upload or retained caches
+        run: |
+          set -euo pipefail
+          umask 077
+          tmp=$(mktemp)
+          test ! -e debug.keystore
+          trap 'rm -f "$tmp" debug.keystore' EXIT
+          keytool -genkeypair -keystore debug.keystore -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 1 -storepass android -keypass android -dname 'CN=Disposable Android debug,O=Local QA,C=US' >"$tmp" 2>&1
+          if timeout --kill-after=10 16m ./gradlew --no-daemon --no-build-cache --no-configuration-cache --console=plain :app:assembleDebug -PallAbis=true >"$tmp" 2>&1 && test -s app/build/outputs/apk/debug/app-debug.apk; then
+            echo 'ANDROID_WALK assembly=pass'
+          else
+            echo 'ANDROID_WALK assembly=fail'; exit 1
+          fi
+      - name: Stage private runner-only walk driver
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir "$RUNNER_TEMP/sonare-canary"
+          cat > "$RUNNER_TEMP/sonare-canary/isolate.sh" <<'SONARE_CANARY_BODY_0'
+          #!/usr/bin/env bash
+          # Reused from the previously qualified Sonare disposable guest; 2026-12-19, Instinct.
+          set -euo pipefail
+          mode=${1:?apply-or-check}
+          verdict() { printf 'SONARE_ISOLATION phase=%s predicate=%s result=%s\n' "$mode" "$1" "$2"; }
+          die() { verdict "$1" fail; exit 1; }
+          allowed=$(adb devices | awk 'NR>1 && NF {n++; if($1~/^emulator-[0-9]+$/ && $2=="device") e++} END {print (n==1 && e==1) ? 1 : 0}')
+          [[ $allowed == 1 ]] || die single-emulator
+          readval() { adb shell "$@" | tr -d '\r'; }
+          if [[ $mode == apply ]]; then
+            [[ $(readval getprop ro.kernel.qemu) == 1 || $(readval getprop ro.boot.qemu) == 1 ]] || die disposable-qemu
+            [[ $(readval getprop ro.build.type) == userdebug || $(readval getprop ro.build.type) == eng ]] || die root-capable-build
+            adb root >/dev/null || die adb-root
+            timeout 30 adb wait-for-device || die adb-reconnect
+          fi
+          [[ $(readval id -u) == 0 ]] || die guest-root
+          for family in iptables ip6tables; do
+            if [[ $mode == apply ]]; then
+              adb shell "$family" -w -t raw -I OUTPUT 1 '!' -o lo -j DROP || die "$family-raw-output"
+              adb shell "$family" -w -t filter -I OUTPUT 1 '!' -o lo -j DROP || die "$family-filter-output"
+            fi
+            for table in raw filter; do
+              actual=$(readval "$family" -w -t "$table" -S OUTPUT | awk '$1=="-A" && $2=="OUTPUT" {print; exit}')
+              [[ $actual == '-A OUTPUT ! -o lo -j DROP' ]] || die "$family-$table-first-rule"
+              verdict "$family-$table-first-rule" pass
+            done
+          done
+          if [[ $mode == apply ]]; then
+            adb shell svc wifi disable || die wifi-disable
+            adb shell svc data disable || die cellular-disable
+            adb shell cmd connectivity airplane-mode enable || die airplane-enable
+          fi
+          [[ $(readval settings get global airplane_mode_on) == 1 ]] || die airplane-mode
+          verdict airplane-mode pass
+          SONARE_CANARY_BODY_0
+          cat > "$RUNNER_TEMP/sonare-canary/walk.py" <<'SONARE_CANARY_BODY_1'
+          """ADB black-box walk. Every action uses a fresh app-owned accessibility tree.
+          Only fixed checkpoint IDs leave the runner; no raw nodes, logs, or screenshots.
+          """
+          import argparse
+          import json
+          import os
+          import re
+          import subprocess
+          import time
+          import xml.etree.ElementTree as ET
 
-      - name: Create ephemeral CI debug keystore (runner-only, never committed)
-        # The project debugConfig points at ${rootDir}/debug.keystore (gitignored,
-        # standard androiddebugkey credentials). Supply that file on the runner only;
-        # no real signing credential is created, changed, or uploaded.
-        run: keytool -genkeypair -v -keystore debug.keystore -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 365 -storepass android -keypass android -dname "CN=Android Debug,O=Android,C=US"
+          PACKAGE = r"[a-zA-Z][A-Za-z0-9_]*(?:\.[A-Za-z0-9_]+)+"
+          RECT = re.compile(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]")
+          DUMP = '/data/local/tmp/blackbox-walk.xml'
 
-      - name: Build debug APK
-        # x86_64 emulator needs the all-ABIs variant (default is arm64-only for phones).
-        run: ./gradlew assembleDebug -PallAbis=true --no-daemon --stacktrace
 
-      - name: Compile instrumented tests
-        # Fast compile-only gate: test API/import mistakes fail here before an
-        # emulator is booted, rather than being mistaken for app runtime failures.
-        run: ./gradlew compileDebugAndroidTestKotlin -PallAbis=true --no-daemon --stacktrace
+          class WalkError(Exception):
+              pass
 
-      - name: Boot emulator, install, launch, capture
-        uses: reactivecircus/android-emulator-runner@v2
+
+          def rect(node):
+              m = RECT.fullmatch(node.get('bounds', ''))
+              if m:
+                  x1, y1, x2, y2 = map(int, m.groups())
+                  if x2 > x1 and y2 > y1:
+                      return x1, y1, x2, y2
+              return None
+
+
+          def geometry(box, width, height):
+              return bool(box and box[0] < width and box[1] < height)
+
+
+          def matches(root, pkg, where, size):
+              attrs = {'label': ('text', 'content-desc'), 'id': ('resource-id',), 'class': ('class',), 'text': ('text',)}
+              if not where or set(where) - attrs.keys() - {'region', 'focused'}:
+                  raise WalkError('invalid-selector')
+              w, h = size
+              result = []
+              for n in root.iter('node'):
+                  b = rect(n)
+                  if n.get('package') != pkg or n.get('enabled') != 'true' or not geometry(b, w, h) or n.get('visible-to-user') == 'false':
+                      continue
+                  if where.get('region') == 'dock' and (b[1] + b[3]) / 2 < .70 * h:
+                      continue
+                  if 'focused' in where and (n.get('focused') == 'true') != where['focused']:
+                      continue
+                  if all(any(n.get(a, '').strip() == str(where[k]) for a in vals) for k, vals in attrs.items() if k in where):
+                      result.append(n)
+              return result
+
+
+          def tap_point(root, candidates, pkg, size):
+              parents = {c:p for p in root.iter() for c in p}
+              w, h = size
+              targets = {}
+              for n in candidates:
+                  label = rect(n)
+                  for k in (n, parents.get(n), parents.get(parents.get(n))):
+                      if k is None or k.get('package') != pkg or k.get('enabled') != 'true' or k.get('clickable') != 'true':
+                          continue
+                      b = rect(k)
+                      if not geometry(b, w, h) or (b[2] - b[0]) * (b[3] - b[1]) > .45 * w * h:
+                          continue  # never tap an entire screen-sized lazy container
+                      l, t, r, d = max(b[0], label[0]), max(b[1], label[1]), min(b[2], label[2], w), min(b[3], label[3], h)
+                      if r > l and d > t:
+                          targets[id(k)] = ((l+r)//2, (t+d)//2)
+                          break
+              if len(targets) != 1:
+                  raise WalkError('visible-click-target-not-unique')
+              return next(iter(targets.values()))
+
+
+          class Guest:
+              def __init__(self, pkg):
+                  self.pkg = pkg
+                  r = subprocess.run(['adb','devices'], capture_output=True, text=True, timeout=8, check=True)
+                  rows = [s.split() for s in r.stdout.splitlines()[1:] if s.strip()]
+                  if len(rows) != 1 or rows[0][1:] != ['device'] or not re.fullmatch(r'emulator-\d+', rows[0][0]):
+                      raise WalkError('not-single-emulator')
+                  self.serial = rows[0][0]
+                  sz = self.call('shell','wm','size').strip().splitlines()
+                  m = re.fullmatch(r'(?:Physical|Override) size: (\d+)x(\d+)', sz[-1] if sz else '')
+                  if not m:
+                      raise WalkError('cannot-read-viewport')
+                  self.size = tuple(map(int, m.groups()))
+
+              def call(self,*argv, timeout=8):
+                  r = subprocess.run(['adb','-s',self.serial,*argv], capture_output=True, text=True, timeout=timeout, check=True)
+                  return r.stdout
+
+              def snapshot(self):
+                  self.call('shell','rm','-f',DUMP)
+                  if 'dumped to:' not in self.call('shell','uiautomator','dump',DUMP,timeout=12):
+                      raise WalkError('fresh-tree-unavailable')
+                  root = ET.fromstring(self.call('exec-out','cat',DUMP))
+                  if root.tag != 'hierarchy' or int(root.get('rotation', '0')) != 0:
+                      raise WalkError('unexpected-layout')
+                  return root
+
+              def wait_for(self, want, timeout):
+                  until = time.monotonic() + timeout
+                  while time.monotonic() < until:
+                      try:
+                          root = self.snapshot()
+                          if all(matches(root, self.pkg, selector, self.size) for selector in want):
+                              return root
+                      except (WalkError, subprocess.SubprocessError, ET.ParseError, ValueError):
+                          pass
+                      time.sleep(.3)
+                  raise WalkError('expected-state-not-visible')
+
+              def tap(self, where, root):
+                  self.call('shell','input','tap', *map(str, tap_point(root, matches(root, self.pkg, where, self.size), self.pkg, self.size)))
+
+              def onboarding(self, dock, priority):
+                  for _ in range(12):
+                      root = self.snapshot()
+                      if all(matches(root, self.pkg, s, self.size) for s in dock):
+                          return
+                      seen = [({'label':v}) for v in priority if matches(root, self.pkg, {'label':v}, self.size)]
+                      if not seen:
+                          raise WalkError('no-known-onboarding-action')
+                      self.tap(seen[0], root)
+                      time.sleep(.5)
+                  raise WalkError('onboarding-bound')
+
+
+          def run_step(g, step):
+              op = step['op']
+              if op == 'start':
+                  g.call('shell','monkey','-p',g.pkg,'-c','android.intent.category.LAUNCHER','1')
+                  time.sleep(3)
+                  g.onboarding(step['ready'], step.get('onboarding', []))
+              elif op == 'tap':
+                  g.tap(step['where'], g.wait_for([step['where']], step.get('wait', 9)))
+              elif op == 'type':
+                  text = step['value']
+                  if not re.fullmatch('[A-Za-z0-9]{1,30}', text):
+                      raise WalkError('only-synthetic-ascii-text')
+                  selector = dict(step['where'], focused=True)
+                  root = g.wait_for([selector], 9)
+                  if len(matches(root, g.pkg, selector, g.size)) != 1:
+                      raise WalkError('no-unique-focused-field')
+                  g.call('shell','input','text',text)
+              elif op == 'back':
+                  g.call('shell','input','keyevent','KEYCODE_BACK')
+              elif op == 'swipe_up':
+                  w,h=g.size
+                  g.call('shell','input','swipe',str(w//2),str(int(.72*h)),str(w//2),str(int(.35*h)),'430')
+              elif op != 'assert':
+                  raise WalkError('invalid-op')
+              if step.get('expect'):
+                  g.wait_for(step['expect'], step.get('wait', 9))
+              if not g.call('shell','pidof',g.pkg).strip():
+                  raise WalkError('app-not-running')
+
+
+          def main():
+              p=argparse.ArgumentParser()
+              p.add_argument('flow')
+              f=p.parse_args()
+              stage = 'preflight'
+              g = None
+              try:
+                  with open(f.flow, encoding='utf-8') as fh:
+                      plan=json.load(fh)
+                  if not re.fullmatch(PACKAGE, plan['package']):
+                      raise WalkError('invalid-app-package')
+                  g=Guest(plan['package'])
+                  ids=[s['id'] for s in plan['steps']]
+                  if not ids or len(ids)>22 or len(set(ids))!=len(ids) or not all(re.fullmatch(r'[a-z][a-z0-9-]{1,35}',s) for s in ids):
+                      raise WalkError('invalid-checkpoint-list')
+                  for step in plan['steps']:
+                      stage=step['id']
+                      run_step(g,step)
+                      print(f'ANDROID_WALK step={stage} result=pass', flush=True)
+                  print(f'ANDROID_WALK result=pass checkpoints={len(ids)}', flush=True)
+                  return 0
+              except (WalkError, subprocess.SubprocessError, ET.ParseError, ValueError, OSError, KeyError) as e:
+                  reason=str(e) if isinstance(e,WalkError) else 'io-or-adb-failure'
+                  print(f'ANDROID_WALK step={stage} result=fail reason={reason}', flush=True)
+                  return 1
+              finally:
+                  if g:
+                      try:
+                          g.call('shell','rm','-f',DUMP)
+                      except (OSError,subprocess.SubprocessError):
+                          pass
+
+
+          if __name__=='__main__':
+              raise SystemExit(main())
+          SONARE_CANARY_BODY_1
+          cat > "$RUNNER_TEMP/sonare-canary/flow.json" <<'SONARE_CANARY_BODY_2'
+          {
+            "package": "com.aistudio.germanc1.vxmqpl.debug",
+            "steps": [
+              {
+                "id": "start-to-dock",
+                "op": "start",
+                "ready": [
+                  {
+                    "label": "Heute",
+                    "region": "dock"
+                  },
+                  {
+                    "label": "Studio",
+                    "region": "dock"
+                  },
+                  {
+                    "label": "Entdecken",
+                    "region": "dock"
+                  },
+                  {
+                    "label": "Bibliothek",
+                    "region": "dock"
+                  }
+                ],
+                "onboarding": [
+                  "Sonare öffnen",
+                  "Überspringen",
+                  "Später",
+                  "Fertig",
+                  "Weiter",
+                  "Beginnen",
+                  "Los"
+                ]
+              },
+              {
+                "id": "open-studio",
+                "op": "tap",
+                "where": {
+                  "label": "Studio",
+                  "region": "dock"
+                },
+                "expect": [
+                  {
+                    "label": "Fortschritt"
+                  }
+                ],
+                "wait": 13
+              },
+              {
+                "id": "open-progress",
+                "op": "tap",
+                "where": {
+                  "label": "Fortschritt"
+                },
+                "expect": [
+                  {
+                    "label": "Wo du gerade stehst."
+                  }
+                ],
+                "wait": 15
+              },
+              {
+                "id": "back-to-studio",
+                "op": "back",
+                "expect": [
+                  {
+                    "label": "Studio",
+                    "region": "dock"
+                  },
+                  {
+                    "label": "Fortschritt"
+                  }
+                ],
+                "wait": 12
+              }
+            ]
+          }
+          SONARE_CANARY_BODY_2
+          cat > "$RUNNER_TEMP/sonare-canary/run.sh" <<'SONARE_CANARY_BODY_3'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          umask 077
+          pkg=com.aistudio.germanc1.vxmqpl.debug
+          scratch=$(mktemp -d)
+          touched=0
+          cleanup() {
+            rc=$?
+            trap - EXIT
+            if (( touched )); then
+              if listed=$(timeout 8 adb shell pm list packages "$pkg" | tr -d '\r'); then
+                if grep -Fxq "package:$pkg" <<< "$listed"; then
+                  timeout 18 adb uninstall "$pkg" >"$scratch/uninstall" 2>&1 || rc=1
+                fi
+              else
+                rc=1
+              fi
+              if listed=$(timeout 8 adb shell pm list packages "$pkg" | tr -d '\r') && ! grep -Fxq "package:$pkg" <<< "$listed"; then
+                echo 'ANDROID_WALK cleanup=pass'
+              else
+                echo 'ANDROID_WALK cleanup=fail'; rc=1
+              fi
+            fi
+            rm -rf -- "$scratch"
+            exit "$rc"
+          }
+          trap cleanup EXIT
+          for spec in 'sys.boot_completed 1' 'ro.build.version.sdk 34' 'ro.product.cpu.abi x86_64'; do
+             read -r prop expect <<< "$spec"
+             value=$(timeout 8 adb shell getprop "$prop" | tr -d '\r')
+             [[ "$value" == "$expect" ]] || { echo 'ANDROID_WALK guest-preflight=fail'; exit 1; }
+          done
+          timeout 55 bash "$RUNNER_TEMP/sonare-canary/isolate.sh" apply >"$scratch/isolation" 2>&1 || { echo 'ANDROID_WALK preinstall-isolation=fail'; exit 1; }
+          echo 'ANDROID_WALK preinstall-isolation=pass'
+          [[ -z $(timeout 8 adb shell pm list packages "$pkg") ]] || { echo 'ANDROID_WALK stale-install=fail'; exit 1; }
+          touched=1
+          if ! timeout 65 adb install -t app/build/outputs/apk/debug/app-debug.apk >"$scratch/install" 2>&1; then
+            echo 'ANDROID_WALK install=fail'; exit 1
+          fi
+          echo 'ANDROID_WALK install=pass'
+          timeout 24 bash "$RUNNER_TEMP/sonare-canary/isolate.sh" check >"$scratch/isolation" 2>&1 || { echo 'ANDROID_WALK postinstall-isolation=fail'; exit 1; }
+          rc=0
+          timeout --kill-after=5 205 python3 "$RUNNER_TEMP/sonare-canary/walk.py" "$RUNNER_TEMP/sonare-canary/flow.json" || rc=$?
+          timeout 24 bash "$RUNNER_TEMP/sonare-canary/isolate.sh" check >"$scratch/isolation" 2>&1 || { echo 'ANDROID_WALK postwalk-isolation=fail'; exit 1; }
+          (( rc == 0 )) || { echo 'ANDROID_WALK host-walk=fail'; exit 1; }
+          echo 'ANDROID_WALK host-walk=pass'
+          SONARE_CANARY_BODY_3
+      - name: Boot emulator, block guest egress, and walk the real app
+        uses: ReactiveCircus/android-emulator-runner@4c44018e59b437e86cdfc41da381398f93ed8808 # v2
         with:
           api-level: 34
           target: default
           arch: x86_64
           profile: pixel_6
-          ram-size: 4096M
-          heap-size: 512M
           cores: 4
+          ram-size: 3584M
           disk-size: 4096M
-          emulator-options: -no-window -gpu guest -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none -verbose
-          script: |
-            set -e
-            adb wait-for-device
-            adb shell input keyevent 82
-            adb install -r app/build/outputs/apk/debug/app-debug.apk
-            # A restored AVD snapshot can keep the PREVIOUS build's process alive;
-            # monkey would then bring the stale process forward and early frames
-            # would show the old UI. Kill any leftover process so the fresh build owns the walk.
-            adb shell am force-stop com.aistudio.germanc1.vxmqpl.debug
-            mkdir -p emulator-shots
-            nohup bash tools/emulator/monitor.sh > emulator-shots/monitor_stdout.txt 2>&1 &
-            adb shell monkey -p com.aistudio.germanc1.vxmqpl.debug -c android.intent.category.LAUNCHER 1
-            sleep 30
-            mkdir -p emulator-shots
-            adb exec-out screencap -p > emulator-shots/emulator_00_home.png
-            adb shell uiautomator dump /sdcard/home_ui.xml
-            adb pull /sdcard/home_ui.xml emulator-shots/home_ui.xml
-            # Tab walk (4 Dec 2026): pass onboarding, open every dock tab. Evidence only.
-            timeout 600 python3 tools/emulator/tab_walk.py || true
-            # Daily session walk (2 Dec 2026): evidence only, never fails the job.
-            timeout 1500 python3 tools/emulator/session_walk.py || true
-            # Podcast playback probe (free, no API key): real public RSS fetch +
-            # app-owned HybridC1AudioController stream + real MediaPlayer decode;
-            # asserts playback position advances. Podcast path only: proves
-            # decoder/player progress, not audible sound, and not generated TTS.
-            # allAbis: default personal ABI is arm64-only, which the x86_64 emulator rejects as incompatible.
-            adb devices -l > emulator-shots/adb_devices_after_walk.txt 2>&1 || true
-            sudo dmesg 2>/dev/null | grep -iE 'oom|killed process|out of memory|qemu' | tail -40 > emulator-shots/host_dmesg_oom.txt || true
-            # android-emulator-runner runs EACH script line in its own `sh -c`: a multi-line
-            # if/fi block is a syntax error and TEST_EXIT does not survive between lines
-            # (3 Dec 2026, run 47087933504: tests passed, step failed on this block).
-            # Capture logcat first (one line), then let the gradle line's exit code decide.
-            adb logcat -d > emulator-shots/logcat_tail.txt 2>&1 || true
-            ./gradlew :app:connectedDebugAndroidTest -PallAbis=true -Pandroid.testInstrumentationRunnerArguments.class=com.example.PodcastPlaybackProbeTest,com.example.GeneratedAudioCacheProbeTest,com.example.WeaknessReviewRouteInstrumentedTest,com.example.WeaknessReviewUiRouteTest,com.example.AnkiApkgImportDeviceTest,com.example.PodcastDownloadCardDeviceTest,com.example.SonareQueueDeviceTest,com.example.PrimaryNavigationDeviceTest --no-daemon --stacktrace || (mkdir -p emulator-shots/queue; adb pull /sdcard/Download/sonare-queue-evidence/. emulator-shots/queue/; exit 1)
-            mkdir -p emulator-shots/queue
-            for name in vocab-placement-visual-bands vocab-cloze-approved retention-95 placement-skills watch-controls transcript-exercise fatigue-suggestion explore-video-sources heute-compact-path heute-reasons; do adb pull "/sdcard/Download/sonare-queue-evidence/$name.png" "emulator-shots/queue/$name.png" || exit 1; done
-            adb pull /sdcard/Download/sonare-queue-evidence/debrief-feedback.png emulator-shots/queue/debrief-feedback.png
-            test -s emulator-shots/queue/debrief-feedback.png
-            for name in vocab-adaptive-placement-result vocab-cloze-live-deck video-channel reminder shared-text reading-practice reading-room original-texts my-sources podcasts audiobooks; do adb pull "/sdcard/Download/sonare-queue-evidence/nav-$name.png" "emulator-shots/queue/nav-$name.png" || exit 1; test -s "emulator-shots/queue/nav-$name.png" || exit 1; done
-            test -s emulator-shots/queue/retention-95.png && test -s emulator-shots/queue/placement-skills.png && test -s emulator-shots/queue/watch-controls.png && test -s emulator-shots/queue/transcript-exercise.png && test -s emulator-shots/queue/fatigue-suggestion.png && test -s emulator-shots/queue/explore-video-sources.png && test -s emulator-shots/queue/heute-compact-path.png && test -s emulator-shots/queue/heute-reasons.png
-
-      - name: Upload emulator evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: emulator-smoke
-          path: |
-            emulator-shots/
-            app/build/outputs/androidTest-results/connected/debug/
-
-  # #30: verified user-installable Personal APK artifact (arm64, R8, native whisper
-  # prerequisites preserved). Signed with the EXISTING stable project key from the repo
-  # secret - no signing identity change, update-compatible with prior stable-key builds.
-  # Artifact only: NO GitHub Release, nothing public.
-  personal-apk:
-    # Off by default: this artifact is a stable-signed installable APK. It builds
-    # only when the dispatch input explicitly asks for it AND the repo is private.
-    if: ${{ inputs.personal_apk && github.event.repository.private }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 17
-
-      - name: Install Android SDK packages
-        run: |
-          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
-          if [ ! -x "$SDKMANAGER" ]; then
-            SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort | tail -n 1)"
-          fi
-          test -x "$SDKMANAGER"
-          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" 'platforms;android-36' 'platforms;android-36.1' 'build-tools;36.0.0' 'build-tools;36.1.0'
-
-      - name: Fetch whisper.cpp sources (native ASR prerequisite)
-        run: git clone --branch v1.5.4 --depth 1 https://github.com/ggerganov/whisper.cpp.git app/src/main/cpp/whisper.cpp
-
-      - uses: gradle/actions/setup-gradle@v4
-
-      - name: Decode stable project key (fail closed without it)
-        env:
-          STABLE_KEYSTORE_B64: ${{ secrets.ANDROID_STABLE_KEYSTORE_B64 }}
-        run: |
-          if [ -z "$STABLE_KEYSTORE_B64" ]; then
-            echo "::error::ANDROID_STABLE_KEYSTORE_B64 secret is missing; refusing to build with a throwaway key."
-            exit 1
-          fi
-          echo "$STABLE_KEYSTORE_B64" | base64 -d > "$GITHUB_WORKSPACE/debug.keystore"
-          test -s "$GITHUB_WORKSPACE/debug.keystore"
-
-      - name: Build Personal APK
-        run: ./gradlew assemblePersonal --no-daemon --stacktrace
-
-      - name: Verify APK (signature identity, package, native libs)
-        run: |
-          APK=app/build/outputs/apk/personal/app-personal.apk
-          test -s "$APK"
-          BT="$ANDROID_HOME/build-tools/36.0.0"
-          EXPECTED_FP=$(keytool -list -keystore "$GITHUB_WORKSPACE/debug.keystore" -storepass android 2>/dev/null | grep -oE '([0-9A-F]{2}:){31}[0-9A-F]{2}' | head -1)
-          echo "stable-key SHA-256: $EXPECTED_FP"
-          "$BT/apksigner" verify --print-certs "$APK" | tee signer.txt
-          if [ -n "$EXPECTED_FP" ]; then
-            NORM=$(echo "$EXPECTED_FP" | tr -d ':' | tr 'A-F' 'a-f')
-            grep -qi "$NORM" signer.txt && echo "SIGNATURE IDENTITY MATCHES stable project key" || { echo "::error::APK not signed with the stable key"; exit 1; }
-          fi
-          "$BT/aapt" dump badging "$APK" | head -4
-          echo "--- native libraries ---"
-          unzip -Z1 "$APK" > personal-apk-entries.txt
-          grep -E '^lib/(arm64-v8a|armeabi-v7a|x86)' personal-apk-entries.txt
-          grep -Eq '^lib/arm64-v8a/libzstd-jni-[^/]+\.so$' personal-apk-entries.txt || { echo "::error::arm64 zstd JNI is missing"; exit 1; }
-
-      - name: Upload Personal APK artifact
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: personal-apk
-          path: app/build/outputs/apk/personal/app-personal.apk
+          emulator-boot-timeout: 240
+          emulator-options: -no-window -gpu swiftshader -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none -no-metrics
+          script: bash "$RUNNER_TEMP/sonare-canary/run.sh"
