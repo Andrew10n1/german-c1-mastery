@@ -2,6 +2,13 @@ package com.example.ui.screens
 
 import com.example.domain.model.userFacingGerman
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.example.audio.HybridC1AudioController
+import kotlinx.coroutines.CancellationException
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -72,8 +79,9 @@ fun PublisherSourceStoryRoute(
     val context = LocalContext.current.applicationContext
     var source by remember(resourceId) { mutableStateOf<SourceStoryPayload?>(null) }
     var loading by remember(resourceId) { mutableStateOf(true) }
+    var retry by remember(resourceId) { mutableIntStateOf(0) }
     var failureMessage by remember(resourceId) { mutableStateOf<String?>(null) }
-    LaunchedEffect(resourceId) {
+    LaunchedEffect(resourceId, retry) {
         loading = true
         failureMessage = null
         source = null
@@ -94,7 +102,10 @@ fun PublisherSourceStoryRoute(
             }
         }
         result.onSuccess { source = it }
-            .onFailure { failureMessage = it.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal.") }
+            .onFailure {
+                if (it is CancellationException) throw it
+                failureMessage = it.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal.")
+            }
         loading = false
     }
     val ready = source
@@ -109,64 +120,112 @@ fun PublisherSourceStoryRoute(
         StoryPendingFrame(
             if (failure != null) "Das hat gerade nicht geklappt." else if (loading) "Originalquelle wird geladen …" else "Quelle wird vorbereitet.",
             if (failure != null) "story_failed" else "story_loading", onClose,
-            note = failure
+            note = failure,
+            onRetry = if (failure == null) null else ({ retry++ })
         )
     }
 }
 
 private data class SourceStoryPayload(val sourceTitle: String, val sourceUrl: String, val scenes: List<StoryScene>)
 
+/** Fake implementations are used by host tests without TTS, network or device audio. */
+internal interface StoryVoicePlayback {
+    val playing: Boolean
+    val loading: Boolean
+    val positionMs: Int
+    val durationMs: Int
+    val error: String?
+    fun speak(text: String, voice: String?, onCompleted: () -> Unit)
+    fun stop()
+}
+
+private class HybridStoryVoice(private val audio: HybridC1AudioController) : StoryVoicePlayback {
+    override val playing get() = audio.isPlaying
+    override val loading get() = audio.isLoading
+    override val positionMs get() = audio.positionMs
+    override val durationMs get() = audio.durationMs
+    override val error get() = audio.errorMessage
+    override fun speak(text: String, voice: String?, onCompleted: () -> Unit) =
+        audio.speakPhraseWithCompletion(text, voice = voice, onCompleted = onCompleted)
+    override fun stop() = audio.stop()
+}
+
 @Composable
-private fun StoryPlaybackHost(
+internal fun StoryPlaybackHost(
     scenes: List<StoryScene>,
     characters: List<com.example.domain.model.TrackCharacter>,
     wordLookupState: WordLookupUiState,
     onWordTapped: (word: String, sentence: String) -> Unit,
     onSaveTappedWord: () -> Unit,
     onDismissWordSheet: () -> Unit,
-    onClose: () -> Unit
+    onClose: () -> Unit,
+    voiceOverride: StoryVoicePlayback? = null
 ) {
-    val audio = rememberHybridC1AudioController()
+    val audio = if (voiceOverride == null) rememberHybridC1AudioController() else null
+    val voice = remember(audio, voiceOverride) { voiceOverride ?: HybridStoryVoice(checkNotNull(audio)) }
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
     var currentScene by remember { mutableStateOf<StoryScene?>(null) }
-    var activeLine by remember { mutableIntStateOf(0) }
-    var suppressedStops by remember { mutableIntStateOf(0) }
-    var wasPlaying by remember { mutableStateOf(false) }
-    fun stopSilently() { if (audio.isPlaying) suppressedStops++; audio.stop() }
+    var savedScene by rememberSaveable { mutableStateOf<String?>(null) }
+    var activeLine by rememberSaveable { mutableIntStateOf(0) }
+    var generation by remember(voice) { mutableStateOf(0L) }
+    var requested by remember(voice) { mutableStateOf(false) }
+    var allowingAudio by remember(lifecycle) { mutableStateOf(lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) }
+    fun stopSilently() { generation++; requested = false; voice.stop() }
     fun speak(scene: StoryScene, lineIndex: Int) {
-        when (scene) {
-            is StoryScene.Narration -> scene.lines.getOrNull(lineIndex)?.let { line ->
-                audio.speakPhrase(line.text, voice = voiceForSpeaker(line.speakerId, characters))
+        if (!allowingAudio || currentScene?.id != scene.id) return
+        val line = when (scene) {
+            is StoryScene.Narration -> scene.lines.getOrNull(lineIndex)
+            is StoryScene.SpeakPrompt -> StoryLine(null, scene.targetSentence)
+            is StoryScene.BranchPrompt -> null
+        } ?: return
+        val ticket = ++generation
+        requested = true
+        voice.speak(line.text, voiceForSpeaker(line.speakerId, characters)) {
+            if (generation == ticket && allowingAudio && currentScene?.id == scene.id && activeLine == lineIndex) {
+                if (scene is StoryScene.Narration && lineIndex < scene.lines.lastIndex) {
+                    activeLine++
+                    speak(scene, activeLine)
+                }
             }
-            is StoryScene.SpeakPrompt -> audio.speakPhrase(scene.targetSentence)
-            is StoryScene.BranchPrompt -> Unit
         }
     }
-    fun advanceLine(autoSpeak: Boolean) {
-        val scene = currentScene as? StoryScene.Narration ?: return
-        if (activeLine >= scene.lines.lastIndex) return
-        stopSilently()
-        activeLine += 1
-        if (autoSpeak) speak(scene, activeLine)
+    DisposableEffect(voice, lifecycle) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_START) allowingAudio = true
+            else if (event == Lifecycle.Event.ON_STOP) { allowingAudio = false; stopSilently() }
+        }
+        lifecycle.addObserver(observer)
+        onDispose { lifecycle.removeObserver(observer); stopSilently() }
     }
-    LaunchedEffect(audio.isPlaying) {
-        val scene = currentScene as? StoryScene.Narration
-        val decision = com.example.domain.engine.StoryAdvancePolicy.onPlayingStateChanged(
-            wasPlaying = wasPlaying,
-            isPlayingNow = audio.isPlaying,
-            suppressedStops = suppressedStops,
-            canAdvance = scene != null && activeLine < scene.lines.lastIndex
-        )
-        wasPlaying = audio.isPlaying
-        suppressedStops = decision.remainingSuppressedStops
-        if (decision.shouldAdvance) advanceLine(autoSpeak = true)
-    }
+    val narration = currentScene as? StoryScene.Narration
     StoryPlayerScreen(
-        scenes = scenes, isAudioPlaying = audio.isPlaying, wordLookupState = wordLookupState,
-        playbackPositionMs = audio.positionMs, playbackDurationMs = audio.durationMs,
-        activeLineIndex = activeLine, audioError = audio.errorMessage,
-        onAdvanceLine = { advanceLine(autoSpeak = true) },
-        onSceneActive = { scene -> stopSilently(); currentScene = scene; activeLine = 0; speak(scene, 0) },
-        onToggleAudio = { scene -> if (audio.isPlaying) stopSilently() else speak(scene, activeLine) },
+        scenes = scenes, isAudioPlaying = requested && voice.playing, wordLookupState = wordLookupState,
+        playbackPositionMs = if (requested) voice.positionMs else 0,
+        playbackDurationMs = if (requested) voice.durationMs else 0,
+        activeLineIndex = activeLine, audioError = voice.error.takeIf { requested },
+        isAudioLoading = requested && voice.loading,
+        onPageLeaving = ::stopSilently,
+        onAdvanceLine = if (narration != null && activeLine < narration.lines.lastIndex) ({
+            stopSilently()
+            activeLine++
+            speak(narration, activeLine)
+        }) else null,
+        onSceneActive = { scene ->
+            if (currentScene?.id != scene.id) {
+                stopSilently()
+                currentScene = scene
+                val isNewScene = savedScene != scene.id
+                savedScene = scene.id
+                activeLine = if (isNewScene) 0 else (scene as? StoryScene.Narration)?.lines?.lastIndex
+                    ?.coerceAtLeast(0)?.let { activeLine.coerceIn(0, it) } ?: 0
+                if (isNewScene) speak(scene, activeLine)
+            }
+        },
+        onToggleAudio = { scene ->
+            if (currentScene?.id == scene.id) {
+                if (voice.playing || voice.loading) stopSilently() else speak(scene, activeLine)
+            }
+        },
         onWordTapped = onWordTapped, onSaveTappedWord = onSaveTappedWord,
         onDismissWordSheet = onDismissWordSheet,
         onClose = { stopSilently(); onClose() }

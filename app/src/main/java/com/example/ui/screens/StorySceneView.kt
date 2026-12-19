@@ -3,6 +3,19 @@ package com.example.ui.screens
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import com.example.ui.ds.AppButton
+import com.example.ui.ds.AppButtonStyle
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -18,19 +31,17 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import com.example.domain.engine.BranchReplyPolicy
 import com.example.domain.model.TrackBranchQuality
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -39,14 +50,16 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.ui.ds.daylightReading
 import coil.compose.AsyncImage
 import com.example.ui.theme.LocalVibePalette
-import com.example.ui.theme.SpectralReadingFamily
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsSpace
 
@@ -177,7 +190,11 @@ data class StoryBranchOption(
     val rationaleDe: String
 )
 
-/** Every word underlined and tappable, serif reading type. */
+private val storyLexeme = Regex("[\\p{L}\\p{M}\\p{N}]+(?:[’'‐-][\\p{L}\\p{M}\\p{N}]+)*")
+
+/** Exact token ranges, with punctuation outside the action and no two actions per tap. */
+internal fun storyLexemes(text: String): List<MatchResult> = storyLexeme.findAll(text).toList()
+
 @Composable
 fun TappableStoryText(
     text: String,
@@ -186,42 +203,21 @@ fun TappableStoryText(
     karaokeActiveWords: Int = 0
 ) {
     val palette = LocalVibePalette.current
-    val words = text.split(" ")
-    // 2 Dec 2026 (Instinct): built once per input, not on every recomposition.
-    val annotatedText = remember(text, karaokeActiveWords, palette.primaryAccent, palette.textPrimary) {
+    val onTap by rememberUpdatedState(onWordTapped)
+    val words = remember(text) { storyLexemes(text) }
+    val annotatedText = remember(text, words, karaokeActiveWords, palette.primaryAccent, palette.textPrimary) {
         buildAnnotatedString {
-            words.forEachIndexed { index, word ->
-                withStyle(
-                    SpanStyle(
-                        fontFamily = SpectralReadingFamily,
-                        textDecoration = TextDecoration.Underline,
-                        color = if (index < karaokeActiveWords) palette.primaryAccent else palette.textPrimary
-                    )
-                ) { append(word) }
-                if (index < words.lastIndex) append(" ")
+            append(text)
+            val focus = SpanStyle(textDecoration = TextDecoration.Underline)
+            words.forEachIndexed { index, match ->
+                val color = if (index < karaokeActiveWords) palette.primaryAccent else palette.textPrimary
+                addLink(LinkAnnotation.Clickable(tag = "story_word_$index", styles = TextLinkStyles(
+                    style = SpanStyle(color = color), focusedStyle = focus, hoveredStyle = focus, pressedStyle = focus
+                )) { onTap(match.value, text) }, match.range.first, match.range.last + 1)
             }
         }
     }
-    Column(modifier = modifier) {
-        androidx.compose.foundation.text.ClickableText(
-            text = annotatedText,
-            style = MaterialTheme.typography.titleLarge.copy(
-                color = palette.textPrimary,
-                lineHeight = MaterialTheme.typography.titleLarge.lineHeight * 1.15f
-            ),
-            onClick = { offset ->
-                var cursor = 0
-                words.forEach { word ->
-                    val end = cursor + word.length
-                    if (offset in cursor..end) {
-                        onWordTapped(word.trim(',', '.', '!', '?', ';', ':', '"', '„', '“'), text)
-                        return@forEach
-                    }
-                    cursor = end + 1
-                }
-            }
-        )
-    }
+    Text(annotatedText, style = daylightReading(21.sp, 1.38f), color = palette.textPrimary, modifier = modifier)
 }
 
 @Composable
@@ -287,23 +283,20 @@ fun FullBleedSceneView(
     activeLineIndex: Int = 0,
     onAdvanceLine: (() -> Unit)? = null,
     hostProvidesBackdrop: Boolean = false,
-    backgroundTravel: (() -> Float)? = null
+    backgroundTravel: (() -> Float)? = null,
+    isAudioLoading: Boolean = false
 ) {
     val palette = LocalVibePalette.current
-    Box(
-        modifier = modifier
-            .fillMaxSize()
-            .testTag("story_scene_${scene.id}")
-            .then(
-                if (onAdvanceLine != null) {
-                    Modifier.clickable(
-                        interactionSource = remember { MutableInteractionSource() },
-                        indication = null,
-                        onClick = onAdvanceLine
-                    )
-                } else Modifier
-            )
-    ) {
+    val largeText = LocalDensity.current.fontScale > 1.2f
+    val lines = rememberLazyListState()
+    LaunchedEffect(activeLineIndex, isAudioPlaying) {
+        if (isAudioPlaying && activeLineIndex in scene.lines.indices &&
+            lines.layoutInfo.visibleItemsInfo.none { it.index == activeLineIndex }) {
+            lines.animateScrollToItem(activeLineIndex)
+        }
+    }
+    BoxWithConstraints(modifier.fillMaxSize().testTag("story_scene_${scene.id}")) {
+        val panelHeight = maxHeight * if (largeText) .92f else .78f
         if (scene.imageUrl != null) {
             AsyncImage(
                 model = scene.imageUrl,
@@ -330,89 +323,40 @@ fun FullBleedSceneView(
                     )
                 )
         )
-        // 28 Nov 2026 (completion run, worker A): dialogue + controls used to
-        // sit bare over the scene photo, on a gradient that is transparent
-        // through the middle of the frame — the top dialogue line, the karaoke
-        // accent, the hint and all six speaker-name colours failed on a bright
-        // image (1.06–2.61:1; contrast-pass §1h). They now sit on one opaque
-        // canvasBg panel, so every ratio is computed on an opaque surface and
-        // no longer depends on the photo, the line count or the screen height:
-        // dialogue textPrimary 16.40:1, karaoke accent 8.77:1 (amber) /
-        // 6.47:1 (new Zinnober), hint textSecondary 7.24:1, inactive lines at
-        // 0.4 alpha 3.47:1 (large text, 3:1). Lines are NOT capped: with the
-        // panel opaque, contrast is independent of line count, and capping
-        // would hide story content for no contrast benefit; the panel simply
-        // grows and covers more of the image on very long scenes.
-        // 29 Nov 2026 (lane W6b): G9 re-verified live at HEAD a61460ff — the
-        // contract holds: dialogue on a fully opaque panel (stronger than
-        // the 0.92-opaque contract), gradient scrim to 0.92 at the base,
-        // speaker chip on opaque cardSurface. No change made; see log.
-        Surface(
-            color = palette.canvasBg,
-            shape = RoundedCornerShape(
-                topStart = palette.visualStyle.largeRadiusDp.dp,
-                topEnd = palette.visualStyle.largeRadiusDp.dp
-            ),
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-        ) {
-            Column(
-                verticalArrangement = Arrangement.spacedBy(DsSpace.sm),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = DsSpace.md)
-                    .padding(top = DsSpace.md, bottom = DsSpace.md)
-            ) {
-                scene.lines.forEachIndexed { lineIndex, line ->
-                    Column(
-                        verticalArrangement = Arrangement.spacedBy(DsSpace.xs),
-                        modifier = Modifier.alpha(if (onAdvanceLine != null && lineIndex > activeLineIndex) 0.4f else 1f)
-                    ) {
-                        line.speakerName?.let { StorySpeakerChip(it, line.speakerId) }
-                        val karaoke = if (lineIndex == activeLineIndex) {
-                            karaokeActiveWordCount(playbackPositionMs, playbackDurationMs, line.text.split(" ").size)
-                        } else 0
-                        TappableStoryText(text = line.text, onWordTapped = onWordTapped, karaokeActiveWords = karaoke)
-                    }
-                }
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    // 29 Nov 2026 (visual pass, worker E): 44dp -> 48dp, the
-                    // 48dp minimum touch target (same as the story close button).
-                    Surface(
-                        shape = CircleShape,
-                        color = palette.primaryAccent,
-                        onClick = onToggleAudio,
-                        modifier = Modifier.size(48.dp).testTag("story_audio_toggle")
-                    ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            Icon(
-                                imageVector = if (isAudioPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
-                                contentDescription = if (isAudioPlaying) "Pause" else "Abspielen",
-                                tint = palette.cardSurface,
-                                modifier = Modifier.size(20.dp)
-                            )
+        // The opaque reading plane protects typography from the moving photograph.
+        Surface(color = palette.canvasBg,
+            shape = RoundedCornerShape(topStart = palette.visualStyle.largeRadiusDp.dp, topEnd = palette.visualStyle.largeRadiusDp.dp),
+            modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().heightIn(max = panelHeight)) {
+            Column(Modifier.fillMaxWidth().padding(DsSpace.md), verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                LazyColumn(Modifier.weight(1f, fill = false).fillMaxWidth().testTag("story_lines"), state = lines,
+                    verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                    itemsIndexed(scene.lines) { index, line ->
+                        Column(Modifier.fillMaxWidth().testTag("story_line_$index"), verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+                            line.speakerName?.let { StorySpeakerChip(it, line.speakerId) }
+                            val karaoke = if (index == activeLineIndex && isAudioPlaying) {
+                                karaokeActiveWordCount(playbackPositionMs, playbackDurationMs, storyLexemes(line.text).size)
+                            } else 0
+                            TappableStoryText(text = line.text, onWordTapped = onWordTapped, karaokeActiveWords = karaoke)
                         }
                     }
-                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(
-                            text = if (isAudioPlaying) "Höre zu und folge der Geschichte." else "Tippe auf Play und folge der Geschichte.",
-                            style = MaterialTheme.typography.labelMedium,
-                            color = palette.textSecondary
-                        )
-                        // Honest label: this narration is a synthetic (AI) voice, not a human recording.
-                        Text(
-                            text = "Synthetische Stimme (KI), keine Aufnahme eines Menschen",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = palette.textSecondary,
-                            modifier = Modifier.testTag("story_voice_label")
-                        )
-                    }
                 }
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
+                    modifier = Modifier.fillMaxWidth()) {
+                    Surface(shape = CircleShape, color = palette.primaryAccent, onClick = onToggleAudio,
+                        modifier = Modifier.size(48.dp).testTag("story_audio_toggle")) {
+                        Box(contentAlignment = Alignment.Center) {
+                            val active = isAudioPlaying || isAudioLoading
+                            Icon(if (active) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                                contentDescription = if (isAudioLoading) "Vorbereitung abbrechen" else if (active) "Vorlesen stoppen" else "Vorlesen",
+                                tint = palette.cardSurface, modifier = Modifier.size(20.dp))
+                        }
+                    }
+                    Text(if (isAudioLoading) "Stimme wird vorbereitet …" else "KI-Stimme. Wörter antippen für Hilfe.",
+                        style = MaterialTheme.typography.labelSmall, color = palette.textSecondary,
+                        modifier = Modifier.weight(1f).testTag("story_voice_label").semantics { liveRegion = LiveRegionMode.Polite })
+                }
+                if (scene.lines.size > 1) AppButton("Nächste Zeile", { onAdvanceLine?.invoke() },
+                    enabled = onAdvanceLine != null, style = AppButtonStyle.Secondary, tag = "story_next_line")
             }
         }
     }
@@ -425,7 +369,8 @@ fun SpeakSceneContent(
     isAudioPlaying: Boolean,
     onListenAgain: () -> Unit,
     onWordTapped: (word: String, sentence: String) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    isAudioLoading: Boolean = false
 ) {
     val palette = LocalVibePalette.current
     // 28 Nov 2026 (completion run, worker A): same opaque-panel treatment as
@@ -444,7 +389,7 @@ fun SpeakSceneContent(
     ) {
         Column(
             verticalArrangement = Arrangement.spacedBy(DsSpace.sm),
-            modifier = Modifier.fillMaxWidth().padding(DsSpace.md)
+            modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(DsSpace.md).testTag("story_speak_${scene.id}")
         ) {
         Text(
             "Sprich den Satz nach.",
@@ -452,29 +397,13 @@ fun SpeakSceneContent(
             color = palette.primaryAccent
         )
         TappableStoryText(text = scene.targetSentence, onWordTapped = onWordTapped)
-        Surface(
-            shape = RoundedCornerShape(palette.visualStyle.cardRadiusDp.dp),
-            color = palette.elevatedSurface,
-            onClick = onListenAgain
-        ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(DsSpace.xs),
-                modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)
-            ) {
-                Icon(
-                    if (isAudioPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
-                    contentDescription = null,
-                    tint = palette.primaryAccent,
-                    modifier = Modifier.size(16.dp)
-                )
-                Text(
-                    "Nochmal anhören",
-                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                    color = palette.textPrimary
-                )
-            }
-        }
+        AppButton(
+            text = if (isAudioLoading) "Vorbereitung abbrechen" else if (isAudioPlaying) "Vorlesen stoppen" else "Satz anhören",
+            onClick = onListenAgain, style = AppButtonStyle.Secondary, tag = "story_speak_audio"
+        )
+        Text(if (scene.verdict == null) "Synthetische Stimme. Hier wird nichts aufgenommen oder bewertet."
+            else "Synthetische Stimme, keine Originalaufnahme.",
+            style = MaterialTheme.typography.labelSmall, color = palette.textSecondary, modifier = Modifier.testTag("story_speak_notice"))
         scene.verdict?.let { words ->
             scene.verdictSummaryDe?.let {
                 Text(
@@ -532,14 +461,22 @@ fun BranchSceneContent(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
-    var chosen by remember(scene.id) { mutableStateOf<StoryBranchOption?>(null) }
-    var ownReply by remember(scene.id) { mutableStateOf("") }
-    var ownFeedback by remember(scene.id) { mutableStateOf<BranchReplyPolicy.ReplyFeedback?>(null) }
+    var choiceId by rememberSaveable(scene.id) { mutableStateOf<String?>(null) }
+    val chosen = scene.options.firstOrNull { it.id == choiceId }
+    var ownReply by rememberSaveable(scene.id) { mutableStateOf("") }
+    var checkedReply by rememberSaveable(scene.id) { mutableStateOf<String?>(null) }
+    val ownFeedback = remember(checkedReply, ownReply, scene) {
+        checkedReply?.takeIf { it == ownReply }?.let {
+            BranchReplyPolicy.evaluate(it, scene.interlocutorName, scene.formalRegister, scene.options.map { option -> option.textDe })
+        }
+    }
 
     Column(
         verticalArrangement = Arrangement.spacedBy(DsSpace.sm),
         modifier = modifier
             .fillMaxWidth()
+            .clip(RoundedCornerShape(topStart = palette.visualStyle.largeRadiusDp.dp, topEnd = palette.visualStyle.largeRadiusDp.dp))
+            .background(palette.canvasBg.copy(alpha = .94f))
             .verticalScroll(rememberScrollState())
             .padding(DsSpace.md)
             .testTag("story_branch_${scene.id}")
@@ -565,7 +502,7 @@ fun BranchSceneContent(
             Surface(
                 shape = RoundedCornerShape(palette.visualStyle.optionRadiusDp.dp),
                 color = if (chosen?.id == option.id) palette.primaryAccent.copy(alpha = 0.18f) else palette.elevatedSurface,
-                onClick = { chosen = option; ownFeedback = null },
+                onClick = { choiceId = option.id; checkedReply = null },
                 modifier = Modifier.fillMaxWidth().testTag("story_branch_option_${option.id}")
             ) {
                 Column(
@@ -599,7 +536,7 @@ fun BranchSceneContent(
                     color = palette.textPrimary
                 )
                 Text(
-                    qualityLabelDe(option.quality) + " · " + option.rationaleDe,
+                    "Skriptbeispiel · " + qualityLabelDe(option.quality) + " · " + option.rationaleDe,
                     style = MaterialTheme.typography.labelSmall,
                     color = palette.textSecondary
                 )
@@ -614,7 +551,7 @@ fun BranchSceneContent(
         )
         OutlinedTextField(
             value = ownReply,
-            onValueChange = { ownReply = it },
+            onValueChange = { if (it != ownReply) { ownReply = it; checkedReply = null } },
             placeholder = { Text("Deine Antwort an ${scene.interlocutorName} …") },
             minLines = 2,
             modifier = Modifier.fillMaxWidth().testTag("story_branch_own_input")
@@ -622,14 +559,7 @@ fun BranchSceneContent(
         DsGhostAction(
             text = "Antwort prüfen",
             testTag = "story_branch_own_check",
-            onClick = {
-                ownFeedback = BranchReplyPolicy.evaluate(
-                    reply = ownReply,
-                    partnerName = scene.interlocutorName,
-                    formalRegister = scene.formalRegister,
-                    scriptedReplies = scene.options.map { it.textDe }
-                )
-            }
+            onClick = { checkedReply = ownReply }
         )
         ownFeedback?.let { feedback ->
             Text(

@@ -26,6 +26,17 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Color
@@ -65,14 +76,17 @@ fun StoryPlayerScreen(
     onSaveTappedWord: () -> Unit,
     onDismissWordSheet: () -> Unit,
     onClose: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    isAudioLoading: Boolean = false,
+    onPageLeaving: (() -> Unit)? = null
 ) {
     val palette = LocalVibePalette.current
     val pagerState = rememberPagerState(pageCount = { scenes.size })
 
-    LaunchedEffect(pagerState.currentPage) {
-        scenes.getOrNull(pagerState.currentPage)?.let(onSceneActive)
-    }
+    val scope = rememberCoroutineScope()
+    val activePage = pagerState.settledPage
+    LaunchedEffect(activePage, scenes) { scenes.getOrNull(activePage)?.let(onSceneActive) }
+    LaunchedEffect(pagerState.isScrollInProgress) { if (pagerState.isScrollInProgress) onPageLeaving?.invoke() }
 
     if (scenes.isEmpty()) {
         StoryPendingFrame("Diese Geschichte wird gerade vorbereitet.", "story_empty", onClose, modifier)
@@ -92,122 +106,103 @@ fun StoryPlayerScreen(
             EditorialCityWindow(camera, Modifier.fillMaxWidth().height(420.dp), ink = palette.canvasBg,
                 grade = .37f, exposeWitnessTag = false, chapterDepth = chapter)
         } else StoryAurora()
-        VerticalPager(
-            state = pagerState,
-            modifier = Modifier.fillMaxSize()
-        ) { page ->
-            val parallax: () -> Float = { if (live) (pagerState.currentPage - page + pagerState.currentPageOffsetFraction).coerceIn(-1f, 1f) else 0f }
-            when (val scene = scenes[page]) {
-                is StoryScene.Narration -> FullBleedSceneView(
-                    scene = scene,
-                    isAudioPlaying = isAudioPlaying,
-                    onToggleAudio = { onToggleAudio(scene) },
-                    onWordTapped = onWordTapped,
-                    playbackPositionMs = playbackPositionMs,
-                    playbackDurationMs = playbackDurationMs,
-                    activeLineIndex = activeLineIndex,
-                    onAdvanceLine = onAdvanceLine,
-                    hostProvidesBackdrop = true,
-                    backgroundTravel = if (live) parallax else null
-                )
-                is StoryScene.SpeakPrompt -> Box(modifier = Modifier.fillMaxSize()) {
-                    scene.imageUrl?.let {
-                        coil.compose.AsyncImage(
-                            model = it,
-                            // Decorative scene art: the spoken sentence below
-                            // carries the scene's meaning, and the StoryScene
-                            // model carries no alt text for the image, so a
-                            // description here would only add TalkBack noise.
-                            // (28 Nov 2026, completion run, worker A — kept
-                            // null deliberately, not a gap.)
-                            contentDescription = null,
-                            contentScale = androidx.compose.ui.layout.ContentScale.Crop,
-                            modifier = Modifier.fillMaxSize().storyPhotoTravel(if (live) parallax else null)
+        Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().imePadding()) {
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = DsSpace.md, vertical = DsSpace.md),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(DsSpace.xs)
+            ) {
+                StoryClose(onClose)
+                Row(Modifier.weight(1f).semantics { contentDescription = "Szene ${activePage + 1} von ${scenes.size}" },
+                    horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+                    scenes.forEachIndexed { index, _ ->
+                        Surface(shape = RoundedCornerShape(palette.visualStyle.trackRadiusDp.dp),
+                            color = when {
+                                index < activePage -> palette.primaryAccent.copy(alpha = .55f)
+                                index == activePage -> palette.primaryAccent
+                                else -> palette.textSecondary.copy(alpha = .3f)
+                            }, modifier = Modifier.weight(1f).height(4.dp).testTag("story_segment_$index")) {}
+                    }
+                }
+                if (scenes.size > 1) {
+                    StoryPageArrow(previous = true, enabled = activePage > 0 && !pagerState.isScrollInProgress) {
+                        scope.launch { pagerState.animateScrollToPage(activePage - 1) }
+                    }
+                    StoryPageArrow(previous = false, enabled = activePage < scenes.lastIndex && !pagerState.isScrollInProgress) {
+                        scope.launch { pagerState.animateScrollToPage(activePage + 1) }
+                    }
+                }
+            }
+            if (audioError != null) {
+                Surface(color = palette.cardSurface, shape = RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp),
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = DsSpace.md).testTag("story_audio_error")) {
+                    Text(audioError, style = androidx.compose.material3.MaterialTheme.typography.bodySmall,
+                        color = palette.warningRed, maxLines = 4, overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp).semantics { liveRegion = LiveRegionMode.Polite })
+                }
+            }
+            VerticalPager(state = pagerState, modifier = Modifier.weight(1f).fillMaxWidth(), key = { scenes[it].id }) { page ->
+                val current = page == activePage
+                val parallax: () -> Float = { if (live) (pagerState.currentPage - page + pagerState.currentPageOffsetFraction).coerceIn(-1f, 1f) else 0f }
+                when (val scene = scenes[page]) {
+                    is StoryScene.Narration -> FullBleedSceneView(
+                        scene = scene,
+                        isAudioPlaying = current && isAudioPlaying,
+                        isAudioLoading = current && isAudioLoading,
+                        onToggleAudio = { onToggleAudio(scene) },
+                        onWordTapped = onWordTapped,
+                        playbackPositionMs = if (current) playbackPositionMs else 0,
+                        playbackDurationMs = if (current) playbackDurationMs else 0,
+                        activeLineIndex = if (current) activeLineIndex else 0,
+                        onAdvanceLine = onAdvanceLine.takeIf { current },
+                        hostProvidesBackdrop = true,
+                        backgroundTravel = if (live) parallax else null
+                    )
+                    is StoryScene.SpeakPrompt -> Box(modifier = Modifier.fillMaxSize()) {
+                        scene.imageUrl?.let {
+                            coil.compose.AsyncImage(
+                                model = it,
+                                // Decorative scene art: the spoken sentence below
+                                // carries the scene's meaning, and the StoryScene
+                                // model carries no alt text for the image, so a
+                                // description here would only add TalkBack noise.
+                                // (28 Nov 2026, completion run, worker A — kept
+                                // null deliberately, not a gap.)
+                                contentDescription = null,
+                                contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                                modifier = Modifier.fillMaxSize().storyPhotoTravel(if (live) parallax else null)
+                            )
+                        }
+                        Box(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .background(
+                                    androidx.compose.ui.graphics.Brush.verticalGradient(
+                                        0f to androidx.compose.ui.graphics.Color.Transparent,
+                                        0.4f to androidx.compose.ui.graphics.Color.Transparent,
+                                        1f to palette.canvasBg.copy(alpha = 0.94f)
+                                    )
+                                )
+                        )
+                        SpeakSceneContent(
+                            scene = scene,
+                            isAudioPlaying = current && isAudioPlaying,
+                            isAudioLoading = current && isAudioLoading,
+                            onListenAgain = { onToggleAudio(scene) },
+                            onWordTapped = onWordTapped,
+                            modifier = Modifier.align(Alignment.BottomStart)
                         )
                     }
-                    Box(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .background(
-                                androidx.compose.ui.graphics.Brush.verticalGradient(
-                                    0f to androidx.compose.ui.graphics.Color.Transparent,
-                                    0.4f to androidx.compose.ui.graphics.Color.Transparent,
-                                    1f to palette.canvasBg.copy(alpha = 0.94f)
-                                )
-                            )
-                    )
-                    SpeakSceneContent(
-                        scene = scene,
-                        isAudioPlaying = isAudioPlaying,
-                        onListenAgain = { onToggleAudio(scene) },
-                        onWordTapped = onWordTapped,
-                        modifier = Modifier.align(Alignment.BottomStart)
-                    )
-                }
-                is StoryScene.BranchPrompt -> Box(modifier = Modifier.fillMaxSize()) {
-                    BranchSceneContent(
-                        scene = scene,
-                        onWordTapped = onWordTapped,
-                        modifier = Modifier
-                            .align(Alignment.BottomStart)
-                            .padding(top = 96.dp)
-                    )
+                    is StoryScene.BranchPrompt -> Box(modifier = Modifier.fillMaxSize()) {
+                        BranchSceneContent(
+                            scene = scene,
+                            onWordTapped = onWordTapped,
+                            modifier = Modifier.align(Alignment.BottomStart)
+                        )
+                    }
                 }
             }
-        }
 
-        // Immersion layer removed (29 Nov 2026, directive §1.6): the gold-mote
-        // particle drift over narration scenes was decoration that competed
-        // with the dialogue panel for attention. The story is the immersion.
-        if (audioError != null) {
-            // 29 Nov 2026 (visual pass, worker E): the error sat bare over the
-            // full-bleed scene photo — warningRed 2.98:1 worst-case (white
-            // photo) vs 4.5:1. On the opaque cardSurface pill it is 5.69:1
-            // (same opaque-pill precedent as VisualSessionBeat).
-            Surface(
-                color = palette.cardSurface,
-                shape = RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp),
-                modifier = Modifier
-                    .align(Alignment.TopCenter)
-                    .padding(top = 64.dp, start = DsSpace.md, end = DsSpace.md)
-            ) {
-                androidx.compose.material3.Text(
-                    text = audioError,
-                    style = androidx.compose.material3.MaterialTheme.typography.bodySmall,
-                    color = palette.warningRed,
-                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
-                )
-            }
-        }
-
-        // Top chrome: X + slim segmented scene bar
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
-            modifier = Modifier
-                .fillMaxWidth()
-                .statusBarsPadding()
-                .padding(horizontal = DsSpace.md)
-                .padding(top = DsSpace.md)
-                .align(Alignment.TopCenter)
-        ) {
-            StoryClose(onClose)
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(DsSpace.xs),
-                modifier = Modifier.weight(1f)
-            ) {
-                scenes.forEachIndexed { index, _ ->
-                    Surface(
-                        shape = RoundedCornerShape(palette.visualStyle.trackRadiusDp.dp),
-                        color = when {
-                            index < pagerState.currentPage -> palette.primaryAccent.copy(alpha = 0.55f)
-                            index == pagerState.currentPage -> palette.primaryAccent
-                            else -> palette.textSecondary.copy(alpha = 0.3f)
-                        },
-                        modifier = Modifier.weight(1f).height(4.dp).testTag("story_segment_$index")
-                    ) {}
-                }
-            }
         }
 
         WordMeaningSheet(
@@ -220,7 +215,8 @@ fun StoryPlayerScreen(
 
 /** Route loading/failed states keep exactly the same anchored close control as the pager. */
 @Composable
-internal fun StoryPendingFrame(title: String, tag: String, onClose: () -> Unit, modifier: Modifier = Modifier, note: String? = null) {
+internal fun StoryPendingFrame(title: String, tag: String, onClose: () -> Unit, modifier: Modifier = Modifier,
+    note: String? = null, onRetry: (() -> Unit)? = null) {
     val palette = LocalVibePalette.current
     BackHandler(onBack = onClose)
     Box(modifier.fillMaxSize().background(palette.canvasBg).testTag(tag)) {
@@ -233,8 +229,23 @@ internal fun StoryPendingFrame(title: String, tag: String, onClose: () -> Unit, 
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(title, style = daylightSerif(33.sp), color = palette.textPrimary)
             if (note != null) Text(note, style = InsightBodyStyle, color = palette.textSecondary)
+            if (onRetry != null) com.example.ui.ds.AppButton("Erneut laden", onRetry,
+                style = com.example.ui.ds.AppButtonStyle.Secondary, tag = "story_retry")
         }
         Box(Modifier.align(Alignment.TopStart).statusBarsPadding().padding(top = DsSpace.md, start = DsSpace.md)) { StoryClose(onClose) }
+    }
+}
+
+@Composable
+private fun StoryPageArrow(previous: Boolean, enabled: Boolean, onClick: () -> Unit) {
+    val palette = LocalVibePalette.current
+    Surface(shape = CircleShape, color = palette.cardSurface.copy(alpha = .92f), onClick = onClick,
+        enabled = enabled, modifier = Modifier.size(48.dp).testTag(if (previous) "story_prev_page" else "story_next_page")) {
+        Box(contentAlignment = Alignment.Center) {
+            Icon(if (previous) Icons.AutoMirrored.Rounded.ArrowBack else Icons.AutoMirrored.Rounded.ArrowForward,
+                contentDescription = if (previous) "Vorherige Szene" else "Nächste Szene",
+                tint = palette.textPrimary.copy(alpha = if (enabled) 1f else .4f), modifier = Modifier.size(19.dp))
+        }
     }
 }
 

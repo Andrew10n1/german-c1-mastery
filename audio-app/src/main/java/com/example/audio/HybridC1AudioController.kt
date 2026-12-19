@@ -220,7 +220,10 @@ class HybridC1AudioController(
         phrase: String,
         speed: Float = 1.0f,
         voice: String? = null
-    ) {
+    ) = speakPhraseWithCompletion(phrase, speed, voice) {}
+
+    /** The callback is only the active decoder's natural end, never a stop, loss of focus or error. */
+    fun speakPhraseWithCompletion(phrase: String, speed: Float = 1.0f, voice: String? = null, onCompleted: () -> Unit) {
         val trimmed = phrase.trim()
         if (trimmed.isEmpty()) return
         val key = "phr_${sha256(trimmed).take(12)}"
@@ -232,14 +235,15 @@ class HybridC1AudioController(
         activeJob?.cancel()
         errorMessage = null
         val token = ++activeJobToken
+        isLoading = true
         activeJob = scope.launch {
-            isLoading = true
+            var decoderAdmitted = false
             isPodcastStream = false
             activeKey = key
             engineBadge = "Gemini 3.8 Studio · Einzelstimme"
             try {
                 val wavFile = getOrGenerateSingleVoiceWav(trimmed, voice)
-                playLocalWavFile(wavFile, speed)
+                decoderAdmitted = playLocalWavFile(wavFile, speed) { if (token == activeJobToken) onCompleted() }
             } catch (timeout: TimeoutCancellationException) {
                 // A withTimeout expiry is a failure, not a user cancellation:
                 // surface it honestly instead of ending silently (same
@@ -258,7 +262,8 @@ class HybridC1AudioController(
                     errorMessage = "Studio-Audio gerade nicht verfügbar (${e.userFacingGerman("Verbindung prüfen")})."
                 }
             } finally {
-                if (token == activeJobToken) isLoading = false
+                // The prepared/error listener, not successful synthesis, marks the decoder ready.
+                if (token == activeJobToken && !decoderAdmitted) isLoading = false
             }
         }
     }
@@ -623,58 +628,72 @@ class HybridC1AudioController(
         return writeCachedWav(cacheKey, wavBytes)
     }
 
-    private fun playLocalWavFile(file: File, speed: Float) {
+    private fun playLocalWavFile(file: File, speed: Float, onCompleted: () -> Unit = {}): Boolean {
         cleanupPlayerOnly()
         if (!ensureAudioFocus()) {
             isLoading = false
             errorMessage = "Gerade läuft ein Anruf oder anderer Ton. Versuch es danach nochmal."
-            return
+            return false
         }
-        val player = MediaPlayer().apply {
-            setAudioAttributes(
-                AudioAttributes.Builder()
-                    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
-                    .setUsage(AudioAttributes.USAGE_MEDIA)
-                    .build()
-            )
-            setDataSource(file.absolutePath)
-            setOnPreparedListener { mp ->
-                if (mediaPlayer !== mp) {
-                    runCatching { mp.release() }
-                    return@setOnPreparedListener
-                }
-                runCatching { mp.playbackParams = PlaybackParams().setSpeed(speed.coerceIn(MIN_SPEED, MAX_SPEED)) }
-                this@HybridC1AudioController.durationMs = mp.duration.coerceAtLeast(0)
-                this@HybridC1AudioController.isLoading = false
-                this@HybridC1AudioController.isPlaying = true
-                mp.start()
-                startProgressTicker()
-            }
-            setOnCompletionListener { completedPlayer ->
-                if (mediaPlayer === completedPlayer) {
-                    runCatching { completedPlayer.seekTo(0) }
-                    this@HybridC1AudioController.isPlaying = false
-                    this@HybridC1AudioController.positionMs = 0
-                    progressJob?.cancel()
-                    abandonAudioFocus() // BA-12: release the focus so other apps' audio resumes
-                }
-            }
-            setOnErrorListener { failedPlayer, what, extra ->
-                Log.e(TAG, "Local WAV MediaPlayer error what=$what extra=$extra")
-                runCatching { failedPlayer.release() }
-                if (mediaPlayer === failedPlayer) {
-                    mediaPlayer = null
-                    audioSessionId = 0
-                }
-                this@HybridC1AudioController.isPlaying = false
-                this@HybridC1AudioController.isLoading = false
-                this@HybridC1AudioController.errorMessage = "Das hat gerade nicht geklappt. Versuch es gleich nochmal."
-                true
-            }
-            prepareAsync()
-        }
+        val player = MediaPlayer()
         mediaPlayer = player
+        try {
+            player.apply {
+                setAudioAttributes(
+                    AudioAttributes.Builder()
+                        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                        .setUsage(AudioAttributes.USAGE_MEDIA)
+                        .build()
+                )
+                setDataSource(file.absolutePath)
+                setOnPreparedListener { mp ->
+                    if (mediaPlayer !== mp) {
+                        runCatching { mp.release() }
+                        return@setOnPreparedListener
+                    }
+                    runCatching { mp.playbackParams = PlaybackParams().setSpeed(speed.coerceIn(MIN_SPEED, MAX_SPEED)) }
+                    this@HybridC1AudioController.durationMs = mp.duration.coerceAtLeast(0)
+                    this@HybridC1AudioController.isLoading = false
+                    runCatching { mp.start() }.onSuccess {
+                        this@HybridC1AudioController.isPlaying = true
+                        startProgressTicker()
+                    }.onFailure {
+                        cleanupPlayerOnly()
+                        abandonAudioFocus()
+                        this@HybridC1AudioController.isPlaying = false
+                        this@HybridC1AudioController.errorMessage = "Das hat gerade nicht geklappt. Versuch es gleich nochmal."
+                    }
+                }
+                setOnCompletionListener { completedPlayer ->
+                    if (mediaPlayer === completedPlayer) {
+                        runCatching { completedPlayer.seekTo(0) }
+                        this@HybridC1AudioController.isPlaying = false
+                        this@HybridC1AudioController.positionMs = 0
+                        progressJob?.cancel()
+                        abandonAudioFocus() // BA-12: release the focus so other apps' audio resumes
+                        onCompleted()
+                    }
+                }
+                setOnErrorListener { failedPlayer, what, extra ->
+                    Log.e(TAG, "Local WAV MediaPlayer error what=$what extra=$extra")
+                    if (mediaPlayer === failedPlayer) {
+                        cleanupPlayerOnly()
+                        abandonAudioFocus()
+                        this@HybridC1AudioController.isPlaying = false
+                        this@HybridC1AudioController.isLoading = false
+                        this@HybridC1AudioController.errorMessage = "Das hat gerade nicht geklappt. Versuch es gleich nochmal."
+                    }
+                    true
+                }
+                prepareAsync()
+            }
+        } catch (error: Exception) {
+            cleanupPlayerOnly()
+            abandonAudioFocus()
+            throw error
+        }
         audioSessionId = player.audioSessionId
+        return true
     }
 
     private fun streamRemoteMp3(url: String, speed: Float) {
