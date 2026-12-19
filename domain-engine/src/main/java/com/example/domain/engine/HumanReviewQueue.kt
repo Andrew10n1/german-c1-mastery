@@ -1,6 +1,9 @@
 package com.example.domain.engine
 
 import java.io.File
+import java.io.FileOutputStream
+import java.time.Instant
+import java.time.ZoneId
 
 /**
  * Human-review queue for model-drafted content banks (10 Dec 2026, Instinct; owner-approved 20/10 item 8). The learner, who reads
@@ -45,13 +48,17 @@ object HumanReviewQueue {
     ): List<ReviewItem> {
         val left = quota - decisions.values.count { it.timeMs >= dayStartMs }
         if (left <= 0) return emptyList()
-        val queues = items.filter { it.id !in decisions }
-            .groupBy { it.bank }
+        // Interleave first, then remove decided items. A refreshed list must not jump
+        // from the first grammar card straight to the second one ahead of speaking.
+        val queues = items.groupBy { it.bank }
             .toSortedMap(compareBy { it.ordinal })
             .map { (_, list) -> ArrayDeque(list.sortedBy { it.id }) }
         val out = ArrayList<ReviewItem>()
         while (out.size < left && queues.any { it.isNotEmpty() }) {
-            for (q in queues) if (out.size < left && q.isNotEmpty()) out += q.removeFirst()
+            for (q in queues) if (out.size < left && q.isNotEmpty()) {
+                val item = q.removeFirst()
+                if (item.id !in decisions) out += item
+            }
         }
         return out
     }
@@ -63,14 +70,21 @@ object HumanReviewQueue {
         return Progress(scope.size, mine.count { it.verdict == ReviewVerdict.APPROVED }, mine.count { it.verdict == ReviewVerdict.NEEDS_FIX })
     }
 
-    /** Local midnight of the day containing [nowMs], for a zone whose offset at that time is [zoneOffsetMs]. */
+    /** Local midnight with the zone rules in effect at midnight, including DST transition days. */
+    fun dayStartMs(nowMs: Long, zone: ZoneId): Long =
+        Instant.ofEpochMilli(nowMs).atZone(zone).toLocalDate().atStartOfDay(zone).toInstant().toEpochMilli()
+
+    /** Fixed-offset variant for callers without a region timezone. */
     fun dayStartMs(nowMs: Long, zoneOffsetMs: Int): Long {
         val local = nowMs + zoneOffsetMs
         return local - Math.floorMod(local, 86_400_000L) - zoneOffsetMs
     }
 }
 
-/** File-backed decisions, one line per item (a later decision for the same id replaces the earlier one). No schema change. */
+/** One acknowledged operation and the exact local snapshot used for the next queue. */
+data class ReviewStoreReceipt(val decisions: Map<String, ReviewDecision>, val applied: Boolean)
+
+/** File-backed decisions, one line per item. Mutations check the expected record on disk. */
 class HumanReviewStore(private val dir: File) {
     private val lock: Any = lockFor(dir)
     private val file get() = File(dir, "human_review_decisions.tsv")
@@ -89,7 +103,26 @@ class HumanReviewStore(private val dir: File) {
         write(m)
     } }
 
-    /** Takes a decision back (the learner's "Rückgängig"); true when there was one. */
+    /** An unchanged retry returns a receipt. A different existing verdict is never overwritten. */
+    fun decideIfPending(decision: ReviewDecision): ReviewStoreReceipt = synchronized(lock) {
+        val m = LinkedHashMap(read())
+        val existing = m[decision.id]
+        if (existing != null) return@synchronized ReviewStoreReceipt(m, existing == decision)
+        m[decision.id] = decision
+        write(m)
+        ReviewStoreReceipt(m, true)
+    }
+
+    /** Undo can remove only the exact acknowledged record, and retrying it is safe. */
+    fun undoIfUnchanged(expected: ReviewDecision): ReviewStoreReceipt = synchronized(lock) {
+        val m = LinkedHashMap(read())
+        val existing = m[expected.id] ?: return@synchronized ReviewStoreReceipt(m, true)
+        if (existing != expected) return@synchronized ReviewStoreReceipt(m, false)
+        m.remove(expected.id)
+        write(m)
+        ReviewStoreReceipt(m, true)
+    }
+
     fun undo(id: String): Boolean = synchronized(lock) {
         val m = LinkedHashMap(read())
         if (m.remove(id) == null) return false
@@ -98,27 +131,39 @@ class HumanReviewStore(private val dir: File) {
     }
 
     private fun read(): Map<String, ReviewDecision> {
+        if (!dir.exists()) return emptyMap()
+        check(dir.isDirectory) { "Not a review directory" }
         if (!file.exists()) return emptyMap()
         val out = LinkedHashMap<String, ReviewDecision>()
         for (line in file.readLines()) {
+            if (line.isEmpty()) continue
             val p = line.split('\t')
-            if (p.size != 4) continue
-            val bank = ReviewBank.entries.firstOrNull { it.code == p[1] } ?: continue
-            val verdict = ReviewVerdict.entries.firstOrNull { it.name == p[2] } ?: continue
-            val t = p[3].toLongOrNull() ?: continue
+            require(p.size == 4 && p[0].isNotBlank() && p[0] !in out) { "Invalid review decision" }
+            val bank = ReviewBank.entries.firstOrNull { it.code == p[1] } ?: error("Invalid review bank")
+            val verdict = ReviewVerdict.entries.firstOrNull { it.name == p[2] } ?: error("Invalid review verdict")
+            val t = p[3].toLongOrNull() ?: error("Invalid review time")
             out[p[0]] = ReviewDecision(p[0], bank, verdict, t)
         }
         return out
     }
 
     private fun write(m: Map<String, ReviewDecision>) {
-        dir.mkdirs()
+        check(dir.exists() || dir.mkdirs()) { "Cannot create review directory" }
         val text = m.values.joinToString("\n", postfix = if (m.isEmpty()) "" else "\n") {
-            "${it.id.replace('\t', ' ').replace('\n', ' ')}\t${it.bank.code}\t${it.verdict.name}\t${it.timeMs}"
+            require(it.id.isNotBlank() && it.id.none { c -> c == '\n' || c == '\r' || c == '\t' })
+            "${it.id}\t${it.bank.code}\t${it.verdict.name}\t${it.timeMs}"
         }
-        val tmp = File(dir, file.name + ".tmp")
-        tmp.writeText(text)
-        if (!tmp.renameTo(file)) { file.writeText(text); tmp.delete() }
+        val tmp = File.createTempFile("human-review-", ".tmp", dir)
+        try {
+            FileOutputStream(tmp).use {
+                it.write(text.toByteArray(Charsets.UTF_8))
+                it.fd.sync()
+            }
+            // Never truncate the prior file if replacement fails.
+            check(tmp.renameTo(file)) { "Cannot replace review decisions" }
+        } finally {
+            if (tmp.exists()) tmp.delete()
+        }
     }
 
     private companion object {

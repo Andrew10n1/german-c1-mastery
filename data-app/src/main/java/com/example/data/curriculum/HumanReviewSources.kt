@@ -1,7 +1,6 @@
 package com.example.data.curriculum
 
 import android.content.Context
-import android.util.Log
 import com.example.domain.engine.HumanReviewStore
 import com.example.domain.engine.ReviewBank
 import com.example.domain.engine.ReviewItem
@@ -15,7 +14,6 @@ import java.io.File
  * the asset files, so a review survives app updates and the assets stay merge-friendly.
  */
 object HumanReviewSources {
-    private const val TAG = "HumanReviewSources"
     private val SPEAKING_ASSETS = listOf("c1_speaking_prompts.json", "c1_field_speaking_prompts.json")
 
     fun storeDir(context: Context): File = File(context.applicationContext.filesDir, "human_review")
@@ -25,16 +23,25 @@ object HumanReviewSources {
         if (context == null) emptySet() else runCatching { store(context).approvedIds(ReviewBank.GRAMMAR) }.getOrDefault(emptySet())
 
     /** Items still drafted by the model. Items the learner already decided are filtered by the queue, not here. */
-    fun load(context: Context): List<ReviewItem> = grammar(context) + speaking(context)
+    fun load(context: Context): List<ReviewItem> {
+        val items = grammar(context) + speaking(context)
+        require(items.map { it.id }.distinct().size == items.size) { "Duplicate review item ID" }
+        return items
+    }
 
     private fun grammar(context: Context): List<ReviewItem> =
-        GrammarBankLoader.load(context).map { q ->
+        GrammarBankLoader.ASSET_NAMES.flatMap { name ->
+            val raw = context.assets.open(name).bufferedReader().use { it.readText() }
+            val bank = JSONObject(raw)
+            bank.getJSONArray("topics")
+            GrammarBankLoader.parse(bank)
+        }.distinctBy { it.id }.map { q ->
             ReviewItem(
                 id = q.id, bank = ReviewBank.GRAMMAR, titleDe = q.contextSnippet,
                 lines = listOf(
                     ReviewLine("Aufgabe", q.promptDe),
-                    ReviewLine("Richtig", q.options.getOrElse(q.correctIndex) { "" }, emphasis = true),
-                    ReviewLine("Falsch", q.options.filterIndexed { i, _ -> i != q.correctIndex }.joinToString(" · ")),
+                    ReviewLine("Lösungsvorschlag", q.options.getOrElse(q.correctIndex) { "" }, emphasis = true),
+                    ReviewLine("Weitere Optionen", q.options.filterIndexed { i, _ -> i != q.correctIndex }.joinToString(" · ")),
                     ReviewLine("Erklärung", q.explanationDe)
                 )
             )
@@ -44,10 +51,8 @@ object HumanReviewSources {
         val seen = HashSet<String>()
         val out = ArrayList<ReviewItem>()
         for (name in SPEAKING_ASSETS) {
-            val root = runCatching {
-                JSONObject(context.assets.open(name).bufferedReader().use { it.readText() })
-            }.onFailure { Log.w(TAG, "$name unreadable, skipped: ${it.message}") }.getOrNull() ?: continue
-            val arr = root.optJSONArray("speakingPrompts") ?: continue
+            val root = JSONObject(context.assets.open(name).bufferedReader().use { it.readText() })
+            val arr = root.getJSONArray("speakingPrompts")
             for (i in 0 until arr.length()) {
                 val o = arr.optJSONObject(i) ?: continue
                 val id = o.optString("id")
