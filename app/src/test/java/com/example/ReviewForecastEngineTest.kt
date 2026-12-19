@@ -24,22 +24,31 @@ class ReviewForecastEngineTest {
     }
 
     @Test
-    fun `future items bucket into their calendar offset`() {
-        val forecast = ReviewForecastEngine.forecast(
-            dueEpochSecs = listOf(
-                now + 3_600,            // in 1 h -> day 1
-                now + 86_400,           // exactly +1 day -> day 1
-                now + 86_400 + 1,       // just past -> day 2
-                now + 86_400 * 6,       // +6 days -> day 6
-                now + 86_400 * 8,       // beyond the window -> dropped
-            ),
-            nowEpochSec = now,
+    fun `today later and local midnight are separate bins from what is due now`() {
+        val zone = java.util.TimeZone.getTimeZone("Europe/Berlin")
+        fun instant(s: String) = java.time.Instant.parse(s).toEpochMilli()
+        val start = instant("2026-03-28T22:59:59.100Z") // local 23:59:59 before spring-forward Sunday
+        val forecast = ReviewForecastEngine.forecastMillis(
+            dueEpochMs = listOf(start - 1, start + 150, instant("2026-03-28T23:00:00Z"),
+                instant("2026-03-29T21:59:59Z"), instant("2026-03-29T22:00:00Z"),
+                instant("2026-04-03T22:00:00Z")), nowEpochMs = start, zone = zone,
         )
-        assertEquals(0, forecast.days[0].dueCount)
-        assertEquals(2, forecast.days[1].dueCount)
-        assertEquals(1, forecast.days[2].dueCount)
-        assertEquals(1, forecast.days[6].dueCount)
-        assertEquals(4, forecast.weekTotal)
+        assertEquals(1, forecast.dueToday)
+        assertEquals(listOf(2, 2, 1, 0, 0, 0, 0), forecast.days.map { it.dueCount })
+        assertEquals(23 * 3600L, forecast.days[2].startEpochSec - forecast.days[1].startEpochSec)
+        assertEquals(5, forecast.weekTotal)
+    }
+
+    @Test
+    fun `the autumn midnight buckets include the full 25 hour day`() {
+        val zone = java.util.TimeZone.getTimeZone("Europe/Berlin")
+        fun sec(s: String) = java.time.Instant.parse(s).epochSecond
+        val forecast = ReviewForecastEngine.forecast(
+            listOf(sec("2026-10-25T22:59:59Z"), sec("2026-10-25T23:00:00Z")),
+            sec("2026-10-24T21:00:00Z"), zone = zone,
+        )
+        assertEquals(listOf(0, 1, 1, 0, 0, 0, 0), forecast.days.map { it.dueCount })
+        assertEquals(25 * 3600L, forecast.days[2].startEpochSec - forecast.days[1].startEpochSec)
     }
 
     @Test

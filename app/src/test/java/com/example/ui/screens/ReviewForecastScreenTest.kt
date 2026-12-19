@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -34,12 +35,12 @@ class ReviewForecastScreenTest {
                 ReviewForecastScreen(forecast = forecast, onBack = {})
             }
         }
-        compose.onNodeWithText("4 fällig").assertExists()
+        compose.onNodeWithText("4 jetzt fällig").assertExists()
         compose.onNodeWithText(
-            "Diese Woche insgesamt 10. Ein ruhiges Tempo wären 2 pro Tag.",
+            "10 Termine in 7 Tagen. Aufgerundet: 2 pro Tag.",
         ).assertExists()
-        compose.onNodeWithText("Heute").assertExists()
-        compose.onNodeWithText("+3 Tage").assertExists()
+        compose.onNodeWithText("Heute", substring = true).assertExists()
+        compose.onNodeWithText("+3 Tage", substring = true).assertExists()
     }
 
     @Test
@@ -53,7 +54,7 @@ class ReviewForecastScreenTest {
                 ReviewForecastScreen(forecast = forecast, onBack = {})
             }
         }
-        compose.onNodeWithText("+2 Tage wird voll (mehr als 30 pro Tag). Verteile vorher ein paar Wiederholungen.").assertExists()
+        compose.onNodeWithText("+2 Tage · 40 · über Richtwert").assertExists()
     }
 
     @Test
@@ -65,7 +66,7 @@ class ReviewForecastScreenTest {
                 ReviewForecastScreen(forecast = forecast, onBack = {}, onStartReview = { started++ })
             }
         }
-        compose.onNodeWithTag("forecast-start-review").performScrollTo().performClick()
+        compose.onNodeWithTag("forecast-start-review").assertIsDisplayed().performClick()
         compose.runOnIdle { assert(started == 1) }
     }
 
@@ -88,7 +89,7 @@ class ReviewForecastScreenTest {
                 ReviewForecastScreen(forecast = forecast, onBack = {})
             }
         }
-        compose.onNodeWithText("5 fällig").assertExists()
-        compose.onNodeWithText("wird voll.", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("5 jetzt fällig").assertExists()
+        compose.onNodeWithText("über Richtwert", substring = true).assertDoesNotExist()
     }
 }

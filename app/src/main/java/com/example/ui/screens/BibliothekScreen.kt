@@ -100,10 +100,12 @@ fun BibliothekScreen(
     onOpenWordSource: (sentence: String, sourceTitle: String, sourceUrl: String) -> Unit = { _, _, _ -> },
     starterResources: List<GermanLearningResource> = emptyList(),
     isLoading: Boolean = false,
-    errorMessage: String? = null
+    errorMessage: String? = null,
+    focusWords: Boolean = false,
 ) {
     // 3 Dec 2026 (Instinct, Andrew): two tabs, 0 Wörter (one clean list + one primary button), 1 Texte.
     var filter by rememberSaveable { mutableStateOf(0) }
+    androidx.compose.runtime.LaunchedEffect(focusWords) { if (focusWords) filter = 0 }
     BibliothekPage(
         modifier = modifier,
         archivePosition = if (filter == 0) 0f else 1f,

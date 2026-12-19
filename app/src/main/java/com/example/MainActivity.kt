@@ -705,7 +705,7 @@ fun GermanC1AppRoot(
                     // Four-destination shell (30 Nov 2026): the personal
                     // library — saved words with their sentence, saved sources,
                     // and the reading room. Reads the Room-backed repositories.
-                    composable(ROUTE_BIBLIOTHEK) {
+                    composable(ROUTE_BIBLIOTHEK) { entry ->
                         val wordLookupState by viewModel.wordLookupState.collectAsStateWithLifecycle()
                         val sentenceTranslationState by viewModel.sentenceTranslationState.collectAsStateWithLifecycle()
                         val savedWords by viewModel.savedWords.collectAsStateWithLifecycle()
@@ -720,8 +720,10 @@ fun GermanC1AppRoot(
                             }
                         }
                         LaunchedEffect(Unit) { viewModel.ensureExploreImages() }
+                        val focusWordsFromForecast by entry.savedStateHandle.getStateFlow("forecast-focus-words", false).collectAsStateWithLifecycle()
                         BibliothekScreen(
                             savedWords = savedWords,
+                            focusWords = focusWordsFromForecast,
                             savedResources = exploreUiState.savedResources,
                             starterResources = if (exploreUiState.savedResources.isEmpty()) {
                                 // Keep recommendations distinct from sources the learner actually saved.
@@ -1452,40 +1454,15 @@ fun GermanC1AppRoot(
                     }
 
                     composable(ROUTE_SRS_PROGNOSE) {
-                        val context = LocalContext.current
-                        val savedWords by viewModel.savedWords.collectAsStateWithLifecycle()
-                        // Capacity comes from the learner's own review history
-                        // (srs_card_state.lastReviewedAt), not a hardcoded number
-                        // (3 Dec 2026, Instinct).
-                        val forecast by produceState<com.example.domain.reviewforecast.ReviewForecast?>(
-                            null,
-                            savedWords,
-                        ) {
-                            val nowSec = System.currentTimeMillis() / 1000
-                            val reviewedAt = runCatching {
-                                com.example.data.local.AppDatabase.getInstance(context)
-                                    .diagnosticDao()
-                                    .getAllSrsStatesOnce()
-                                    .map { it.lastReviewedAt }
-                                    .filter { it > 0L }
-                            }.getOrDefault(emptyList())
-                            val capacity = com.example.domain.reviewforecast.ReviewForecastEngine
-                                .suggestDailyCapacity(reviewedAt, nowSec)
-                            value = com.example.domain.reviewforecast.ReviewForecastEngine.forecast(
-                                dueEpochSecs = savedWords.mapNotNull { it.nextReviewAt }.map { it / 1000 },
-                                nowEpochSec = nowSec,
-                                dailyCapacity = capacity,
-                            )
-                        }
-                        forecast?.let {
-                            com.example.ui.screens.ReviewForecastScreen(
-                                forecast = it,
-                                onBack = { popOrGoHome() },
-                                // Audit B1 (3 Dec 2026, Instinct, lane I): "Wiederholungen starten"
-                                // landed on Profil; the due-review workshop is Ueben.
-                                onStartReview = { openSubScreen(ROUTE_UBEN) },
-                            )
-                        }
+                        com.example.ui.screens.ReviewForecastRoute(
+                            onBack = { popOrGoHome() },
+                            // The forecast counts saved words. The general Studio does not open that queue.
+                            onOpenWords = {
+                                openRoomDetail(ROUTE_BIBLIOTHEK)
+                                navController.currentBackStackEntry?.takeIf { it.destination.route == ROUTE_BIBLIOTHEK }
+                                    ?.savedStateHandle?.set("forecast-focus-words", true)
+                            },
+                        )
                     }
 
                     composable(ROUTE_WOCHEN_BRIEF) {
