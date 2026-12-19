@@ -25,7 +25,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -133,11 +135,12 @@ private fun BundestagSources(prompt: BundestagPrompt) {
         "${prompt.protocolTitle} · ${bundestagDate(prompt.sessionDate)}", prompt.attributionDe, prompt.licence,
         "Foto: De-okin · CC BY-SA 3.0",
     ), "bundestag-attribution")
-    AppButton("Originalprotokoll öffnen", {
+    AppButton(if (linkFailed) "Originalprotokoll erneut öffnen" else "Originalprotokoll öffnen", {
         linkFailed = runCatching { uriHandler.openUri(prompt.url) }.isFailure
     }, style = AppButtonStyle.Tertiary, tag = "bundestag-source-open")
     if (linkFailed) Text("Das Originalprotokoll ließ sich nicht öffnen.", style = MaterialTheme.typography.bodyMedium,
-        color = DaylightColors.Ivory, modifier = Modifier.testTag("bundestag-source-error"))
+        color = DaylightColors.Ivory, modifier = Modifier.testTag("bundestag-source-error")
+            .semantics { liveRegion = LiveRegionMode.Polite })
 }
 
 private val BundestagDateFormat = DateTimeFormatter.ofPattern("dd.MM.uuuu")

@@ -1,12 +1,22 @@
 package com.example.ui.screens
 
 import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.width
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
+import org.junit.Assert.assertEquals
 import com.example.data.curriculum.SchreibenTaskLoader
 import com.example.ui.theme.GermanC1Theme
 import org.json.JSONArray
@@ -70,4 +80,28 @@ class SchreibenAufgabenInteractionTest {
         compose.waitForIdle()
         compose.onNodeWithTag("schreiben_crit_k").assertIsOn()
     }
+
+    @Test
+    fun largeTextEditorAndCriteriaCanBeReachedAndDraftSurvivesBackToShelf() {
+        compose.setContent {
+            GermanC1Theme {
+                val density = LocalDensity.current.density
+                CompositionLocalProvider(LocalDensity provides Density(density, 2f)) {
+                    Box(Modifier.width(320.dp)) {
+                        SchreibenAufgabenScreen(onBack = {}, tasks = tasks, initialStep = 2, initialText = "Mein Entwurf")
+                    }
+                }
+            }
+        }
+        compose.onNodeWithTag("schreiben_word_count_text").performScrollTo().assertExists()
+        compose.onNodeWithTag("schreiben_fold_criteria").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithTag("schreiben_sheet_criteria").assertExists()
+        compose.runOnIdle { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        compose.onNodeWithTag("schreiben_sheet_criteria").assertDoesNotExist()
+        repeat(2) { compose.runOnIdle { compose.activity.onBackPressedDispatcher.onBackPressed() } }
+        compose.onNodeWithTag("schreiben_resume").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+        val input = compose.onNodeWithTag("schreiben_input").fetchSemanticsNode()
+        assertEquals("Mein Entwurf", input.config[SemanticsProperties.EditableText].text)
+    }
+
 }

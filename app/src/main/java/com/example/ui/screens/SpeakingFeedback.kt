@@ -13,12 +13,14 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -40,7 +42,7 @@ import com.example.ui.ds.Immersive
 import com.example.ui.journalMistake
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 
 /** Which exercise a word-level feedback belongs to. */
@@ -110,6 +112,7 @@ internal object SpeakingFeedbackLogic {
 internal sealed interface SpeakingAiState {
     data object Idle : SpeakingAiState
     data object Loading : SpeakingAiState
+    data object Stopped : SpeakingAiState
     data class Done(val text: String) : SpeakingAiState
     data class Failed(val failure: SpeakingAiFailure) : SpeakingAiState
 }
@@ -139,8 +142,9 @@ internal fun SpeakingFeedbackSection(
     // Same activity-scoped instance MainActivity uses (as in TranscriptQuestionsSection); null in isolated previews.
     // A recognizer mismatch is not an observed pronunciation mistake. Keep it out of the error journal.
     val vm: MainViewModel? = activity?.takeIf { kind == SpeakingFeedbackKind.RETELL }?.let { viewModel(viewModelStoreOwner = it) }
-    val scope = rememberCoroutineScope()
     var ai by remember(attemptKey) { mutableStateOf<SpeakingAiState>(SpeakingAiState.Idle) }
+    var requestId by remember(attemptKey) { mutableStateOf<Int?>(null) }
+    var requestSequence by remember(attemptKey) { mutableStateOf(0) }
     LaunchedEffect(attemptKey) {
         SpeakingFeedbackLogic.journalPlan(kind, report).forEach {
             vm?.journalMistake(it.category, MistakeSkill.SPEAKING, it.wrong, it.correct, "${kind.labelDe}: ${target.trim().take(160)}")
@@ -159,31 +163,41 @@ internal fun SpeakingFeedbackSection(
             }
         }
     }
+    LaunchedEffect(attemptKey, requestId) {
+        val request = requestId ?: return@LaunchedEffect
+        val result = try {
+            if (!withContext(Dispatchers.IO) { GeminiApiKeyStore.hasApiKey() }) SpeakingAiState.Failed(SpeakingAiFailure.NO_KEY)
+            else {
+                val raw = SpeakingFeedbackAi.orchestrator.run(
+                    AiTask.SPEAKING_EVALUATION,
+                    SpeakingFeedbackLogic.buildPrompt(kind, target, spoken, report),
+                    promptId = SpeakingFeedbackLogic.PROMPT_ID,
+                    temperature = 0.3
+                ).text
+                SpeakingFeedbackLogic.cleanReply(raw)?.let { SpeakingAiState.Done(it) }
+                    ?: SpeakingAiState.Failed(SpeakingAiFailure.NOTHING_USABLE)
+            }
+        } catch (c: CancellationException) {
+            throw c
+        } catch (_: Exception) {
+            SpeakingAiState.Failed(SpeakingAiFailure.UNAVAILABLE)
+        }
+        coroutineContext.ensureActive()
+        if (requestId == request) {
+            ai = result
+            requestId = null
+        }
+    }
     SpeakingFeedbackCard(
         kind = kind, report = report, nextStepDe = nextStepDe, ai = ai, unclearIsAcoustic = unclearIsAcoustic,
         onAiTap = {
-            if (ai is SpeakingAiState.Loading) return@SpeakingFeedbackCard
-            ai = SpeakingAiState.Loading
-            scope.launch {
-                ai = try {
-                    if (!withContext(Dispatchers.IO) { GeminiApiKeyStore.hasApiKey() }) SpeakingAiState.Failed(SpeakingAiFailure.NO_KEY)
-                    else {
-                        val raw = SpeakingFeedbackAi.orchestrator.run(
-                            AiTask.SPEAKING_EVALUATION,
-                            SpeakingFeedbackLogic.buildPrompt(kind, target, spoken, report),
-                            promptId = SpeakingFeedbackLogic.PROMPT_ID,
-                            temperature = 0.3
-                        ).text
-                        SpeakingFeedbackLogic.cleanReply(raw)?.let { SpeakingAiState.Done(it) }
-                            ?: SpeakingAiState.Failed(SpeakingAiFailure.NOTHING_USABLE)
-                    }
-                } catch (c: CancellationException) {
-                    throw c
-                } catch (_: Exception) {
-                    SpeakingAiState.Failed(SpeakingAiFailure.UNAVAILABLE)
-                }
+            if (requestId == null) {
+                requestSequence++
+                requestId = requestSequence
+                ai = SpeakingAiState.Loading
             }
         },
+        onAiStop = { requestId = null; ai = SpeakingAiState.Stopped },
         modifier = modifier
     )
 }
@@ -199,7 +213,8 @@ internal fun SpeakingFeedbackCard(
     ai: SpeakingAiState,
     onAiTap: () -> Unit,
     unclearIsAcoustic: Boolean = false,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onAiStop: (() -> Unit)? = null,
 ) {
     val p = kind.tagPrefix
     val white = Color.White
@@ -243,7 +258,12 @@ internal fun SpeakingFeedbackCard(
                 Text("KI-EINSCHÄTZUNG · MODELLGESCHÄTZT", style = DaylightLabel, color = AccentText, modifier = Modifier.testTag("${p}_ai_label"))
                 Text(ai.text, style = bodyStyle, color = white, modifier = Modifier.testTag("${p}_ai_text"))
             }
-            is SpeakingAiState.Failed -> Text(ai.failure.messageDe, style = bodyStyle.copy(fontSize = 14.sp), color = white.copy(alpha = 0.75f), modifier = Modifier.testTag("${p}_ai_error"))
+            is SpeakingAiState.Failed -> Text(ai.failure.messageDe, style = bodyStyle.copy(fontSize = 14.sp), color = white.copy(alpha = 0.85f),
+                modifier = Modifier.testTag("${p}_ai_error").semantics { liveRegion = LiveRegionMode.Polite })
+            SpeakingAiState.Stopped -> Text("Warten beendet. Gesendete Daten werden nicht zurückgerufen.", style = bodyStyle,
+                color = white.copy(alpha = .85f), modifier = Modifier.testTag("${p}_ai_stopped").semantics { liveRegion = LiveRegionMode.Polite })
+            SpeakingAiState.Loading -> Text("Die KI erstellt eine Einschätzung …", style = bodyStyle, color = white.copy(alpha = .85f),
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
             else -> Unit
         }
         if (ai !is SpeakingAiState.Done) {
@@ -251,10 +271,13 @@ internal fun SpeakingFeedbackCard(
                 "Nur auf Wunsch: Vorbild und erkannter Text gehen an Gemini. Kein Audio.",
                 style = bodyStyle.copy(fontSize = 13.sp), color = white.copy(alpha = 0.75f), modifier = Modifier.testTag("${p}_ai_disclosure")
             )
-            AppButton(
+            if (ai == SpeakingAiState.Loading && onAiStop != null) {
+                AppButton("Anfrage stoppen", onClick = onAiStop,
+                    style = com.example.ui.ds.AppButtonStyle.Secondary, tag = "${p}_ai_stop")
+            } else AppButton(
                 text = when (ai) {
-                    SpeakingAiState.Loading -> "KI-Einschätzung wird erstellt …"
-                    is SpeakingAiState.Failed -> "KI-Einschätzung: nochmal versuchen"
+                    SpeakingAiState.Loading -> "KI-Einschätzung läuft …"
+                    is SpeakingAiState.Failed, SpeakingAiState.Stopped -> "Erneut versuchen"
                     else -> "KI-Einschätzung (optional)"
                 },
                 onClick = onAiTap, style = com.example.ui.ds.AppButtonStyle.Secondary, enabled = ai != SpeakingAiState.Loading, tag = "${p}_ai_start"

@@ -10,6 +10,7 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
@@ -98,6 +99,8 @@ import com.example.ui.MainViewModel
 import com.example.ui.ds.DaylightLabel
 import com.example.ui.ds.Immersive
 import com.example.ui.ds.ImmersiveButton
+import com.example.ui.ds.ImmersiveSheet
+import com.example.ui.ds.SheetLine
 import com.example.ui.ds.SkillAccent
 import com.example.ui.ds.daylightSerif
 import com.example.ui.journalMistake
@@ -231,11 +234,14 @@ fun ConversationPartnerScreen(
     var readAloud by rememberSaveable { mutableStateOf(true) }
     var reported by remember { mutableStateOf(false) }
     var pendingTurn by remember { mutableStateOf<Job?>(null) }
+    var requestStopped by remember { mutableStateOf(false) }
+    var confirmLeave by remember { mutableStateOf(false) }
+    var confirmSummary by remember { mutableStateOf(false) }
     val sentNatural = remember { mutableStateListOf<Int>() }
     val scenarioScroll = rememberScrollState()
     val compact = LocalDensity.current.fontScale > 1.2f
 
-    // Dictation (on-device ASR as in Nachsprechen); the text lands in the input field so it can be corrected before sending.
+    // The device's speech recognizer puts text in the field for review before any Gemini send.
     var consent by remember { mutableStateOf<Boolean?>(null) }
     var hasPerm by remember { mutableStateOf(ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) }
     var armed by remember { mutableStateOf(false) }
@@ -287,11 +293,23 @@ fun ConversationPartnerScreen(
         armed = false
         stopSpeaking()
     }
-    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { cancelVoice() }
+    fun cancelPendingTurn(): Boolean {
+        val job = pendingTurn ?: return false
+        pendingTurn = null
+        busy = false
+        job.cancel()
+        return true
+    }
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
+        cancelVoice()
+        if (cancelPendingTurn()) requestStopped = true
+    }
 
     fun resetConversation() {
-        pendingTurn?.cancel()
-        pendingTurn = null
+        cancelPendingTurn()
+        confirmLeave = false
+        confirmSummary = false
+        requestStopped = false
         micRequestScenario = null
         permissionDenied = false
         cancelVoice()
@@ -300,10 +318,19 @@ fun ConversationPartnerScreen(
         input = ""; failure = null; pendingSpoken = null; reported = false; finished = false; sessionPlan = null
     }
     val goBack = {
-        if (scenario == null) onBack()
-        else {
-            resetConversation()
-            scenarioId = null
+        when {
+            confirmLeave -> confirmLeave = false
+            confirmSummary -> confirmSummary = false
+            scenario == null -> onBack()
+            !finished && (busy || armed || input.isNotBlank() || turns.isNotEmpty()) -> {
+                micRequestScenario = null
+                cancelVoice()
+                confirmLeave = true
+            }
+            else -> {
+                resetConversation()
+                scenarioId = null
+            }
         }
     }
     BackHandler(enabled = scenario != null, onBack = goBack)
@@ -318,6 +345,7 @@ fun ConversationPartnerScreen(
         val brief = sessionPlan?.let { CoachPlanner.brief(it, current) }
         val delivery = pendingSpoken
         failure = null
+        requestStopped = false
         busy = true
         pendingTurn = scope.launch(start = CoroutineStart.LAZY) {
             try {
@@ -358,6 +386,17 @@ fun ConversationPartnerScreen(
             }
         }
         pendingTurn?.start()
+    }
+
+    fun finishConversation() {
+        val current = scenario ?: return
+        confirmSummary = false
+        if (finished || busy || armed) return
+        cancelVoice()
+        sessionPlan?.let { plan ->
+            onCoachSessionEnd(CoachPlanner.log(plan, current, turns.toList(), corrections.toList(), System.currentTimeMillis() / 1000))
+        }
+        finished = true
     }
 
     // Ending a conversation (once): every validated KI correction and natural version goes to the Fehler-Journal with the
@@ -492,24 +531,34 @@ fun ConversationPartnerScreen(
                         speech.errorMessage?.takeIf { !speech.isListening }?.let {
                             Text(it, style = partnerBody.copy(fontSize = 14.sp), color = Color.White.copy(alpha = 0.7f), modifier = Modifier.testTag("kipartner_speech_error"))
                         }
-                        if (armed) Text(if (speech.isListening) "Diktat läuft. Gesendet wird erst auf deinen Tipp." else "Diktat wird erkannt …",
-                            style = partnerBody, color = AccentText, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
-                        Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Immersive.Surface1).padding(14.dp)) {
+                        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Immersive.Surface1).padding(14.dp)) {
                             val live = speech.liveTranscription.takeIf { speech.isListening && it.isNotBlank() }
-                            if (input.isEmpty() && live == null) Text("Deine Nachricht auf Deutsch …", style = partnerBody, color = Color.White.copy(alpha = 0.4f))
                             BasicTextField(
                                 value = input,
                                 readOnly = busy || armed,
-                                onValueChange = { input = it.take(ConversationPartner.MAX_LEARNER_CHARS); pendingSpoken = null },
+                                onValueChange = {
+                                    input = it.take(ConversationPartner.MAX_LEARNER_CHARS)
+                                    pendingSpoken = null
+                                    failure = null
+                                    requestStopped = false
+                                },
                                 textStyle = TextStyle(color = Color.White, fontSize = 16.sp, lineHeight = 22.sp),
                                 cursorBrush = SolidColor(Color.White),
-                                modifier = Modifier.fillMaxWidth().heightIn(min = 44.dp).testTag("kipartner_input").semantics { contentDescription = "Deine Nachricht" }
+                                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("kipartner_input").semantics { contentDescription = "Deine Nachricht" },
+                                decorationBox = { field ->
+                                    Box {
+                                        if (input.isEmpty()) Text("Deine Nachricht auf Deutsch …", style = partnerBody,
+                                            color = Color.White.copy(alpha = 0.65f))
+                                        field()
+                                    }
+                                },
                             )
-                            live?.let { Text(it, style = partnerBody, color = Color.White.copy(alpha = 0.6f)) }
+                            live?.let { Text(it, style = partnerBody, color = Color.White.copy(alpha = 0.75f)) }
                         }
                         Spacer(Modifier.height(8.dp))
-                        val micEnabled = (consent == true && speech.isAvailable && !busy && !armed) || speech.isListening
-                        val sendEnabled = !busy && !armed && input.isNotBlank()
+                        val sessionFull = ConversationPartner.learnerTurnCount(turns) >= ConversationPartner.MAX_LEARNER_TURNS
+                        val micEnabled = (consent == true && speech.isAvailable && !busy && !armed && !sessionFull) || speech.isListening
+                        val sendEnabled = !busy && !armed && !sessionFull && input.isNotBlank()
                         ComposerControls(largeText = compact,
                             mic = { size ->
                                 ImmersiveButton(
@@ -518,11 +567,24 @@ fun ConversationPartnerScreen(
                                 )
                             },
                             send = { size ->
-                                ImmersiveButton("Senden", { send() }, "kipartner_send", size, accent = ac, enabled = sendEnabled)
+                                if (busy) ImmersiveButton("Anfrage stoppen", {
+                                    if (cancelPendingTurn()) requestStopped = true
+                                }, "kipartner_stop_request", size, primary = false, accent = ac)
+                                else ImmersiveButton(
+                                    if (requestStopped || failure != null && failure != PartnerFailure.NO_KEY) "Erneut senden" else "Senden",
+                                    { send() }, "kipartner_send", size, accent = ac, enabled = sendEnabled,
+                                )
                             },
                         )
+                        if (armed) Text(if (speech.isListening) "Diktat läuft. Gesendet wird erst auf deinen Tipp." else "Diktat wird erkannt …",
+                            style = partnerBody, color = AccentText, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
                         if (busy) Text("Die KI antwortet …", style = partnerBody, color = Color.White.copy(alpha = 0.8f),
                             modifier = Modifier.testTag("kipartner_busy").semantics { liveRegion = LiveRegionMode.Polite })
+                        if (requestStopped) Text("Warten beendet. Dein Text bleibt im Eingabefeld. Bereits gesendete Daten werden nicht zurückgerufen.",
+                            style = partnerBody, color = Color.White.copy(alpha = 0.9f),
+                            modifier = Modifier.testTag("kipartner_request_stopped").semantics { liveRegion = LiveRegionMode.Polite })
+                        if (sessionFull) Text("Die Runde ist voll. Du kannst jetzt die Zusammenfassung öffnen.", style = partnerBody,
+                            color = Color.White.copy(alpha = 0.9f), modifier = Modifier.testTag("kipartner_session_full"))
                         failure?.let { Text(it.messageDe, style = partnerBody, color = Color.White.copy(alpha = 0.9f),
                             modifier = Modifier.testTag("kipartner_error").semantics { liveRegion = LiveRegionMode.Polite }) }
                         if (!busy && hasReply) ImmersiveButton("Letzte KI-Antwort anzeigen", {
@@ -532,11 +594,7 @@ fun ConversationPartnerScreen(
                         ImmersiveButton(
                             "Beenden und Zusammenfassung",
                             {
-                                cancelVoice()
-                                sessionPlan?.let { plan ->
-                                    onCoachSessionEnd(CoachPlanner.log(plan, scenario, turns.toList(), corrections.toList(), System.currentTimeMillis() / 1000))
-                                }
-                                finished = true
+                                if (input.isNotBlank()) confirmSummary = true else finishConversation()
                             },
                             "kipartner_finish",
                             primary = false, accent = ac, enabled = !busy && !armed && ConversationPartner.learnerTurnCount(turns) > 0
@@ -545,17 +603,34 @@ fun ConversationPartnerScreen(
                 }
             }
         }
+        ImmersiveSheet(confirmSummary, "Zur Zusammenfassung?", { confirmSummary = false }, "kipartner_finish_sheet") {
+            SheetLine("Dein ungesendeter Text kommt nicht in die Zusammenfassung.", "kipartner_finish_notice")
+            ImmersiveButton("Weiter schreiben", { confirmSummary = false }, "kipartner_finish_stay", accent = ac)
+            Spacer(Modifier.height(8.dp))
+            ImmersiveButton("Ohne Entwurf zusammenfassen", { finishConversation() }, "kipartner_finish_discard", primary = false, accent = ac)
+        }
+        ImmersiveSheet(confirmLeave, "Gespräch verlassen?", { confirmLeave = false }, "kipartner_leave_sheet") {
+            SheetLine("Der Gesprächsverlauf und dein ungesendeter Text gehen verloren.", "kipartner_leave_notice")
+            ImmersiveButton("Weiter üben", { confirmLeave = false }, "kipartner_leave_stay", accent = ac)
+            Spacer(Modifier.height(8.dp))
+            ImmersiveButton("Gespräch verlassen", {
+                resetConversation()
+                scenarioId = null
+            }, "kipartner_leave_discard", primary = false, accent = ac)
+        }
     }
 }
 
 @Composable
 private fun ComposerControls(largeText: Boolean, mic: @Composable (Modifier) -> Unit, send: @Composable (Modifier) -> Unit) {
-    if (largeText) Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        mic(Modifier.fillMaxWidth())
-        send(Modifier.fillMaxWidth())
-    } else Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        mic(Modifier.weight(1f))
-        send(Modifier.weight(1f))
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        if (largeText || maxWidth < 300.dp) Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            mic(Modifier.fillMaxWidth())
+            send(Modifier.fillMaxWidth())
+        } else Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            mic(Modifier.weight(1f))
+            send(Modifier.weight(1f))
+        }
     }
 }
 

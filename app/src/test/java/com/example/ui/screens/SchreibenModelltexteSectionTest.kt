@@ -1,10 +1,19 @@
 package com.example.ui.screens
 
 import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.UriHandler
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import com.example.data.curriculum.SchreibenModelltext
 import com.example.data.curriculum.SchreibenModelltexteReal
@@ -65,4 +74,26 @@ class SchreibenModelltexteSectionTest {
         compose.onNodeWithTag("schreiben_modelltext_smt_a").assertIsDisplayed()
         compose.onNodeWithTag("schreiben_modelltext_smt_b").assertIsDisplayed()
     }
+
+    @Test fun aSourceOpenFailureKeepsTheTextAndAllowsAnotherTry() {
+        val uriHandler = object : UriHandler {
+            override fun openUri(uri: String) { error("No handler for this test link") }
+        }
+        compose.setContent {
+            GermanC1Theme {
+                CompositionLocalProvider(LocalUriHandler provides uriHandler) {
+                    Column(Modifier.verticalScroll(rememberScrollState())) {
+                        SchreibenModelltexteList(bank.byGenre("leserbrief"))
+                    }
+                }
+            }
+        }
+        compose.onNodeWithTag("schreiben_modelltext_smt_a").performTouchInput { click(center) }
+        val link = compose.onNodeWithTag("schreiben_modelltext_link_smt_a")
+        link.performScrollTo().performClick()
+        compose.onNodeWithTag("schreiben_modelltext_link_error_smt_a").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("schreiben_modelltext_text_smt_a").assertExists()
+        link.assertExists()
+    }
+
 }

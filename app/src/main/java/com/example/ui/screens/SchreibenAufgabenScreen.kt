@@ -57,6 +57,8 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
@@ -67,8 +69,6 @@ import com.example.data.curriculum.SchreibenTaskLoader
 import com.example.ui.ds.AppButton
 import com.example.ui.ds.AppButtonStyle
 import com.example.ui.ds.DaylightLabel
-import com.example.ui.ds.DsButton
-import com.example.ui.ds.DsButtonTone
 import com.example.ui.ds.GlassChip
 import com.example.ui.ds.Immersive
 import com.example.ui.ds.ImmersiveButton
@@ -79,9 +79,6 @@ import com.example.ui.ds.pressScale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import com.example.ui.ds.SkillAccent
-import com.example.ui.ds.ExamBadge
-import com.example.ui.ds.ExamInfoRow
-import com.example.ui.ds.ExamTopBar
 import com.example.ui.ds.ExamWordRing
 import com.example.ui.ds.PaletteB
 import com.example.ui.ds.daylightSerif
@@ -168,14 +165,37 @@ fun SchreibenAufgabenScreen(
             SonareCinematicBay(depth, stageHeight, if (compact) .47f else .76f,
                 photoRes = com.example.uicomponents.R.drawable.topic_gesellschaft,
                 surfaceTag = "schreiben_aufgaben_room_art", textLegibilityFade = .92f)
+            WritingDeskPlanes(depth, Modifier.matchParentSize(), compact)
         }
         Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().imePadding().padding(horizontal = 22.dp, vertical = 14.dp)) {
             ImmersiveTopBar(stepLabel, step + 1, 3, ::back, "schreiben", onInfo = { sheetKind = "info" }, infoTag = "schreiben_info_btn", accent = ac)
             Spacer(Modifier.height(18.dp))
+            val draftTools: @Composable (SchreibenTask) -> Unit = { active ->
+                val criteria = "Kriterien ${active.criteria.count { it.key in ticked }}/${active.criteria.size}"
+                if (compact) {
+                    ImmersiveButton(criteria, { focus.clearFocus(); sheetKind = "crit" }, "schreiben_fold_criteria", Modifier.fillMaxWidth(), accent = ac)
+                    Spacer(Modifier.height(8.dp))
+                    ImmersiveButton("Aufgabe", { focus.clearFocus(); sheetKind = "task" }, "schreiben_fold_task", Modifier.fillMaxWidth(), primary = false, accent = ac)
+                } else Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    ImmersiveButton("Aufgabe", { focus.clearFocus(); sheetKind = "task" }, "schreiben_fold_task", Modifier.weight(1f), primary = false, accent = ac)
+                    ImmersiveButton(criteria, { focus.clearFocus(); sheetKind = "crit" }, "schreiben_fold_criteria", Modifier.weight(1f), accent = ac)
+                }
+                if (active.modelAnswer != null) {
+                    Spacer(Modifier.height(8.dp))
+                    ImmersiveButton("Musterantwort", { focus.clearFocus(); sheetKind = "model" }, "schreiben_fold_model", Modifier.fillMaxWidth(), primary = false, accent = ac)
+                }
+                if (upcoming != null) {
+                    Spacer(Modifier.height(8.dp))
+                    AppButton("Nächste Aufgabe", {
+                        focus.clearFocus()
+                        if (text.isNotBlank()) confirmNext = true else select(upcoming, format)
+                    }, style = AppButtonStyle.Tertiary, tag = "schreiben_next")
+                }
+            }
             Column(Modifier.weight(1f).verticalScroll(when (step) { 0 -> shelfScroll; 1 -> briefingScroll; else -> draftScroll })
                 .testTag("schreiben_content")) {
                 if (step == 0 || task == null) {
-                    Text("Was schreibst du heute?", style = daylightSerif(34.sp).copy(fontWeight = FontWeight.Normal, lineHeight = 38.sp), color = Color.White, modifier = Modifier.testTag("schreiben_title"))
+                    Text("Was schreibst du heute?", style = daylightSerif(34.sp).copy(fontWeight = FontWeight.Normal, lineHeight = 38.sp), color = Color.White, modifier = Modifier.testTag("schreiben_title").semantics { heading() })
                     Spacer(Modifier.height(8.dp))
                     Text("Wähle eine Textsorte.", style = body.copy(fontSize = 15.sp), color = Color.White.copy(alpha = 0.78f))
                     Spacer(Modifier.height(14.dp))
@@ -221,7 +241,8 @@ fun SchreibenAufgabenScreen(
                             GlassChip(task.formatDe); GlassChip(task.register)
                         }
                         Spacer(Modifier.height(16.dp))
-                        Text(task.topicDe, style = daylightSerif(34.sp).copy(fontWeight = FontWeight.Normal, lineHeight = 38.sp), color = Color.White)
+                        Text(task.topicDe, style = daylightSerif(34.sp).copy(fontWeight = FontWeight.Normal, lineHeight = 38.sp), color = Color.White,
+                            modifier = Modifier.semantics { heading() })
                         Spacer(Modifier.height(14.dp))
                         Text(task.situationDe, style = body.copy(fontSize = 15.sp, lineHeight = 22.sp), color = Color.White.copy(alpha = 0.85f), modifier = Modifier.testTag("schreiben_situation"))
                         task.inputDe?.let {
@@ -254,14 +275,20 @@ fun SchreibenAufgabenScreen(
                         }
                         Spacer(Modifier.height(16.dp))
                     } else {
-                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                            Column(Modifier.weight(1f)) {
-                                Text(task.topicDe, style = daylightSerif(22.sp, lineHeightEm = 1.20f), color = Color.White)
+                        val draftTitle: @Composable (Modifier) -> Unit = { titleModifier ->
+                            Column(titleModifier) {
+                                Text(task.topicDe, style = daylightSerif(22.sp, lineHeightEm = 1.20f), color = Color.White,
+                                    modifier = Modifier.semantics { heading() })
                                 Spacer(Modifier.height(4.dp))
                                 Text("mindestens ${task.minWords} Wörter", style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 14.sp), color = Color.White.copy(alpha = 0.75f), modifier = Modifier.testTag("schreiben_count"))
                             }
-                            if (!compact) ExamWordRing(words, task.minWords, target, "schreiben_ring", accent = ac, diameter = 84)
-                            else Text("$words Wörter", style = body, color = ac.glow, modifier = Modifier.padding(start = 8.dp))
+                        }
+                        if (compact) Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            draftTitle(Modifier.fillMaxWidth())
+                            Text("$words Wörter", style = body, color = ac.glow, modifier = Modifier.testTag("schreiben_word_count_text"))
+                        } else Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                            draftTitle(Modifier.weight(1f))
+                            ExamWordRing(words, task.minWords, target, "schreiben_ring", accent = ac, diameter = 84)
                         }
                         Spacer(Modifier.height(16.dp))
                         BasicTextField(
@@ -281,35 +308,21 @@ fun SchreibenAufgabenScreen(
                             }
                         )
                         Spacer(Modifier.height(12.dp))
+                        // At large font sizes, the IME and navigation must not leave a pinned
+                        // stack of controls with no measured height for the editor.
+                        if (compact) {
+                            draftTools(task)
+                            Spacer(Modifier.height(12.dp))
+                        }
                     }
                 }
             }
-            Spacer(Modifier.height(10.dp))
             if (step == 1 && task != null) {
+                Spacer(Modifier.height(10.dp))
                 ImmersiveButton("Schreiben", { step = 2 }, "schreiben_start", accent = ac, icon = Icons.Rounded.Edit)
-            } else if (step == 2 && task != null) {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    ImmersiveButton("Aufgabe", { focus.clearFocus(); sheetKind = "task" }, "schreiben_fold_task", Modifier.weight(1f), primary = false, accent = ac)
-                    // The self-check is the finishing action while writing, so it is the one primary button.
-                    ImmersiveButton("Kriterien ${task.criteria.count { it.key in ticked }}/${task.criteria.size}", { focus.clearFocus(); sheetKind = "crit" }, "schreiben_fold_criteria", Modifier.weight(1f), accent = ac)
-                }
-                if (task.modelAnswer != null) {
-                    Spacer(Modifier.height(10.dp))
-                    ImmersiveButton("Musterantwort", { focus.clearFocus(); sheetKind = "model" }, "schreiben_fold_model", primary = false, accent = ac)
-                }
-                if (upcoming != null) {
-                    Spacer(Modifier.height(10.dp))
-                    // Tertiary: skipping must never look like the way to finish, and a written draft is confirmed away.
-                    AppButton(
-                        "Nächste Aufgabe",
-                        {
-                            if (text.isNotBlank()) {
-                                focus.clearFocus(); confirmNext = true
-                            } else select(upcoming, format)
-                        },
-                        style = AppButtonStyle.Tertiary, tag = "schreiben_next"
-                    )
-                }
+            } else if (step == 2 && task != null && !compact) {
+                Spacer(Modifier.height(10.dp))
+                draftTools(task)
             }
         }
             if (task != null) {
@@ -404,9 +417,11 @@ internal fun PointRow(n: Int, text: String) {
 /** Collapsible row: a title line that opens a short body. */
 @Composable
 internal fun Fold(title: String, tag: String, content: @Composable () -> Unit) {
-    var open by remember { mutableStateOf(false) }
+    var open by rememberSaveable(tag) { mutableStateOf(false) }
     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(PaletteB.CardSurface).testTag(tag)) {
-        Row(Modifier.fillMaxWidth().clickable { open = !open }.heightIn(min = 52.dp).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().clickable(role = Role.Button) { open = !open }
+            .semantics { stateDescription = if (open) "Geöffnet" else "Geschlossen" }
+            .heightIn(min = 52.dp).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(title, style = DaylightLabel.copy(letterSpacing = 0.sp), color = PaletteB.TextPrimary, modifier = Modifier.weight(1f))
             Icon(Icons.Rounded.ExpandMore, contentDescription = null, tint = PaletteB.TextSecondary.copy(alpha = 0.7f))
         }

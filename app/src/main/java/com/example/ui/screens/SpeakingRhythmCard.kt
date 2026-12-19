@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -87,6 +88,7 @@ internal data class RhythmFeedback(
 @Composable
 internal fun SpeakingRhythmCard(f: RhythmFeedback, modifier: Modifier = Modifier, tagPrefix: String = "rhythm") {
     val white = Color.White
+    val compact = LocalDensity.current.fontScale > 1.2f
     Column(
         modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Immersive.Surface1).padding(16.dp).testTag(tagPrefix),
         verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -94,7 +96,12 @@ internal fun SpeakingRhythmCard(f: RhythmFeedback, modifier: Modifier = Modifier
         f.retry?.let { c ->
             Text("VORHER → JETZT · ${(f.retryLabelDe ?: "Letzter Versuch").uppercase(Locale.GERMANY)}", style = DaylightLabel, color = AccentText)
             c.lines.forEach { l ->
-                Row(Modifier.fillMaxWidth().testTag("${tagPrefix}_retry_${l.labelDe}")) {
+                val line = Modifier.fillMaxWidth().testTag("${tagPrefix}_retry_${l.labelDe}")
+                if (compact) Column(line) {
+                    Text(l.labelDe, style = rhythmBody, color = white.copy(alpha = .85f))
+                    Text("Vorher: ${l.before}", style = rhythmBody, color = white.copy(alpha = .82f))
+                    Text("Jetzt: ${l.after}", style = rhythmBody.copy(fontWeight = FontWeight.SemiBold), color = white)
+                } else Row(line) {
                     Text(l.labelDe, style = rhythmBody, color = white.copy(alpha = 0.75f), modifier = Modifier.weight(1f))
                     Text(l.before, style = rhythmBody, color = white.copy(alpha = 0.6f))
                     Text("  →  ", style = rhythmBody, color = white.copy(alpha = 0.5f))
@@ -144,7 +151,10 @@ internal fun SpeakingRhythmCard(f: RhythmFeedback, modifier: Modifier = Modifier
         if (f.reductions.isNotEmpty()) {
             Text("SO KLINGT'S IM ALLTAG · MODELLGESCHÄTZT", style = DaylightLabel, color = AccentText, modifier = Modifier.padding(top = 4.dp).testTag("${tagPrefix}_everyday_label"))
             f.reductions.forEach { red ->
-                Row(Modifier.fillMaxWidth()) {
+                if (compact) Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    Text("„${red.written}“ → „${red.spoken}“", style = rhythmBody, color = white)
+                    Text(red.noteDe, style = rhythmBody.copy(fontSize = 13.sp), color = white.copy(alpha = 0.78f))
+                } else Row(Modifier.fillMaxWidth()) {
                     Text("„${red.written}“ → „${red.spoken}“", style = rhythmBody, color = white, modifier = Modifier.width(170.dp))
                     Text(red.noteDe, style = rhythmBody.copy(fontSize = 13.sp), color = white.copy(alpha = 0.7f), modifier = Modifier.weight(1f))
                 }
