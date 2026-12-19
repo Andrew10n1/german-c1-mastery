@@ -73,10 +73,10 @@ class ReviewLeechRetentionUiTest {
         val card = LeechCardUi("fixture_c1", "Beispielwort", "example meaning", "Ein Beispielsatz.", "Nicht verwechseln.", 6, 1)
         compose.setContent { GermanC1Theme { LeechRemediationScreen(listOf(card), { id, ok -> answers += id to ok }, {}, {}) } }
         compose.onNodeWithTag("leech_streak_fixture_c1").assertExists()
-        compose.onNodeWithTag("leech_reveal_fixture_c1").performScrollTo().performClick()
+        compose.onNodeWithTag("leech_reveal_fixture_c1").assertIsDisplayed().performClick()
         // 12 Dec 2026 (owner rule 1): the machine-written meaning carries its label.
         compose.onNodeWithTag("leech_meaning_provenance_fixture_c1").assertExists()
-        compose.onNodeWithTag("leech_hit_fixture_c1").performScrollTo().performClick()
+        compose.onNodeWithTag("leech_hit_fixture_c1").assertIsDisplayed().performClick()
         assertEquals(listOf("fixture_c1" to true), answers)
     }
 

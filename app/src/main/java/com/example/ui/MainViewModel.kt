@@ -189,7 +189,7 @@ class MainViewModel internal constructor(
                 reviewObserver = { id, t, g ->
                     fsrsStore.appendReview(id, t, g)
                     // A lapse is the only review that can turn a card into a leech.
-                    if (g == 1) leechStore.refresh(fsrsStore.loadReviews(), t)
+                    if (g == 1 && leechStore.refresh(fsrsStore.loadReviews(), t).isNotEmpty()) leechPauseRevision.update { it + 1 }
                 },
                 plannerWeights = try { plannerTuningStore.currentWeights() } catch (_: Exception) { com.example.domain.engine.PlannerWeights.DEFAULT },
                 planObserver = { t, f -> plannerTuningStore.appendPlanThrottled(t, f) },
@@ -1004,6 +1004,10 @@ class MainViewModel internal constructor(
     )
 
     private val grammarStintPin = MutableStateFlow<GrammarStintPin?>(null)
+    private val leechPauseRevision = MutableStateFlow(0)
+
+    /** Refresh projected vocabulary after a pause ends, without moving an active daily checkpoint. */
+    fun onVocabularyPauseEnded() { leechPauseRevision.update { it + 1 } }
 
     private fun rememberSessionBeats(vararg lists: List<com.example.domain.engine.DailySessionBeat>) {
         if (knownSessionBeats.size > 400) knownSessionBeats.clear()
@@ -1015,7 +1019,7 @@ class MainViewModel internal constructor(
         sessionDurationOverride,
         sessionQueueOrder,
         // _sessionProgress is a source so the queue is pinned as soon as the first beat of the day is recorded.
-        combine(practicePreferencesRevision, _sessionLength, _sessionProgress, grammarStintPin) { _, length, _, pin -> length to pin },
+        combine(practicePreferencesRevision, _sessionLength, _sessionProgress, grammarStintPin, leechPauseRevision) { _, length, _, pin, _ -> length to pin },
         combine(_contentInterests, _contentFields, _fieldWeights, _styleWeights) { i, f, w, sw ->
             com.example.data.resource.PersonalisationProfile(
                 fields = f.associateWith { w[it] ?: 50 },

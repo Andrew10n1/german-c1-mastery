@@ -1,12 +1,14 @@
 package com.example
 
 import com.example.domain.engine.FsrsPersonalizer.Review
+import com.example.domain.engine.LeechAction
 import com.example.domain.engine.LeechPolicy
 import com.example.domain.engine.LeechStore
 import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
+import org.junit.Assert.assertNull
 import org.junit.Test
 
 /** 10 Dec 2026 (20/10 item 4): chronically lapsed cards are suspended and routed to remediation instead of being rescheduled forever. */
@@ -63,5 +65,59 @@ class LeechPolicyTest {
         assertTrue(store.release("a", 20L))
         assertFalse(store.release("a", 21L))
         assertTrue(store.suspendedIds().isEmpty())
+    }
+
+    @Test fun exactRetryAndLaterStaleActionsCannotAdvanceTheStreakTwice() {
+        val dir = kotlin.io.path.createTempDirectory("leech-exact").toFile()
+        try {
+            File(dir, "leeches.tsv").writeText("word\t1000\t6\t0\n")
+            val first = LeechStore(dir).suspended().single()
+            val remember = LeechStore.Attempt("one", first, LeechAction.REMEMBERED, 1100)
+            assertNull(LeechStore(dir).reconcile(remember))
+            val saved = LeechStore(dir).apply(remember)
+            assertEquals(1, saved.streakAfter)
+            assertEquals(saved, LeechStore(dir).reconcile(remember))
+            assertEquals(saved, LeechStore(dir).apply(remember))
+            assertFalse(LeechStore(dir).apply(remember.copy(action = LeechAction.MISSED)).applied)
+            assertFalse(LeechStore(dir).apply(remember.copy(timeMs = 1101)).applied)
+            assertFalse(LeechStore(dir).apply(remember.copy(id = "wrong-snapshot")).applied)
+            assertEquals(1, LeechStore(dir).suspended().single().streak)
+            val miss = remember.copy(id = "two", expected = saved.cards.single(), action = LeechAction.MISSED)
+            val afterMiss = LeechStore(dir).apply(miss)
+            assertEquals(0, afterMiss.streakAfter)
+            assertFalse("A prior zero-streak snapshot is stale even though the count matches", LeechStore(dir).apply(remember).applied)
+        } finally { dir.deleteRecursively() }
+    }
+
+    @Test fun releaseKeepsAnExactReceiptAndIgnoresUnrelatedFsrsStreams() {
+        val dir = kotlin.io.path.createTempDirectory("leech-scope").toFile()
+        try {
+            val store = LeechStore(dir)
+            val grades = listOf(3, 1, 1, 1, 1, 1, 1)
+            val reviews = log("word", grades) + log("gram_dativ", grades) + log("pron_chunk", grades)
+            val word = store.refresh(reviews, 9000).single()
+            assertEquals("word", word.cardId)
+            val release = LeechStore.Attempt("release", word, LeechAction.RETURN, 10000)
+            val receipt = store.apply(release)
+            assertTrue(receipt.applied && receipt.returned)
+            assertEquals(receipt, LeechStore(dir).reconcile(release))
+            assertEquals(receipt, LeechStore(dir).apply(release))
+            assertTrue(LeechStore(dir).refresh(reviews, 10001).isEmpty())
+            assertFalse(LeechStore(dir).apply(release.copy(id = "stale")).applied)
+        } finally { dir.deleteRecursively() }
+    }
+
+    @Test fun malformedStorageIsNotAnEmptyQueueOrOverwrittenByAnAction() {
+        val dir = kotlin.io.path.createTempDirectory("leech-corrupt").toFile()
+        try {
+            val cards = File(dir, "leeches.tsv")
+            cards.writeText("word\t1000\t6\t1\nnot a valid row\n")
+            val current = cards.readText()
+            val store = LeechStore(dir)
+            assertTrue(runCatching { store.suspended() }.isFailure)
+            assertEquals(setOf("word"), store.suspendedIds())
+            assertTrue(runCatching { store.release("word") }.isFailure)
+            assertEquals(current, cards.readText())
+        } finally { dir.deleteRecursively() }
     }
 }

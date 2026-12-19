@@ -1442,7 +1442,7 @@ fun GermanC1AppRoot(
                     }
 
                     composable(ROUTE_LEECHES) {
-                        com.example.ui.screens.LeechRemediationRoute(onBack = { popOrGoHome() })
+                        com.example.ui.screens.LeechRemediationRoute(onBack = { popOrGoHome() }, onPauseEnded = viewModel::onVocabularyPauseEnded)
                     }
 
                     composable(ROUTE_REGISTER_LEITER) {
