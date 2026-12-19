@@ -18,7 +18,7 @@ import org.robolectric.annotation.Config
  * across midnight boundaries.
  */
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [35])
+@Config(sdk = [35], application = android.app.Application::class)
 class FlashcardReviewMigrationTest {
 
     private lateinit var context: Context

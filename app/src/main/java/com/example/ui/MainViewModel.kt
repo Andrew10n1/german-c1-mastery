@@ -32,6 +32,7 @@ import com.example.domain.engine.DailyBeatType
 import com.example.domain.engine.createDiagnosticController
 import com.example.domain.engine.CoachDebrief
 import com.example.domain.engine.CoachDebriefCodec
+import com.example.domain.engine.recordConfirmedFlashcardReview
 import com.example.domain.engine.CoachFeedbackRequest
 import com.example.domain.engine.CoachFeedbackPolicy
 import com.example.domain.engine.LearningInsightEngine
@@ -108,7 +109,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 @HiltViewModel
 class MainViewModel internal constructor(
     application: Application,
-    database: AppDatabase,
+    private val database: AppDatabase,
     private val initializeBackgroundTasks: Boolean
 ) : AndroidViewModel(application) {
 
@@ -2786,6 +2787,9 @@ class MainViewModel internal constructor(
 
     suspend fun enrollVocabulary(cardIds: Set<String>, delayDays: Int): Int =
         diagnosticController.enrollVocabularyCards(cardIds, delayDays)
+
+    suspend fun saveFlashcardReview(card: C1VocabCard, grade: Int, attemptId: String): Long =
+        diagnosticController.recordConfirmedFlashcardReview(database, card, grade, attemptId)
 
     fun rateSrsCard(card: C1VocabCard, quality: Int) {
         launchGuarded {

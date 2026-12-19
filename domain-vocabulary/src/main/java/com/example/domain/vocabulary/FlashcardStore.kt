@@ -2,6 +2,9 @@ package com.example.domain.vocabulary
 
 import android.content.Context
 import com.example.domain.model.C1VocabCard
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /** Leitner state per card in SharedPreferences (no DB migration). Format: id -> "box,dueDay". */
 class FlashcardStore(context: Context) {
@@ -19,6 +22,9 @@ class FlashcardStore(context: Context) {
     fun save(id: String, state: CardState) {
         prefs.edit().putString(id, "${state.box},${state.dueDay}").apply()
     }
+
+    fun saveChecked(id: String, state: CardState): Boolean =
+        prefs.edit().putString(id, "${state.box},${state.dueDay}").commit()
 }
 
 /**
@@ -54,5 +60,26 @@ class FlashcardReviewRepository(
         store.save(card.id, next)
         srsWriter(FlashcardEngine.srsCardFor(card, libraryById), FlashcardEngine.srsQuality(grade))
         return next
+    }
+}
+
+/** The shared schedule is authoritative. An auxiliary mirror failure must not replay an already saved review. */
+data class ConfirmedFlashcardReview(val localState: CardState, val sharedDueAt: Long?, val mirrorSaved: Boolean)
+
+class ConfirmedFlashcardReviewer(
+    private val store: FlashcardStore,
+    private val sharedWriter: (suspend (C1VocabCard, Int, String) -> Long)?
+) {
+    suspend fun save(card: Flashcard, grade: CardGrade, today: Long, previous: CardState?,
+        libraryById: Map<String, C1VocabCard>, attemptId: String): ConfirmedFlashcardReview {
+        val local = FlashcardEngine.nextState(previous, grade, today)
+        val due = sharedWriter?.invoke(FlashcardEngine.srsCardFor(card, libraryById), FlashcardEngine.srsQuality(grade), attemptId)
+        val mirrored = withContext(Dispatchers.IO) {
+            try { store.saveChecked(card.id, local) }
+            catch (cancelled: CancellationException) { throw cancelled }
+            catch (_: Exception) { false }
+        }
+        check(mirrored || due != null) { "Local review could not be saved" }
+        return ConfirmedFlashcardReview(local, due, mirrored)
     }
 }

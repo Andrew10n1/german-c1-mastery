@@ -29,6 +29,12 @@ internal object FlashcardSessionLogic {
         else -> "in $days Tagen"
     }
 
+    fun confirmedDueLabelDe(dueAt: Long, now: Long, timezone: java.util.TimeZone): String {
+        val dueDay = com.example.domain.engine.ProgressSeries.epochDay(dueAt, timezone)
+        val currentDay = com.example.domain.engine.ProgressSeries.epochDay(now, timezone)
+        return intervalLabelDe(dueDay - currentDay)
+    }
+
     /** What the scheduler would do for [grade] on a card in state [old], as a German hint. */
     fun hintFor(grade: CardGrade, old: CardState?, today: Long): String {
         val next = FlashcardEngine.nextState(old, grade, today)
@@ -66,8 +72,8 @@ internal object FlashcardSessionLogic {
     /** Headline of the finished session; plural-correct, and honest when nothing new was started. */
     fun headlineDe(queueWasEmpty: Boolean, newWords: Int): String = when {
         queueWasEmpty -> "Heute ist alles wiederholt"
-        newWords == 1 -> "+1 neues Wort"
-        newWords > 1 -> "+$newWords neue Wörter"
+        newWords == 1 -> "1 neue Karte bearbeitet"
+        newWords > 1 -> "$newWords neue Karten bearbeitet"
         else -> "Sitzung geschafft"
     }
 
@@ -76,5 +82,5 @@ internal object FlashcardSessionLogic {
 
     /** Spoken summary line for the finished session. */
     fun summaryDescriptionDe(cards: Int, retention: Int, elapsedMs: Long): String =
-        "$cards ${cardsLabelDe(cards)}, $retention Prozent behalten, ${formatElapsedDe(elapsedMs)}"
+        "$cards ${cardsLabelDe(cards)}, $retention Prozent im ersten Versuch ohne Nochmal, ${formatElapsedDe(elapsedMs)}"
 }

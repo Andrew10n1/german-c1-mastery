@@ -1,5 +1,7 @@
 package com.example.domain.engine
 
+import androidx.room.withTransaction
+import com.example.data.local.AppDatabase
 import com.example.data.local.AdaptiveLearningTaskEntity
 import com.example.data.local.AdaptiveTaskEvidenceEntity
 import com.example.data.local.AdaptiveTaskPromptEntity
@@ -315,6 +317,30 @@ suspend fun DiagnosticController.enrollVocabularyCards(cardIds: Set<String>, del
 }
 
 suspend fun DiagnosticController.recordSrsReviewImpl(card: C1VocabCard, quality: Int) {
+    writeSrsReview(card, quality)
+}
+
+/** The flashcard control retries one specific review, not a fresh rating on every tap. */
+suspend fun DiagnosticController.recordConfirmedFlashcardReview(database: AppDatabase, card: C1VocabCard, quality: Int, attemptId: String): Long {
+    require(attemptId.isNotBlank())
+    val observationId = "flashcard_review_${card.id}_$attemptId"
+    val (written, isNew) = database.withTransaction {
+        if (dao.hasLearningObservation(observationId)) {
+            checkNotNull(dao.getSrsState(card.id)) to false
+        } else {
+            writeSrsReview(card, quality, observationId, notifyObserver = false) to true
+        }
+    }
+    if (isNew) notifySrsObserver(card.id, written.lastReviewedAt, written.lastQuality)
+    return written.nextReviewAt
+}
+
+private fun DiagnosticController.notifySrsObserver(id: String, now: Long, quality: Int) {
+    try { srsSchedulingConfigProvider().reviewObserver?.invoke(id, now, quality) } catch (_: Exception) {}
+}
+
+private suspend fun DiagnosticController.writeSrsReview(card: C1VocabCard, quality: Int, receiptKey: String? = null,
+    notifyObserver: Boolean = true): SrsCardStateEntity {
         ensureInitialized()
         val now = System.currentTimeMillis()
         val rating = quality.coerceIn(1, 4)
@@ -338,8 +364,7 @@ suspend fun DiagnosticController.recordSrsReviewImpl(card: C1VocabCard, quality:
         val attributionPillarId =
             if (savedWordCard) SavedWordSessionInjection.PERSONAL_VOCABULARY_PILLAR_ID else card.pillar.id
 
-        dao.upsertSrsState(
-            SrsCardStateEntity(
+        val review = SrsCardStateEntity(
                 cardId = card.id,
                 stabilityDays = schedule.stabilityDays,
                 difficulty = schedule.difficulty,
@@ -349,9 +374,11 @@ suspend fun DiagnosticController.recordSrsReviewImpl(card: C1VocabCard, quality:
                 lastQuality = rating,
                 lastReviewedAt = now
             )
-        )
-        // 7 Dec 2026: feed the personalisation log (never lets a logging failure break a review).
-        try { srsConfig.reviewObserver?.invoke(card.id, now, rating) } catch (_: Exception) {}
+        dao.upsertSrsState(review)
+        // An acknowledged flashcard review appends to the auxiliary fitting log only after DB commit.
+        if (notifyObserver) {
+            try { srsConfig.reviewObserver?.invoke(card.id, now, rating) } catch (_: Exception) {}
+        }
 
         // Cross-modality coupling: if a C1 collocation lapses (q == 1), log it for active structural repair!
         val vocabMistakeKey = "vocab_${card.id}"
@@ -391,7 +418,7 @@ suspend fun DiagnosticController.recordSrsReviewImpl(card: C1VocabCard, quality:
             confidenceRating = when (rating) { 1 -> 0.3f; 2 -> 0.5f; 3 -> 0.7f; else -> 0.9f }
         )
         recordLearningObservation(
-            observationId = "srs_${card.id}_$now",
+            observationId = receiptKey ?: "srs_${card.id}_$now",
             sessionId = null,
             taskType = if (delayedRecall) "DELAYED_RECALL" else "SRS_RECALL",
             itemVersion = card.id,
@@ -415,6 +442,7 @@ suspend fun DiagnosticController.recordSrsReviewImpl(card: C1VocabCard, quality:
         dao.getControllerConfigOnce()?.let { config ->
             dao.upsertControllerConfig(updateDailyActivity(config, rating * 4, 1, config.diagnosticCalibrated))
         }
+        return review
     }
 
 suspend fun DiagnosticController.saveWritingSubmissionImpl(

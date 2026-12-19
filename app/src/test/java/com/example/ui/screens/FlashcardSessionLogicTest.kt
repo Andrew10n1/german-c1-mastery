@@ -12,6 +12,15 @@ import org.junit.Test
 class FlashcardSessionLogicTest {
     private val today = 20_000L
 
+    @Test fun confirmedDatesDistinguishSameDayAndLocalMidnight() {
+        val zone = java.util.TimeZone.getTimeZone("Europe/Berlin")
+        val now = java.time.Instant.parse("2026-12-10T22:45:00Z").toEpochMilli()
+        val laterSameDay = java.time.Instant.parse("2026-12-10T22:55:00Z").toEpochMilli()
+        val afterMidnight = java.time.Instant.parse("2026-12-10T23:05:00Z").toEpochMilli()
+        assertEquals("heute noch einmal", FlashcardSessionLogic.confirmedDueLabelDe(laterSameDay, now, zone))
+        assertEquals("morgen", FlashcardSessionLogic.confirmedDueLabelDe(afterMidnight, now, zone))
+    }
+
     @Test fun fourSelfGradesMapToSchedulerOutcomesInOrder() {
         assertEquals(listOf("Nochmal", "Schwer", "Gut", "Leicht"), SelfGrade.entries.map { it.labelDe })
         assertEquals(listOf(CardGrade.MISSED, CardGrade.ALMOST, CardGrade.KNEW, CardGrade.EASY), SelfGrade.entries.map { it.grade })
@@ -93,8 +102,8 @@ class FlashcardSessionLogicTest {
         assertEquals("Karten", FlashcardSessionLogic.cardsLabelDe(0))
         assertEquals("Karten", FlashcardSessionLogic.cardsLabelDe(12))
         assertEquals("Heute ist alles wiederholt", FlashcardSessionLogic.headlineDe(true, 0))
-        assertEquals("+1 neues Wort", FlashcardSessionLogic.headlineDe(false, 1))
-        assertEquals("+4 neue Wörter", FlashcardSessionLogic.headlineDe(false, 4))
+        assertEquals("1 neue Karte bearbeitet", FlashcardSessionLogic.headlineDe(false, 1))
+        assertEquals("4 neue Karten bearbeitet", FlashcardSessionLogic.headlineDe(false, 4))
         assertEquals("Sitzung geschafft", FlashcardSessionLogic.headlineDe(false, 0))
     }
 
@@ -104,7 +113,7 @@ class FlashcardSessionLogicTest {
     }
 
     @Test fun summaryDescriptionReadsAllThreeNumbers() {
-        assertEquals("1 Karte, 100 Prozent behalten, 30 Sek.", FlashcardSessionLogic.summaryDescriptionDe(1, 100, 30_000))
-        assertEquals("12 Karten, 75 Prozent behalten, 4 Min. 12 Sek.", FlashcardSessionLogic.summaryDescriptionDe(12, 75, 252_000))
+        assertEquals("1 Karte, 100 Prozent im ersten Versuch ohne Nochmal, 30 Sek.", FlashcardSessionLogic.summaryDescriptionDe(1, 100, 30_000))
+        assertEquals("12 Karten, 75 Prozent im ersten Versuch ohne Nochmal, 4 Min. 12 Sek.", FlashcardSessionLogic.summaryDescriptionDe(12, 75, 252_000))
     }
 }

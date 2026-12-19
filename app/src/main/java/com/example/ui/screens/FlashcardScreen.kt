@@ -52,6 +52,7 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -89,7 +90,8 @@ import com.example.domain.vocabulary.CardGrade
 import com.example.domain.vocabulary.CardState
 import com.example.domain.vocabulary.Flashcard
 import com.example.domain.vocabulary.FlashcardEngine
-import com.example.domain.vocabulary.FlashcardReviewRepository
+import com.example.domain.vocabulary.ConfirmedFlashcardReview
+import com.example.domain.vocabulary.ConfirmedFlashcardReviewer
 import com.example.domain.vocabulary.FlashcardStore
 import com.example.domain.vocabulary.VocabCoverage
 import com.example.domain.vocabulary.VocabularyFrequencyRanker
@@ -102,7 +104,10 @@ import com.example.data.settings.ContentPrefs
 import com.example.data.settings.contentDataStore
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.TimeoutCancellationException
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.withContext
 
 /**
@@ -122,14 +127,14 @@ private val Ember = AccentText
 private val Soft = Color.White.copy(alpha = 0.84f)
 private val Acc = HubAccent.Wortschatz
 
-private class FlashData(val deck: List<Flashcard>, val ranker: VocabularyFrequencyRanker?, val corpusTokens: List<String>, val byId: Map<String, com.example.domain.model.C1VocabCard>)
+internal class FlashData(val deck: List<Flashcard>, val ranker: VocabularyFrequencyRanker?, val corpusTokens: List<String>, val byId: Map<String, com.example.domain.model.C1VocabCard>)
 
 private val CURVE_POINTS = listOf(100, 250, 500, 1000, 2000, 3000, 5000, 7500, 10000)
 
 @Composable
 fun FlashcardScreen(
     onBack: () -> Unit, modifier: Modifier = Modifier,
-    onRateCard: (com.example.domain.model.C1VocabCard, Int) -> Unit = { _, _ -> },
+    onSaveReview: (suspend (com.example.domain.model.C1VocabCard, Int, String) -> Long)? = null,
     translation: com.example.ui.components.SentenceTranslationUiState = com.example.ui.components.SentenceTranslationUiState.Hidden,
     onTranslateSentence: ((String) -> Unit)? = null,
     onEnroll: (suspend (Set<String>, Int) -> Int)? = null
@@ -200,7 +205,7 @@ fun FlashcardScreen(
                 Text("Noch keine Karten", style = daylightSerif(28.sp), color = OnDark,
                     modifier = Modifier.align(Alignment.Center).padding(24.dp).testTag("flashcards_empty"))
             }
-            running -> androidx.compose.runtime.key(round) { FlashcardSession(if (colloquialOnly) FlashData(d.deck.filter { it.slice != null }, d.ranker, d.corpusTokens, d.byId) else d, store, today, onFinished = { running = false; round++ }, onBack = onBack, onRateCard = onRateCard, translation = translation, onTranslateSentence = onTranslateSentence, sharedDueAt = schedule, now = now, useSharedSchedule = onEnroll != null, onChapter = { value -> roundChapter = value }) }
+            running -> androidx.compose.runtime.key(round) { FlashcardSession(if (colloquialOnly) FlashData(d.deck.filter { it.slice != null }, d.ranker, d.corpusTokens, d.byId) else d, store, today, onFinished = { running = false; round++ }, onBack = { running = false; round++ }, onSaveReview = onSaveReview, translation = translation, onTranslateSentence = onTranslateSentence, sharedDueAt = schedule, now = now, onChapter = { value -> roundChapter = value }) }
             else -> {
                 val library = remember(d) { d.deck.filter { !it.mine && it.id in d.byId } }
                 val closeTool: () -> Unit = { tool = VocabTool.None; round += 1 }
@@ -230,8 +235,8 @@ private fun VocabOverviewBack(onBack: () -> Unit) {
 
 private enum class VocabTool { None, Placement, Import }
 
-private fun knownExpressions(deck: List<Flashcard>, states: Map<String, CardState>, minBox: Int): List<String> =
-    deck.filter { (states[it.id]?.box ?: -1) >= minBox }.map { it.expression }
+internal fun practicedVocabularyExpressions(deck: List<Flashcard>, states: Map<String, CardState>): List<String> =
+    deck.filter { (states[it.id]?.box ?: 0) > 0 }.map { it.expression }
 
 @Composable
 private fun Overview(d: FlashData, store: FlashcardStore, today: Long, sharedDueAt: Map<String, Long>, now: Long, onStart: (Boolean) -> Unit, onBack: () -> Unit, onTool: ((VocabTool) -> Unit)?) {
@@ -239,7 +244,7 @@ private fun Overview(d: FlashData, store: FlashcardStore, today: Long, sharedDue
     val inTraining = d.deck.count { it.id in states || it.id in sharedDueAt }
     val sure = d.deck.count { (states[it.id]?.box ?: 0) >= 3 }
     val due = FlashcardEngine.dueCount(d.deck, states, today, sharedDueAt, now)
-    val known = remember(states) { VocabCoverage.knownTokens(knownExpressions(d.deck, states, 0)) }
+    val known = remember(states) { VocabCoverage.knownTokens(practicedVocabularyExpressions(d.deck, states)) }
     val sample = remember(known) { sampleText(d.deck, known, today) }
     val sampleCoverage = remember(known, sample) { VocabCoverage.knownCoverage(VocabCoverage.tokenize(sample), known) }
     val corpusCoverage = remember(known) { VocabCoverage.knownCoverage(d.corpusTokens, known) }
@@ -269,7 +274,7 @@ private fun Overview(d: FlashData, store: FlashcardStore, today: Long, sharedDue
                     modifier = Modifier.align(Alignment.CenterStart).testTag("flashcards_count")
                 )
             }
-            Text(if (inTraining == 1) "Wort im Training · $sure sicher" else "Wörter und Wendungen im Training · $sure sicher", style = DaylightLabel.copy(letterSpacing = 0.sp), color = Soft)
+            Text(if (inTraining == 1) "Wort im Training · $sure in höheren Stufen" else "Wörter und Wendungen im Training · $sure in höheren Stufen", style = DaylightLabel.copy(letterSpacing = 0.sp), color = Soft)
             val mineCount = d.deck.count { it.mine }
             if (mineCount > 0) Text("${if (mineCount == 1) "1 Karte" else "$mineCount Karten"} aus deinen gespeicherten Wörtern, dazu die C1-Bibliothek", style = DaylightLabel.copy(letterSpacing = 0.sp), color = Ember, modifier = Modifier.testTag("flashcards_mine"))
             else Text("Tippe in Artikeln, Videos und Podcasts auf ein Wort und speichere es: es kommt hier als Karte.", style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = Soft, modifier = Modifier.testTag("flashcards_mine_hint"))
@@ -279,7 +284,7 @@ private fun Overview(d: FlashData, store: FlashcardStore, today: Long, sharedDue
             Spacer(Modifier.height(20.dp))
             Text(highlighted(sample, known), style = daylightSerif(22.sp), color = OnDark, modifier = Modifier.testTag("flashcards_sample"))
             Spacer(Modifier.height(10.dp))
-            Text("Du kennst ${pct(sampleCoverage)} der Wörter in diesem Text", style = DaylightLabel.copy(letterSpacing = 0.sp), color = Soft)
+            Text("Karten in Wiederholungsstufe 1 oder höher decken ${pct(sampleCoverage)} der Wörter in diesem Beispiel ab.", style = DaylightLabel.copy(letterSpacing = 0.sp), color = Soft)
             Spacer(Modifier.height(28.dp))
 
             if (curve != null) {
@@ -292,16 +297,16 @@ private fun Overview(d: FlashData, store: FlashcardStore, today: Long, sharedDue
                         .testTag("flashcards_curve_toggle"),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text("Wie viele Sätze verstehst du schon?", style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 16.sp), color = OnDark, modifier = Modifier.weight(1f))
+                    Text("Wortabdeckung in Beispielsätzen", style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 16.sp), color = OnDark, modifier = Modifier.weight(1f))
                     Icon(if (showCurve) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, contentDescription = null, tint = Soft, modifier = Modifier.size(24.dp))
                 }
-                Text("Deine Karten decken heute ${pct(corpusCoverage)} der C1-Sätze ab.", style = DaylightLabel.copy(letterSpacing = 0.sp), color = Soft, modifier = Modifier.padding(top = 2.dp))
+                Text("Geschätzt: ${pct(corpusCoverage)} der Wörter in den Beispielsätzen.", style = DaylightLabel.copy(letterSpacing = 0.sp), color = Soft, modifier = Modifier.padding(top = 2.dp))
                 if (showCurve) {
                     Spacer(Modifier.height(16.dp))
                     Column(Modifier.fillMaxWidth().testTag("flashcards_curve")) {
                         val y = VocabCoverage.interpolate(curve, slider.toInt())
                         Text("${pct(y)}", style = daylightSerif(34.sp), color = OnDark)
-                        Text("der Wörter in C1-Sätzen verstehst du mit den ${slider.toInt()} häufigsten Wörtern", style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = Soft)
+                        Text("der Wörter in den Beispielen gehören zu den ${slider.toInt()} häufigsten Wörtern", style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = Soft)
                         Spacer(Modifier.height(10.dp))
                         // The numbers are in the text above, so the drawing is hidden from TalkBack.
                         CoverageChart(curve, slider.toInt(), Modifier.clearAndSetSemantics { })
@@ -388,19 +393,20 @@ private fun CoverageChart(curve: List<Pair<Int, Double>>, marker: Int, modifier:
     }
 }
 
+private data class FlashReviewAttempt(val id: String, val position: Int, val grade: CardGrade, val selfRated: Boolean)
+
 @Composable
-private fun FlashcardSession(
+internal fun FlashcardSession(
     d: FlashData, store: FlashcardStore, today: Long, onFinished: () -> Unit, onBack: () -> Unit,
-    onRateCard: (com.example.domain.model.C1VocabCard, Int) -> Unit,
+    onSaveReview: (suspend (com.example.domain.model.C1VocabCard, Int, String) -> Long)?,
     translation: com.example.ui.components.SentenceTranslationUiState, onTranslateSentence: ((String) -> Unit)?,
-    sharedDueAt: Map<String, Long>, now: Long, useSharedSchedule: Boolean, onChapter: (Float) -> Unit
+    sharedDueAt: Map<String, Long>, now: Long, onChapter: (Float) -> Unit
 ) {
     val deck = d.deck
-    // TRACK C (6 Dec 2026): both review writes (Leitner + shared SRS/FSRS) go through
-    // the one repository; the session keeps the returned Leitner state for its queue.
-    val reviewRepository = remember { FlashcardReviewRepository(store, onRateCard) }
-    val states = remember { reviewRepository.load().toMutableMap() }
-    val before = remember { VocabCoverage.knownCoverage(d.corpusTokens, VocabCoverage.knownTokens(knownExpressions(deck, states, 0))) }
+    val reviewer = remember(store, onSaveReview) { ConfirmedFlashcardReviewer(store, onSaveReview) }
+    val scope = rememberCoroutineScope()
+    val states = remember(store) { store.load().toMutableMap() }
+    val before = remember { VocabCoverage.knownCoverage(d.corpusTokens, VocabCoverage.knownTokens(practicedVocabularyExpressions(deck, states))) }
     val trainedBefore = remember { states.size }
     val queue = remember { mutableStateListOf<Flashcard>().also { it.addAll(FlashcardEngine.buildSession(deck, states, today, size = VOCAB_SESSION_SIZE, rankOf = d.ranker?.let { r -> { c: Flashcard -> r.rankOfExpression(c.expression) } }, sharedDueAt = sharedDueAt, now = now)) } }
     var position by remember { mutableIntStateOf(0) }
@@ -413,7 +419,7 @@ private fun FlashcardSession(
 
     if (queue.isEmpty() || position >= queue.size) {
         androidx.compose.runtime.SideEffect { onChapter(.96f) }
-        val after = VocabCoverage.knownCoverage(d.corpusTokens, VocabCoverage.knownTokens(knownExpressions(deck, states, 0)))
+        val after = VocabCoverage.knownCoverage(d.corpusTokens, VocabCoverage.knownTokens(practicedVocabularyExpressions(deck, states)))
         val newWords = states.size - trainedBefore
         val elapsed = remember { System.currentTimeMillis() - startedAt }
         SessionSummary(
@@ -428,47 +434,71 @@ private fun FlashcardSession(
     var typed by remember(position) { mutableStateOf("") }
     var result by remember(position) { mutableStateOf<CardGrade?>(null) }
     var selfRated by remember(position) { mutableStateOf(false) }
-    var localNextDue by remember(position) { mutableStateOf("") }
-    var priorDue by remember(position) { mutableStateOf<Long?>(null) }
+    var receipt by remember(position) { mutableStateOf<ConfirmedFlashcardReview?>(null) }
+    var saving by remember(position) { mutableStateOf(false) }
+    var failed by remember(position) { mutableStateOf<FlashReviewAttempt?>(null) }
     var revealed by remember(position) { mutableStateOf(false) }
     val answer = card.clozeAnswer ?: card.expression
 
     androidx.compose.runtime.SideEffect {
         val fraction = (position.toFloat() / queue.size.coerceAtLeast(1)).coerceIn(0f, 1f)
-        onChapter(.36f + fraction*.23f + if (result != null) .20f else if (revealed) .13f else 0f)
+        onChapter(.36f + fraction * .23f + when {
+            result != null -> .20f
+            saving -> .16f
+            failed != null -> .09f
+            revealed -> .13f
+            else -> 0f
+        })
     }
 
-    fun finish(grade: CardGrade, self: Boolean = false) {
-        result = grade
-        selfRated = self
-        // One repository call writes both models (TRACK C): the Leitner state and the
-        // shared SRS/FSRS mirror, so Fortschritt, the Heute due badge and the
-        // SRS-Prognose keep counting flashcard work.
-        priorDue = sharedDueAt[card.id]
-        val ns = reviewRepository.recordReview(card, grade, today, states, d.byId)
-        states[card.id] = ns
-        localNextDue = FlashcardSessionLogic.intervalLabelDe(ns.dueDay - today)
-        if (card.id !in firstGrades) firstGrades[card.id] = grade
-        haptic(if (grade == CardGrade.MISSED) ResultHaptic.TICK else ResultHaptic.CONFIRM)
-        if (grade == CardGrade.MISSED && card.id !in requeued) {
-            requeued = requeued + card.id
-            queue.add(card)
+    fun write(attempt: FlashReviewAttempt) {
+        if (saving || result != null || attempt.position != position) return
+        saving = true
+        failed = null
+        val previous = states[card.id]
+        scope.launch {
+            try {
+                val stored = withTimeout(10_000L) {
+                    reviewer.save(card, attempt.grade, today, previous, d.byId, attempt.id)
+                }
+                if (attempt.position != position) return@launch
+                receipt = stored
+                result = attempt.grade
+                selfRated = attempt.selfRated
+                states[card.id] = stored.localState
+                if (card.id !in firstGrades) firstGrades[card.id] = attempt.grade
+                runCatching { haptic(if (attempt.grade == CardGrade.MISSED) ResultHaptic.TICK else ResultHaptic.CONFIRM) }
+                if (attempt.grade == CardGrade.MISSED && card.id !in requeued) {
+                    requeued = requeued + card.id
+                    queue.add(card)
+                }
+            } catch (_: TimeoutCancellationException) {
+                if (position == attempt.position) failed = attempt
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                if (position == attempt.position) failed = attempt
+            } finally {
+                if (position == attempt.position) saving = false
+            }
         }
+    }
+    fun finish(grade: CardGrade, self: Boolean = false) {
+        if (saving || failed != null || result != null) return
+        write(FlashReviewAttempt(java.util.UUID.randomUUID().toString(), position, grade, self))
     }
     fun check() = finish(FlashcardEngine.checkAnswer(typed, answer))
     fun requestQuit() {
-        if (FlashcardSessionLogic.shouldConfirmQuit(firstGrades.size)) showQuit = true else onBack()
+        if (saving) return
+        if (failed != null || FlashcardSessionLogic.shouldConfirmQuit(firstGrades.size)) showQuit = true else onBack()
     }
-    // System Back asks first once there is progress; before the first answer it leaves as before.
-    BackHandler(enabled = FlashcardSessionLogic.shouldConfirmQuit(firstGrades.size) && !showQuit) { showQuit = true }
-    // Fast pacing: a correctly typed word completes the card by itself, and a
-    // correct answer moves on by itself.
+    BackHandler(enabled = !showQuit, onBack = ::requestQuit)
+    // A correct typed answer can still submit itself, but readback waits for the actual write.
     LaunchedEffect(typed, position) {
         if (result == null && !revealed && typed.isNotBlank() && FlashcardEngine.checkAnswer(typed, answer) == CardGrade.KNEW) finish(CardGrade.KNEW)
     }
-    LaunchedEffect(result) { if (result == CardGrade.KNEW || result == CardGrade.EASY) { delay(550); position++ } }
     Box(Modifier.fillMaxSize()) {
-        if (!revealed && result == null) {
+        if (!saving && failed == null && !revealed && result == null) {
             val context = LocalContext.current
             val speech = com.example.audio.rememberGermanSpeechRecognizerController()
             var armed by remember(position) { mutableStateOf(false) }
@@ -525,7 +555,7 @@ private fun FlashcardSession(
                 insideEditorialRoom = true
             )
         }
-        if (revealed && result == null) {
+        if (!saving && failed == null && revealed && result == null) {
             Column(Modifier.fillMaxSize()) {
                 Box(Modifier.fillMaxWidth().padding(horizontal = 5.dp, vertical = 6.dp)) {
                     IconAction("flashcards_back", "Sitzung beenden", ::requestQuit, Icons.Rounded.Close)
@@ -536,35 +566,58 @@ private fun FlashcardSession(
                         modifier = Modifier.testTag("flashcards_answer"))
                     if (card.exampleDe.isNotBlank()) Text(card.exampleDe, style = daylightSerif(25.sp), color = OnDark)
                     Text("Wie gut wusstest du es?", style = DaylightLabel, color = Soft)
+                    val useLocalIntervals = onSaveReview == null
+                    fun hint(sg: SelfGrade) = if (useLocalIntervals) FlashcardSessionLogic.hintFor(sg.grade, states[card.id], today) else ""
                     if (androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.25f) {
                         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            SelfGrade.entries.forEach { sg -> GradeButton(sg, FlashcardSessionLogic.hintFor(sg.grade, states[card.id], today),
+                            SelfGrade.entries.forEach { sg -> GradeButton(sg, hint(sg),
                                 { finish(sg.grade, self = true) }, Modifier.fillMaxWidth()) }
                         }
                     } else {
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            SelfGrade.entries.forEach { sg -> GradeButton(sg, FlashcardSessionLogic.hintFor(sg.grade, states[card.id], today),
+                            SelfGrade.entries.forEach { sg -> GradeButton(sg, hint(sg),
                                 { finish(sg.grade, self = true) }, Modifier.weight(1f)) }
                         }
                     }
                 }
             }
         }
+        if (saving || failed != null) {
+            val retry = failed
+            Column(Modifier.fillMaxSize()) {
+                if (retry != null) Box(Modifier.fillMaxWidth().padding(horizontal = 5.dp, vertical = 6.dp)) {
+                    IconAction("flashcards_back", "Sitzung beenden", ::requestQuit, Icons.Rounded.Close)
+                }
+                Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(28.dp),
+                    verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                    Text(if (saving) "Wiederholung wird gespeichert …" else "Speichern nicht bestätigt.",
+                        style = daylightSerif(31.sp), color = OnDark,
+                        modifier = Modifier.testTag(if (saving) "flashcards_saving" else "flashcards_save_error")
+                            .semantics { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite })
+                    Text(answer, style = daylightSerif(26.sp), color = OnDark)
+                    if (retry != null) {
+                        Text("Beim erneuten Speichern bleibt deine Antwort gleich.", color = Soft)
+                        com.example.ui.ds.AppButton("Erneut speichern", { write(retry) }, tag = "flashcards_save_retry")
+                    }
+                }
+            }
+        }
         val g = result
-        if (g != null) {
-            val nextDue = if (!useSharedSchedule) localNextDue else
-                sharedDueAt[card.id]?.takeIf { it != priorDue }?.let {
-                    FlashcardSessionLogic.intervalLabelDe((it - System.currentTimeMillis()).coerceAtLeast(0L).let { ms ->
-                        (ms + 86_399_999L) / 86_400_000L
-                    })
-                }.orEmpty()
-            ResultWash(g, selfRated, answer, nextDue) { position++ }
+        val stored = receipt
+        if (g != null && stored != null) {
+            val nextDue = stored.sharedDueAt?.let {
+                FlashcardSessionLogic.confirmedDueLabelDe(it, System.currentTimeMillis(), java.util.TimeZone.getDefault())
+            } ?: FlashcardSessionLogic.intervalLabelDe(stored.localState.dueDay - today)
+            val reviewedIndex = position
+            ResultWash(g, selfRated, answer, nextDue, mirrored = stored.mirrorSaved) {
+                if (position == reviewedIndex) position++
+            }
             Box(Modifier.align(Alignment.TopStart).padding(horizontal = 5.dp, vertical = 6.dp)) {
                 IconAction("flashcards_back", "Sitzung beenden", ::requestQuit, Icons.Rounded.Close)
             }
         }
         if (showQuit) {
-            QuitDialog(onContinue = { showQuit = false }, onQuit = onBack)
+            QuitDialog(onContinue = { showQuit = false }, onQuit = onBack, unsavedReview = failed != null)
         }
     }
 }
@@ -580,39 +633,42 @@ internal fun GradeButton(grade: SelfGrade, hint: String, onClick: () -> Unit, mo
         modifier.heightIn(min = 64.dp).clip(shape).background(fill)
             .then(if (primary) Modifier else Modifier.border(1.dp, Color.White.copy(alpha = 0.14f), shape))
             .clickable(role = Role.Button, onClick = onClick)
-            .semantics { contentDescription = FlashcardSessionLogic.gradeDescriptionDe(grade, hint) }
+            .semantics { contentDescription = if (hint.isBlank()) grade.labelDe else FlashcardSessionLogic.gradeDescriptionDe(grade, hint) }
             .padding(horizontal = 4.dp, vertical = 10.dp)
             .testTag(grade.tag),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
         Text(grade.labelDe, style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 15.sp, lineHeight = 22.sp), color = label, textAlign = TextAlign.Center)
-        Text(hint, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, fontSize = 12.sp, lineHeight = 16.sp), color = label.copy(alpha = 0.78f), textAlign = TextAlign.Center)
+        if (hint.isNotBlank()) Text(hint, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, fontSize = 12.sp, lineHeight = 16.sp), color = label.copy(alpha = 0.78f), textAlign = TextAlign.Center)
     }
 }
 
 /** End of a session: headline, retention ring and three numbers (cards, retained, time), then "Weiter". */
 @Composable
 internal fun SessionSummary(queueWasEmpty: Boolean, newWords: Int, cards: Int, retention: Int, elapsedMs: Long, before: String, after: String, onFinished: () -> Unit) {
-    Column(Modifier.fillMaxSize().padding(28.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+    val large = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.25f
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(28.dp),
+        verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
         Text(FlashcardSessionLogic.headlineDe(queueWasEmpty, newWords), style = daylightSerif(40.sp), color = OnDark, textAlign = TextAlign.Center, modifier = Modifier.testTag("flashcards_done"))
         Spacer(Modifier.height(14.dp))
         EmberRule()
         Spacer(Modifier.height(18.dp))
         if (!queueWasEmpty && cards > 0) {
-            ScoreRing(retention, "Behalten", "flashcards_retention_ring", diameter = 132.dp, gold = ShadowingResultLogic.isMastery(retention))
+            ScoreRing(retention, "Erster Versuch", "flashcards_retention_ring", diameter = 132.dp, gold = ShadowingResultLogic.isMastery(retention))
             Spacer(Modifier.height(18.dp))
-            Row(
-                Modifier.fillMaxWidth().semantics(mergeDescendants = true) { contentDescription = FlashcardSessionLogic.summaryDescriptionDe(cards, retention, elapsedMs) }.testTag("flashcards_stats"),
-                horizontalArrangement = Arrangement.SpaceEvenly
-            ) {
+            val stats = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {
+                contentDescription = FlashcardSessionLogic.summaryDescriptionDe(cards, retention, elapsedMs)
+            }.testTag("flashcards_stats")
+            val numbers: @Composable () -> Unit = {
                 Stat("$cards", FlashcardSessionLogic.cardsLabelDe(cards), "flashcards_stat_cards")
-                Stat("$retention %", "behalten", "flashcards_stat_retention")
+                Stat("$retention %", "ohne Nochmal", "flashcards_stat_retention")
                 Stat(FlashcardSessionLogic.formatElapsedDe(elapsedMs), "Zeit", "flashcards_stat_time")
             }
-            Spacer(Modifier.height(18.dp))
+            if (large) Column(stats, verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally) { numbers() }
+            else Row(stats, horizontalArrangement = Arrangement.SpaceEvenly) { numbers() }
         }
-        Text("Abdeckung $before → $after", style = DaylightLabel, color = OnDark, modifier = Modifier.testTag("flashcards_bump"))
+        Text("Geschätzte Wortabdeckung: $before → $after", style = DaylightLabel, color = OnDark, modifier = Modifier.testTag("flashcards_bump"))
         Spacer(Modifier.height(26.dp))
         com.example.ui.ds.ImmersiveButton("Weiter", onFinished, "flashcards_finish", accent = Acc, icon = Icons.AutoMirrored.Rounded.ArrowForward)
     }
@@ -628,7 +684,7 @@ private fun Stat(value: String, label: String, tag: String) {
 
 /** Confirmation before leaving a running session. Answers so far are already saved per card. */
 @Composable
-internal fun QuitDialog(onContinue: () -> Unit, onQuit: () -> Unit) {
+internal fun QuitDialog(onContinue: () -> Unit, onQuit: () -> Unit, unsavedReview: Boolean = false) {
     Dialog(onDismissRequest = onContinue) {
         Column(
             Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Immersive.Surface2).padding(24.dp).testTag("flashcards_quit_dialog"),
@@ -636,7 +692,8 @@ internal fun QuitDialog(onContinue: () -> Unit, onQuit: () -> Unit) {
         ) {
             Text("Sitzung beenden?", style = daylightSerif(24.sp), color = Color.White)
             Text(
-                "Deine bisherigen Antworten sind gespeichert. Die übrigen Karten kommen beim nächsten Mal wieder.",
+                if (unsavedReview) "Für die aktuelle Antwort fehlt die Speicherbestätigung. Du kannst sie vor dem Beenden erneut speichern."
+                else "Deine bisherigen Antworten sind gespeichert. Die übrigen Karten kommen beim nächsten Mal wieder.",
                 style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, fontSize = 15.sp, lineHeight = 22.sp),
                 color = Color.White.copy(alpha = 0.8f)
             )
@@ -648,7 +705,7 @@ internal fun QuitDialog(onContinue: () -> Unit, onQuit: () -> Unit) {
 
 /** Full-screen result moment: a violet glow for a hit, a soft dim for a miss. Tap to continue. */
 @Composable
-private fun ResultWash(grade: CardGrade, selfRated: Boolean, answer: String, nextDue: String, onContinue: () -> Unit) {
+private fun ResultWash(grade: CardGrade, selfRated: Boolean, answer: String, nextDue: String, mirrored: Boolean, onContinue: () -> Unit) {
     val glow = when (grade) {
         CardGrade.EASY, CardGrade.KNEW -> Brush.radialGradient(listOf(Immersive.Violet.copy(alpha = 0.16f), Color.Transparent), radius = 1100f)
         CardGrade.ALMOST -> Brush.radialGradient(listOf(Immersive.Violet.copy(alpha = 0.08f), Color.Transparent), radius = 1100f)
@@ -664,12 +721,11 @@ private fun ResultWash(grade: CardGrade, selfRated: Boolean, answer: String, nex
     Box(
         Modifier.fillMaxSize()
             .background(Immersive.Base.copy(alpha = 0.73f))
-            .background(glow)
-            .clickable(onClick = onContinue)
-            .testTag("flashcards_next"),
+            .background(glow),
         contentAlignment = Alignment.Center
     ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(horizontal = 28.dp)) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 28.dp, vertical = 64.dp)) {
             Icon(icon, contentDescription = null, tint = if (grade == CardGrade.MISSED) OnDark.copy(alpha = 0.7f) else Ember, modifier = Modifier.size(44.dp))
             Spacer(Modifier.height(18.dp))
             Text(headline, style = daylightSerif(34.sp), color = Color.White, textAlign = TextAlign.Center, modifier = Modifier.testTag("flashcards_result"))
@@ -677,10 +733,11 @@ private fun ResultWash(grade: CardGrade, selfRated: Boolean, answer: String, nex
             Text(answer, style = daylightSerif(48.sp), color = if (grade == CardGrade.MISSED) Color.White else Ember, textAlign = TextAlign.Center, modifier = Modifier.testTag("flashcards_answer"))
             if (nextDue.isNotBlank()) {
                 Spacer(Modifier.height(12.dp))
-                Text("Nächste Wiederholung: $nextDue", style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 15.sp), color = Soft, modifier = Modifier.testTag("flashcards_next_due"))
+                Text("Wiederholen: $nextDue", style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 15.sp), color = Soft, modifier = Modifier.testTag("flashcards_next_due"))
             }
             Spacer(Modifier.height(26.dp))
-            Text("TIPPEN ZUM WEITERMACHEN", style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 15.sp), color = Color.White.copy(alpha = 0.85f))
+            if (!mirrored) Text("Termin gespeichert. Die Kartenübersicht ist noch nicht aktualisiert.", color = Soft)
+            com.example.ui.ds.AppButton("Weiter", onContinue, tag = "flashcards_next")
         }
     }
 }

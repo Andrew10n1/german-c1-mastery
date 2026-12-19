@@ -855,7 +855,7 @@ fun GermanC1AppRoot(
                         val vocabTranslation by viewModel.sentenceTranslationState.collectAsStateWithLifecycle()
                         com.example.ui.screens.FlashcardScreen(
                             onBack = { popOrGoHome() },
-                            onRateCard = { card, quality -> viewModel.rateSrsCard(card, quality) },
+                            onSaveReview = viewModel::saveFlashcardReview,
                             translation = vocabTranslation,
                             onTranslateSentence = viewModel::translateSentence,
                             onEnroll = viewModel::enrollVocabulary

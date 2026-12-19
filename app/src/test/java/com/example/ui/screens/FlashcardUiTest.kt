@@ -20,7 +20,7 @@ import org.robolectric.annotation.Config
 
 /** Self-rating buttons, quit confirmation and session summary of the Vokabelkarten (7 Dec 2026). */
 @RunWith(SonareRobolectricTestRunner::class)
-@Config(sdk = [35], qualifiers = "w360dp-h780dp-xxhdpi")
+@Config(sdk = [35], application = android.app.Application::class, qualifiers = "w360dp-h780dp-xxhdpi")
 class FlashcardUiTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
@@ -72,9 +72,9 @@ class FlashcardUiTest {
                 )
             }
         }
-        compose.onNodeWithText("+3 neue Wörter").assertExists()
-        compose.onNodeWithTag("flashcards_stats").assertContentDescriptionEquals("12 Karten, 75 Prozent behalten, 4 Min. 12 Sek.")
-        compose.onNodeWithTag("flashcards_retention_ring").assertContentDescriptionEquals("Behalten 75 Prozent")
+        compose.onNodeWithText("3 neue Karten bearbeitet").assertExists()
+        compose.onNodeWithTag("flashcards_stats").assertContentDescriptionEquals("12 Karten, 75 Prozent im ersten Versuch ohne Nochmal, 4 Min. 12 Sek.")
+        compose.onNodeWithTag("flashcards_retention_ring").assertContentDescriptionEquals("Erster Versuch 75 Prozent")
         compose.onNodeWithTag("flashcards_bump").assertExists()
         compose.onNodeWithTag("flashcards_finish").performClick()
         assertEquals(1, finished)

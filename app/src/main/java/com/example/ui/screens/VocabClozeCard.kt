@@ -170,7 +170,7 @@ internal fun VocabClozeCard(
             Spacer(Modifier.weight(1f))
             Button(onClick = if (typed.isBlank()) onLearn else onCheck, modifier = Modifier.heightIn(min = 48.dp).testTag("vocab_learn"),
                 shape = RoundedCornerShape(50), colors = ButtonDefaults.buttonColors(containerColor = Ivory, contentColor = Panel), contentPadding = PaddingValues(horizontal = 13.dp, vertical = 7.dp)) {
-                Text(if (typed.isBlank()) "Learn word" else "Prüfen", fontWeight = FontWeight.SemiBold)
+                Text(if (typed.isBlank()) "Wort ansehen" else "Prüfen", fontWeight = FontWeight.SemiBold)
             }
         }
     }
