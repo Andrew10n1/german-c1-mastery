@@ -12,6 +12,7 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.hasTestTag
@@ -46,7 +47,7 @@ import org.robolectric.annotation.GraphicsMode
 
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], application = Application::class, qualifiers = "w355dp-h809dp-xxhdpi")
+@Config(sdk = [35], application = Application::class, qualifiers = "w320dp-h809dp-xxhdpi")
 class StoryJourneyHostTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
     private class Voice : StoryVoicePlayback {
@@ -111,8 +112,16 @@ class StoryJourneyHostTest {
         node("story_audio_toggle").performClick()
         compose.runOnIdle { voice.started(); voice.complete() }
         assertEquals(opening.lines[1].text, voice.requests.last().first)
-        compose.runOnIdle { voice.started(); voice.stop(); voice.error = "Stimme nicht verfügbar. Versuch es erneut." }
+        val failedEnd = voice.requests.last().second
+        val dock = node("story_audio_toggle").fetchSemanticsNode().boundsInRoot
+        compose.runOnIdle {
+            voice.started()
+            voice.stop()
+            voice.error = "Stimme nicht verfügbar. Versuch es erneut."
+            failedEnd()
+        }
         node("story_audio_error").assertIsDisplayed()
+        assertEquals(dock, node("story_audio_toggle").fetchSemanticsNode().boundsInRoot)
         assertEquals(3, voice.requests.size)
         snap("01-story-retry-200")
         node("story_audio_toggle").performClick()
@@ -159,6 +168,66 @@ class StoryJourneyHostTest {
         assertEquals(1, voice.requests.size)
         close.performClick()
         assertEquals(1, closed)
+    }
+
+    @Test fun returnedSceneKeepsItsLineAndTransportWithoutCountingAnEnd() {
+        val opening = StoryScene.Narration("dialogue", null, listOf(StoryLine(null, "Zuerst höre ich zu."),
+            StoryLine(null, "Dann fasse ich den Beitrag zusammen.")))
+        val branch = StoryScene.BranchPrompt("reply", null, "Wie antwortest du?", "Coach", false, emptyList())
+        val speak = StoryScene.SpeakPrompt("speak", null, "Ich fasse den Beitrag zusammen.", null, null)
+        val actual = listOf(opening, branch, speak)
+        val restoration = StateRestorationTester(compose)
+        restoration.setContent { Subject(actual) }
+        val play = node("story_audio_toggle")
+        val nextLine = node("story_next_line")
+        val pinnedPlay = play.assertHeightIsAtLeast(48.dp).fetchSemanticsNode().boundsInRoot
+        val pinnedLine = nextLine.assertHeightIsAtLeast(48.dp).fetchSemanticsNode().boundsInRoot
+        val stage = node("story_stage").fetchSemanticsNode().boundsInRoot
+        nextLine.assertIsEnabled()
+        compose.runOnIdle { voice.started(); voice.complete() }
+        val discardedEnd = voice.requests.last().second
+        assertEquals(opening.lines.map { it.text }, voice.requests.map { it.first })
+        nextLine.assertIsNotEnabled()
+        node("story_next_page").performClick()
+        node("story_branch_reply").assertIsDisplayed()
+        play.assertIsNotEnabled()
+        assertEquals(pinnedPlay, play.fetchSemanticsNode().boundsInRoot)
+        assertEquals(pinnedLine, nextLine.fetchSemanticsNode().boundsInRoot)
+        assertEquals(stage, node("story_stage").fetchSemanticsNode().boundsInRoot)
+        compose.runOnIdle { discardedEnd() }
+        node("story_next_page").performClick()
+        node("story_speak_speak").assertIsDisplayed()
+        play.assertIsEnabled()
+        assertEquals(pinnedPlay, play.fetchSemanticsNode().boundsInRoot)
+        assertEquals(speak.targetSentence, voice.requests.last().first)
+        node("story_prev_page").performClick()
+        node("story_prev_page").performClick()
+        node("story_scene_dialogue").assertIsDisplayed()
+        nextLine.assertIsNotEnabled()
+        assertEquals(3, voice.requests.size)
+        assertFalse(voice.playing || voice.loading)
+        restoration.emulateSavedInstanceStateRestore()
+        nextLine.assertIsNotEnabled()
+        assertEquals(3, voice.requests.size)
+        play.performClick()
+        assertEquals(opening.lines.last().text, voice.requests.last().first)
+        compose.runOnIdle {
+            val end = voice.requests.last().second
+            voice.started()
+            voice.complete()
+            end()
+        }
+        assertEquals(4, voice.requests.size)
+        node("story_scene_dialogue").assertIsDisplayed()
+        play.performClick()
+        val closedEnd = voice.requests.last().second
+        compose.runOnIdle {
+            compose.activity.onBackPressedDispatcher.onBackPressed()
+            closedEnd()
+        }
+        assertEquals(1, closed)
+        assertEquals(5, voice.requests.size)
+        assertFalse(voice.playing || voice.loading)
     }
 
     @Test fun tappingAWordCallsLookupOnceWithTheExactLineAndNoTrailingPunctuation() {

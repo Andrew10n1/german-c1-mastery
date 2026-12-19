@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,6 +14,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.semantics
 import com.example.ui.ds.AppButton
 import com.example.ui.ds.AppButtonStyle
@@ -45,7 +48,9 @@ import com.example.domain.model.TrackBranchQuality
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
@@ -62,6 +67,8 @@ import coil.compose.AsyncImage
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsSpace
+import com.example.ui.ds.LocalSonareReveal
+import com.example.ui.theme.renderAnimationsStatic
 
 /**
  * Scene-player groundwork (navigation model pending the owner's verdict):
@@ -243,7 +250,7 @@ private fun StorySpeakerChip(name: String, speakerId: String?) {
             if (portrait != null) {
                 AsyncImage(
                     model = portrait,
-                    contentDescription = name,
+                    contentDescription = null,
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.size(22.dp).clip(CircleShape)
                 )
@@ -286,48 +293,57 @@ fun FullBleedSceneView(
     backgroundTravel: (() -> Float)? = null,
     isAudioLoading: Boolean = false
 ) {
+    StoryNarrationPane(scene, isAudioPlaying, onToggleAudio, onWordTapped, modifier, playbackPositionMs,
+        playbackDurationMs, activeLineIndex, onAdvanceLine, hostProvidesBackdrop, backgroundTravel, isAudioLoading)
+}
+
+@Composable
+internal fun StoryNarrationPane(
+    scene: StoryScene.Narration,
+    isAudioPlaying: Boolean,
+    onToggleAudio: () -> Unit,
+    onWordTapped: (word: String, sentence: String) -> Unit,
+    modifier: Modifier = Modifier,
+    playbackPositionMs: Int = 0,
+    playbackDurationMs: Int = 0,
+    activeLineIndex: Int = 0,
+    onAdvanceLine: (() -> Unit)? = null,
+    hostProvidesBackdrop: Boolean = false,
+    backgroundTravel: (() -> Float)? = null,
+    isAudioLoading: Boolean = false,
+    showArtwork: Boolean = true,
+    inlineTransport: Boolean = true
+) {
     val palette = LocalVibePalette.current
     val largeText = LocalDensity.current.fontScale > 1.2f
     val lines = rememberLazyListState()
-    LaunchedEffect(activeLineIndex, isAudioPlaying) {
-        if (isAudioPlaying && activeLineIndex in scene.lines.indices &&
+    val live = LocalSonareReveal.current && !renderAnimationsStatic
+    LaunchedEffect(activeLineIndex, isAudioPlaying, isAudioLoading, live) {
+        if ((isAudioPlaying || isAudioLoading) && activeLineIndex in scene.lines.indices &&
             lines.layoutInfo.visibleItemsInfo.none { it.index == activeLineIndex }) {
-            lines.animateScrollToItem(activeLineIndex)
+            if (live) lines.animateScrollToItem(activeLineIndex) else lines.scrollToItem(activeLineIndex)
         }
     }
     BoxWithConstraints(modifier.fillMaxSize().testTag("story_scene_${scene.id}")) {
         val panelHeight = maxHeight * if (largeText) .92f else .78f
-        if (scene.imageUrl != null) {
-            AsyncImage(
-                model = scene.imageUrl,
-                // Decorative scene art: the dialogue below carries the
-                // story, and the StoryScene model carries no alt text for
-                // the image, so a description here would only add TalkBack
-                // noise. (28 Nov 2026, completion run, worker A — kept null
-                // deliberately, not a gap.)
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize().storyPhotoTravel(backgroundTravel)
-            )
+        if (showArtwork && scene.imageUrl != null) {
+            AsyncImage(model = scene.imageUrl, contentDescription = null, contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize().storyPhotoTravel(backgroundTravel.takeIf { live }))
         } else if (!hostProvidesBackdrop) {
             StoryAurora()
         }
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(
-                    Brush.verticalGradient(
-                        0f to Color.Transparent,
-                        0.45f to Color.Transparent,
-                        1f to palette.canvasBg.copy(alpha = 0.92f)
-                    )
-                )
-        )
+        if (showArtwork) {
+            Box(Modifier.fillMaxSize().background(Brush.verticalGradient(
+                0f to Color.Transparent, .45f to Color.Transparent, 1f to palette.canvasBg.copy(alpha = .92f)
+            )))
+        }
         // The opaque reading plane protects typography from the moving photograph.
         Surface(color = palette.canvasBg,
             shape = RoundedCornerShape(topStart = palette.visualStyle.largeRadiusDp.dp, topEnd = palette.visualStyle.largeRadiusDp.dp),
             modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().heightIn(max = panelHeight)) {
             Column(Modifier.fillMaxWidth().padding(DsSpace.md), verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                if (!inlineTransport) Text("Wörter antippen für Hilfe.",
+                    style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
                 LazyColumn(Modifier.weight(1f, fill = false).fillMaxWidth().testTag("story_lines"), state = lines,
                     verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
                     itemsIndexed(scene.lines) { index, line ->
@@ -340,23 +356,25 @@ fun FullBleedSceneView(
                         }
                     }
                 }
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
-                    modifier = Modifier.fillMaxWidth()) {
-                    Surface(shape = CircleShape, color = palette.primaryAccent, onClick = onToggleAudio,
-                        modifier = Modifier.size(48.dp).testTag("story_audio_toggle")) {
-                        Box(contentAlignment = Alignment.Center) {
-                            val active = isAudioPlaying || isAudioLoading
-                            Icon(if (active) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
-                                contentDescription = if (isAudioLoading) "Vorbereitung abbrechen" else if (active) "Vorlesen stoppen" else "Vorlesen",
-                                tint = palette.cardSurface, modifier = Modifier.size(20.dp))
+                if (inlineTransport) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
+                        modifier = Modifier.fillMaxWidth()) {
+                        Surface(shape = CircleShape, color = palette.primaryAccent, onClick = onToggleAudio,
+                            modifier = Modifier.size(48.dp).testTag("story_audio_toggle")) {
+                            Box(contentAlignment = Alignment.Center) {
+                                val active = isAudioPlaying || isAudioLoading
+                                Icon(if (active) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                                    contentDescription = if (isAudioLoading) "Vorbereitung abbrechen" else if (active) "Vorlesen stoppen" else "Vorlesen",
+                                    tint = palette.cardSurface, modifier = Modifier.size(20.dp))
+                            }
                         }
+                        Text(if (isAudioLoading) "Stimme wird vorbereitet …" else "KI-Stimme. Wörter antippen für Hilfe.",
+                            style = MaterialTheme.typography.labelSmall, color = palette.textSecondary,
+                            modifier = Modifier.weight(1f).testTag("story_voice_label").semantics { liveRegion = LiveRegionMode.Polite })
                     }
-                    Text(if (isAudioLoading) "Stimme wird vorbereitet …" else "KI-Stimme. Wörter antippen für Hilfe.",
-                        style = MaterialTheme.typography.labelSmall, color = palette.textSecondary,
-                        modifier = Modifier.weight(1f).testTag("story_voice_label").semantics { liveRegion = LiveRegionMode.Polite })
+                    if (scene.lines.size > 1) AppButton("Nächste Zeile", { onAdvanceLine?.invoke() },
+                        enabled = onAdvanceLine != null, style = AppButtonStyle.Secondary, tag = "story_next_line")
                 }
-                if (scene.lines.size > 1) AppButton("Nächste Zeile", { onAdvanceLine?.invoke() },
-                    enabled = onAdvanceLine != null, style = AppButtonStyle.Secondary, tag = "story_next_line")
             }
         }
     }
@@ -371,6 +389,19 @@ fun SpeakSceneContent(
     onWordTapped: (word: String, sentence: String) -> Unit,
     modifier: Modifier = Modifier,
     isAudioLoading: Boolean = false
+) {
+    StorySpeakingPane(scene, isAudioPlaying, onListenAgain, onWordTapped, modifier, isAudioLoading)
+}
+
+@Composable
+internal fun StorySpeakingPane(
+    scene: StoryScene.SpeakPrompt,
+    isAudioPlaying: Boolean,
+    onListenAgain: () -> Unit,
+    onWordTapped: (word: String, sentence: String) -> Unit,
+    modifier: Modifier = Modifier,
+    isAudioLoading: Boolean = false,
+    inlineTransport: Boolean = true
 ) {
     val palette = LocalVibePalette.current
     // 28 Nov 2026 (completion run, worker A): same opaque-panel treatment as
@@ -391,52 +422,53 @@ fun SpeakSceneContent(
             verticalArrangement = Arrangement.spacedBy(DsSpace.sm),
             modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(DsSpace.md).testTag("story_speak_${scene.id}")
         ) {
-        Text(
-            "Sprich den Satz nach.",
-            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-            color = palette.primaryAccent
-        )
-        TappableStoryText(text = scene.targetSentence, onWordTapped = onWordTapped)
-        AppButton(
-            text = if (isAudioLoading) "Vorbereitung abbrechen" else if (isAudioPlaying) "Vorlesen stoppen" else "Satz anhören",
-            onClick = onListenAgain, style = AppButtonStyle.Secondary, tag = "story_speak_audio"
-        )
-        Text(if (scene.verdict == null) "Synthetische Stimme. Hier wird nichts aufgenommen oder bewertet."
-            else "Synthetische Stimme, keine Originalaufnahme.",
-            style = MaterialTheme.typography.labelSmall, color = palette.textSecondary, modifier = Modifier.testTag("story_speak_notice"))
-        scene.verdict?.let { words ->
-            scene.verdictSummaryDe?.let {
-                Text(
-                    it,
-                    style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
-                    color = palette.textPrimary
-                )
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
-                words.forEach { verdict ->
-                    Surface(
-                        shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp),
-                        color = (if (verdict.pronouncedOk) palette.tertiaryAccent else palette.warningRed).copy(alpha = 0.12f),
-                        border = androidx.compose.foundation.BorderStroke(
-                            1.dp,
-                            (if (verdict.pronouncedOk) palette.tertiaryAccent else palette.warningRed).copy(alpha = 0.5f)
-                        )
-                    ) {
-                        Text(
-                            verdict.word,
-                            style = MaterialTheme.typography.labelMedium,
-                            color = if (verdict.pronouncedOk) palette.tertiaryAccent else palette.warningRed,
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
-                        )
+            Text(
+                "Sprich den Satz nach.",
+                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                color = palette.primaryAccent
+            )
+            TappableStoryText(text = scene.targetSentence, onWordTapped = onWordTapped)
+            if (inlineTransport) AppButton(
+                text = if (isAudioLoading) "Vorbereitung abbrechen" else if (isAudioPlaying) "Vorlesen stoppen" else "Satz anhören",
+                onClick = onListenAgain, style = AppButtonStyle.Secondary, tag = "story_speak_audio"
+            )
+            Text(if (scene.verdict == null) "Synthetische Stimme. Hier wird nichts aufgenommen oder bewertet."
+                else "Synthetische Stimme, keine Originalaufnahme.",
+                style = MaterialTheme.typography.labelSmall, color = palette.textSecondary, modifier = Modifier.testTag("story_speak_notice"))
+            scene.verdict?.let { words ->
+                scene.verdictSummaryDe?.let {
+                    Text(
+                        it,
+                        style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
+                        color = palette.textPrimary
+                    )
+                }
+                Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+                    words.forEach { verdict ->
+                        Surface(
+                            shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp),
+                            color = (if (verdict.pronouncedOk) palette.tertiaryAccent else palette.warningRed).copy(alpha = 0.12f),
+                            modifier = Modifier.semantics { stateDescription = if (verdict.pronouncedOk) "Laut KI passend" else "Laut KI prüfen" },
+                            border = androidx.compose.foundation.BorderStroke(
+                                1.dp,
+                                (if (verdict.pronouncedOk) palette.tertiaryAccent else palette.warningRed).copy(alpha = 0.5f)
+                            )
+                        ) {
+                            Text(
+                                verdict.word,
+                                style = MaterialTheme.typography.labelMedium,
+                                color = if (verdict.pronouncedOk) palette.tertiaryAccent else palette.warningRed,
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                            )
+                        }
                     }
                 }
+                Text(
+                    "KI-Einschätzung, kein Muttersprachler-Urteil.",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = palette.textSecondary
+                )
             }
-            Text(
-                "KI-Einschätzung, kein Muttersprachler-Urteil.",
-                style = MaterialTheme.typography.labelSmall,
-                color = palette.textSecondary
-            )
-        }
         }
     }
 }
@@ -476,7 +508,7 @@ fun BranchSceneContent(
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(topStart = palette.visualStyle.largeRadiusDp.dp, topEnd = palette.visualStyle.largeRadiusDp.dp))
-            .background(palette.canvasBg.copy(alpha = .94f))
+            .background(palette.canvasBg)
             .verticalScroll(rememberScrollState())
             .padding(DsSpace.md)
             .testTag("story_branch_${scene.id}")
@@ -504,6 +536,7 @@ fun BranchSceneContent(
                 color = if (chosen?.id == option.id) palette.primaryAccent.copy(alpha = 0.18f) else palette.elevatedSurface,
                 onClick = { choiceId = option.id; checkedReply = null },
                 modifier = Modifier.fillMaxWidth().testTag("story_branch_option_${option.id}")
+                    .semantics { selected = chosen?.id == option.id }
             ) {
                 Column(
                     verticalArrangement = Arrangement.spacedBy(DsSpace.xs),
@@ -574,6 +607,63 @@ fun BranchSceneContent(
                 color = palette.textSecondary
             )
         }
+    }
+}
+
+/** Decorative only: the dialogue, source labels and practice carry the scene meaning. */
+@Composable
+internal fun StoryBackdropPhoto(url: String, modifier: Modifier = Modifier) {
+    val palette = LocalVibePalette.current
+    Box(modifier) {
+        AsyncImage(model = url, contentDescription = null, contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize())
+        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(
+            0f to palette.canvasBg.copy(alpha = .42f),
+            .36f to Color.Transparent,
+            1f to palette.canvasBg.copy(alpha = .94f)
+        )))
+    }
+}
+
+/** A quiet room when the route supplies neither a city camera nor publisher art. */
+@Composable
+internal fun StoryRoom(modifier: Modifier = Modifier, depth: androidx.compose.runtime.State<Float>? = null) {
+    val palette = LocalVibePalette.current
+    val violet = com.example.ui.ds.PaletteB.AccentVioletLight
+    Canvas(modifier.fillMaxSize()) {
+        val w = size.width
+        val h = size.height
+        val parallax = (depth?.value ?: .5f) - .5f
+        val vanishing = Offset(w * (.52f + parallax * .045f), h * .31f)
+        fun shape(a: Offset, b: Offset, c: Offset, d: Offset): Path = Path().apply {
+            moveTo(a.x, a.y)
+            lineTo(b.x, b.y)
+            lineTo(c.x, c.y)
+            lineTo(d.x, d.y)
+            close()
+        }
+        drawRect(brush = Brush.radialGradient(
+            0f to violet.copy(alpha = .23f), .46f to palette.cardSurface, 1f to palette.canvasBg,
+            center = vanishing, radius = maxOf(w, h) * .72f
+        ))
+        // Back window, converging walls and a closer ledge, all behind the text plane.
+        val farHalf = w * .19f
+        val sill = h * .42f
+        val windowTop = h * .145f
+        val left = vanishing.x - farHalf
+        val right = vanishing.x + farHalf
+        drawPath(shape(Offset(0f, 0f), Offset(left, windowTop), Offset(left, sill), Offset(0f, h * .62f)),
+            Brush.horizontalGradient(listOf(palette.canvasBg, palette.elevatedSurface), endX = right))
+        drawPath(shape(Offset(w, 0f), Offset(right, windowTop), Offset(right, sill), Offset(w, h * .62f)),
+            Brush.horizontalGradient(listOf(palette.elevatedSurface, palette.canvasBg), startX = left, endX = w))
+        drawRect(brush = Brush.verticalGradient(listOf(violet.copy(alpha = .13f), violet.copy(alpha = .32f)),
+            startY = windowTop, endY = sill), topLeft = Offset(left, windowTop),
+            size = androidx.compose.ui.geometry.Size(right - left, sill - windowTop))
+        drawLine(palette.canvasBg.copy(alpha = .68f), Offset(vanishing.x, windowTop), Offset(vanishing.x, sill), 2.dp.toPx())
+        val nearLeft = w * (.11f + parallax * .12f)
+        val nearRight = w * (.89f + parallax * .12f)
+        drawPath(shape(Offset(left, sill), Offset(right, sill), Offset(nearRight, h * .54f), Offset(nearLeft, h * .54f)),
+            Brush.verticalGradient(listOf(palette.elevatedSurface, palette.cardSurface), startY = sill, endY = h * .54f))
     }
 }
 

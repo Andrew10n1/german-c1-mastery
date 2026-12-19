@@ -1,8 +1,11 @@
 package com.example.ui.screens
 
+import com.example.domain.model.TrackCharacter
 import com.example.domain.model.userFacingGerman
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import android.os.Bundle
+import androidx.compose.runtime.key
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -38,32 +41,39 @@ fun StoryRoute(
 ) {
     val context = LocalContext.current.applicationContext
     val repo = remember(context) { C1CurriculumRepository(context) }
-    var bundleReady by remember { mutableStateOf(false) }
-    LaunchedEffect(repo) {
-        runCatching { withContext(Dispatchers.IO) { repo.getTrackRoleplayScenarios() } }
-        bundleReady = true
+    var payload by remember(repo, scenarioId) { mutableStateOf<AuthoredStoryPayload?>(null) }
+    var loading by remember(repo, scenarioId) { mutableStateOf(true) }
+    LaunchedEffect(repo, scenarioId) {
+        payload = try {
+            withContext(Dispatchers.IO) {
+                val scenario = repo.getTrackRoleplayScenarios().firstOrNull { it.id == scenarioId }
+                    ?: return@withContext null
+                val arc = repo.getTrackStoryArc(scenario.contextTrack)
+                AuthoredStoryPayload(trackScenarioToStoryScenes(scenario, arc = arc), repo.getTrackCharacters())
+            }
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            null
+        }
+        loading = false
     }
-    val scenario = remember(scenarioId, bundleReady) {
-        if (!bundleReady) null else repo.getTrackRoleplayScenarios().firstOrNull { it.id == scenarioId }
-    }
-    val characters = remember(repo, bundleReady) {
-        if (!bundleReady) emptyList() else repo.getTrackCharacters()
-    }
-    val arc = remember(scenario) { scenario?.let { repo.getTrackStoryArc(it.contextTrack) } }
-    val scenes = remember(scenario) {
-        scenario?.let { trackScenarioToStoryScenes(it, arc = arc) } ?: emptyList()
-    }
-    if (!bundleReady || scenes.isEmpty()) {
-        StoryPendingFrame(if (bundleReady) "Diese Szene ist nicht verfügbar." else "Diese Geschichte wird geladen …",
-            if (bundleReady) "story_failed" else "story_loading", onClose)
+    val ready = payload
+    if (ready == null || ready.scenes.isEmpty()) {
+        StoryPendingFrame(if (loading) "Diese Geschichte wird geladen …" else "Diese Szene ist nicht verfügbar.",
+            if (loading) "story_loading" else "story_failed", onClose)
         return
     }
-    StoryPlaybackHost(
-        scenes = scenes, characters = characters, wordLookupState = wordLookupState,
-        onWordTapped = onWordTapped, onSaveTappedWord = onSaveTappedWord,
-        onDismissWordSheet = onDismissWordSheet, onClose = onClose
-    )
+    key(scenarioId) {
+        StoryPlaybackHost(
+            scenes = ready.scenes, characters = ready.characters, wordLookupState = wordLookupState,
+            onWordTapped = onWordTapped, onSaveTappedWord = onSaveTappedWord,
+            onDismissWordSheet = onDismissWordSheet, onClose = onClose
+        )
+    }
 }
+
+private data class AuthoredStoryPayload(val scenes: List<StoryScene>, val characters: List<TrackCharacter>)
 
 /** Loads the same publisher item opened in Article Reader; never fabricates a replacement story. */
 @Composable
@@ -110,11 +120,13 @@ fun PublisherSourceStoryRoute(
     }
     val ready = source
     if (ready != null) {
-        StoryPlaybackHost(
-            scenes = ready.scenes, characters = emptyList(), wordLookupState = wordLookupState,
-            onWordTapped = { word, sentence -> onWordTapped(word, sentence, ready.sourceTitle, ready.sourceUrl) },
-            onSaveTappedWord = onSaveTappedWord, onDismissWordSheet = onDismissWordSheet, onClose = onClose
-        )
+        key(resourceId) {
+            StoryPlaybackHost(
+                scenes = ready.scenes, characters = emptyList(), wordLookupState = wordLookupState,
+                onWordTapped = { word, sentence -> onWordTapped(word, sentence, ready.sourceTitle, ready.sourceUrl) },
+                onSaveTappedWord = onSaveTappedWord, onDismissWordSheet = onDismissWordSheet, onClose = onClose
+            )
+        }
     } else {
         val failure = failureMessage
         StoryPendingFrame(
@@ -153,7 +165,7 @@ private class HybridStoryVoice(private val audio: HybridC1AudioController) : Sto
 @Composable
 internal fun StoryPlaybackHost(
     scenes: List<StoryScene>,
-    characters: List<com.example.domain.model.TrackCharacter>,
+    characters: List<TrackCharacter>,
     wordLookupState: WordLookupUiState,
     onWordTapped: (word: String, sentence: String) -> Unit,
     onSaveTappedWord: () -> Unit,
@@ -165,14 +177,19 @@ internal fun StoryPlaybackHost(
     val voice = remember(audio, voiceOverride) { voiceOverride ?: HybridStoryVoice(checkNotNull(audio)) }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     var currentScene by remember { mutableStateOf<StoryScene?>(null) }
-    var savedScene by rememberSaveable { mutableStateOf<String?>(null) }
-    var activeLine by rememberSaveable { mutableIntStateOf(0) }
+    // Presence means visited, independent of whether narration ever played or ended.
+    // Store only cursors for this story, not playback or learning evidence.
+    var sceneCursors by rememberSaveable { mutableStateOf(Bundle()) }
     var generation by remember(voice) { mutableStateOf(0L) }
     var requested by remember(voice) { mutableStateOf(false) }
     var allowingAudio by remember(lifecycle) { mutableStateOf(lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) }
+    val activeLine = currentScene?.let { sceneCursors.getInt(it.id) } ?: 0
+    fun storeLine(scene: StoryScene, lineIndex: Int) {
+        sceneCursors = Bundle(sceneCursors).apply { putInt(scene.id, lineIndex) }
+    }
     fun stopSilently() { generation++; requested = false; voice.stop() }
     fun speak(scene: StoryScene, lineIndex: Int) {
-        if (!allowingAudio || currentScene?.id != scene.id) return
+        if (!allowingAudio || currentScene != scene) return
         val line = when (scene) {
             is StoryScene.Narration -> scene.lines.getOrNull(lineIndex)
             is StoryScene.SpeakPrompt -> StoryLine(null, scene.targetSentence)
@@ -181,10 +198,16 @@ internal fun StoryPlaybackHost(
         val ticket = ++generation
         requested = true
         voice.speak(line.text, voiceForSpeaker(line.speakerId, characters)) {
-            if (generation == ticket && allowingAudio && currentScene?.id == scene.id && activeLine == lineIndex) {
-                if (scene is StoryScene.Narration && lineIndex < scene.lines.lastIndex) {
-                    activeLine++
-                    speak(scene, activeLine)
+            if (generation == ticket && requested && allowingAudio && currentScene == scene &&
+                sceneCursors.getInt(scene.id) == lineIndex) {
+                // Consume the end once, even at the last line and if the decoder reports an error.
+                generation++
+                if (voice.error == null) {
+                    requested = false
+                    if (scene is StoryScene.Narration && lineIndex < scene.lines.lastIndex) {
+                        storeLine(scene, lineIndex + 1)
+                        speak(scene, lineIndex + 1)
+                    }
                 }
             }
         }
@@ -206,24 +229,27 @@ internal fun StoryPlaybackHost(
         isAudioLoading = requested && voice.loading,
         onPageLeaving = ::stopSilently,
         onAdvanceLine = if (narration != null && activeLine < narration.lines.lastIndex) ({
-            stopSilently()
-            activeLine++
-            speak(narration, activeLine)
+            if (currentScene == narration && allowingAudio && sceneCursors.getInt(narration.id) == activeLine) {
+                stopSilently()
+                storeLine(narration, activeLine + 1)
+                speak(narration, activeLine + 1)
+            }
         }) else null,
         onSceneActive = { scene ->
-            if (currentScene?.id != scene.id) {
+            if (currentScene != scene) {
                 stopSilently()
+                val firstVisit = !sceneCursors.containsKey(scene.id)
+                val lastLine = (scene as? StoryScene.Narration)?.lines?.lastIndex?.coerceAtLeast(0) ?: 0
+                val lineIndex = sceneCursors.getInt(scene.id).coerceIn(0, lastLine)
+                storeLine(scene, lineIndex)
                 currentScene = scene
-                val isNewScene = savedScene != scene.id
-                savedScene = scene.id
-                activeLine = if (isNewScene) 0 else (scene as? StoryScene.Narration)?.lines?.lastIndex
-                    ?.coerceAtLeast(0)?.let { activeLine.coerceIn(0, it) } ?: 0
-                if (isNewScene) speak(scene, activeLine)
+                if (firstVisit) speak(scene, lineIndex)
             }
         },
         onToggleAudio = { scene ->
-            if (currentScene?.id == scene.id) {
-                if (voice.playing || voice.loading) stopSilently() else speak(scene, activeLine)
+            if (currentScene == scene) {
+                if (requested && (voice.playing || voice.loading)) stopSilently()
+                else speak(scene, sceneCursors.getInt(scene.id))
             }
         },
         onWordTapped = onWordTapped, onSaveTappedWord = onSaveTappedWord,
