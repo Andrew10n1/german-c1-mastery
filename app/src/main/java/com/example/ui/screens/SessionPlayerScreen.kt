@@ -288,7 +288,12 @@ fun SessionPlayerScreen(
             (fromSystemBack && !showCover && !session.isStintCompleted)) confirmExit = true
         else leaveSession()
     }
-    BackHandler { requestExit(fromSystemBack = true) }
+    // Own rationale and exit in one handler so dispatch order cannot leave the
+    // practice room (or stop audio) while only its disclosure should close.
+    var rationaleOpen by remember(session.activeBeat?.id, showCover) { mutableStateOf(false) }
+    BackHandler {
+        if (rationaleOpen) rationaleOpen = false else requestExit(fromSystemBack = true)
+    }
     if (confirmExit) {
         com.example.ui.ds.ImmersiveDialog(
             title = "Sitzung verlassen?",
@@ -407,6 +412,8 @@ fun SessionPlayerScreen(
         // While the cover is up the header stays hidden, so the cover is the
         // first screen with no dashboard chrome above it.
         showHeader = !showCover,
+        rationaleOpen = rationaleOpen,
+        onToggleRationale = { rationaleOpen = !rationaleOpen },
         content = {
             if (showCover && coverBeat != null) {
                 // The pilot-resume gate stays BEHIND the dismissal: the beat

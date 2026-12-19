@@ -7,6 +7,8 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -19,6 +21,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.ui.unit.sp
@@ -33,7 +37,6 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -78,7 +81,9 @@ fun SessionShell(
      * editorial cover is up, so the cover is the first screen with no
      * dashboard chrome above it; the cover owns its own minimal exit.
      */
-    showHeader: Boolean = true
+    showHeader: Boolean = true,
+    rationaleOpen: Boolean,
+    onToggleRationale: () -> Unit
 ) {
     val eta = etaMinutes ?: controlState.directive.estimatedMinutes
     val activeId = activeBeat?.id
@@ -147,7 +152,9 @@ fun SessionShell(
                         queue = queue,
                         activeBeat = activeBeat,
                         etaMinutes = eta,
-                        onExit = onExit
+                        onExit = onExit,
+                        rationaleOpen = rationaleOpen,
+                        onToggleRationale = onToggleRationale
                     )
                 }
             }
@@ -162,7 +169,9 @@ fun SessionShell(
                         queue = queue,
                         activeBeat = activeBeat,
                         etaMinutes = eta,
-                        onExit = onExit
+                        onExit = onExit,
+                        rationaleOpen = rationaleOpen,
+                        onToggleRationale = onToggleRationale
                     )
                 }
 
@@ -185,13 +194,16 @@ fun SessionShell(
  * 03/07, profile pill, LIVE, separate progress/N-min row and the telemetry
  * footer) was redundant and is intentionally gone.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun SessionHeader(
+internal fun SessionHeader(
     queue: List<com.example.domain.engine.DailySessionBeat>,
     activeBeat: com.example.domain.engine.DailySessionBeat?,
     etaMinutes: Int,
     modifier: Modifier = Modifier,
-    onExit: (() -> Unit)? = null
+    onExit: (() -> Unit)? = null,
+    rationaleOpen: Boolean,
+    onToggleRationale: () -> Unit
 ) {
     val palette = LocalVibePalette.current
     val phase = activeBeat?.sessionPhase
@@ -217,27 +229,26 @@ private fun SessionHeader(
                 .padding(horizontal = DsSpace.md, vertical = DsSpace.sm),
             verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
         ) {
-            val compactMeta = LocalDensity.current.fontScale > 1.25f || LocalConfiguration.current.screenWidthDp < 350
-            var showWhyStep by remember(activeBeat?.id) { mutableStateOf(false) }
+            val configuration = LocalConfiguration.current
+            val compactMeta = LocalDensity.current.fontScale > 1.25f || configuration.screenWidthDp < 350
             val hasWhy = reason != null || objective != null
+            val showWhyStep = rationaleOpen && hasWhy
             val whyLabel = if (showWhyStep) "Warum dieser Schritt? ausblenden" else "Warum dieser Schritt?"
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
-                verticalAlignment = Alignment.Top
+                verticalAlignment = if (compactMeta) Alignment.CenterVertically else Alignment.Top
             ) {
                 onExit?.let { SessionExitDisc(it) }
-                Column(modifier = Modifier.weight(1f).padding(top = 4.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                Column(modifier = Modifier.weight(1f).padding(top = if (compactMeta) 0.dp else 4.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                     Text(
                         text = if (compactMeta) "Schritt $currentSector von $totalSectors" else "SCHRITT $currentSector VON $totalSectors · ≈ $etaMinutes MIN",
-                        style = com.example.ui.ds.DaylightLabel,
+                        style = if (compactMeta) com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.15.sp)
+                            else com.example.ui.ds.DaylightLabel,
                         color = com.example.ui.ds.SonareColor.TextSecondary,
                         modifier = Modifier.testTag("session_step_position")
                     )
-                    if (compactMeta) Text("Ca. $etaMinutes Min.", style = MaterialTheme.typography.bodySmall,
-                        modifier = Modifier.clearAndSetSemantics { contentDescription = "Ca. $etaMinutes Minuten verbleibend" },
-                        color = com.example.ui.ds.SonareColor.TextSecondary)
-                    phase?.let {
+                    if (!compactMeta) phase?.let {
                         Text(it.labelDe, style = com.example.ui.ds.daylightSerif(18.sp, lineHeightEm = 1.15f),
                             color = com.example.ui.ds.SonareColor.TextPrimary)
                     }
@@ -247,7 +258,7 @@ private fun SessionHeader(
                         modifier = Modifier.heightIn(min = 48.dp).then(if (compactMeta) Modifier.size(48.dp) else Modifier)
                             .clip(androidx.compose.foundation.shape.CircleShape)
                             .testTag("session_why_step")
-                            .clickable(role = androidx.compose.ui.semantics.Role.Button) { showWhyStep = !showWhyStep }
+                            .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onToggleRationale)
                             .semantics { contentDescription = whyLabel },
                         contentAlignment = Alignment.Center
                     ) {
@@ -266,10 +277,21 @@ private fun SessionHeader(
                 }
             }
 
-            // The phase ribbon is the only phase representation now: the former
-            // bold phase headline and 03/07 counter are gone, which de-weights it
-            // relative to the stage. DsPhaseRibbon already honours reduced motion
-            // and exposes German phase semantics.
+            // Give phase and remaining time the full measure at large text,
+            // instead of placing two tall labels between the fixed controls.
+            if (compactMeta) FlowRow(Modifier.fillMaxWidth().testTag("session_compact_meta"),
+                horizontalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterHorizontally),
+                verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                phase?.let {
+                    Text(it.labelDe, style = com.example.ui.ds.daylightSerif(16.sp, lineHeightEm = 1.15f),
+                        color = com.example.ui.ds.SonareColor.TextPrimary)
+                }
+                Text("Ca. $etaMinutes Min.", style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.clearAndSetSemantics { contentDescription = "Ca. $etaMinutes Minuten verbleibend" },
+                    color = com.example.ui.ds.SonareColor.TextSecondary)
+            }
+
+            // The rail is position, not a score or a timer.
             val trackCount = totalSectors.coerceAtMost(SessionRailLight.MAX_TRACKS)
             val railPosition = SessionRailLight.displayPosition(currentSector, totalSectors)
             val motionActive = com.example.ui.ds.LocalSonareReveal.current && !com.example.ui.theme.renderAnimationsStatic
@@ -349,25 +371,38 @@ private fun SessionHeader(
 
             if (hasWhy) {
                 if (showWhyStep) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .testTag("session_why_step_content"),
-                        verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
+                    val rationaleScroll = rememberScrollState()
+                    Box(
+                        modifier = Modifier.fillMaxWidth()
+                            .heightIn(max = (configuration.screenHeightDp * .22f).coerceIn(80f, 180f).dp)
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(com.example.ui.ds.SonareColor.Canvas.copy(alpha = .86f)),
                     ) {
-                        objective?.let {
-                            Text(
-                                it,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = palette.imprintStageSubtext
-                            )
+                        Column(
+                            modifier = Modifier.fillMaxWidth()
+                                .testTag("session_why_step_content")
+                                .verticalScroll(rationaleScroll)
+                                .padding(start = DsSpace.sm, end = DsSpace.lg, top = DsSpace.sm, bottom = DsSpace.sm),
+                            verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
+                        ) {
+                            objective?.let {
+                                Text(it, style = MaterialTheme.typography.bodySmall, color = palette.imprintStageSubtext)
+                            }
+                            reason?.let {
+                                Text(it, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary,
+                                    modifier = Modifier.testTag("session_why_step_reason"))
+                            }
                         }
-                        reason?.let {
-                            Text(
-                                it,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = palette.textSecondary
-                            )
+                        Canvas(Modifier.matchParentSize()) {
+                            val overflow = rationaleScroll.maxValue
+                            if (overflow > 0 && overflow < Int.MAX_VALUE && size.height > 20.dp.toPx()) {
+                                val track = size.height - 16.dp.toPx()
+                                val thumb = (track * size.height / (size.height + overflow)).coerceIn(12.dp.toPx(), track)
+                                val x = size.width - 8.dp.toPx()
+                                val top = 8.dp.toPx() + (track - thumb) * rationaleScroll.value / overflow
+                                drawLine(com.example.ui.ds.SonareColor.TextSecondary.copy(alpha = .72f),
+                                    Offset(x, top), Offset(x, top + thumb), 2.dp.toPx(), androidx.compose.ui.graphics.StrokeCap.Round)
+                            }
                         }
                     }
                 }
