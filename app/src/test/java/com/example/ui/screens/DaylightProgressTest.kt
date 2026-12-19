@@ -68,6 +68,14 @@ class DaylightProgressTest {
     }
 
     @Test
+    fun progressSummaryReportsOnlyObservedPractice() {
+        assertEquals("Heute ist noch keine Übung erfasst.", DaylightProgress.practiceEvidenceLine(emptySet()))
+        assertEquals(DaylightSkill.SPRECHEN.labelDe, DaylightProgress.practiceEvidenceLine(setOf(DaylightSkill.SPRECHEN)))
+        assertEquals(DaylightSkill.entries.joinToString(", ") { it.labelDe },
+            DaylightProgress.practiceEvidenceLine(DaylightSkill.entries.toSet()))
+    }
+
+    @Test
     fun sessionLineStates() {
         assertEquals("Als Nächstes: Lesen.", DaylightProgress.sessionLine(emptySet()))
         assertEquals(

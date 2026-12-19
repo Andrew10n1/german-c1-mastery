@@ -61,7 +61,9 @@ class ForecastRoomHostTest {
     }
 
     @OptIn(androidx.compose.ui.test.ExperimentalTestApi::class)
-    @Test fun realSavedWordSchedulesAndRecordedPersonalPaceWithExactDaySelection() {
+    @Test
+    @Config(qualifiers = "w320dp-h809dp-xxhdpi")
+    fun realSavedWordSchedulesAndRecordedPersonalPaceWithExactDaySelection() {
         val ctx = compose.activity.application
         val db = Room.inMemoryDatabaseBuilder(ctx, AppDatabase::class.java).allowMainThreadQueries().build()
         val restore = StateRestorationTester(compose)
@@ -113,6 +115,26 @@ class ForecastRoomHostTest {
             compose.waitUntil(10_000) { compose.onAllNodesWithTag("forecast-start-review").fetchSemanticsNodes().isEmpty() }
             node("forecast-due-now").assertTextEquals("0 jetzt fällig")
             node("forecast-day-1").assertIsSelected()
+        } finally { db.close() }
+    }
+
+    @Test fun historyReadFailureLeavesDueWordsAvailableWithoutMakingACapacityClaim() {
+        val ctx = compose.activity.application
+        val db = Room.inMemoryDatabaseBuilder(ctx, AppDatabase::class.java).allowMainThreadQueries().build()
+        try {
+            runBlocking {
+                db.savedVocabularyDao().insert(word("due"))
+                db.savedVocabularyDao().schedule(state("due", now - 60_000))
+            }
+            val source = object : ForecastData by LocalForecastData(db) {
+                override suspend fun savedReviewTimes(): List<Long> = error("on-purpose history failure")
+            }
+            compose.setContent { GermanC1Theme { ForecastRoom(source, {}, {}, { now }, { zone }) } }
+            waitFor("forecast-due-now")
+            node("forecast-due-now").assertTextEquals("1 jetzt fällig")
+            node("forecast-start-review").assertIsDisplayed()
+            node("forecast-capacity").performScrollTo().assertTextEquals("Keine Schätzung zum Tempo. Der Abrufverlauf ist nicht verfügbar.")
+            compose.onNodeWithText("über Richtwert", substring = true).assertDoesNotExist()
         } finally { db.close() }
     }
 

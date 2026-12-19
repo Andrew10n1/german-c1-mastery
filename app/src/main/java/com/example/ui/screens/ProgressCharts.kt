@@ -60,7 +60,7 @@ import java.util.TimeZone
 
 /** Everything the Verlauf section shows, loaded once. */
 internal data class VerlaufData(
-    val retention: ProgressSeries.Retention,
+    val retention: ProgressSeries.Retention?,
     val listening: ProgressSeries.Series,
     val level: ProgressSeries.Series,
     val latestLevel: ProgressSeries.LevelMeasurement?,
@@ -69,11 +69,18 @@ internal data class VerlaufData(
     companion object {
         /** Reads the three history sources under [filesDir]. Blocking file IO: call off the main thread. */
         fun load(filesDir: File, nowMs: Long, tz: TimeZone): VerlaufData {
-            val reviews = runCatching { FsrsPersonalizationStore(File(filesDir, "fsrs")).loadReviews() }.getOrDefault(emptyList())
+            // A thrown read failure is not a week with zero recorded reviews.
+            val retention = try {
+                ProgressSeries.retention(FsrsPersonalizationStore(File(filesDir, "fsrs")).loadReviews(), nowMs, tz)
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                null
+            }
             val dir = ListeningTime.progressDir(filesDir)
             val level = LevelHistoryStore(dir).load()
             return VerlaufData(
-                retention = ProgressSeries.retention(reviews, nowMs, tz),
+                retention = retention,
                 listening = ProgressSeries.listening(ListeningTimeStore(dir).load(), nowMs, tz),
                 level = ProgressSeries.level(level, nowMs, tz),
                 latestLevel = level.lastOrNull { it.calibrated },
@@ -92,7 +99,7 @@ internal fun weekLabel(epochDay: Long): String {
 
 internal fun percentText(share: Double): String = "${Math.round(share * 100)} %"
 
-private fun weekDate(epochDay: Long): String {
+internal fun weekDate(epochDay: Long): String {
     val calendar = Calendar.getInstance(TimeZone.getTimeZone("UTC"))
     calendar.timeInMillis = epochDay * ProgressSeries.DAY_MS
     return "${weekLabel(epochDay)}${calendar.get(Calendar.YEAR)}"
@@ -125,14 +132,19 @@ internal fun VerlaufSection(modifier: Modifier = Modifier) {
             modifier = modifier,
             tag = "verlauf_error",
         )
-        else -> VerlaufContent(loaded.getOrThrow(), modifier)
+        else -> VerlaufContent(loaded.getOrThrow(), modifier, onRetry = { reload++ })
     }
 }
 
 @Composable
-internal fun VerlaufContent(data: VerlaufData, modifier: Modifier = Modifier) {
+internal fun VerlaufContent(data: VerlaufData, modifier: Modifier = Modifier, onRetry: () -> Unit = {}) {
     Column(modifier = modifier.testTag("verlauf_section"), verticalArrangement = Arrangement.spacedBy(SonareSpace.xxl)) {
-        RetentionPanel(data.retention)
+        if (data.retention == null) {
+            InsightError("Wortverlauf nicht geladen", "Deine gespeicherten Wiederholungen konnten nicht gelesen werden.",
+                onRetry, tag = "verlauf_retention_unavailable")
+        } else {
+            RetentionPanel(data.retention)
+        }
         ListeningPanel(data.listening)
         LevelPanel(data.level, data.latestLevel)
         SpeakingTrendCard(data.speaking)
@@ -168,7 +180,7 @@ private fun ChartPanel(
             if (series.state == ProgressSeries.State.OK) {
                 chart()
                 val firstLabel = weekLabel(series.points.first().weekStartEpochDay)
-                if (largeText) Text("Von $firstLabel bis zur aktuellen Woche", style = InsightCaptionStyle, color = SonareColor.TextTertiary)
+                if (largeText) Text("Von $firstLabel bis zur aktuellen Woche", style = InsightCaptionStyle, color = SonareColor.TextSecondary)
                 else Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("Woche ab $firstLabel", style = InsightCaptionStyle, color = SonareColor.TextTertiary, modifier = Modifier.weight(1f))
                     Text("aktuelle Woche", style = InsightCaptionStyle, color = SonareColor.TextTertiary)
@@ -307,7 +319,7 @@ internal fun WeeklyLineChart(
         labels.forEach { (v, m) ->
             val gy = y(v)
             drawLine(grid, Offset(left, gy), Offset(size.width - pad, gy), strokeWidth = 1.dp.toPx())
-            drawText(m, topLeft = Offset(0f, (gy - m.size.height / 2f).coerceIn(0f, size.height - m.size.height)))
+            drawText(m, topLeft = Offset(0f, (gy - m.size.height / 2f).coerceIn(0f, (size.height - m.size.height).coerceAtLeast(0f))))
         }
         var prev: Offset? = null
         val lastIndex = points.indexOfLast { it.value != null }
@@ -354,7 +366,7 @@ internal fun WeeklyBarChart(
         labels.forEach { (v, m) ->
             val gy = (base - h * (v / maxValue)).toFloat()
             drawLine(grid, Offset(left, gy), Offset(size.width - pad, gy), strokeWidth = 1.dp.toPx())
-            drawText(m, topLeft = Offset(0f, (gy - m.size.height / 2f).coerceIn(0f, size.height - m.size.height)))
+            drawText(m, topLeft = Offset(0f, (gy - m.size.height / 2f).coerceIn(0f, (size.height - m.size.height).coerceAtLeast(0f))))
         }
         val slot = w / points.size.coerceAtLeast(1)
         val barW = slot * 0.6f

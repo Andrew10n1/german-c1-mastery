@@ -57,6 +57,12 @@ object DaylightProgress {
         return DaylightSkill.entries.associateWith { (days[it]?.size ?: 0) / 30f }
     }
 
+    /** Reports observed practice without turning coverage into the actual session plan. */
+    internal fun practiceEvidenceLine(done: Set<DaylightSkill>): String {
+        val labels = DaylightSkill.entries.filter { it in done }.map { it.labelDe }
+        return if (labels.isEmpty()) "Heute ist noch keine Übung erfasst." else labels.joinToString(", ")
+    }
+
     /** "Lesen erledigt. Als Nächstes: Hören." and its edge cases. */
     fun sessionLine(done: Set<DaylightSkill>): String {
         val order = DaylightSkill.entries

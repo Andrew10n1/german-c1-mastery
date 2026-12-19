@@ -6,15 +6,19 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import dev.chrisbanes.haze.haze
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -52,7 +56,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.data.local.DailyActivityEntity
 import com.example.data.local.LearningObservationEntity
@@ -61,13 +64,10 @@ import com.example.domain.engine.LearningInsightEngine
 import com.example.domain.engine.ProficiencyProfileSnapshot
 import com.example.domain.engine.WeeklyProgressReport
 import com.example.domain.model.C1SkillDomain
-import com.example.ui.ds.DsBackAction
 import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsDrawOnBars
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsPill
-import com.example.ui.ds.DsScreen
-import com.example.ui.ds.DsScreenHeader
 import com.example.ui.ds.DsSectionHeader
 import com.example.ui.ds.DsSpace
 import com.example.ui.ds.accentFor
@@ -120,8 +120,8 @@ fun FortschrittScreen(
 ) {
     val palette = LocalVibePalette.current
     EditorialCoachStudio(modifier, .11f, "fortschritt_back_btn", onBack, depthOnScroll = true) {
-        SbeKicker("Dein Stand")
-        SbeTitle("Fortschritt", size = 46.sp)
+        SbeKicker("Dein Lernjournal")
+        SbeTitle("Fortschritt", size = if (LocalDensity.current.fontScale > 1.25f) 28.sp else 42.sp)
         FortschrittHero(
             streakDays = streakDays,
             dailyActivity = dailyActivity,
@@ -179,24 +179,18 @@ fun FortschrittScreen(
                         Text(
                             insight.statementDe,
                             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
-                            color = palette.textPrimary,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis
+                            color = palette.textPrimary
                         )
                         Text(
                             insight.evidenceDe,
                             style = MaterialTheme.typography.bodySmall,
-                            color = palette.textSecondary,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis
+                            color = palette.textSecondary
                         )
                         if (insight.suggestedActionDe.isNotBlank()) {
                             Text(
                                 "→ ${insight.suggestedActionDe}",
                                 style = MaterialTheme.typography.bodySmall,
-                                color = com.example.ui.ds.HubAccent.Coach.glow,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
+                                color = com.example.ui.ds.HubAccent.Coach.glow
                             )
                         }
                     }
@@ -336,9 +330,7 @@ fun FortschrittScreen(
                         Text(
                             text = weakness.evidenceSummaryDe,
                             style = MaterialTheme.typography.bodySmall,
-                            color = palette.textSecondary,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis
+                            color = palette.textSecondary
                         )
                     }
                 }
@@ -495,9 +487,7 @@ private fun WeeklyProgressCard(report: WeeklyProgressReport) {
         Text(
             text = report.noteDe,
             style = MaterialTheme.typography.bodySmall,
-            color = palette.textSecondary,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis
+            color = palette.textSecondary
         )
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -617,12 +607,27 @@ private fun WeeklyProgressCard(report: WeeklyProgressReport) {
 }
 
 /**
- * Fortschritt hero, editorial (7 Dec 2026, UX slice B2; UNCOMPILED, not emulator-verified). Title block, the
- * streak numeral (gold from three days in a row, otherwise ivory) beside today's goal ring, the last seven days
- * as a labelled dot strip (gold = streak day, violet = practised), today's four lights and the 30-day coverage.
- * One accent: the skill bars are violet, not per-skill hues (owner, 7 Dec 2026). java.time-free: day maths is
- * local epoch-day based (HeuteEditorial.kt), the app has no desugaring.
+ * A quiet sheet over two offset planes. The motif has no ticks or data marks: only the
+ * separately labelled meters convey evidence. Artwork is static and never owns input/focus.
  */
+internal fun Modifier.progressFolio(accent: Color): Modifier = drawBehind {
+    val w = size.width
+    val h = minOf(size.height, 200.dp.toPx())
+    if (w <= 0f || h <= 0f) return@drawBehind
+    val far = Path().apply {
+        moveTo(.64f * w, .12f * h); lineTo(.96f * w, 0f)
+        lineTo(w, .57f * h); lineTo(.73f * w, .75f * h); close()
+    }
+    drawPath(far, brush = Brush.verticalGradient(listOf(accent.copy(alpha = .24f), Color.Transparent), endY = h))
+    val near = Path().apply {
+        moveTo(.53f * w, .38f * h); lineTo(w, .21f * h)
+        lineTo(w, .9f * h); lineTo(.63f * w, h); close()
+    }
+    drawPath(near, brush = Brush.verticalGradient(listOf(accent.copy(alpha = .16f), Color.Transparent), endY = h))
+    drawPath(near, brush = Brush.verticalGradient(listOf(accent.copy(alpha = .55f), Color.Transparent), endY = h),
+        style = androidx.compose.ui.graphics.drawscope.Stroke(width = 1.dp.toPx()))
+}
+
 @Composable
 private fun FortschrittHero(
     streakDays: Int,
@@ -634,7 +639,7 @@ private fun FortschrittHero(
     subtitle: String
 ) {
     val ivory = com.example.ui.ds.DaylightColors.Ivory
-    val hazeState = remember { dev.chrisbanes.haze.HazeState() }
+    val accent = com.example.ui.ds.PaletteB.AccentVioletLight
     val todayEpoch = currentLocalEpochDay()
     val doneToday = remember(learningObservations, todayEpoch) {
         heuteSkillsDoneToday(learningObservations, todayEpoch)
@@ -642,207 +647,82 @@ private fun FortschrittHero(
     val coverage = remember(learningObservations, todayEpoch) {
         heuteCoverage30(learningObservations, todayEpoch)
     }
-    val hasCoverage = coverage.values.any { it > 0f }
     val active = remember(dailyActivity, learningObservations) {
         heuteActiveEpochDays(dailyActivity, learningObservations)
     }
     val practisedToday = todayEpoch in active || minutesToday > 0
     val week = remember(todayEpoch, active, streakDays, practisedToday) {
-        // Monday first, same calendar week as Heute (German convention).
         heuteWeek(calendarWeekEpochDays(todayEpoch), todayEpoch, active, streakDays, practisedToday)
     }
-    val heroSize = with(androidx.compose.ui.platform.LocalDensity.current) {
-        // Editorial rebuild (12 Dec 2026): the streak is the spread's giant numeral, like the mockup's "68".
-        (if (androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp < 360) 120 else 150).dp.toSp()
-    }
     val numeralColor = if (fortschrittStreakIsGold(streakDays)) com.example.ui.ds.PaletteB.AchievementGold else ivory
-    Column {
-    // 3 Dec 2026 (Instinct, lane I): the title block leads the screen so small phones open with a heading.
+    val largeText = LocalDensity.current.fontScale > 1.25f
+    val shape = RoundedCornerShape(24.dp)
     Column(
-        modifier = Modifier
-            .bleedWidth(18.dp)
-            .fillMaxWidth()
-            .padding(start = 18.dp, end = 18.dp, top = 20.dp, bottom = 8.dp)
-            .editorialEnter(0),
-        verticalArrangement = Arrangement.spacedBy(6.dp)
+        Modifier.fillMaxWidth().testTag("fortschritt_editorial_desk").clip(shape).background(com.example.ui.ds.Immersive.Glass)
+            .progressFolio(accent).border(1.dp, ivory.copy(alpha = .14f), shape).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Text(
-            text = title,
-            style = com.example.ui.ds.daylightSerif(32.sp),
-            color = ivory,
-            modifier = Modifier.semantics { heading() }
-        )
-        Text(
-            text = subtitle,
-            style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp),
-            color = ivory.copy(alpha = 0.75f)
-        )
-    }
-    androidx.compose.foundation.layout.Box(
-        modifier = Modifier
-            .bleedWidth(18.dp)
-    ) {
-        val room = LocalEditorialCityFrame.current
-        if (room != null) {
-            // The report is a ruled work surface, not a second copy of the street or a new progress metric.
-            androidx.compose.foundation.layout.Box(Modifier.matchParentSize()) {
-                EditorialDeskPlane(1f, height = 166.dp, tint = com.example.ui.ds.PaletteB.AccentVioletLight,
-                    fadeTo = com.example.ui.ds.PaletteB.BgBase, witnessTag = "fortschritt_editorial_desk", settleOnEntry = true)
+        Text(title, style = com.example.ui.ds.daylightSerif(26.sp), color = ivory, modifier = Modifier.semantics { heading() })
+        Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = ivory.copy(alpha = .78f))
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f).testTag("fortschritt_streak_numeral")) {
+                BoxWithConstraints(Modifier.fillMaxWidth()) {
+                    // Keep the editorial numeral inside its own column, including long streaks.
+                    val fitting = with(LocalDensity.current) { (maxWidth / (streakDays.toString().length * .75f)).toSp() }
+                    val size = minOf(86f, fitting.value).sp
+                    Text(streakDays.toString(), style = com.example.ui.ds.daylightSerif(size), color = numeralColor)
+                }
+                Text(if (streakDays == 1) "Tag in Folge." else "Tage in Folge.",
+                    style = com.example.ui.ds.daylightSerif(20.sp, italic = true), color = numeralColor)
+            }
+            if (dailyGoalMinutes > 0 && !largeText) {
+                HeuteGoalRing(minutesToday = minutesToday, goalMinutes = dailyGoalMinutes)
             }
         }
-        // Haze source kept (glass panels below sample it).
-        androidx.compose.foundation.layout.Box(Modifier.matchParentSize().haze(hazeState))
-        Column(
-            modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
-        ) {
-            // Streak numeral + goal ring on one line; the numeral and its line stay one tight block.
-            androidx.compose.foundation.layout.Row(
-                modifier = Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 4.dp).editorialEnter(1),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Column(
-                    modifier = Modifier.weight(1f).testTag("fortschritt_streak_numeral"),
-                    verticalArrangement = Arrangement.spacedBy(2.dp)
-                ) {
-                    Text(
-                        text = streakDays.toString(),
-                        // The Bodoni numeral's own leading left a ~30dp gap before "Tage in Folge.";
-                        // 0.72em line height pulls it tight (rc-5 pass).
-                        style = com.example.ui.ds.daylightHero(heroSize).copy(lineHeight = (heroSize.value * 0.72f).sp),
-                        color = numeralColor,
-                        maxLines = 1,
-                        softWrap = false
-                    )
-                    Text(
-                        text = if (streakDays == 1) "Tag in Folge." else "Tage in Folge.",
-                        style = com.example.ui.ds.daylightSerif(22.sp, italic = true),
-                        color = numeralColor
-                    )
-                }
-                if (dailyGoalMinutes > 0) {
-                    HeuteGoalRing(minutesToday = minutesToday, goalMinutes = dailyGoalMinutes)
-                }
-            }
-            HeuteWeekStrip(
-                days = week,
-                dot = 14.dp,
-                modifier = Modifier.padding(horizontal = 18.dp).editorialEnter(2)
-            )
-            // 11 Dec 2026: editorial block (hairline rule, no card), same content and tags.
-            Column(
-                modifier = Modifier.padding(start = 18.dp, end = 18.dp).fillMaxWidth().editorialEnter(3)
-                    .drawBehind { drawLine(ivory.copy(alpha = 0.12f), Offset(0f, 0f), Offset(size.width, 0f), strokeWidth = 1.dp.toPx()) }
-            ) {
-                Column(
-                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 18.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    androidx.compose.foundation.layout.Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                        Text(
-                            text = "HEUTIGE SESSION",
-                            style = com.example.ui.ds.DaylightLabel,
-                            color = ivory.copy(alpha = 0.75f)
-                        )
-                        Text(
-                            text = "${doneToday.size} von 4",
-                            style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 14.sp, lineHeight = 18.sp),
-                            color = ivory
-                        )
-                    }
-                    androidx.compose.foundation.layout.Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        com.example.ui.ds.DaylightSkill.entries.forEach { skill ->
-                            androidx.compose.foundation.layout.Box(
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .height(5.dp)
-                                    .clip(androidx.compose.foundation.shape.RoundedCornerShape(3.dp))
-                                    .background(if (skill in doneToday) com.example.ui.ds.PaletteB.AccentVioletLight else ivory.copy(alpha = 0.08f))
-                            )
-                        }
-                    }
-                    Text(
-                        text = DaylightProgress.sessionLine(doneToday),
-                        style = com.example.ui.ds.daylightSerif(22.sp, italic = true),
-                        color = ivory
-                    )
-                }
-            }
-            Column(
-                modifier = Modifier.padding(start = 18.dp, end = 18.dp, bottom = 12.dp).fillMaxWidth().editorialEnter(4)
-                    .drawBehind { drawLine(ivory.copy(alpha = 0.12f), Offset(0f, 0f), Offset(size.width, 0f), strokeWidth = 1.dp.toPx()) }
-            ) {
-                Column(
-                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 20.dp),
-                    verticalArrangement = Arrangement.spacedBy(11.dp)
-                ) {
-                    Text(
-                        text = "ABDECKUNG DER FERTIGKEITEN · LETZTE 30 TAGE",
-                        // 6 Dec 2026 (worker 2, owner audit): tracks are the spec's 8% hairline, so a bar only
-                        // reads where real coverage exists.
-                        style = com.example.ui.ds.DaylightLabel,
-                        color = ivory.copy(alpha = 0.75f)
-                    )
-                    if (!hasCoverage) {
-                        // Honest empty state: no bars and no 0% until a real practised day exists.
-                        Column(
-                            modifier = Modifier.testTag("fortschritt_coverage_empty"),
-                            verticalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
-                            Text(
-                                text = "Noch keine Daten aus den letzten 30 Tagen.",
-                                style = com.example.ui.ds.daylightSerif(22.sp, italic = true),
-                                color = ivory
-                            )
-                            Text(
-                                text = "Übe einmal, dann füllt sich diese Ansicht.",
-                                style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 14.sp, lineHeight = 21.sp),
-                                color = ivory.copy(alpha = 0.75f)
-                            )
-                        }
-                    } else {
-                    com.example.ui.ds.DaylightSkill.entries.forEach { skill ->
-                            val share = coverage[skill] ?: 0f
-                            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                androidx.compose.foundation.layout.Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                                    Text(
-                                        text = skill.labelDe,
-                                        style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 17.sp, lineHeight = 22.sp),
-                                        color = ivory
-                                    )
-                                    Text(
-                                        text = "${Math.round(share * 30f)} von 30 Tagen",
-                                        style = com.example.ui.ds.DaylightLabel.copy(
-                                            letterSpacing = 0.sp, fontSize = 13.sp, lineHeight = 22.sp, fontWeight = FontWeight.Medium
-                                        ),
-                                        color = ivory.copy(alpha = 0.75f)
-                                    )
-                                }
-                                androidx.compose.foundation.layout.Box(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .height(5.dp)
-                                        .clip(androidx.compose.foundation.shape.RoundedCornerShape(3.dp))
-                                        .background(ivory.copy(alpha = 0.08f))
-                                ) {
-                                    androidx.compose.foundation.layout.Box(
-                                        modifier = Modifier
-                                            .fillMaxWidth(share.coerceIn(0f, 1f))
-                                            .height(5.dp)
-                                            .background(com.example.ui.ds.PaletteB.AccentVioletLight)
-                                    )
-                                }
-                            }
-                        }
-                        }
-                }
+        if (dailyGoalMinutes > 0 && largeText) {
+            Text("Heute: $minutesToday von $dailyGoalMinutes Min.", style = MaterialTheme.typography.bodyMedium,
+                color = ivory, modifier = Modifier.testTag("fortschritt_goal_text"))
+        }
+        HeuteWeekStrip(days = week, dot = 12.dp, modifier = Modifier.fillMaxWidth())
+    }
+    ProgressJournalSection("Heute geübt") {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+            com.example.ui.ds.DaylightSkill.entries.forEach { skill ->
+                androidx.compose.foundation.layout.Box(Modifier.weight(1f).height(4.dp).clip(RoundedCornerShape(2.dp))
+                    .background(if (skill in doneToday) accent else ivory.copy(alpha = .12f)))
             }
         }
+        Text(DaylightProgress.practiceEvidenceLine(doneToday), style = MaterialTheme.typography.bodyMedium,
+            color = ivory, modifier = Modifier.testTag("fortschritt_practised_today"))
     }
+    ProgressJournalSection("Übungstage · letzte 30 Tage") {
+        if (coverage.values.none { it > 0f }) {
+            Text("Noch keine Daten aus den letzten 30 Tagen.", style = MaterialTheme.typography.bodyMedium,
+                color = ivory, modifier = Modifier.testTag("fortschritt_coverage_empty"))
+        } else {
+            com.example.ui.ds.DaylightSkill.entries.forEach { skill ->
+                val share = coverage[skill] ?: 0f
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(skill.labelDe, Modifier.weight(1f), color = ivory, style = MaterialTheme.typography.bodyMedium)
+                    Text("${Math.round(share * 30f)} von 30 Tagen", Modifier.weight(1f),
+                        color = ivory.copy(alpha = .78f), style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.End)
+                }
+                InsightBar(share.coerceIn(0f, 1f))
+            }
+        }
     }
 }
 
+@Composable
+private fun ProgressJournalSection(title: String, content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {
+    val ivory = com.example.ui.ds.DaylightColors.Ivory
+    Column(Modifier.fillMaxWidth().drawBehind {
+        drawLine(ivory.copy(alpha = .17f), Offset.Zero, Offset(size.width, 0f), strokeWidth = 1.dp.toPx())
+    }.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(title, style = com.example.ui.ds.daylightSerif(22.sp), color = ivory, modifier = Modifier.semantics { heading() })
+        content()
+    }
+}
 
 /** One mastery row: skill, evidence-based label, three pips (gold only when "Gefestigt"), evidence count. */
 @Composable

@@ -2,6 +2,7 @@ package com.example.ui.screens
 
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -62,7 +63,9 @@ class ProgressChartsTest {
             append(now - 14 * day, -0.2, 0.3, "B2.2", true)
             append(now, 0.4, 0.3, "C1.1", true)
         }
+        assertEquals("fixture persists two real level estimates", 2, LevelHistoryStore(prog).load().size)
         val data = VerlaufData.load(files, now, utc)
+        assertEquals(data.level.noteDe, ProgressSeries.State.OK, data.level.state)
         compose.setContent { GermanC1Theme { VerlaufContent(data) } }
         compose.waitForIdle()
         listOf("retention", "listening", "level").forEach { tag ->
@@ -70,6 +73,17 @@ class ProgressChartsTest {
             compose.onNodeWithTag("verlauf_${tag}_empty", useUnmergedTree = true).assertDoesNotExist()
         }
         compose.onNodeWithText("Letzte Einstufung: C1.1 (Schätzung)", useUnmergedTree = true).assertExists()
+    }
+
+    @Test fun unreadableRecallHistoryDoesNotHideMeasuredListening() {
+        val files = tmpDir()
+        ListeningTimeStore(File(files, "progress")).apply { add(20_794, 1200); add(20_788, 900) }
+        val data = VerlaufData.load(files, now, utc).copy(retention = null)
+        compose.setContent { GermanC1Theme { VerlaufContent(data) } }
+        compose.onNodeWithTag("verlauf_retention_unavailable", useUnmergedTree = true).assertExists()
+        compose.onNodeWithTag("verlauf_retention_empty", useUnmergedTree = true).assertDoesNotExist()
+        compose.onNodeWithTag("verlauf_listening_chart", useUnmergedTree = true).assertExists()
+        compose.onNodeWithTag("verlauf_listening_summary", useUnmergedTree = true).assertTextContains("Diese Woche: 20 Min.")
     }
 
     @Test fun fortschrittEntryRevealsVerlauf() {

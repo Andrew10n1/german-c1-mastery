@@ -3,13 +3,15 @@ package com.example.ui.screens
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.StrokeCap
@@ -20,6 +22,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.domain.engine.ProgressSeries
 import com.example.domain.engine.SpeakingProgress
+import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.SonareColor
 import com.example.ui.ds.SonareSpace
 import com.example.ui.ds.SonareType
@@ -43,7 +46,8 @@ internal fun SpeakingTrendCard(summary: SpeakingProgress.Summary, modifier: Modi
                 )
                 Text(
                     if (summary.totalAttempts == 0) "Noch keine Sprechversuche. Der Verlauf entsteht aus Nachsprechen und Nacherzählen (Hörbuch)."
-                    else "Bisher ${summary.totalAttempts} Sprechversuch(e). Ab ${SpeakingProgress.MIN_ATTEMPTS} Versuchen zeige ich die Entwicklung.",
+                    else "Bisher ${summary.totalAttempts} ${if (summary.totalAttempts == 1) "Sprechversuch" else "Sprechversuche"}. " +
+                        "Verlauf ab ${SpeakingProgress.MIN_ATTEMPTS} Versuchen.",
                     style = InsightBodyStyle, color = SonareColor.TextSecondary,
                     modifier = Modifier.testTag("speaking_empty_note")
                 )
@@ -51,8 +55,8 @@ internal fun SpeakingTrendCard(summary: SpeakingProgress.Summary, modifier: Modi
                 summary.dimensions.filter { it.attempts > 0 }.forEach { SpeakingRow(it) }
             }
             InsightNote(
-                "Gemessen aus der Spracherkennung auf dem Gerät, ${summary.totalAttempts} Versuche insgesamt. Keine KI-Bewertung und kein Sprachniveau. " +
-                    "Kohärenz wird nicht gemessen.",
+                "Grundlage: Spracherkennung auf diesem Gerät, ${summary.totalAttempts} ${if (summary.totalAttempts == 1) "Versuch" else "Versuche"}. " +
+                    "Kein Sprachniveau und keine Bewertung der Kohärenz.",
                 modifier = Modifier.testTag("speaking_note")
             )
         }
@@ -77,15 +81,14 @@ internal fun speakingTrendText(t: SpeakingProgress.DimensionTrend): String? {
 @Composable
 private fun SpeakingRow(t: SpeakingProgress.DimensionTrend) {
     val tag = "speaking_${t.dimension.name.lowercase()}"
+    var showValues by rememberSaveable(tag) { mutableStateOf(false) }
     Column(modifier = Modifier.fillMaxWidth().testTag("${tag}_row"), verticalArrangement = Arrangement.spacedBy(SonareSpace.xs)) {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(SonareSpace.sm)) {
-            Text(t.dimension.labelDe, style = SonareType.uiHeading, color = SonareColor.TextPrimary, modifier = Modifier.weight(1f))
-            Text(
-                if (t.dimension.measured) "Gemessen" else "Schätzung",
-                style = InsightCaptionStyle.copy(fontWeight = FontWeight.SemiBold), color = SonareColor.TextTertiary,
-                modifier = Modifier.testTag("${tag}_label")
-            )
-        }
+        Text(t.dimension.labelDe, style = SonareType.uiHeading, color = SonareColor.TextPrimary)
+        Text(
+            if (t.dimension.measured) "Gemessen" else "Schätzung",
+            style = InsightCaptionStyle.copy(fontWeight = FontWeight.SemiBold), color = SonareColor.TextSecondary,
+            modifier = Modifier.testTag("${tag}_label")
+        )
         val latest = t.series.points.lastOrNull { it.value != null }?.value
         val shown = t.recentMean ?: latest
         if (shown != null) {
@@ -95,13 +98,24 @@ private fun SpeakingRow(t: SpeakingProgress.DimensionTrend) {
                 style = InsightBodyStyle, color = SonareColor.TextSecondary, modifier = Modifier.testTag("${tag}_value")
             )
         }
-        if (t.series.state == ProgressSeries.State.OK) {
-            val firstLabel = weekLabel(t.series.points.first().weekStartEpochDay)
+        if (t.series.state == ProgressSeries.State.OK && latest != null) {
+            val lastMeasured = t.series.points.last { it.value != null }
             SpeakingSparkline(
                 t.series.points,
-                "${t.dimension.labelDe} pro Woche, Wochenmittel. Zuletzt ${latest?.let { speakingValueText(t.dimension, it) } ?: "kein Wert"}; Woche ab $firstLabel bis aktuelle Woche.",
+                "${t.dimension.labelDe} pro Woche, eigene Skala. Letzter Wochenwert: " +
+                    "${speakingValueText(t.dimension, latest)} ab ${weekDate(lastMeasured.weekStartEpochDay)}.",
                 Modifier.testTag("${tag}_chart")
             )
+            DsGhostAction(
+                text = if (showValues) "Wochenwerte ausblenden: ${t.dimension.labelDe}" else "Wochenwerte lesen: ${t.dimension.labelDe}",
+                onClick = { showValues = !showValues }, testTag = "${tag}_weeks_toggle"
+            )
+            if (showValues) Column(Modifier.fillMaxWidth().testTag("${tag}_weeks"), verticalArrangement = Arrangement.spacedBy(SonareSpace.xs)) {
+                t.series.points.asReversed().forEach { point ->
+                    val value = point.value?.let { speakingValueText(t.dimension, it) } ?: "Kein Wert"
+                    Text("Woche ab ${weekDate(point.weekStartEpochDay)}: $value", style = InsightBodyStyle, color = SonareColor.TextPrimary)
+                }
+            }
         } else {
             Text("Noch zu wenig Daten für den Verlauf (${t.attempts} Versuche).", style = InsightCaptionStyle, color = SonareColor.TextTertiary,
                 modifier = Modifier.testTag("${tag}_short"))
@@ -117,21 +131,22 @@ internal fun SpeakingSparkline(points: List<ProgressSeries.WeekPoint>, descripti
     val values = points.mapNotNull { it.value }
     val lo = values.minOrNull() ?: 0.0
     val hi = values.maxOrNull() ?: 1.0
-    val span = (hi - lo).takeIf { it > 1e-9 } ?: 1.0
+    val span = hi - lo
+    val lastMeasured = points.indexOfLast { it.value != null }
     Canvas(modifier.fillMaxWidth().height(44.dp).semantics { contentDescription = description }) {
         val pad = 6.dp.toPx()
         val w = size.width - 2 * pad
         val h = size.height - 2 * pad
         drawLine(grid, Offset(pad, size.height - pad), Offset(size.width - pad, size.height - pad), strokeWidth = 1.dp.toPx())
         fun x(i: Int) = pad + if (points.size <= 1) w / 2 else w * i / (points.size - 1)
-        fun y(v: Double) = (pad + h * (1.0 - (v - lo) / span)).toFloat()
+        fun y(v: Double) = if (span > 1e-9) (pad + h * (1.0 - (v - lo) / span)).toFloat() else pad + h / 2
         var prev: Offset? = null
         points.forEachIndexed { i, p ->
             val v = p.value
             if (v == null) { prev = null; return@forEachIndexed }
             val o = Offset(x(i), y(v))
             prev?.let { drawLine(line, it, o, strokeWidth = 2.dp.toPx(), cap = StrokeCap.Round) }
-            drawCircle(line, radius = if (i == points.lastIndex) 4.5.dp.toPx() else 3.dp.toPx(), center = o)
+            drawCircle(line, radius = if (i == lastMeasured) 4.5.dp.toPx() else 3.dp.toPx(), center = o)
             prev = o
         }
     }
