@@ -1018,36 +1018,10 @@ fun GermanC1AppRoot(
                     // plus the ErrorJournal DataStore. Entries are reachable from the
                     // "Werkzeuge" section in Fortschritt.
                     composable(ROUTE_FEHLER_JOURNAL) {
-                        val context = LocalContext.current
-                        val journalRecords by produceState<List<com.example.domain.errorjournal.MistakeRecord>?>(null) {
-                            value = com.example.data.settings.ErrorJournalStore.load(context.errorJournalDataStore)
-                        }
-                        // 12 Dec 2026: real sentences for the short grammar library under each mistake.
-                        val clozeItems by produceState(emptyList<com.example.data.curriculum.GrammarClozeItem>()) {
-                            value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-                                runCatching { com.example.data.curriculum.GrammarClozeLoader.load(context.applicationContext) }
-                                    .getOrDefault(emptyList())
-                            }
-                        }
-                        if (journalRecords == null) {
-                            com.example.ui.screens.WorkshopLoadingScreen("Fehler-Journal", "Deine wiederkehrenden Muster.",
-                                "Dein Fehler-Journal wird geladen …", "fehler_journal_loading", onBack = { popOrGoHome() })
-                        }
-                        journalRecords?.let { records ->
-                            val nowSec = System.currentTimeMillis() / 1000
-                            com.example.ui.screens.FehlerJournalScreen(
-                                digest = com.example.domain.errorjournal.ErrorJournalEngine.digest(records, nowSec),
-                                stats = com.example.domain.errorjournal.ErrorJournalEngine.stats(records),
-                                onBack = { popOrGoHome() },
-                                ruleFor = { r ->
-                                    com.example.data.curriculum.GrammarLibrary.forMistake(r.category, r.wrongForm, r.correctForm, clozeItems)
-                                },
-                                topicFor = { r ->
-                                    com.example.data.curriculum.GrammarLibraryTopics.forJournalMistake(r.category, r.wrongForm, r.correctForm)
-                                },
-                                onOpenTopic = { id -> navController.navigate(grammatikBibliothekRoute(id)) { launchSingleTop = true } },
-                            )
-                        }
+                        com.example.ui.screens.FehlerJournalRoute(
+                            onBack = { popOrGoHome() },
+                            onOpenTopic = { id -> navController.navigate(grammatikBibliothekRoute(id)) { launchSingleTop = true } },
+                        )
                     }
 
                     // 12 Dec 2026 (owner wave 4): Fehlermuster, error patterns over weeks; rules open in the library.

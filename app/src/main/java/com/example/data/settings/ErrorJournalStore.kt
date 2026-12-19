@@ -40,6 +40,29 @@ object ErrorJournalStore {
         return decode(raw)
     }
 
+    /** Journal-only read: missing data, unreadable data and partial recovery are distinct. */
+    internal sealed interface JournalRead {
+        data class Ready(val records: List<MistakeRecord>, val unreadableRows: Int = 0) : JournalRead
+        data object Unavailable : JournalRead
+    }
+
+    internal suspend fun readJournal(dataStore: DataStore<Preferences>): JournalRead = try {
+        val raw = dataStore.data.first()[KEY_JOURNAL]
+        if (raw == null) JournalRead.Ready(emptyList()) else decodeJournalRead(raw)
+    } catch (_: java.io.IOException) {
+        JournalRead.Unavailable
+    }
+
+    internal fun decodeJournalRead(raw: String): JournalRead {
+        val array = runCatching { JSONArray(raw) }.getOrNull() ?: return JournalRead.Unavailable
+        val keys = hashSetOf<String>()
+        val records = (0 until array.length()).mapNotNull { index ->
+            runCatching { decodeRecord(array.getJSONObject(index)) }.getOrNull()?.takeIf { keys.add(it.key) }
+        }
+        if (array.length() > 0 && records.isEmpty()) return JournalRead.Unavailable
+        return JournalRead.Ready(records, array.length() - records.size)
+    }
+
     /**
      * Record a mistake sighting and persist. The read-merge-write runs inside one
      * [DataStore.edit] transaction so concurrent callers cannot lose updates.
