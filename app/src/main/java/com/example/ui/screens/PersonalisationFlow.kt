@@ -1,97 +1,65 @@
 package com.example.ui.screens
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowForward
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import com.example.ui.theme.renderAnimationsStatic
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.BlendMode
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.CompositingStrategy
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.customActions
-import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.ui.ds.DaylightGrain
+import com.example.ui.ds.AppButton
+import com.example.ui.ds.AppButtonStyle
 import com.example.ui.ds.DaylightLabel
-import com.example.ui.ds.DaylightPhoto
-import com.example.ui.ds.InterDaylightFamily
+import com.example.ui.ds.LocalSonareReveal
 import com.example.ui.ds.PaletteB
+import com.example.ui.ds.SonareMotion
 import com.example.ui.ds.daylightSerif
-import com.example.ui.ds.sonareGlow
-import androidx.compose.ui.text.style.Hyphens
-import kotlin.math.roundToInt
+import com.example.ui.theme.renderAnimationsStatic
 
-/**
- * "Dein Deutsch" (3 Dec 2026, Instinct, lane I; UNCOMPILED until CI): the personalisation flow as
- * ONE continuous piece. Four stages share one progress line and one photo room that never cuts:
- * Opening (full-bleed poster, slow parallax), Dial ([ObjektivPicker]), Mix (chosen cities merge,
- * weights are light only: no sliders, no numbers), Reveal (the first day built from the picks).
- * Data in/out is plain: [options]/[selected]/[weights] come from Lane M's Fachgebiet state
- * (contentFields, contentFieldWeights 0-100, missing = 50); [onToggle]/[onWeight] call
- * toggleContentField / setContentFieldWeight. Photos: licensed DaylightPlaces only, PaletteB only.
- */
 data class DayLine(val time: String, val text: String, val kind: String)
 
 private const val STAGE_COUNT = 4
@@ -115,6 +83,8 @@ fun personalSentence(fields: List<String>, interests: List<String>, style: Strin
     } + "."
 }
 
+/** The aperture changes chapter; the real navigation and choices are never part of that motion. */
+@Suppress("UNUSED_PARAMETER") // Keep the public opening-photo input source-compatible with older callers.
 @Composable
 fun PersonalisationFlow(
     options: List<LensOption>,
@@ -129,80 +99,56 @@ fun PersonalisationFlow(
     openingPlace: String = "",
     payoff: ((LensOption) -> String)? = null,
     soundEnabled: Boolean = false,
-    /** One-sentence result for the reveal, see [personalSentence]; null hides it. */
     sentence: String? = null,
-    /** Quiet "Später" top right during opening, dial and mix; null hides it. */
     onSkip: (() -> Unit)? = null
 ) {
     val b = PaletteB
     var stage by rememberSaveable { mutableIntStateOf(0) }
     val chosen = options.filter { it.id in selected }
-    val roomPhoto = chosen.firstOrNull()?.photo ?: openingPhoto
+    val live = LocalSonareReveal.current && !renderAnimationsStatic
+    val lensDepth = animateFloatAsState(stage / (STAGE_COUNT - 1f),
+        animationSpec = tween(if (live) 420 else 0, easing = SonareMotion.EaseEnter),
+        label = "first_run_camera_chapter")
+    val goBack: () -> Unit = { if (stage > 0) stage-- else onSkip?.invoke() }
+    BackHandler(enabled = stage > 0 || onSkip != null, onBack = goBack)
 
-    val animateWorld = com.example.ui.ds.LocalSonareReveal.current && !renderAnimationsStatic
-    val lensDepth = androidx.compose.animation.core.animateFloatAsState(
-        (stage / (STAGE_COUNT - 1f)).coerceIn(0f, 1f),
-        animationSpec = tween(if (animateWorld) 420 else 0, easing = com.example.ui.ds.SonareMotion.EaseEnter),
-        label = "first_run_camera_chapter"
-    )
     Box(modifier.fillMaxSize().background(b.BgBase).testTag("flow_root")) {
-        androidx.compose.runtime.CompositionLocalProvider(LocalFirstRunArtworkDepth provides lensDepth) {
-            AnimatedContent(
-                targetState = stage,
-                transitionSpec = {
-                    if (animateWorld) com.example.ui.ds.sonareStepFade()
-                    else androidx.compose.animation.ContentTransform(androidx.compose.animation.EnterTransition.None, androidx.compose.animation.ExitTransition.None)
-                },
-                label = "flow_stage"
-            ) { s ->
-                when (s) {
-                    0 -> FlowOpening(openingPhoto, openingPlace) { stage = 1 }
-                    1 -> ObjektivPicker(
-                        kicker = "Dein Feld",
-                        headline = "Drehe, bis es passt.",
-                        options = options,
-                        selected = selected,
-                        onToggle = onToggle,
-                        doneLabel = "Weiter",
-                        onDone = { if (selected.isNotEmpty()) stage = 2 },
-                        payoff = payoff,
-                        soundEnabled = soundEnabled
-                    )
-                    2 -> MixLight(chosen, weights, onWeight, onNext = { stage = 3 })
-                    else -> FlowReveal(roomPhoto, chosen.map { it.label }, dayLines, sentence, onFinish)
+        CompositionLocalProvider(LocalFirstRunArtworkDepth provides lensDepth) {
+            FirstRunArtworkWindow(height = 204.dp, grade = .72f)
+            Box(Modifier.matchParentSize().sonareAperture(depth = { lensDepth.value }, strength = .65f))
+            Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
+                Column(Modifier.fillMaxWidth().background(b.BgBase.copy(alpha = .93f)).padding(horizontal = 20.dp)) {
+                    if (onSkip != null || stage > 0) {
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                            if (stage > 0) AppButton("Zurück", goBack, style = AppButtonStyle.Tertiary,
+                                fullWidth = false, tag = "flow_back") else Spacer(Modifier.size(1.dp))
+                            if (onSkip != null) AppButton("Später", onSkip, style = AppButtonStyle.Tertiary,
+                                fullWidth = false, tag = "flow_skip")
+                        }
+                    }
+                    Row(Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 8.dp)
+                        .semantics { contentDescription = "Schritt ${stage + 1} von $STAGE_COUNT" }.testTag("flow_progress"),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        repeat(STAGE_COUNT) { i ->
+                            Box(Modifier.weight(1f).height(3.dp).clip(RoundedCornerShape(2.dp))
+                                .background(if (i <= stage) b.AccentVioletLight else b.TextPrimary.copy(alpha = .21f)))
+                        }
+                    }
                 }
-            }
-        }
-        if (onSkip != null && stage < 3) {
-            com.example.ui.ds.AppButton(
-                text = "Später",
-                onClick = onSkip,
-                style = com.example.ui.ds.AppButtonStyle.Tertiary,
-                fullWidth = false,
-                tag = "flow_skip",
-                modifier = Modifier.align(Alignment.TopEnd).padding(top = 32.dp, end = 8.dp)
-            )
-        }
-        // One progress line across all stages.
-        Row(
-            Modifier.align(Alignment.TopCenter).fillMaxWidth().padding(horizontal = 24.dp, vertical = 20.dp)
-                .semantics { contentDescription = "Schritt ${stage + 1} von $STAGE_COUNT" }.testTag("flow_progress"),
-            horizontalArrangement = Arrangement.spacedBy(6.dp)
-        ) {
-            repeat(STAGE_COUNT) { i ->
-                // Worker 3 (4 Dec 2026, UNCOMPILED): 5dp segments, the fill animates in, current stage is brightest.
-                val fill = com.example.ui.ds.rememberSonareFill(if (i <= stage) 1f else 0f, durationMs = 500)
-                Box(
-                    Modifier
-                        .weight(1f)
-                        .height(5.dp)
-                        .clip(RoundedCornerShape(3.dp))
-                        .background(b.TextPrimary.copy(alpha = 0.22f))
-                ) {
-                    Box(
-                        Modifier.fillMaxWidth(fill).fillMaxHeight()
-                            .background(if (i == stage) b.TextPrimary else b.AccentVioletLight)
-                    )
+                Box(Modifier.weight(1f).fillMaxWidth()) {
+                    key(stage) {
+                        when (stage) {
+                            0 -> FlowOpening(openingPlace) { stage = if (options.isEmpty()) 3 else 1 }
+                            1 -> ObjektivPicker(
+                                kicker = "Deine Themen", headline = "Was interessiert dich?",
+                                options = options, selected = selected, onToggle = onToggle, doneLabel = "Weiter",
+                                onDone = { stage = if (selected.isEmpty()) 3 else 2 },
+                                payoff = payoff, soundEnabled = soundEnabled, inPersonalisation = true
+                            )
+                            2 -> MixLight(chosen, weights, onWeight, onNext = { stage = 3 })
+                            else -> FlowReveal(chosen.map { it.label }, dayLines, sentence, onFinish)
+                        }
+                    }
                 }
             }
         }
@@ -210,240 +156,110 @@ fun PersonalisationFlow(
 }
 
 @Composable
-private fun FlowOpening(photo: Int, place: String, onStart: () -> Unit) {
-    val compact = LocalConfiguration.current.screenWidthDp < 365 || LocalDensity.current.fontScale > 1.25f
-    val headlineSize = if (compact) 54.sp else 88.sp
+private fun FlowOpening(place: String, onStart: () -> Unit) {
     val b = PaletteB
-    // Static under Robolectric (10 Dec 2026): an infinite transition never lets Compose idle in tests.
-    val drift = if (renderAnimationsStatic || !com.example.ui.ds.LocalSonareReveal.current || LocalEditorialCityFrame.current != null) 0f else {
-        val t = rememberInfiniteTransition(label = "opening_parallax")
-        t.animateFloat(
-            initialValue = 0f, targetValue = 1f,
-            animationSpec = infiniteRepeatable(tween(22_000, easing = LinearEasing), RepeatMode.Reverse),
-            label = "drift"
-        ).value
-    }
-    Box(Modifier.fillMaxSize().testTag("flow_opening")) {
-        DaylightPhoto(
-            imageRes = photo,
-            focusY = 0.45f,
-            wash = listOf(0f to b.BgMid, 1f to b.BgTop),
-            scrim = listOf(
-                0f to b.BgBase.copy(alpha = 0.35f),
-                0.4f to b.BgBase.copy(alpha = 0.0f),
-                0.65f to b.BgBase.copy(alpha = 0.55f),
-                1f to b.BgBase
-            ),
-            brightness = 1.1f,
-            modifier = Modifier
-                .fillMaxSize()
-                .graphicsLayer {
-                    val s = 1.16f + 0.06f * drift
-                    scaleX = s; scaleY = s
-                    translationX = (drift - 0.5f) * 36f
-                }
-        )
-        FirstRunArtworkWindow(height = 223.dp, grade = .32f)
-        Box(Modifier.fillMaxSize().sonareGlow(color = b.AccentViolet, alpha = 0.30f, centerX = 0.2f, centerY = 0.78f, radiusFraction = 0.7f))
-        DaylightGrain(Modifier.fillMaxSize())
-        if (place.isNotBlank()) {
-            Text(
-                place.uppercase(), style = DaylightLabel, color = b.TextSecondary.copy(alpha = 0.8f),
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth().padding(top = 56.dp)
-            )
+    Column(Modifier.fillMaxSize().testTag("flow_opening")) {
+        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())
+            .padding(start = 24.dp, top = 68.dp, end = 24.dp, bottom = 20.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text(if (place.isNotBlank()) place.uppercase() else "PERSONALISIERUNG · OPTIONAL", style = DaylightLabel,
+                color = b.AccentVioletLight)
+            Text("Dein Deutsch.", style = daylightSerif(45.sp, italic = true).copy(hyphens = Hyphens.Auto),
+                color = b.TextPrimary, modifier = Modifier.semantics { heading() })
+            Text("Wähle Themen, die dich interessieren. Sonare nutzt sie bei der Auswahl deiner Übungen.",
+                style = daylightSerif(19.sp), color = b.TextSecondary)
         }
-        Column(Modifier.align(Alignment.BottomStart).fillMaxWidth()
-            .let { if (compact) it.padding(top = 76.dp).verticalScroll(rememberScrollState()) else it }
-            .padding(start = 24.dp, end = 24.dp, bottom = 44.dp)) {
-            Text("Dein", style = daylightSerif(headlineSize, lineHeightEm = 0.9f), color = b.TextPrimary)
-            Text("Deutsch.", style = daylightSerif(headlineSize, italic = true, lineHeightEm = 0.9f), color = b.AccentVioletLight)
-            Spacer(Modifier.size(14.dp))
-            Text(
-                "Vier Szenen. Eine Minute. Danach beginnt dein Tag.",
-                fontFamily = InterDaylightFamily, fontSize = 15.sp,
-                color = b.TextSecondary.copy(alpha = 0.85f), modifier = Modifier.widthIn(max = 280.dp)
-            )
-            Spacer(Modifier.size(28.dp))
-            com.example.ui.ds.AppButton(
-                text = "Beginnen",
-                onClick = onStart,
-                trailingIcon = androidx.compose.material.icons.Icons.AutoMirrored.Rounded.ArrowForward,
-                fullWidth = false,
-                tag = "flow_start"
-            )
-        }
+        FlowFooter("Beginnen", onStart, "flow_start")
     }
 }
 
-/** Weight word for the caption; the UI never shows a number. */
 internal fun weightWord(percent: Int): String = when {
     percent >= 67 -> "stark"
     percent >= 34 -> "mittel"
     else -> "leise"
 }
 
-/**
- * Mix step (UX idea 3): each chosen field is a light node over its city photo. Drag a node up
- * to brighten that city in the shared picture, down to dim it. Photos are masked, graded layers
- * (radial alpha mask, no screen blend) with a slow light sweep across the whole picture.
- */
 @Composable
-private fun MixLight(
-    chosen: List<LensOption>,
-    weights: Map<String, Int>,
-    onWeight: (String, Int) -> Unit,
-    onNext: () -> Unit
-) {
-    // 5 Dec 2026 (worker 3, audit D1; UNCOMPILED): the floating light orbs are gone. Each chosen field is one
-    // editorial row: serif name, the weight word, and a three-step control (Leise, Mittel, Stark).
+private fun MixLight(chosen: List<LensOption>, weights: Map<String, Int>, onWeight: (String, Int) -> Unit, onNext: () -> Unit) {
     val b = PaletteB
     val steps = listOf("Leise" to 25, "Mittel" to 55, "Stark" to 85)
-    Box(Modifier.fillMaxSize().background(b.BgBase).testTag("flow_mix")) {
-        FirstRunArtworkWindow(height = 164.dp, grade = .77f)
-        Column(
-            Modifier.align(Alignment.TopStart).fillMaxWidth()
-                .padding(top = 72.dp, bottom = 112.dp).verticalScroll(rememberScrollState())
-                .padding(horizontal = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(20.dp)
-        ) {
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text("THEMEN GEWICHTEN", style = DaylightLabel, color = b.TextSecondary)
-                Text("Wie viel davon in deinem Tag?", style = daylightSerif(34.sp).copy(hyphens = Hyphens.Auto), color = b.TextPrimary)
-            }
+    Column(Modifier.fillMaxSize().testTag("flow_mix")) {
+        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())
+            .padding(horizontal = 20.dp, vertical = 18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text("THEMEN GEWICHTEN", style = DaylightLabel, color = b.AccentVioletLight)
+            Text("Was möchtest du öfter üben?", style = daylightSerif(32.sp).copy(hyphens = Hyphens.Auto),
+                color = b.TextPrimary, modifier = Modifier.semantics { heading() })
+            Text("Stark gewichtete Themen kommen öfter vor.", color = b.TextSecondary, fontSize = 15.sp)
             chosen.forEach { o ->
                 val w = (weights[o.id] ?: 50).coerceIn(0, 100)
-                val current = steps.minByOrNull { kotlin.math.abs(it.second - w) }?.first
-                Column(
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 18.dp, vertical = 16.dp)
-                        .semantics {
-                            contentDescription = "${o.label}, ${weightWord(w)}"
-                            stateDescription = weightWord(w)
+                val shape = RoundedCornerShape(14.dp)
+                Column(Modifier.fillMaxWidth().clip(shape).background(b.BgMid)
+                    .border(1.dp, b.TextPrimary.copy(alpha = .14f), shape).padding(12.dp)
+                    .testTag("mix_node_${o.id}"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(o.label, style = daylightSerif(23.sp), color = b.TextPrimary)
+                    BoxWithConstraints {
+                        val choices: @Composable (Modifier) -> Unit = { cell ->
+                            steps.forEach { (name, value) ->
+                                val on = name.lowercase() == weightWord(w)
+                                Box(cell.heightIn(min = 48.dp).clip(RoundedCornerShape(10.dp))
+                                    .background(if (on) b.AccentVioletLight else b.TextPrimary.copy(alpha = .08f))
+                                    .selectable(on, role = Role.RadioButton, onClick = { onWeight(o.id, value) })
+                                    .semantics { contentDescription = "${o.label}: $name" }.testTag("mix_${o.id}_$name")
+                                    .padding(horizontal = 5.dp, vertical = 6.dp), contentAlignment = Alignment.Center) {
+                                    Text(name, fontSize = 14.sp, color = if (on) b.BgBase else b.TextPrimary)
+                                }
+                            }
                         }
-                        .testTag("mix_node_${o.id}"),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    Text(o.label, style = daylightSerif(24.sp), color = b.TextPrimary)
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                        steps.forEach { (name, value) ->
-                            val on = name == current
-                            Box(
-                                Modifier
-                                    .weight(1f)
-                                    .heightIn(min = 44.dp)
-                                    .clip(RoundedCornerShape(12.dp))
-                                    .background(if (on) b.AccentVioletLight else Color.White.copy(alpha = 0.08f))
-                                    .clickable(role = Role.RadioButton) { onWeight(o.id, value) }
-                                    .testTag("mix_${o.id}_$name"),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    name,
-                                    style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 14.sp, fontWeight = FontWeight.SemiBold),
-                                    color = if (on) b.BgBase else b.TextPrimary
-                                )
+                        if (maxWidth < 250.dp || LocalDensity.current.fontScale > 1.25f) {
+                            Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                choices(Modifier.fillMaxWidth())
+                            }
+                        } else {
+                            Row(Modifier.selectableGroup(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                choices(Modifier.weight(1f))
                             }
                         }
                     }
                 }
             }
         }
-        Row(
-            Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(horizontal = 24.dp, vertical = 28.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                "STARK = HÄUFIGER IN DEINEM TAG", style = DaylightLabel,
-                color = b.TextSecondary, modifier = Modifier.weight(1f).padding(end = 16.dp)
-            )
-            FlowButton("Weiter", onNext, "mix_next", Modifier.width(150.dp))
-        }
+        FlowFooter("Weiter", onNext, "mix_next")
     }
 }
 
-/** Reveal: the title settles, then the first day's lines draw in, staggered (UX idea 2). */
 @Composable
-private fun FlowReveal(photo: Int, fields: List<String>, lines: List<DayLine>, sentence: String?, onFinish: () -> Unit) {
+private fun FlowReveal(fields: List<String>, lines: List<DayLine>, sentence: String?, onFinish: () -> Unit) {
     val b = PaletteB
-    val compact = LocalConfiguration.current.screenWidthDp < 365 || LocalDensity.current.fontScale > 1.25f
-    val headlineSize = if (compact) 52.sp else 78.sp
-    val shouldMove = com.example.ui.ds.LocalSonareReveal.current && !renderAnimationsStatic
-    val title = remember { Animatable(if (shouldMove) 0f else 1f) }
-    val rows = remember(lines) { lines.map { Animatable(if (shouldMove) 0f else 1f) } }
-    LaunchedEffect(lines, shouldMove) {
-        if (shouldMove) {
-            title.animateTo(1f, tween(900))
-            rows.forEach { a -> a.animateTo(1f, tween(500)) }
-        } else {
-            title.snapTo(1f)
-            rows.forEach { it.snapTo(1f) }
-        }
-    }
-    Box(Modifier.fillMaxSize().testTag("flow_reveal")) {
-        DaylightPhoto(
-            imageRes = photo,
-            focusY = 0.4f,
-            wash = listOf(0f to b.BgMid, 1f to b.BgTop),
-            scrim = listOf(
-                0f to b.BgBase.copy(alpha = 0.3f),
-                0.25f to b.BgBase.copy(alpha = 0.1f),
-                0.55f to b.BgBase.copy(alpha = 0.88f),
-                1f to b.BgBase
-            ),
-            modifier = Modifier.fillMaxSize()
-        )
-        FirstRunArtworkWindow(height = 175.dp, grade = .65f)
-        DaylightGrain(Modifier.fillMaxSize())
-        Column(Modifier.fillMaxSize().padding(top = 72.dp)
-            .let { if (compact) it.verticalScroll(rememberScrollState()) else it }
-            .padding(horizontal = 24.dp).padding(bottom = 28.dp)) {
-            Text(
-                ("Dein erster Tag" + if (fields.isNotEmpty()) " · " + fields.joinToString(", ") else "").uppercase(),
-                style = DaylightLabel, color = b.TextSecondary.copy(alpha = 0.8f), maxLines = 2
-            )
-            Spacer(Modifier.size(24.dp))
-            Column(Modifier.graphicsLayer { alpha = title.value; translationY = (1f - title.value) * 30f }) {
-                Text("Dein", style = daylightSerif(headlineSize, lineHeightEm = 0.92f), color = b.TextPrimary)
-                Text("Deutsch.", style = daylightSerif(headlineSize, italic = true, lineHeightEm = 0.92f), color = b.AccentVioletLight)
-            }
-            if (!sentence.isNullOrBlank()) {
-                Spacer(Modifier.size(18.dp))
-                Text(
-                    sentence,
-                    style = daylightSerif(26.sp, italic = true),
-                    color = b.TextPrimary,
-                    modifier = Modifier
-                        .graphicsLayer { alpha = title.value }
-                        .testTag("flow_sentence")
-                )
-            }
-            if (compact) Spacer(Modifier.height(22.dp)) else Spacer(Modifier.weight(1f))
-            lines.forEachIndexed { i, l ->
-                val a = rows.getOrNull(i)?.value ?: 1f
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .graphicsLayer { alpha = a; translationY = (1f - a) * 16f }
-                        .padding(top = 14.dp, bottom = 10.dp),
-                    verticalAlignment = Alignment.Top
-                ) {
-                    Text(l.time, style = DaylightLabel, color = b.AccentVioletLight, modifier = Modifier.width(56.dp).padding(top = 8.dp))
-                    Text(l.text, style = daylightSerif(24.sp).copy(hyphens = Hyphens.Auto), color = b.TextPrimary, modifier = Modifier.weight(1f))
-                    Text(l.kind.uppercase(), style = DaylightLabel, color = b.TextSecondary.copy(alpha = 0.8f), modifier = Modifier.padding(start = 8.dp, top = 8.dp))
+    Column(Modifier.fillMaxSize().testTag("flow_reveal")) {
+        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())
+            .padding(horizontal = 24.dp, vertical = 20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text("DEIN MIX", style = DaylightLabel, color = b.AccentVioletLight)
+            Text(if (fields.isEmpty()) "Ohne Themenwahl" else "Deine Themen.", style = daylightSerif(39.sp, italic = true),
+                color = b.TextPrimary, modifier = Modifier.semantics { heading() })
+            if (fields.isNotEmpty()) Text(fields.joinToString(" · "), style = daylightSerif(22.sp), color = b.TextPrimary)
+            Text(if (fields.isEmpty()) "Du kannst später Themen ergänzen." else "Beispiele für Übungen mit deinen Themen:",
+                color = b.TextSecondary, fontSize = 15.sp)
+            if (!sentence.isNullOrBlank()) Text(sentence, style = daylightSerif(22.sp, italic = true),
+                color = b.TextPrimary, modifier = Modifier.testTag("flow_sentence"))
+            lines.forEach { line ->
+                Box(Modifier.fillMaxWidth().height(1.dp).background(b.TextPrimary.copy(alpha = .16f)))
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(line.kind.uppercase(), color = b.AccentVioletLight, style = DaylightLabel)
+                    Text(line.text, style = daylightSerif(22.sp).copy(hyphens = Hyphens.Auto), color = b.TextPrimary)
                 }
-                Box(Modifier.fillMaxWidth().height(1.dp).background(b.TextPrimary.copy(alpha = 0.16f * a)))
             }
-            Spacer(Modifier.size(20.dp))
-            FlowButton("Tag beginnen", onFinish, "flow_finish", Modifier.fillMaxWidth())
         }
+        FlowFooter("Tag beginnen", onFinish, "flow_finish")
     }
 }
 
 @Composable
-private fun FlowButton(text: String, onClick: () -> Unit, tag: String, modifier: Modifier = Modifier) {
-    com.example.ui.ds.AppButton(text = text, onClick = onClick, tag = tag, modifier = modifier)
+private fun FlowFooter(text: String, onClick: () -> Unit, tag: String) {
+    Column(Modifier.fillMaxWidth().background(PaletteB.BgBase).padding(horizontal = 24.dp, vertical = 10.dp)) {
+        Box(Modifier.fillMaxWidth().height(1.dp).background(PaletteB.TextPrimary.copy(alpha = .16f)))
+        Spacer(Modifier.height(8.dp))
+        AppButton(text, onClick, tag = tag)
+    }
 }
 
 /**
@@ -452,7 +268,6 @@ private fun FlowButton(text: String, onClick: () -> Unit, tag: String, modifier:
  */
 @Composable
 fun MeinMixChip(label: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val b0 = PaletteB
     // Spec s4: one primary per screen; "Mein Mix" is a quiet tertiary text action, no box.
     // 6 Dec 2026 (worker 3, rc-2 critique): pulled left by the tertiary button's internal 12dp
     // padding, so the label lands on the screen's shared left margin like plain text.

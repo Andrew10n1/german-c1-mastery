@@ -4,6 +4,9 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.performSemanticsAction
 import com.example.SonareRobolectricTestRunner
 import com.example.ui.theme.GermanC1Theme
 import org.junit.Test
@@ -21,7 +24,9 @@ class OnboardingPreviewShotTest : BeatShotTestBase() {
         compose.setContent { GermanC1Theme { SonareWelcomeScreen(onStart = {}, onGoalChosen = {}) } }
         settle()
         shot("onboarding_welcome")
-        compose.onNodeWithTag("welcome_goal_20").performClick()
+        compose.onNode(hasScrollAction()).performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, 10_000f) }
+        settle()
+        compose.onNodeWithTag("welcome_goal_20").assertIsDisplayed().performClick()
         settle()
         shot("onboarding_welcome_goal")
     }

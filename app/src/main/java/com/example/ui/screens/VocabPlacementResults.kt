@@ -11,6 +11,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -20,7 +24,6 @@ import com.example.ui.ds.AppButtonStyle
 import com.example.ui.ds.SonareCard
 import com.example.ui.ds.SonareColor
 import com.example.ui.ds.daylightSerif
-import com.example.ui.ds.sonareHeroWash
 import java.text.NumberFormat
 import java.util.Locale
 
@@ -34,36 +37,43 @@ internal fun VocabPlacementResults(
     knownToEnroll: Int = bands.sumOf { it.known }, receipt: Int? = null, onFinish: () -> Unit = onDiscard,
     embeddedInVocabRoom: Boolean = false,
 ) {
-    val surface = if (embeddedInVocabRoom) Modifier else Modifier.sonareHeroWash()
-    Column(Modifier.fillMaxSize().then(surface).padding(horizontal = 20.dp, vertical = 12.dp).testTag("vocab_placement")) {
-        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("WORTSCHATZ · EINSTUFUNG", color = SonareColor.AccentText, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
-            Text("Deine Stichprobe", style = daylightSerif(32.sp), color = SonareColor.TextPrimary, modifier = Modifier.testTag("vocab_placement_result"))
-            if (receipt != null) VocabToolReceipt(receipt, "Neue Karten sind in zwei Tagen fällig.", "vocab_placement_done", onFinish)
-            Text("Selbsteinschätzung, keine Niveauwertung.", color = SonareColor.TextSecondary, fontSize = 13.sp)
-            SonareCard(Modifier.fillMaxWidth(), contentPadding = 10.dp) {
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(13.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    LegendKey("Bekannt", SonareColor.SuccessText)
-                    LegendKey("Unbekannt", UnknownSegment)
-                    LegendKey("Zu wenig Daten", null)
+    Box(Modifier.fillMaxSize().then(if (embeddedInVocabRoom) Modifier else Modifier.background(SonareColor.Surface2))) {
+        if (!embeddedInVocabRoom) Box(Modifier.matchParentSize().sonareAperture(depth = { .9f }, strength = .52f))
+        Column(Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 12.dp).testTag("vocab_placement")) {
+            Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text("WORTSCHATZ · EINSTUFUNG", color = SonareColor.AccentText, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                Text("Deine Stichprobe", style = daylightSerif(34.sp), color = SonareColor.TextPrimary,
+                    modifier = Modifier.semantics { heading() }.testTag("vocab_placement_result"))
+                if (receipt != null) VocabToolReceipt(receipt, "Neue Karten sind in zwei Tagen fällig.", "vocab_placement_done", onFinish)
+                Text("Selbsteinschätzung, keine Niveauwertung.", color = SonareColor.TextSecondary, fontSize = 15.sp)
+                SonareCard(Modifier.fillMaxWidth(), contentPadding = 12.dp) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(13.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        LegendKey("Bekannt", SonareColor.SuccessText)
+                        LegendKey("Unbekannt", UnknownSegment)
+                        LegendKey("Zu wenig Daten", null)
+                    }
                 }
+                bands.forEachIndexed { index, band -> VocabBand(index, band) }
+                if (receipt == null && knownToEnroll > 0) Column(Modifier.padding(vertical = 5.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text("NACH DEM ÜBERNEHMEN", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = SonareColor.AccentText)
+                    Text("Neue bekannte Karten: in zwei Tagen fällig.", fontSize = 14.sp, color = SonareColor.TextSecondary)
+                    Text("Bestehende Termine bleiben gleich.", fontSize = 14.sp, color = SonareColor.TextSecondary)
+                }
+                if (receipt == null && knownToEnroll == 0) Text("Keine bekannte Karte zum Übernehmen.", color = SonareColor.TextSecondary)
             }
-            bands.forEachIndexed { index, band -> VocabBand(index, band) }
-            if (receipt == null && knownToEnroll > 0) Column(Modifier.padding(top = 4.dp, bottom = 6.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                Text("NACH DEM ÜBERNEHMEN", fontSize = 10.sp, fontWeight = FontWeight.SemiBold, color = SonareColor.AccentText)
-                Text("Neue bekannte Karten: in zwei Tagen fällig.", fontSize = 12.sp, color = SonareColor.TextSecondary)
-                Text("Bestehende Termine bleiben gleich.", fontSize = 12.sp, color = SonareColor.TextSecondary)
+            if (receipt == null) Column(Modifier.fillMaxWidth().padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                Box(Modifier.fillMaxWidth().height(1.dp).background(SonareColor.TextPrimary.copy(alpha = .16f)))
+                if (failed && !saving) Text("Speichern nicht bestätigt.", color = SonareColor.ErrorText,
+                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }.testTag("vocab_placement_save_error"))
+                if (knownToEnroll > 0) {
+                    AppButton(if (saving) "Wird gespeichert …" else if (failed) "Erneut speichern" else "Übernehmen",
+                        onApply, enabled = !saving, tag = "vocab_placement_apply")
+                    AppButton("Verwerfen", onDiscard, style = AppButtonStyle.Secondary, enabled = !saving,
+                        tag = "vocab_placement_discard")
+                } else AppButton("Zum Wortschatz", onFinish, tag = "vocab_placement_done")
             }
-            if (failed) Text("Speichern nicht bestätigt.", color = SonareColor.ErrorText)
-            if (knownToEnroll == 0) Text("Keine bekannte Karte zum Übernehmen.", color = SonareColor.TextSecondary)
-        }
-        Spacer(Modifier.height(8.dp))
-        if (receipt == null && knownToEnroll > 0) {
-            AppButton(if (saving) "Wird gespeichert …" else if (failed) "Erneut speichern" else "Übernehmen", onApply, enabled = !saving, tag = "vocab_placement_apply")
-            Spacer(Modifier.height(7.dp))
-            AppButton("Verwerfen", onDiscard, style = AppButtonStyle.Secondary, enabled = !saving, tag = "vocab_placement_discard")
-        } else if (receipt == null) {
-            AppButton("Zum Wortschatz", onFinish, tag = "vocab_placement_done")
         }
     }
 }

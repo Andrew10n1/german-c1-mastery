@@ -9,7 +9,6 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.example.MainActivity
@@ -38,7 +37,7 @@ class EditorialFirstOpenDeviceTest {
         compose.mainClock.autoAdvance = false
         staticFramesRequestedByTestRunner = false
         try {
-            val enter = compose.onNodeWithTag("sonare_welcome_start").performScrollTo().assertIsDisplayed()
+            val enter = compose.onNodeWithTag("sonare_welcome_start").assertIsDisplayed()
             frame("01-launch-before")
             enter.performClick()
             compose.mainClock.advanceTimeBy(168)
@@ -47,7 +46,13 @@ class EditorialFirstOpenDeviceTest {
             frame("02-entry-mid")
             compose.mainClock.advanceTimeBy(580)
             compose.onNodeWithTag("flow_start").assertIsDisplayed().performClick()
-            compose.mainClock.advanceTimeBy(410)
+            compose.mainClock.advanceTimeBy(160)
+            compose.onNodeWithTag("objektiv_picker").assertIsDisplayed()
+            assertEquals(pinned, skip.fetchSemanticsNode().boundsInRoot)
+            compose.onNodeWithTag("flow_back").assertIsDisplayed().performClick()
+            compose.mainClock.advanceTimeBy(160)
+            compose.onNodeWithTag("flow_start").assertIsDisplayed().performClick()
+            compose.mainClock.advanceTimeBy(430)
             compose.onNodeWithTag("objektiv_picker").assertIsDisplayed()
             assertEquals(pinned, skip.fetchSemanticsNode().boundsInRoot)
             frame("03-choices")

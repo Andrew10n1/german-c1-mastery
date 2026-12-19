@@ -16,6 +16,7 @@ import kotlinx.coroutines.launch
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -23,6 +24,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
@@ -32,6 +34,7 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import com.example.domain.engine.PlacementDictation
 import com.example.domain.engine.PlacementProduction
 import androidx.compose.material3.Text
@@ -47,6 +50,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import com.example.ui.ds.GlassChip
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -56,6 +60,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -63,6 +74,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.domain.engine.PlacementEngine
 import com.example.ui.MainViewModel
+import com.example.ui.ds.AppButton
 import com.example.ui.ds.BigScore
 import com.example.ui.ds.DaylightLabel
 import com.example.ui.ds.DaylightRadar
@@ -71,7 +83,6 @@ import com.example.ui.ds.DsButtonTone
 import com.example.ui.ds.DsSkeletonLines
 import com.example.ui.ds.GlassState
 import com.example.ui.ds.GlassTile
-import com.example.ui.ds.HeroDecor
 import com.example.ui.ds.Immersive
 import androidx.compose.foundation.layout.heightIn
 import com.example.ui.ds.ImmersiveButton
@@ -117,18 +128,16 @@ internal fun PlacementResultScreen(
 ) {
     val ac = SkillAccent.Schreiben // violet: Pruefung indigo read as flat navy in renders
     val cat = r.cat
-    Column(
-        Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 22.dp, vertical = 20.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
+    val details: @Composable () -> Unit = {
         Spacer(Modifier.height(18.dp))
         if (cat != null) {
             Text(if (checkIn) "DEIN CHECK-IN · SCHÄTZUNG" else "DEINE EINSTUFUNG · SCHÄTZUNG", style = DaylightLabel, color = ac.glow, modifier = Modifier.fillMaxWidth())
-            Spacer(Modifier.height(18.dp))
+            Spacer(Modifier.height(12.dp))
+            val levelSize = if (LocalDensity.current.fontScale > 1.25f) 46.sp else 64.sp
             Text(
                 cat.band.labelDe,
-                modifier = Modifier.fillMaxWidth().testTag("placement_band"),
-                style = daylightSerif(72.sp),
+                modifier = Modifier.fillMaxWidth().semantics { heading() }.testTag("placement_band"),
+                style = daylightSerif(levelSize),
                 color = Color.White
             )
             Text(cat.band.hintDe, modifier = Modifier.fillMaxWidth(), style = daylightSerif(22.sp), color = Color.White.copy(alpha = 0.85f))
@@ -281,9 +290,19 @@ internal fun PlacementResultScreen(
             color = Color.White.copy(alpha = 0.75f),
             modifier = Modifier.fillMaxWidth()
         )
-        Spacer(Modifier.height(18.dp))
-        ImmersiveButton(if (checkIn) "Zurück zu Fortschritt" else "Weiter zu Heute", onFinished, "placement_continue", accent = ac)
-        Spacer(Modifier.height(28.dp))
+    }
+    BackHandler(onBack = onFinished)
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
+        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())
+            .padding(horizontal = 22.dp, vertical = 16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            details()
+        }
+        Column(Modifier.fillMaxWidth().background(Immersive.Base).padding(horizontal = 22.dp, vertical = 10.dp)) {
+            Box(Modifier.fillMaxWidth().height(1.dp).background(Color.White.copy(alpha = .17f)))
+            Spacer(Modifier.height(9.dp))
+            ImmersiveButton(if (checkIn) "Zurück zu Fortschritt" else "Weiter zu Heute", onFinished,
+                "placement_continue", accent = ac)
+        }
     }
 }
 
@@ -327,7 +346,7 @@ private fun PlacementSpeakingAnswer(
             context.applicationContext.contentDataStore.data.first()[ContentPrefs.VOICE_RECORDING_CONSENT] ?: false
         }.getOrDefault(false)
     }
-    if (!speech.isAvailable) {
+    if (!speech.isAvailable && chosenOption == null) {
         // Practically unreachable (Sprechen items are filtered without on-device recognition); never fake a score.
         Text(
             "Spracherkennung auf dem Gerät ist nicht verfügbar. Diese Aufgabe kann hier nicht bewertet werden.",
@@ -498,30 +517,33 @@ internal fun placementProvenanceLine(cat: PlacementCat.Summary): String = when {
 }
 
 /** How far the level estimate has been narrowed (0..1); drives the bar. */
-internal fun placementPrecisionProgress(precision: Double): Float = precision.toFloat().coerceIn(0f, 1f)
+internal fun placementPrecisionProgress(precision: Double): Float =
+    if (precision.isFinite()) precision.coerceIn(0.0, 1.0).toFloat() else 0f
 
 @Composable
-private fun PlacementLoadingScreen(onLater: () -> Unit) {
+private fun PlacementLoadingScreen(onLater: () -> Unit, unavailable: Boolean = false) {
     PlacementChapter(.06f)
     BackHandler(onBack = onLater)
-    Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp, vertical = 20.dp)) {
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().padding(horizontal = 22.dp, vertical = 14.dp)) {
         PlacementControls(null, onLater)
         Spacer(Modifier.height(24.dp))
         Text("SONARE · EINSTUFUNG", style = DaylightLabel, color = SkillAccent.Pruefung.glow)
         Spacer(Modifier.height(10.dp))
-        Text("Dein Ausgangspunkt.", style = daylightSerif(30.sp), color = Color.White)
-        Spacer(Modifier.height(20.dp))
-        DsSkeletonLines(Modifier.fillMaxWidth(0.7f), lineCount = 4)
+        Text(if (unavailable) "Keine passende Aufgabe verfügbar" else "Aufgaben werden vorbereitet …",
+            style = daylightSerif(30.sp), color = Color.White, modifier = Modifier.semantics { heading() })
+        Spacer(Modifier.height(16.dp))
+        if (unavailable) Text("Es wurde kein Ergebnis erstellt.", style = LabelBody, color = Color.White)
+        else DsSkeletonLines(Modifier.fillMaxWidth(.7f), lineCount = 4)
     }
 }
 
-/** Shown for the moment between the last answer and the result; "Später" stays available in case scoring fails. */
+/** The result action has already been taken. Leaving this screen does not promise to cancel scoring. */
 @Composable
 private fun PlacementFinishingScreen(onLater: () -> Unit) {
     PlacementChapter(.79f)
     BackHandler(onBack = onLater)
-    Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp, vertical = 20.dp)) {
-        PlacementControls(null, onLater)
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().padding(horizontal = 22.dp, vertical = 14.dp)) {
+        PlacementControls(null, onLater, exitLabel = "Zurück")
         Spacer(Modifier.height(24.dp))
         Text("SONARE · EINSTUFUNG", style = DaylightLabel, color = SkillAccent.Schreiben.glow)
         Spacer(Modifier.height(10.dp))
@@ -537,7 +559,7 @@ private fun PlacementStaleScreen(onRestart: () -> Unit, onLater: () -> Unit) {
     PlacementChapter(.24f)
     BackHandler(onBack = onLater)
     val ac = SkillAccent.Schreiben // violet: Pruefung indigo read as flat navy in renders
-    Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp, vertical = 20.dp)) {
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().padding(horizontal = 22.dp, vertical = 14.dp)) {
         PlacementControls(null, onLater)
         Spacer(Modifier.height(24.dp))
         Text("EINSTUFUNG", style = DaylightLabel, color = ac.glow)
@@ -545,7 +567,7 @@ private fun PlacementStaleScreen(onRestart: () -> Unit, onLater: () -> Unit) {
         Text("Die Aufgaben haben sich geändert.", style = daylightSerif(30.sp), color = Color.White)
         Spacer(Modifier.height(10.dp))
         Text(
-            "Die Aufgabenfolge hat sich geändert. Starte die Einstufung neu.",
+            "Wenn du neu beginnst, ersetzt du den bisherigen Entwurf.",
             style = LabelBody,
             color = Color.White.copy(alpha = 0.8f)
         )
@@ -577,22 +599,29 @@ internal fun PlacementQuestionContent(
     var typed by rememberSaveable(item.id) { mutableStateOf("") }
     val context = LocalContext.current
     var player by remember(item.id) { mutableStateOf<android.media.MediaPlayer?>(null) }
+    var audioFailed by remember(item.id) { mutableStateOf(false) }
     DisposableEffect(item.id) { onDispose { runCatching { player?.release() }; player = null } }
-    Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp, vertical = 20.dp)) {
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().padding(horizontal = 22.dp, vertical = 14.dp)) {
         PlacementControls(onPrevious, onLater)
-        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())) {
+        val questionScroll = key(item.id) { rememberScrollState() }
+        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(questionScroll)) {
         Spacer(Modifier.height(6.dp))
         Text("SONARE · EINSTUFUNG", style = DaylightLabel, color = ac.glow)
         Spacer(Modifier.height(6.dp))
-        Text("Frage $number", style = daylightSerif(44.sp), color = Color.White, modifier = Modifier.testTag("placement_number"))
-        Spacer(Modifier.height(14.dp))
-        Box(Modifier.fillMaxWidth().height(5.dp).clip(RoundedCornerShape(3.dp)).background(Color.White.copy(alpha = 0.14f)).testTag("placement_progress")) {
+        Text("Frage $number", style = daylightSerif(39.sp), color = Color.White,
+            modifier = Modifier.semantics { heading() }.testTag("placement_number"))
+        Spacer(Modifier.height(12.dp))
+        Box(Modifier.fillMaxWidth().height(5.dp).clip(RoundedCornerShape(3.dp)).background(Color.White.copy(alpha = 0.14f))
+            .semantics {
+                contentDescription = "Genauigkeit der Schätzung"
+                progressBarRangeInfo = ProgressBarRangeInfo(if (progress.isFinite()) progress.coerceIn(0f, 1f) else 0f, 0f..1f)
+            }.testTag("placement_progress")) {
             Box(Modifier.fillMaxWidth(com.example.ui.ds.rememberSonareFill(progress, durationMs = 400)).fillMaxHeight().background(Brush.horizontalGradient(listOf(ac.glow, Color.White))))
         }
         Spacer(Modifier.height(26.dp))
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text((if (item.skill == PlacementEngine.PlacementSkill.GRAMMATIK) item.pillar.titleDe else item.skill.labelDe).uppercase(), style = DaylightLabel, color = Color.White.copy(alpha = 0.7f), modifier = Modifier.weight(1f, fill = false))
-            Spacer(Modifier.width(10.dp))
+        Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+            Text((if (item.skill == PlacementEngine.PlacementSkill.GRAMMATIK) item.pillar.titleDe else item.skill.labelDe).uppercase(),
+                style = DaylightLabel, color = Color.White.copy(alpha = 0.84f))
             GlassChip(if (item.modelDrafted) "modellgeschätzt" else "Originaltext", Modifier.testTag("placement_provenance"))
         }
         item.instructionDe?.let {
@@ -618,10 +647,13 @@ internal fun PlacementQuestionContent(
         Spacer(Modifier.height(22.dp))
         if (item.isDictation) {
             // Hören: one real recording, typed answer; scored word by word (PlacementDictation), fed to the CAT as right/wrong.
-            DsButton("Aufnahme abspielen", {
+            DsButton(if (audioFailed) "Erneut abspielen" else "Aufnahme abspielen", {
                 runCatching { player?.release() }
-                player = item.audioAsset?.let { playAssetAudio(context, it) }
+                player = runCatching { item.audioAsset?.let { playAssetAudio(context, it) } }.getOrNull()
+                audioFailed = player == null
             }, tone = DsButtonTone.Text, tag = "placement_audio_play")
+            if (audioFailed) Text("Die Aufnahme konnte nicht abgespielt werden.", style = LabelBody, color = Color.White,
+                modifier = Modifier.testTag("placement_audio_failed"))
             Spacer(Modifier.height(10.dp))
             BasicTextField(
                 value = typed,
@@ -634,9 +666,9 @@ internal fun PlacementQuestionContent(
             )
             if (chosenOption == null) {
                 Spacer(Modifier.height(12.dp))
-                ImmersiveButton("Antwort prüfen", {
+                AppButton("Antwort prüfen", {
                     onOptionChosen(PlacementDictation.chosenIndex(item.referenceTextDe.orEmpty(), typed))
-                }, "placement_dictation_submit", accent = ac)
+                }, enabled = typed.isNotBlank(), tag = "placement_dictation_submit")
             } else if (typed.isNotBlank()) {
                 Spacer(Modifier.height(8.dp))
                 val pct = (PlacementDictation.wordShare(item.referenceTextDe.orEmpty(), typed) * 100).toInt()
@@ -656,9 +688,9 @@ internal fun PlacementQuestionContent(
             )
             if (chosenOption == null) {
                 Spacer(Modifier.height(12.dp))
-                ImmersiveButton("Antwort prüfen", {
+                AppButton("Antwort prüfen", {
                     onOptionChosen(PlacementProduction.chosenIndex(item.acceptableAnswersDe, item.requiredWordsDe, typed))
-                }, "placement_production_submit", accent = ac)
+                }, enabled = typed.isNotBlank(), tag = "placement_production_submit")
             } else if (typed.isNotBlank()) {
                 Spacer(Modifier.height(8.dp))
                 Text(
@@ -690,7 +722,7 @@ internal fun PlacementQuestionContent(
                 if (chosenOption == item.correctIndex) (if (item.isDictation) "Gut verstanden." else "Richtig.") else "Nicht ganz.",
                 style = daylightSerif(24.sp),
                 color = Color.White,
-                modifier = Modifier.testTag("placement_verdict")
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }.testTag("placement_verdict")
             )
             Spacer(Modifier.height(6.dp))
             Text(
@@ -724,19 +756,32 @@ internal fun PlacementQuestionContent(
 
 /** Both controls stay outside the question's scroll; large text never squeezes them into one row. */
 @Composable
-private fun PlacementControls(previous: (() -> Unit)?, later: () -> Unit) {
-    val large = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.25f
-    val buttons: @Composable () -> Unit = {
-        if (previous != null) DsButton("Vorherige Frage", previous, tone = DsButtonTone.Text, tag = "placement_previous")
-        DsButton("Später", later, tone = DsButtonTone.Text, tag = "placement_later")
-    }
-    if (large && previous != null) {
-        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.End) { buttons() }
-    } else {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = if (previous == null) Arrangement.End else Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically) { buttons() }
+private fun PlacementControls(previous: (() -> Unit)?, later: () -> Unit, exitLabel: String = "Später") {
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val stacked = previous != null && (maxWidth < 295.dp || LocalDensity.current.fontScale > 1.25f)
+        val prior: @Composable () -> Unit = {
+            if (previous != null) DsButton("Vorherige Frage", previous, tone = DsButtonTone.Text, tag = "placement_previous")
+        }
+        val exit: @Composable () -> Unit = { DsButton(exitLabel, later, tone = DsButtonTone.Text, tag = "placement_later") }
+        if (stacked) Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.End) { exit(); prior() }
+        else Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically) {
+            if (previous == null) Spacer(Modifier.width(1.dp)) else prior()
+            exit()
+        }
     }
 }
+
+/** When a terminal draft is reopened, surface its last saved answer rather than submitting it. */
+internal fun placementReviewIndex(savedIndex: Int, answerCount: Int, hasNext: Boolean): Int = when {
+    savedIndex in 0 until answerCount -> savedIndex
+    !hasNext && answerCount > 0 -> answerCount - 1
+    else -> -1
+}
+
+/** A terminal estimate alone is not a request to save a result. */
+internal fun placementCanSubmit(requested: Boolean, answerCount: Int, hasNext: Boolean): Boolean =
+    requested && answerCount > 0 && !hasNext
 
 /**
  * The adaptive flow. `saved` is the encoded [PlacementCat.State]; `viewIndex` is -1 for the open
@@ -752,7 +797,8 @@ private fun PlacementAdaptiveFlow(
     checkIn: Boolean = false
 ) {
     var saved by rememberSaveable { mutableStateOf(viewModel.placementDraft(checkIn) ?: PlacementCat.State(System.nanoTime()).encode()) }
-    var viewIndex by rememberSaveable { mutableStateOf(-1) }
+    var savedReviewIndex by rememberSaveable { mutableStateOf(-1) }
+    var finishRequested by rememberSaveable { mutableStateOf(false) }
     // Scored placement (15 Dec 2026): without an on-device speech recogniser, Sprechen items are not asked and the
     // skill is honestly reported as not measured. The learner can also decline the microphone mid-run: skipSpeaking
     // drops every UNANSWERED Sprechen item (answers already given stay and count) and the run goes on; the result
@@ -780,7 +826,8 @@ private fun PlacementAdaptiveFlow(
             onLater = onLater,
             onRestart = {
                 saved = PlacementCat.State(System.nanoTime()).encode()
-                viewIndex = -1
+                savedReviewIndex = -1
+                finishRequested = false
                 skipSpeaking = false
                 viewModel.savePlacementDraft(null, checkIn)
                 viewModel.savePlacementSkipSpeaking(false, checkIn)
@@ -791,10 +838,10 @@ private fun PlacementAdaptiveFlow(
     val answered = state.responses
     val current = remember(saved, askable) { PlacementCat.nextItem(askable, state, config) }
     val estimate = remember(saved, askable) { PlacementCat.estimate(askable, state, config) }
-    val reviewing = viewIndex in answered.indices
-    val finished = !reviewing && current == null && answered.isNotEmpty()
+    val viewIndex = placementReviewIndex(savedReviewIndex, answered.size, hasNext = current != null)
+    val reviewing = viewIndex >= 0
 
-    if (finished) {
+    if (placementCanSubmit(finishRequested, answered.size, hasNext = current != null)) {
         // Idempotent: a restored process submits the same state again. A skipped skill is excluded the same way
         // as during the run, so the submitted result matches what the learner saw.
         LaunchedEffect(saved) {
@@ -810,22 +857,23 @@ private fun PlacementAdaptiveFlow(
     val shownItem: PlacementEngine.PlacementItem? =
         if (reviewing) itemById[answered[viewIndex].itemId] else current
     if (shownItem == null) {
-        PlacementLoadingScreen(onLater)
+        PlacementLoadingScreen(onLater, unavailable = true)
         return
     }
     val chosen: Int? = if (reviewing) answered[viewIndex].chosenIndex else null
     val number = if (reviewing) viewIndex + 1 else answered.size + 1
     val lastAnswered = reviewing && viewIndex == answered.size - 1
-    val endsHere = lastAnswered && estimate.stopReason != null
+    val endsHere = lastAnswered && current == null
     val previous: (() -> Unit)? = when {
-        reviewing && viewIndex > 0 -> ({ viewIndex -= 1 })
-        !reviewing && answered.isNotEmpty() -> ({ viewIndex = answered.size - 1 })
+        reviewing && viewIndex > 0 -> ({ savedReviewIndex = viewIndex - 1 })
+        !reviewing && answered.isNotEmpty() -> ({ savedReviewIndex = answered.size - 1 })
         else -> null
     }
     // Hardware Back steps back through the answered questions first, then leaves.
     BackHandler { previous?.invoke() ?: onLater() }
     // Time from the question appearing to the answer, for the response log (reset after a process restart: logged as short).
     val shownAt = remember(shownItem.id) { android.os.SystemClock.elapsedRealtime() }
+    val displayedDraft = saved
     PlacementQuestionContent(
         item = shownItem,
         number = number,
@@ -835,17 +883,24 @@ private fun PlacementAdaptiveFlow(
         onPrevious = previous,
         onLater = onLater,
         onOptionChosen = { optionIndex ->
-            val next = state.with(PlacementCat.Response(shownItem.id, optionIndex))
-            saved = next.encode()
-            viewModel.savePlacementDraft(saved, checkIn)
-            viewModel.logPlacementResponse(state, next, checkIn, android.os.SystemClock.elapsedRealtime() - shownAt, config)
-            viewIndex = next.responses.size - 1
+            if (!reviewing && saved == displayedDraft && optionIndex in shownItem.options.indices) {
+                val next = state.with(PlacementCat.Response(shownItem.id, optionIndex))
+                saved = next.encode()
+                viewModel.savePlacementDraft(saved, checkIn)
+                viewModel.logPlacementResponse(state, next, checkIn, android.os.SystemClock.elapsedRealtime() - shownAt, config)
+                savedReviewIndex = next.responses.lastIndex
+            }
         },
-        onNext = { viewIndex = if (viewIndex < answered.size - 1) viewIndex + 1 else -1 },
-        onSkipSpeaking = {
+        onNext = {
+            if (endsHere) finishRequested = true
+            else savedReviewIndex = if (viewIndex < answered.lastIndex) viewIndex + 1 else -1
+        },
+        onSkipSpeaking = if (reviewing || skipSpeaking) null else ({
             skipSpeaking = true
+            // The last askable question may have been skipped. In that case review the saved answer;
+            // only the learner's result action can submit the assessment.
             viewModel.savePlacementSkipSpeaking(true, checkIn)
-        }
+        })
     )
 }
 
@@ -877,6 +932,7 @@ fun PlacementScreen(
     Box(Modifier.fillMaxSize().background(Immersive.Base).testTag("placement")) {
         if (camera != null) EditorialCityWindow(camera, Modifier.fillMaxWidth().height(260.dp), ink = Immersive.Base,
             grade = .70f, exposeWitnessTag = false, chapterDepth = settled)
+        Box(Modifier.matchParentSize().sonareAperture(depth = { settled.value }, strength = .48f))
         androidx.compose.runtime.CompositionLocalProvider(LocalPlacementChapter provides { depth -> chapter = depth }) {
             val r = result ?: if (leaving) held else null
             when {

@@ -7,12 +7,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.data.resource.Fachgebiet
 import com.example.ui.MainViewModel
 
-/**
- * Dein Deutsch route (3 Dec 2026, Instinct, lane I; UNCOMPILED until CI): adapts MainViewModel
- * (Lane M's Fachgebiet state) to [PersonalisationFlow]. Used for first start and from the Heute
- * chip and the Profil row. The first-day lines are built from the picks (reading, listening,
- * speaking); real item titles come from the ranking later.
- */
 @Composable
 fun PersonalisationRoute(
     viewModel: MainViewModel,
@@ -28,7 +22,7 @@ fun PersonalisationRoute(
         }
     }
     val chosen = options.filter { it.id in fields }.map { it.label }
-    val first = chosen.firstOrNull() ?: "dein Feld"
+    val first = chosen.firstOrNull()
     val second = chosen.getOrNull(1) ?: first
     PersonalisationFlow(
         options = options,
@@ -36,15 +30,14 @@ fun PersonalisationRoute(
         weights = weights,
         onToggle = viewModel::toggleContentField,
         onWeight = viewModel::setContentFieldWeight,
-        dayLines = listOf(
-            DayLine("08:10", "Lies: ein Text zu $first", "Lesen"),
-            DayLine("12:30", "Hör: ein Gespräch zu $second", "Hören"),
-            DayLine("19:00", "Sprich: dein Alltag in $first", "Sprechen")
+        dayLines = if (first == null) emptyList() else listOf(
+            DayLine("", "Ein Text zum Thema $first", "Lesen"),
+            DayLine("", "Ein Gespräch zum Thema $second", "Hören"),
+            DayLine("", "Erzähl etwas zum Thema $first", "Sprechen")
         ),
         onFinish = onFinish,
-        payoff = { "Heute: Texte und Gespräche zu ${it.label}" },
+        payoff = { "Thema: ${it.label}" },
         soundEnabled = tick,
-        sentence = personalSentence(chosen, emptyList(), null),
         onSkip = onSkip
     )
 }

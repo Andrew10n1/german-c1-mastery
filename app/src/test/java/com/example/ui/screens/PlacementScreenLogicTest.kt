@@ -39,4 +39,29 @@ class PlacementScreenLogicTest {
         assertFalse(placementProvenanceLine(summary(0.6f, null, 8, 0)).contains("modellgeschätzt"))
         assertTrue(placementProvenanceLine(summary(0.6f, null, 0, 9)).startsWith("Alle 9"))
     }
+
+    @Test fun terminalDraftSurvivesLeaveAndReturnWithoutPermissionToSubmit() {
+        val item = PlacementEngine.PlacementItem(
+            "saved-question", C1Pillar.NOMINALISIERUNG, 1, "Was passt?", listOf("das Buch", "dem Buch"), 0, "Nominativ."
+        )
+        val bank = listOf(item)
+        val draft = PlacementCat.State(seed = 21L).with(PlacementCat.Response(item.id, 1))
+        val restored = checkNotNull(PlacementCat.State.decode(draft.encode()))
+        val hasNext = PlacementCat.nextItem(bank, restored) != null
+        assertFalse(hasNext)
+        assertEquals(listOf(PlacementCat.Response(item.id, 1)), restored.responses)
+        assertEquals(0, placementReviewIndex(savedIndex = -1, answerCount = restored.responses.size, hasNext = hasNext))
+        assertFalse(placementCanSubmit(requested = false, answerCount = restored.responses.size, hasNext = hasNext))
+        assertTrue(placementCanSubmit(requested = true, answerCount = restored.responses.size, hasNext = hasNext))
+    }
+
+    @Test fun activeOrUnansweredDraftCannotCreatePlacementCredit() {
+        assertEquals(-1, placementReviewIndex(savedIndex = -1, answerCount = 2, hasNext = true))
+        assertEquals(0, placementReviewIndex(savedIndex = 0, answerCount = 2, hasNext = false))
+        assertEquals(1, placementReviewIndex(savedIndex = 7, answerCount = 2, hasNext = false))
+        assertEquals(-1, placementReviewIndex(savedIndex = -1, answerCount = 0, hasNext = false))
+        assertFalse(placementCanSubmit(requested = true, answerCount = 2, hasNext = true))
+        assertFalse(placementCanSubmit(requested = true, answerCount = 0, hasNext = false))
+    }
+
 }
