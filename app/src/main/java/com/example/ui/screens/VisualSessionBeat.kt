@@ -383,9 +383,11 @@ fun VisualSessionBeat(
                         }
                     }
                     VisualBeatType.VISUAL_MEDIA -> {
-                        renderVisualMediaBeat(beat, pillarColor, onRecordMediaMission, onWordTapped, audioController, controlState.savedVocabularyWords, onListeningFreeResponse) {
-                            onBeatCompleted(beat.id, beat.beatType.name)
-                        }
+                        renderVisualMediaBeat(
+                            beat, pillarColor, onRecordMediaMission, onWordTapped, audioController,
+                            controlState.savedVocabularyWords, onListeningFreeResponse,
+                            onComplete = { onBeatCompleted(beat.id, beat.beatType.name) }
+                        )
                     }
                     VisualBeatType.VISUAL_TEMPO -> {
                         renderVisualTempoBeat(beat, pillarColor, onSkipStep) {
