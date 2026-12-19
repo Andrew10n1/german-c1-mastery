@@ -271,8 +271,9 @@ internal fun androidx.compose.foundation.layout.ColumnScope.MirrorPane(
     var failed by remember(clip.id) { mutableStateOf(false) }
     var preparing by remember(clip.id) { mutableStateOf(true) }
     var playing by remember(clip.id) { mutableStateOf(false) }
+    var seeking by remember(clip.id) { mutableStateOf(false) }
     var playbackReachedCue by remember(clip.id, index) { mutableStateOf(false) }
-    var partialPlaybackSeen by remember(clip.id, index) { mutableStateOf(false) }
+    var tempoReceipt by remember(clip.id, index) { mutableStateOf<TempoCueReceipt?>(null) }
     var consent by remember { mutableStateOf<Boolean?>(null) }
     var consentError by remember { mutableStateOf(false) }
     var captureError by remember(clip.id, index) { mutableStateOf<String?>(null) }
@@ -280,8 +281,9 @@ internal fun androidx.compose.foundation.layout.ColumnScope.MirrorPane(
     var requestedReload by remember(clip.id) { mutableIntStateOf(0) }
     val haptic = rememberResultHaptics()
     val speech = rememberGermanSpeechRecognizerController(onDeviceOnly = embedded)
-    val player = remember(clip.id) { HoerbuchPlayer(context, onError = { failed = true; ready = false; preparing = false; playing = false }) }
-    val line = lines.getOrNull(index)
+    val player = remember(clip.id) { HoerbuchPlayer(context, onError = { failed = true; ready = false; preparing = false; playing = false; seeking = false }) }
+    val shownIndex = index
+    val line = lines.getOrNull(shownIndex)
     val audioPlayable = ready && !failed && line != null && player.durationMs() >= line.endMs
     val activeRoom = active && !paused
 
@@ -292,7 +294,7 @@ internal fun androidx.compose.foundation.layout.ColumnScope.MirrorPane(
         speech.cancelListening()
         if (hadCapture) captureError = "Aufnahme beendet. Du kannst es erneut versuchen."
     }
-    fun pauseOriginal() { player.pause(); player.clearSegment(); playing = false }
+    fun pauseOriginal() { player.pause(); player.clearSegment(); playing = false; seeking = false; tempoReceipt = null }
     DisposableEffect(player) { onDispose { player.release() } }
     DisposableEffect(lifecycle) {
         val observer = LifecycleEventObserver { _, event ->
@@ -324,33 +326,45 @@ internal fun androidx.compose.foundation.layout.ColumnScope.MirrorPane(
     }
 
     fun playLine() {
-        if (!activeRoom || !audioPlayable || armedFor >= 0) return
-        partialPlaybackSeen = false
+        if (!activeRoom || !audioPlayable || armedFor >= 0 || seeking) return
+        tempoReceipt = TempoCueReceipt(line.startMs, line.endMs)
         player.setSpeed(speed)
-        playing = player.playSegment(line.startMs, line.endMs)
-        if (!playing) { ready = false; failed = true; preparing = false }
+        seeking = true
+        player.playSegmentAfterSeek(line.startMs, line.endMs) { started ->
+            seeking = false
+            playing = started
+            if (!started) { ready = false; failed = true; preparing = false }
+        }
     }
-    // One autoplay per newly prepared cue. Pause and mic retry do not start the original again.
+    // Daily playback needs a deliberate tap. Standalone can start a new cue as before.
     LaunchedEffect(ready, index) {
-        if (audioPlayable && marks.isEmpty()) playLine()
+        if (!embedded && audioPlayable && marks.isEmpty()) playLine()
     }
-    // Tick only while playing. A prepared file or a seek to the end alone is not playback evidence.
+    LaunchedEffect(seeking) {
+        if (seeking) {
+            delay(6_000)
+            if (seeking) { pauseOriginal(); ready = false; failed = true }
+        }
+    }
+    // Only steady playback across this actual cue can unlock recognition. A
+    // late seek, premature stop or a jump to the end does not count.
     LaunchedEffect(player, playing, index) {
-        val cue = line ?: return@LaunchedEffect
         while (playing) {
-            delay(60)
-            val position = player.positionMs()
-            if (player.isPlaying() && position > cue.startMs && position < cue.endMs) partialPlaybackSeen = true
+            val activePlayback = player.isPlaying()
+            val reachedEnd = tempoReceipt?.sample(player.positionMs(), activePlayback) == true
             if (player.tickSegment()) {
-                playbackReachedCue = partialPlaybackSeen
+                playbackReachedCue = playbackReachedCue || reachedEnd
                 playing = false
-            } else if (!player.isPlaying()) {
+                tempoReceipt = null
+                if (!playbackReachedCue) captureError = "Die Zeile wurde nicht vollständig abgespielt. Hör sie noch einmal an."
+            } else if (!activePlayback) {
                 pauseOriginal()
             }
+            if (playing) delay(60)
         }
     }
 
-    val canCapture = activeRoom && audioPlayable && playbackReachedCue && !playing && consent == true && speech.isAvailable
+    val canCapture = activeRoom && audioPlayable && playbackReachedCue && !playing && !seeking && consent == true && speech.isAvailable
     fun startCapture() {
         if (!canCapture || armedFor >= 0) return
         captureError = null
@@ -391,7 +405,8 @@ internal fun androidx.compose.foundation.layout.ColumnScope.MirrorPane(
             haptic(ShadowingResultLogic.hapticFor(heard * 100 / total))
         }
     }
-    fun next() {
+    fun next(expectedIndex: Int) {
+        if (index != expectedIndex || !activeRoom || armedFor >= 0) return
         val (heard, total) = schnellHoerenHeard(marks)
         cancelCapture(); pauseOriginal()
         heardSum += heard; totalSum += total
@@ -445,6 +460,7 @@ internal fun androidx.compose.foundation.layout.ColumnScope.MirrorPane(
             armedFor >= 0 -> "Aufnahme wird ausgewertet"
             playbackReachedCue -> "Sprich die Zeile nach"
             preparing -> "Original wird geladen …"
+            seeking -> "Der Ausschnitt wird gesucht …"
             playing -> "Hör dir das Original an"
             else -> "Spiel zuerst das Original ab"
         }
@@ -506,15 +522,15 @@ internal fun androidx.compose.foundation.layout.ColumnScope.MirrorPane(
         }
     }
     Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.Bottom) {
-        SchnellRoundAction(if (playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, if (playing) "Pause" else "Original",
-            56.dp, "schnell_hoeren_original", enabled = activeRoom && audioPlayable && armedFor < 0) { if (playing) pauseOriginal() else playLine() }
+        SchnellRoundAction(if (playing || seeking) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, if (seeking) "Abbrechen" else if (playing) "Pause" else "Original",
+            56.dp, "schnell_hoeren_original", enabled = activeRoom && audioPlayable && armedFor < 0) { if (playing || seeking) pauseOriginal() else { captureError = null; playLine() } }
         SchnellRoundAction(
             when { speech.isListening -> Icons.Rounded.Stop; marks.isNotEmpty() -> Icons.Rounded.Refresh; else -> Icons.Rounded.Mic },
             when { speech.isListening -> "Stopp"; marks.isNotEmpty() -> "Nochmal"; else -> "Sprechen" },
             80.dp, "schnell_hoeren_record", primary = true, enabled = speech.isListening || (canCapture && armedFor < 0 && permissionRequestedFor < 0)
         ) { toggleRecord() }
         SchnellRoundAction(Icons.AutoMirrored.Rounded.ArrowForward, if (marks.isNotEmpty()) "Weiter" else "Auslassen", 56.dp, "schnell_hoeren_next",
-            enabled = activeRoom && armedFor < 0) { next() }
+            enabled = activeRoom && armedFor < 0) { next(shownIndex) }
     }
 }
 

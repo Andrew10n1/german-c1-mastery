@@ -2,6 +2,8 @@ package com.example.ui.screens
 
 import android.content.Context
 import android.media.MediaPlayer
+import android.os.Build
+import kotlin.math.abs
 import android.widget.Toast
 
 /**
@@ -17,6 +19,7 @@ internal class HoerbuchPlayer(
     private val onError: () -> Unit = {}
 ) {
     private var mp: MediaPlayer? = null
+    private var seekGeneration = 0
 
     init {
         // 8 Dec 2026 (Verlauf): playback time feeds the weekly listening minutes. Counts only while the clip really runs.
@@ -41,14 +44,8 @@ internal class HoerbuchPlayer(
             context.assets.openFd(assetPath).use { fd ->
                 created = MediaPlayer().apply {
                     setDataSource(fd.fileDescriptor, fd.startOffset, fd.length)
-                    setOnCompletionListener { segmentEndMs = -1L; counting(false); onCompleted() }
-                    setOnErrorListener { player, _, _ ->
-                        runCatching { player.release() }
-                        if (mp === player) mp = null
-                        counting(false)
-                        onError()
-                        true
-                    }
+                    setOnCompletionListener(::onPlayerCompleted)
+                    setOnErrorListener { player, _, _ -> onPlayerError(player) }
                     prepare()
                 }
             }
@@ -70,14 +67,8 @@ internal class HoerbuchPlayer(
         try {
             val created = MediaPlayer()
             mp = created
-            created.setOnCompletionListener { segmentEndMs = -1L; counting(false); onCompleted() }
-            created.setOnErrorListener { player, _, _ ->
-                runCatching { player.release() }
-                if (mp === player) mp = null
-                counting(false)
-                onError()
-                true
-            }
+            created.setOnCompletionListener(::onPlayerCompleted)
+            created.setOnErrorListener { player, _, _ -> onPlayerError(player) }
             created.setOnPreparedListener { if (mp === created) onReady() }
             created.setDataSource(url)
             created.prepareAsync()
@@ -85,6 +76,21 @@ internal class HoerbuchPlayer(
             release()
             onError()
         }
+    }
+
+    private fun onPlayerCompleted(player: MediaPlayer) {
+        if (mp !== player) return
+        segmentEndMs = -1L
+        counting(false)
+        onCompleted()
+    }
+
+    private fun onPlayerError(player: MediaPlayer): Boolean {
+        if (mp === player) {
+            release()
+            onError()
+        }
+        return true
     }
 
     fun durationMs(): Long = runCatching { mp?.duration?.toLong() ?: 0L }.getOrDefault(0L).coerceAtLeast(0L)
@@ -115,6 +121,31 @@ internal class HoerbuchPlayer(
         return play()
     }
 
+    /** Queue a precise seek and start only once the active decoder reaches the requested cue. */
+    fun playSegmentAfterSeek(startMs: Long, endMs: Long, onStarted: (Boolean) -> Unit) {
+        val player = mp
+        if (player == null || startMs < 0 || endMs <= startMs || endMs > durationMs()) { onStarted(false); return }
+        val generation = ++seekGeneration
+        fun start() {
+            if (mp !== player || seekGeneration != generation) return
+            runCatching { player.setOnSeekCompleteListener(null) }
+            if (abs(positionMs() - startMs) > 260L) { onStarted(false); return }
+            segmentEndMs = endMs
+            val started = play()
+            if (!started) segmentEndMs = -1L
+            onStarted(started)
+        }
+        if (abs(positionMs() - startMs) <= 25L) { start(); return }
+        runCatching {
+            player.setOnSeekCompleteListener { start() }
+            if (Build.VERSION.SDK_INT >= 26) player.seekTo(startMs, MediaPlayer.SEEK_CLOSEST)
+            else @Suppress("DEPRECATION") player.seekTo(startMs.toInt())
+        }.onFailure {
+            clearSegment()
+            onStarted(false)
+        }
+    }
+
     /** Call every ~60 ms while a sentence repeats: pauses at the sentence end. True when it stopped. */
     fun tickSegment(): Boolean {
         val end = segmentEndMs
@@ -127,7 +158,9 @@ internal class HoerbuchPlayer(
     }
 
     fun clearSegment() {
+        ++seekGeneration
         segmentEndMs = -1L
+        runCatching { mp?.setOnSeekCompleteListener(null) }
     }
 
     fun setSpeed(value: Float) {
@@ -142,9 +175,10 @@ internal class HoerbuchPlayer(
 
     fun release() {
         counting(false)
-        runCatching { mp?.release() }
+        val player = mp
         mp = null
-        segmentEndMs = -1L
+        clearSegment()
+        runCatching { player?.release() }
     }
 }
 

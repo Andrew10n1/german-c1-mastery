@@ -31,6 +31,7 @@ import com.example.domain.engine.FastSpeechDictation
 import com.example.domain.engine.TempoStepPlanner
 import com.example.domain.model.C1Pillar
 import com.example.ui.screens.HoerbuchPlayer
+import com.example.ui.screens.TempoCueReceipt
 import com.example.ui.screens.renderVisualTempoBeat
 import com.example.ui.screens.schnellHoerenCues
 import com.example.ui.screens.tempoCandidates
@@ -205,7 +206,7 @@ class SonareNativeTempoPlaybackProbeTest {
         val clips = NativeSpeedClipsLoader.load(context).getOrThrow().clips
         val (clip, line) = requireNotNull(clips.asSequence().mapNotNull { clip ->
             FastSpeechDictation.lines(schnellHoerenCues(clip), max = TempoStepPlanner.LINES)
-                .firstOrNull { it.endMs - it.startMs >= 2_500 }?.let { clip to it }
+                .firstOrNull { it.startMs > 0 && it.endMs - it.startMs >= 2_500 }?.let { clip to it }
         }.firstOrNull()) { "Shipped catalogue did not contain a playable probe cue" }
         val prepared = CountDownLatch(1)
         val failed = AtomicBoolean(false)
@@ -219,23 +220,28 @@ class SonareNativeTempoPlaybackProbeTest {
             val player = requireNotNull(cleanup)
             assertTrue("Public original timed out (${clip.id})", prepared.await(50, TimeUnit.SECONDS))
             assertFalse("Could not prepare public original (${clip.id})", failed.get())
+            val seekComplete = CountDownLatch(1)
+            val startedAfterSeek = AtomicBoolean(false)
             runner.runOnMainSync {
                 assertTrue("Cue outside decoded stream (${clip.id})", player.durationMs() >= line.endMs)
                 player.setSpeed(1f)
-                assertTrue("Cue did not start (${clip.id})", player.playSegment(line.startMs, line.endMs))
+                player.playSegmentAfterSeek(line.startMs, line.endMs) {
+                    startedAfterSeek.set(it)
+                    seekComplete.countDown()
+                }
             }
+            assertTrue("Cue did not start after its seek (${clip.id})", seekComplete.await(8, TimeUnit.SECONDS) && startedAfterSeek.get())
+            val receipt = TempoCueReceipt(line.startMs, line.endMs)
             var firstPosition: Long? = null
             var position = -1L
-            var advanced = false
+            var reached = false
             var stoppedAtCue = false
             val deadline = SystemClock.elapsedRealtime() + 20_000
             while (SystemClock.elapsedRealtime() < deadline && !stoppedAtCue && !failed.get()) {
                 runner.runOnMainSync {
                     position = player.positionMs()
-                    if (player.isPlaying() && position >= line.startMs - 300) {
-                        val first = firstPosition
-                        if (first == null) firstPosition = position else if (position - first >= 300) advanced = true
-                    }
+                    if (firstPosition == null) firstPosition = position
+                    if (receipt.sample(position, player.isPlaying())) reached = true
                     if (player.tickSegment()) {
                         position = player.positionMs()
                         stoppedAtCue = !player.isPlaying() && position >= line.endMs
@@ -245,7 +251,7 @@ class SonareNativeTempoPlaybackProbeTest {
             }
             val evidence = "clip=${clip.id} cue=${line.startMs}..${line.endMs} ms first=$firstPosition last=$position"
             assertFalse("Playback error: $evidence", failed.get())
-            assertTrue("Decoder position did not advance inside the cue: $evidence", advanced)
+            assertTrue("The in-app cursor rule did not qualify this cue: $evidence", reached)
             assertTrue("Segment did not stop at its boundary: $evidence", stoppedAtCue)
             android.util.Log.i("NativeTempoProbe", "PASS $evidence")
         } finally {
