@@ -36,6 +36,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -56,6 +57,7 @@ import com.example.audio.rememberHybridC1AudioController
 import com.example.domain.engine.DailySessionBeat
 import com.example.domain.engine.MasterControlState
 import com.example.domain.engine.SessionController
+import com.example.domain.engine.SessionResumePlanner
 import com.example.domain.model.AdaptiveProductionPrompt
 import com.example.domain.model.C1Pillar
 import com.example.domain.model.C1QuizItem
@@ -172,13 +174,16 @@ fun SessionPlayerScreen(
     // completed. Never on resume (restored ids, initialBeatIndex > 0, or a
     // completed beat all skip the cover), and never re-shown after the first
     // beat completes. Dismissal is a tap on "Beginnen", never a timer.
-    val shouldShowCover = initialBeatIndex == 0 &&
+    // Keep dismissal when Android recreates this navigation entry before any
+    // beat is resolved. A new day's queue or a different queue still gets its cover.
+    // This is only UI state: beginning the cover never records a completed step.
+    val coverKey = "${currentLocalEpochDay()}:${SessionResumePlanner.queueSignature(queue)}"
+    var begunQueueKey by rememberSaveable { mutableStateOf<String?>(null) }
+    val showCover = initialBeatIndex == 0 &&
         restoredCompletedBeatIds.isEmpty() &&
         restoredSkippedBeatIds.isEmpty() &&
-        session.completedCount == 0
-    var showCover by remember(initialBeatIndex, restoredCompletedBeatIds, restoredSkippedBeatIds) {
-        mutableStateOf(shouldShowCover)
-    }
+        session.completedCount == 0 &&
+        begunQueueKey != coverKey
     val coverBeat = session.activeBeat
     // Hero-sentence module, resolved the same way VisualSessionBeat resolves
     // it (orderedModules first, repository fallback) — guarded against an
@@ -394,7 +399,7 @@ fun SessionPlayerScreen(
                             val beat = session.queuedBeats[index]
                             if (SessionStepTitles.usesGrammarDeckLabel(beat)) SessionStepTitles.dailyCover(beat) else title
                         },
-                    onBegin = { showCover = false },
+                    onBegin = { begunQueueKey = coverKey },
                     onExit = {
                         stopAudio()
                         com.example.ui.sound.FocusStageSoundManager.stopAmbience()
