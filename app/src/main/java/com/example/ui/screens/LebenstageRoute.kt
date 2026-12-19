@@ -2,6 +2,13 @@ package com.example.ui.screens
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.example.audio.rememberHybridC1AudioController
 import com.example.domain.errorjournal.MistakeCategory
 import com.example.domain.lebenstag.LifeScene
@@ -23,16 +30,25 @@ fun LebenstageRoute(
     onMissedPhrase: (String, String, String) -> Unit,
     onUsedPhrase: (String) -> Unit,
     onDictationMiss: (String, String) -> Unit,
-    onJournal: (MistakeCategory, String, String, String) -> Unit
+    onJournal: (suspend (MistakeCategory, String, String, String) -> Boolean)? = null
 ) {
     val audio = rememberHybridC1AudioController()
-    DisposableEffect(Unit) { onDispose { audio.stop() } }
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    var requested by remember(audio) { mutableStateOf<String?>(null) }
+    fun stop() { requested = null; audio.stop() }
+    DisposableEffect(lifecycle, audio) {
+        val observer = LifecycleEventObserver { _, e ->
+            if (e == Lifecycle.Event.ON_STOP || e == Lifecycle.Event.ON_DESTROY) stop()
+        }
+        lifecycle.addObserver(observer)
+        onDispose { lifecycle.removeObserver(observer); stop() }
+    }
     LebenstageScreen(
-        onBack = { audio.stop(); onBack() },
-        onPlayScene = { scene, speed -> audio.playDialogueScene(sceneVoiceExercise(scene), speed) },
-        onStopScene = { audio.stop() },
-        isScenePlaying = { scene -> (audio.isPlaying || audio.isLoading) && audio.activeKey == "dlg_${sceneVoiceId(scene)}" },
-        sceneAudioError = audio.errorMessage,
+        onBack = { stop(); onBack() },
+        onPlayScene = { scene, speed -> requested = scene.id; audio.playDialogueScene(sceneVoiceExercise(scene), speed) },
+        onStopScene = ::stop,
+        isScenePlaying = { scene -> requested == scene.id && (audio.isPlaying || audio.isLoading) && audio.activeKey == "dlg_${sceneVoiceId(scene)}" },
+        sceneAudioError = { scene -> audio.errorMessage.takeIf { requested == scene.id && audio.activeKey == "dlg_${sceneVoiceId(scene)}" } },
         onSpeak = onSpeak,
         onMissedPhrase = onMissedPhrase,
         onUsedPhrase = onUsedPhrase,

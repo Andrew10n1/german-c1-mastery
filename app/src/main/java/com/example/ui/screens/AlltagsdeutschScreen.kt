@@ -598,7 +598,8 @@ private sealed interface ListenState {
 
 /** Fast informal speech from a real talk podcast that fits the pack, as a speed-controlled dictation. */
 @Composable
-internal fun AlltagListeningRoom(packId: String, pool: List<AlltagExpression>, onMiss: (String, String) -> Unit) {
+internal fun AlltagListeningRoom(packId: String, pool: List<AlltagExpression>, onMiss: (String, String) -> Unit,
+    onCheckedOriginal: () -> Unit = {}) {
     val context = LocalContext.current
     var attempt by rememberSaveable(packId) { mutableIntStateOf(0) }
     val state by produceState<ListenState>(ListenState.Loading, packId, attempt) {
@@ -634,7 +635,10 @@ internal fun AlltagListeningRoom(packId: String, pool: List<AlltagExpression>, o
             }
             Spacer(Modifier.height(12.dp))
             val cues = remember(s.transcript, pool) { AlltagListening.dictationCues(s.transcript.cues, pool) }
-            FastSpeechDiktatSection(s.episode.audioUrl, cues, seedKey = "alltag:" + s.transcript.sourceUrl, onMiss = onMiss)
+            val publisher = s.transcript.provenance == "PUBLISHER_SUPPLIED_UNVERIFIED_TRANSCRIPT"
+            FastSpeechDiktatSection(s.episode.audioUrl, cues, seedKey = "alltag:" + s.transcript.sourceUrl,
+                onMiss = onMiss, publisherEvidence = publisher, onCheckedOriginal = onCheckedOriginal,
+                noteDe = if (publisher) null else "Text: automatische Mitschrift, modellgeschätzt. Der Vergleich zählt nicht als Hörergebnis.")
             Spacer(Modifier.height(12.dp))
             ImmersiveButton("Andere Folge", { attempt++ }, "alltag_listen_next", primary = false, accent = SkillAccent.Sprechen)
         }

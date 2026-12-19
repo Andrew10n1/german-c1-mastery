@@ -2192,6 +2192,7 @@ class MainViewModel internal constructor(
                     File(getApplication<Application>().filesDir, "my-sources"),
                     // 9 Dec 2026 (BA-04): cached AI feedback on the learner's own texts quotes their sentences.
                     File(getApplication<Application>().filesDir, "own_text_feedback"),
+                    File(getApplication<Application>().filesDir, com.example.ui.screens.LifeDayProgressStorage.DIR),
                     // 11 Dec 2026 (engine audit 5): stack traces carry exception messages that can quote learner text.
                     File(getApplication<Application>().filesDir, "crash-reports"),
                     // 12 Dec 2026 (wave 4): saved sentence cards (text + clips) are learner data; now also in the backup.
@@ -2201,6 +2202,8 @@ class MainViewModel internal constructor(
                         "Could not delete ${directory.name}."
                     }
                 }
+                check(getApplication<Application>().getSharedPreferences(com.example.ui.screens.LifeDayProgressStorage.LEGACY_PREFS,
+                    android.content.Context.MODE_PRIVATE).edit().clear().commit()) { "Could not clear local day progress." }
                 // 2 Dec 2026 (Instinct): persist reminders OFF in the same edit as the
                 // wipe, otherwise the prefs collector re-reads the empty store and
                 // flips the toggle back to its default (true).

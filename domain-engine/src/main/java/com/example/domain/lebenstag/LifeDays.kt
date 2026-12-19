@@ -113,19 +113,28 @@ object LifeDayParser {
         if (this == null) emptyList() else (0 until length()).map { optInt(it) }
 }
 
-/** What was done in one day: finished scene ids, the day it was last played, how often it was finished. */
-data class LifeDayProgress(val doneScenes: Set<String> = emptySet(), val lastDay: Long = -1, val finishedRuns: Int = 0) {
-    fun encode(): String = "$lastDay;$finishedRuns;" + doneScenes.sorted().joinToString(",")
+/** Navigation and evidence are separate: old receipts did not distinguish skips from practice. */
+enum class LifeSceneOutcome { Practiced, Skipped }
+
+data class LifeDayProgress(
+    val doneScenes: Set<String> = emptySet(),
+    val lastDay: Long = -1,
+    val finishedRuns: Int = 0,
+    val practiced: Set<String> = emptySet(),
+    val skipped: Set<String> = emptySet(),
+) {
+    fun encode(): String = listOf(lastDay.toString(), finishedRuns.toString(), doneScenes.sorted().joinToString(","),
+        practiced.sorted().joinToString(","), skipped.sorted().joinToString(",")).joinToString(";")
 
     companion object {
         fun decode(raw: String?): LifeDayProgress {
             val parts = raw?.split(';') ?: return LifeDayProgress()
             if (parts.size < 3) return LifeDayProgress()
-            return LifeDayProgress(
-                doneScenes = parts[2].split(',').filter { it.isNotBlank() }.toSet(),
-                lastDay = parts[0].toLongOrNull() ?: -1,
-                finishedRuns = parts[1].toIntOrNull() ?: 0
-            )
+            fun ids(i: Int) = parts.getOrNull(i)?.split(',').orEmpty().filter { it.isNotBlank() }.toSet()
+            val visits = ids(2)
+            val practiced = ids(3) intersect visits
+            return LifeDayProgress(visits, parts[0].toLongOrNull() ?: -1, parts[1].toIntOrNull() ?: 0,
+                practiced, (ids(4) intersect visits) - practiced)
         }
     }
 }
@@ -154,12 +163,17 @@ object LifeDayPlanner {
         return if (i < 0) 0 else i
     }
 
-    fun recordScene(p: LifeDayProgress, day: LifeDay, sceneId: String, today: Long): LifeDayProgress {
-        val base = if (p.lastDay == today) p.doneScenes else emptySet()
-        val done = base + sceneId
-        val finishedNow = day.scenes.all { it.id in done } && !day.scenes.all { it.id in base }
-        return LifeDayProgress(done, today, p.finishedRuns + if (finishedNow) 1 else 0)
+    fun recordScene(p: LifeDayProgress, day: LifeDay, sceneId: String, today: Long, outcome: LifeSceneOutcome): LifeDayProgress {
+        if (day.scenes.none { it.id == sceneId }) return p
+        val active = if (p.lastDay == today) p else restart(p, today)
+        val visits = active.doneScenes + sceneId
+        val practiced = if (outcome == LifeSceneOutcome.Practiced) active.practiced + sceneId else active.practiced
+        val skipped = if (sceneId in practiced) active.skipped - sceneId else active.skipped + sceneId
+        val reachedEnd = day.scenes.all { it.id in visits } && !day.scenes.all { it.id in active.doneScenes }
+        return LifeDayProgress(visits, today, active.finishedRuns + if (reachedEnd) 1 else 0, practiced, skipped)
     }
+
+    fun restart(p: LifeDayProgress, today: Long) = LifeDayProgress(lastDay = today, finishedRuns = p.finishedRuns)
 
     /** The scene's hand-picked phrases that exist in the library, in their listed order. */
     fun curated(scene: LifeScene, library: AlltagLibrary): List<AlltagExpression> =

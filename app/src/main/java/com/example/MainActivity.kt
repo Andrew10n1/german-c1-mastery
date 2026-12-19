@@ -1296,9 +1296,6 @@ fun GermanC1AppRoot(
                                     com.example.domain.errorjournal.MistakeCategory.SPELLING,
                                     com.example.domain.errorjournal.MistakeSkill.LISTENING, wrong, correct, "Lebenstag: Hören"
                                 )
-                            },
-                            onJournal = { category, wrong, correct, ctx ->
-                                viewModel.journalMistake(category, com.example.domain.errorjournal.MistakeSkill.SPEAKING, wrong, correct, ctx)
                             }
                         )
                     }

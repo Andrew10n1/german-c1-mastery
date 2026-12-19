@@ -13,6 +13,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -32,12 +35,14 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -49,6 +54,7 @@ import com.example.ConversationPartner
 import com.example.ConversationScenario
 import com.example.PartnerBackend
 import com.example.PartnerCorrection
+import com.example.PartnerChange
 import com.example.PartnerFailure
 import com.example.PartnerTurn
 import com.example.ai.AiOrchestrator
@@ -61,6 +67,15 @@ import com.example.domain.alltag.AlltagMatcher
 import com.example.domain.alltag.NaturalnessCheck
 import com.example.domain.alltag.SpokenNaturalness
 import com.example.domain.errorjournal.MistakeCategory
+import com.example.domain.errorjournal.MistakeObservation
+import com.example.domain.errorjournal.MistakeSkill
+import com.example.data.settings.ErrorJournalStore
+import com.example.data.settings.errorJournalDataStore
+import androidx.compose.runtime.DisposableEffect
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import kotlinx.coroutines.Job
 import com.example.domain.lebenstag.LifeDay
 import com.example.domain.lebenstag.LifeDayBook
 import com.example.domain.lebenstag.LifeDayParser
@@ -68,6 +83,7 @@ import com.example.domain.lebenstag.LifeDayPlanner
 import com.example.domain.lebenstag.LifeDayProgress
 import com.example.domain.lebenstag.LifeDayRecap
 import com.example.domain.lebenstag.LifeScene
+import com.example.domain.lebenstag.LifeSceneOutcome
 import com.example.domain.lebenstag.SceneLine
 import com.example.ui.ds.DaylightLabel
 import com.example.ui.ds.Immersive
@@ -98,13 +114,13 @@ fun LebenstageScreen(
     onPlayScene: ((LifeScene, Float) -> Unit)? = null,
     onStopScene: () -> Unit = {},
     isScenePlaying: (LifeScene) -> Boolean = { false },
-    sceneAudioError: String? = null,
+    sceneAudioError: (LifeScene) -> String? = { null },
     onSpeak: (String) -> Unit = {},
     onMissedPhrase: (String, String, String) -> Unit = { _, _, _ -> },
     onUsedPhrase: (String) -> Unit = {},
     onDictationMiss: (String, String) -> Unit = { _, _ -> },
     /** KI corrections the learner sends to the Fehler-Journal: category, wrong, correct, context. */
-    onJournal: (MistakeCategory, String, String, String) -> Unit = { _, _, _, _ -> },
+    onJournal: (suspend (MistakeCategory, String, String, String) -> Boolean)? = null,
     backend: PartnerBackend? = lebenstagBackend,
     hasKey: () -> Boolean = { GeminiApiKeyStore.hasApiKey() },
     isoWeekday: Int = java.util.Calendar.getInstance().let { ((it.get(java.util.Calendar.DAY_OF_WEEK) + 5) % 7) + 1 },
@@ -113,37 +129,49 @@ fun LebenstageScreen(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
-    val data by produceState<Pair<LifeDayBook, AlltagLibrary>?>(null) {
-        value = runCatching { loadBook(context) }.getOrDefault(LifeDayBook.EMPTY) to
-            runCatching { loadLibrary(context) }.getOrDefault(AlltagLibrary.EMPTY)
+    var loadRevision by remember { mutableIntStateOf(0) }
+    val data by produceState<Result<Pair<LifeDayBook, AlltagLibrary>>?>(null, loadRevision) {
+        value = null
+        value = try { Result.success(loadBook(context) to loadLibrary(context)) }
+        catch (cancelled: CancellationException) { throw cancelled }
+        catch (error: Exception) { Result.failure(error) }
     }
     var dayId by rememberSaveable { mutableStateOf<String?>(null) }
     val accent = SkillAccent.Sprechen
-    val loaded = data
+    val loaded = data?.getOrNull()
+    val states = rememberSaveableStateHolder()
+    val pickerScroll = rememberScrollState()
     val day = loaded?.first?.let { b -> dayId?.let { b.day(it) } }
 
     var activeChapter by remember(dayId) { mutableStateOf(.39f) }
     androidx.activity.compose.BackHandler(enabled = day != null) { onStopScene(); dayId = null }
-    EverydayRoomBackdrop(chapter = if (day == null) .22f else activeChapter, modifier = modifier) {
-        Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 20.dp, vertical = 14.dp).testTag("lebenstag_screen")) {
+    EverydayRoomBackdrop(chapter = if (day == null) .22f else activeChapter, modifier = modifier,
+        photo = com.example.ui.ds.DaylightPlaces.stuttgartSchillerplatz) {
+        Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().imePadding().padding(horizontal = 20.dp, vertical = 14.dp).testTag("lebenstag_screen")) {
             when {
-                loaded == null -> {
+                data == null -> {
                     ImmersiveTopBar("Lebenstage", 0, 1, onBack, "lebenstag", accent = accent, showProgress = false)
                     Text("Wird geladen …", style = daylightSerif(24.sp), color = Color.White, modifier = Modifier.padding(top = 18.dp))
+                }
+                loaded == null -> {
+                    ImmersiveTopBar("Lebenstage", 0, 1, onBack, "lebenstag", accent = accent, showProgress = false)
+                    Text("Der Tag oder seine Wendungen konnten nicht geladen werden.", style = ltBody(), color = Color.White,
+                        modifier = Modifier.padding(vertical = 14.dp).testTag("lebenstag_load_error"))
+                    ImmersiveButton("Erneut laden", { loadRevision++ }, "lebenstag_load_retry", accent = accent)
                 }
                 loaded.first.days.isEmpty() -> {
                     ImmersiveTopBar("Lebenstage", 0, 1, onBack, "lebenstag", accent = accent, showProgress = false)
                     Text("Die Lebenstage sind in diesem Build nicht enthalten.", style = ltBody(), color = Color.White, modifier = Modifier.padding(top = 18.dp).testTag("lebenstag_empty"))
                 }
-                day == null -> DayPicker(loaded.first, isoWeekday, onPick = { dayId = it }, onBack = onBack)
-                else -> DayRun(
+                day == null -> DayPicker(loaded.first, isoWeekday, pickerScroll, onPick = { dayId = it }, onBack = onBack)
+                else -> states.SaveableStateProvider(day.id) { DayRun(
                     book = loaded.first, day = day, library = loaded.second,
                     onExit = { onStopScene(); dayId = null },
                     onChapter = { activeChapter = it },
                     onPlayScene = onPlayScene, onStopScene = onStopScene, isScenePlaying = isScenePlaying, sceneAudioError = sceneAudioError,
                     onSpeak = onSpeak, onMissedPhrase = onMissedPhrase, onUsedPhrase = onUsedPhrase, onDictationMiss = onDictationMiss,
                     onJournal = onJournal, backend = backend, hasKey = hasKey
-                )
+                ) }
             }
         }
     }
@@ -163,14 +191,10 @@ private val lebenstagBackend = PartnerBackend { prompt ->
     ).text
 }
 
-private const val DAY_PREFS = "lebenstag_progress"
-
 internal fun readLifeDayProgress(context: Context, dayId: String): LifeDayProgress =
-    LifeDayProgress.decode(context.getSharedPreferences(DAY_PREFS, Context.MODE_PRIVATE).getString(dayId, null))
+    lifeDayProgressStorage(context).load(dayId)
 
-private fun writeLifeDayProgress(context: Context, dayId: String, p: LifeDayProgress) {
-    context.getSharedPreferences(DAY_PREFS, Context.MODE_PRIVATE).edit().putString(dayId, p.encode()).apply()
-}
+private fun lifeDayLocalDate(): Long = java.time.LocalDate.now().toEpochDay()
 
 /** The KI partner plays the scene's character; the scene's own lines are the conversation so far. */
 internal fun sceneScenario(scene: LifeScene): ConversationScenario = ConversationScenario(
@@ -207,26 +231,29 @@ private fun KiTag(tag: String? = null) {
 }
 
 @Composable
-private fun DayPicker(book: LifeDayBook, isoWeekday: Int, onPick: (String) -> Unit, onBack: () -> Unit) {
+private fun ColumnScope.DayPicker(book: LifeDayBook, isoWeekday: Int, scroll: androidx.compose.foundation.ScrollState, onPick: (String) -> Unit, onBack: () -> Unit) {
     val context = LocalContext.current
-    val today = alltagToday()
-    val suggested = remember(book, isoWeekday) { LifeDayPlanner.suggested(book, isoWeekday, today) { readLifeDayProgress(context, it) } }
+    val compact = LocalDensity.current.fontScale > 1.2f
+    val today = lifeDayLocalDate()
+    val progress = remember(book) { book.days.associate { d -> d.id to runCatching { readLifeDayProgress(context, d.id) }.getOrNull() } }
+    val suggested = remember(book, isoWeekday, today, progress) {
+        LifeDayPlanner.suggested(book, isoWeekday, today) { progress[it] ?: LifeDayProgress() }
+    }
     ImmersiveTopBar("Lebenstage", 0, 1, onBack, "lebenstag", accent = SkillAccent.Sprechen, showProgress = false)
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(top = 18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+    Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(scroll).padding(top = 18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Text("DEIN TAG AUF DEUTSCH", style = DaylightLabel, color = SkillAccent.Sprechen.glow)
         Text(
             "Werk. Platz.\nStuttgart.", style = daylightSerif(44.sp, lineHeightEm = 1.02f), color = Color.White,
             modifier = Modifier.semantics { heading() }
         )
         Text(
-            "Ganze Tage aus deinem Leben als Übung: Leute reden schnell und locker mit dir, du hörst zu, antwortest und reagierst. " +
-                "Dazu die Wendungen, mit denen Muttersprachler genau das sagen.",
+            "Szenen für Werk, Training und Stadt. Hör eine KI-Figur, antworte und übe echte Wendungen.",
             style = ltBody(), color = Color.White.copy(alpha = 0.8f)
         )
         book.days.forEach { d ->
-            val p = readLifeDayProgress(context, d.id)
+            val p = progress[d.id]
             val isSuggested = d.id == suggested?.id
-            val doneToday = if (p.lastDay == today) d.scenes.count { it.id in p.doneScenes } else 0
+            val doneToday = if (p?.lastDay == today) d.scenes.count { it.id in p.doneScenes } else 0
             Column(
                 Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp))
                     .background(if (isSuggested) SkillAccent.Sprechen.dot.copy(alpha = 0.18f) else Immersive.Surface1)
@@ -236,30 +263,34 @@ private fun DayPicker(book: LifeDayBook, isoWeekday: Int, onPick: (String) -> Un
                     .testTag("lebenstag_day_${d.id}"),
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        (if (isSuggested) "HEUTE · " else "") + d.kicker.uppercase(), style = DaylightLabel,
-                        color = SkillAccent.Sprechen.glow, modifier = Modifier.weight(1f)
-                    )
-                    Text("${d.scenes.size} Szenen", style = ltSmall(), color = Color.White.copy(alpha = 0.6f))
+                if (compact) {
+                    if (isSuggested) Text("Heute empfohlen", style = ltSmall(), color = SkillAccent.Sprechen.glow)
+                    Text(d.kicker, style = ltLabel(), color = SkillAccent.Sprechen.glow)
+                    Text("${d.scenes.size} Szenen", style = ltSmall(), color = Color.White.copy(alpha = .70f))
+                } else Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text((if (isSuggested) "HEUTE · " else "") + d.kicker.uppercase(), style = DaylightLabel,
+                        color = SkillAccent.Sprechen.glow, modifier = Modifier.weight(1f))
+                    Text("${d.scenes.size} Szenen", style = ltSmall(), color = Color.White.copy(alpha = .70f))
                 }
                 Text(d.title, style = daylightSerif(32.sp), color = Color.White)
                 Text(d.intro, style = ltBody(), color = Color.White.copy(alpha = 0.78f))
                 val meta = buildList {
                     if (d.weekdays.isNotEmpty()) add("Wie dein ${weekdaysLabel(d.weekdays)}")
-                    if (doneToday in 1 until d.scenes.size) add("heute $doneToday von ${d.scenes.size} gespielt")
-                    if (p.finishedRuns > 0) add("${p.finishedRuns}× durchgespielt")
+                    if (doneToday in 1 until d.scenes.size) add("Bei Szene ${doneToday + 1} fortsetzen")
+                    if ((p?.finishedRuns ?: 0) > 0) add("${p?.finishedRuns} beendete Durchläufe")
+                    if (p == null) add("Fortschritt nicht lesbar")
                 }
                 if (meta.isNotEmpty()) Text(meta.joinToString(" · "), style = ltSmall(), color = Color.White.copy(alpha = 0.6f))
             }
         }
-        Text(book.note, style = ltSmall(), color = Color.White.copy(alpha = 0.55f), modifier = Modifier.testTag("lebenstag_provenance"))
+        Text(book.note, style = ltSmall(), color = Color.White.copy(alpha = 0.72f), modifier = Modifier.testTag("lebenstag_provenance"))
+        LifeDayPhotoCredit()
         Spacer(Modifier.height(24.dp))
     }
 }
 
 @Composable
-private fun DayRun(
+private fun ColumnScope.DayRun(
     book: LifeDayBook,
     day: LifeDay,
     library: AlltagLibrary,
@@ -268,81 +299,122 @@ private fun DayRun(
     onPlayScene: ((LifeScene, Float) -> Unit)?,
     onStopScene: () -> Unit,
     isScenePlaying: (LifeScene) -> Boolean,
-    sceneAudioError: String?,
+    sceneAudioError: (LifeScene) -> String?,
     onSpeak: (String) -> Unit,
     onMissedPhrase: (String, String, String) -> Unit,
     onUsedPhrase: (String) -> Unit,
     onDictationMiss: (String, String) -> Unit,
-    onJournal: (MistakeCategory, String, String, String) -> Unit,
+    onJournal: (suspend (MistakeCategory, String, String, String) -> Boolean)?,
     backend: PartnerBackend?,
     hasKey: () -> Boolean
 ) {
     val context = LocalContext.current
-    val today = alltagToday()
-    var index by rememberSaveable(day.id) { mutableIntStateOf(LifeDayPlanner.resumeIndex(day, readLifeDayProgress(context, day.id), today)) }
-    var finished by rememberSaveable(day.id) { mutableStateOf(false) }
-    // Recap numbers of this run (in memory; the day's progress itself is saved per scene).
+    val scope = rememberCoroutineScope()
+    val today by rememberSaveable(day.id) { mutableStateOf(lifeDayLocalDate()) }
+    val initial = remember(day.id) { runCatching { readLifeDayProgress(context, day.id) } }
+    var saved by remember(day.id) { mutableStateOf(initial.getOrDefault(LifeDayProgress())) }
+    var activeId by rememberSaveable(day.id) { mutableStateOf(day.scenes.getOrNull(LifeDayPlanner.resumeIndex(day, saved, today))?.id) }
+    var finished by rememberSaveable(day.id) { mutableStateOf(saved.lastDay == today && day.scenes.all { it.id in saved.doneScenes }) }
+    var saving by remember(day.id) { mutableStateOf(false) }
+    var saveError by remember(day.id) { mutableStateOf(initial.isFailure) }
     var replies by rememberSaveable(day.id) { mutableIntStateOf(0) }
     var gistRight by rememberSaveable(day.id) { mutableIntStateOf(0) }
     var gistAsked by rememberSaveable(day.id) { mutableIntStateOf(0) }
-    val used = remember(day.id) { mutableStateListOf<String>() }
-    val scores = remember(day.id) { mutableStateListOf<Int>() }
+    var used by rememberSaveable(day.id) { mutableStateOf(arrayListOf<String>()) }
+    var scores by rememberSaveable(day.id) { mutableStateOf(arrayListOf<Int>()) }
 
-    val scene = day.scenes.getOrNull(index)
+    val scene = day.scenes.firstOrNull { it.id == activeId }
+    val index = day.scenes.indexOfFirst { it.id == activeId }.coerceAtLeast(0)
     androidx.compose.runtime.SideEffect {
         onChapter(if (finished || scene == null) .98f else .36f + .52f * index / (day.scenes.size - 1).coerceAtLeast(1))
     }
-    ImmersiveTopBar(
-        if (finished || scene == null) day.title else "${day.title} · ${scene.time}",
-        (if (finished) day.scenes.size else index), day.scenes.size, onExit, "lebenstag", accent = SkillAccent.Sprechen,
-        showProgress = !finished
-    )
+    fun commitProgress(make: (LifeDayProgress) -> LifeDayProgress, onSaved: () -> Unit) {
+        if (saving) return
+        saving = true
+        saveError = false
+        onStopScene()
+        scope.launch {
+            try {
+                val result = withContext(Dispatchers.IO) { lifeDayProgressStorage(context).update(day.id, make) }
+                saved = result
+                onSaved()
+            } catch (cancelled: CancellationException) { throw cancelled }
+            catch (_: Exception) { saveError = true }
+            finally { saving = false }
+        }
+    }
+    androidx.activity.compose.BackHandler { if (!saving) onExit() }
+    ImmersiveTopBar(if (finished || scene == null) day.title else "${day.title} · ${scene.time}",
+        if (finished) day.scenes.size else index, day.scenes.size, { if (!saving) onExit() }, "lebenstag", accent = SkillAccent.Sprechen, showProgress = !finished)
     if (finished || scene == null) {
-        val p = readLifeDayProgress(context, day.id)
-        RecapView(
-            LifeDayRecap.of(day, p.doneScenes, replies, used, gistRight, gistAsked, scores),
-            day,
-            onAgain = { index = 0; finished = false; replies = 0; gistRight = 0; gistAsked = 0; used.clear(); scores.clear() },
-            onExit = onExit
-        )
+        RecapView(LifeDayRecap.of(day, saved.practiced, replies, used, gistRight, gistAsked, scores),
+            day, skipped = saved.skipped.size, legacy = (saved.doneScenes - saved.practiced - saved.skipped).size,
+            saveError = saveError, saving = saving, onAgain = {
+                commitProgress({ LifeDayPlanner.restart(it, today) }) {
+                    activeId = day.scenes.firstOrNull()?.id; finished = false; replies = 0; gistRight = 0; gistAsked = 0
+                    used = arrayListOf(); scores = arrayListOf()
+                }
+            }, onExit = { if (!saving) onExit() })
         return
     }
-    val scroll = rememberScrollState()
-    LaunchedEffect(index) { scroll.scrollTo(0) }
-    Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(top = 16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        val next: () -> Unit = {
-            onStopScene()
-            writeLifeDayProgress(context, day.id, LifeDayPlanner.recordScene(readLifeDayProgress(context, day.id), day, scene.id, today))
-            if (index + 1 >= day.scenes.size) { finished = true } else { index++ }
+    androidx.compose.runtime.key(scene.id) {
+        var checkedOriginal by rememberSaveable { mutableStateOf(false) }
+        var answered by rememberSaveable { mutableStateOf<String?>(null) }
+        val scroll = rememberScrollState()
+        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(scroll).padding(top = 16.dp).testTag("lebenstag_scene_scroll"),
+            verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            if (scene.isListening) {
+                ListeningScene(scene, library, onDictationMiss, onCheckedOriginal = { checkedOriginal = true })
+            } else {
+                SpeakingScene(scene = scene, library = library, onPlayScene = onPlayScene, onStopScene = onStopScene,
+                    isScenePlaying = isScenePlaying(scene), sceneAudioError = sceneAudioError(scene), onSpeak = onSpeak, onMissedPhrase = onMissedPhrase,
+                    onUsedPhrase = { phrase -> used = ArrayList(used + phrase); onUsedPhrase(phrase) },
+                    onReply = { answer, score ->
+                        if (answered == null) { answered = answer; replies++; scores = ArrayList(scores + score) }
+                    }, onGist = { right -> gistAsked++; if (right) gistRight++ }, onJournal = onJournal, backend = backend,
+                    hasKey = hasKey, answered = answered)
+            }
+            Text(book.note, style = ltSmall(), color = Color.White.copy(alpha = .72f), modifier = Modifier.testTag("lebenstag_scene_provenance"))
+            LifeDayPhotoCredit()
+            Spacer(Modifier.height(10.dp))
         }
-        if (scene.isListening) {
-            ListeningScene(scene, library, onDictationMiss, onNext = next)
-        } else {
-            SpeakingScene(
-                scene = scene, library = library,
-                onPlayScene = onPlayScene, onStopScene = onStopScene, isScenePlaying = isScenePlaying(scene), sceneAudioError = sceneAudioError,
-                onSpeak = onSpeak, onMissedPhrase = onMissedPhrase,
-                onUsedPhrase = { used += it; onUsedPhrase(it) },
-                onReply = { score -> replies++; scores += score },
-                onGist = { right -> gistAsked++; if (right) gistRight++ },
-                onJournal = onJournal, backend = backend, hasKey = hasKey,
-                onNext = next,
-                isLast = index + 1 >= day.scenes.size
-            )
-        }
-        Text(book.note, style = ltSmall(), color = Color.White.copy(alpha = 0.5f), modifier = Modifier.testTag("lebenstag_scene_provenance"))
-        Spacer(Modifier.height(24.dp))
+        val practiced = if (scene.isListening) checkedOriginal else answered != null
+        if (saveError) Text("Fortschritt nicht gespeichert. Du kannst es noch einmal versuchen.", style = ltSmall(),
+            color = Color(0xFFFFB4A8), modifier = Modifier.testTag("lebenstag_save_error"))
+        val last = index + 1 >= day.scenes.size
+        val outcome = if (practiced) LifeSceneOutcome.Practiced else LifeSceneOutcome.Skipped
+        ImmersiveButton(when {
+            saving -> "Wird gespeichert …"
+            scene.isListening && !practiced -> "Ohne Hörvergleich weiter"
+            !practiced -> "Szene überspringen"
+            last -> "Zum Rückblick"
+            else -> "Nächste Szene"
+        }, {
+            if (activeId == scene.id && !finished) commitProgress({ LifeDayPlanner.recordScene(it, day, scene.id, today, outcome) }) {
+                if (last) finished = true else activeId = day.scenes[index + 1].id
+            }
+        }, if (scene.isListening || practiced) "lebenstag_next" else "lebenstag_skip", primary = practiced,
+            accent = SkillAccent.Sprechen, enabled = !saving, modifier = Modifier.padding(top = 8.dp))
     }
 }
 
 @Composable
 private fun SceneHeader(scene: LifeScene) {
-    Row(verticalAlignment = Alignment.Bottom) {
+    if (LocalDensity.current.fontScale > 1.2f) Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(scene.place.uppercase(), style = DaylightLabel, color = SkillAccent.Sprechen.glow)
+        Text(scene.time, style = daylightSerif(36.sp, lineHeightEm = 1.08f), color = Color.White, modifier = Modifier.testTag("lebenstag_scene_time"))
+    } else Row(verticalAlignment = Alignment.Bottom) {
         Text(scene.time, style = daylightSerif(48.sp, lineHeightEm = 1f), color = Color.White, modifier = Modifier.testTag("lebenstag_scene_time"))
         Spacer(Modifier.width(12.dp))
         Text(scene.place.uppercase(), style = DaylightLabel, color = SkillAccent.Sprechen.glow, modifier = Modifier.padding(bottom = 8.dp).weight(1f))
     }
     Text(scene.setup, style = daylightReading(18.sp, 1.45f), color = Color.White.copy(alpha = 0.9f), modifier = Modifier.testTag("lebenstag_scene_setup"))
+}
+
+@Composable
+private fun LifeDayPhotoCredit() {
+    Text("Schillerplatz, Stuttgart · Foto: Julian Herzog · CC BY 4.0", style = ltSmall(),
+        color = Color.White.copy(alpha = .69f), modifier = Modifier.testTag("lebenstag_photo_credit"))
 }
 
 private val SPEEDS = listOf(1.0f to "1×", 1.25f to "1,25×", 1.5f to "1,5×")
@@ -358,13 +430,12 @@ private fun SpeakingScene(
     onSpeak: (String) -> Unit,
     onMissedPhrase: (String, String, String) -> Unit,
     onUsedPhrase: (String) -> Unit,
-    onReply: (Int) -> Unit,
+    onReply: (String, Int) -> Unit,
     onGist: (Boolean) -> Unit,
-    onJournal: (MistakeCategory, String, String, String) -> Unit,
+    onJournal: (suspend (MistakeCategory, String, String, String) -> Boolean)?,
     backend: PartnerBackend?,
     hasKey: () -> Boolean,
-    onNext: () -> Unit,
-    isLast: Boolean
+    answered: String?
 ) {
     val context = LocalContext.current
     val today = alltagToday()
@@ -374,7 +445,7 @@ private fun SpeakingScene(
     var speed by rememberSaveable(scene.id) { mutableStateOf(1.25f) }
     var gistPick by rememberSaveable(scene.id) { mutableStateOf<Int?>(null) }
     var reply by rememberSaveable(scene.id) { mutableStateOf("") }
-    var answered by rememberSaveable(scene.id) { mutableStateOf<String?>(null) }
+    var submitting by remember(scene.id) { mutableStateOf(false) }
     val targets = remember(scene.id, library) { LifeDayPlanner.targets(scene, library, { readAlltagProgress(context, it) }, today) }
     LaunchedEffect(scene.id, targets) {
         targets.forEach { writeAlltagProgress(context, it.id, AlltagDrillPlanner.recordSeen(readAlltagProgress(context, it.id), today)) }
@@ -421,7 +492,7 @@ private fun SpeakingScene(
             }
         } else {
             Text(
-                "Erst nur hören, wie im echten Leben. Den Text kannst du danach aufdecken.",
+                "Hör zuerst zu oder öffne direkt den Text.",
                 style = ltSmall(), color = Color.White.copy(alpha = 0.65f)
             )
             ImmersiveButton("Text zeigen", { showText = true }, "lebenstag_show_text", primary = false, accent = SkillAccent.Sprechen)
@@ -447,8 +518,7 @@ private fun SpeakingScene(
                     g.options[i], style = ltBody(), color = Color.White,
                     modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(bg)
                         .clickable(enabled = picked == null, role = Role.Button) {
-                            gistPick = i
-                            onGist(i == g.answer)
+                            if (gistPick == null) { gistPick = i; onGist(i == g.answer) }
                         }
                         .heightIn(min = 48.dp).padding(horizontal = 14.dp, vertical = 12.dp).testTag("lebenstag_gist_$i")
                 )
@@ -476,9 +546,10 @@ private fun SpeakingScene(
             AlltagSpeakOrType(reply, { reply = it }, "lebenstag_reply")
             ImmersiveButton("Antworten", {
                 val text = reply.trim()
-                answered = text
+                if (text.isBlank() || submitting || answered != null) return@ImmersiveButton
+                submitting = true
                 val c = SpokenNaturalness.check(text, library.expressions)
-                onReply(c.score)
+                onReply(text, c.score)
                 // A pack phrase the learner used of his own accord counts as own use, like in the drill.
                 targets.filter { AlltagMatcher.occursIn(it.expression, AlltagMatcher.stems(text)) }.forEach { t ->
                     writeAlltagProgress(context, t.id, AlltagDrillPlanner.recordUsed(readAlltagProgress(context, t.id), today))
@@ -490,10 +561,7 @@ private fun SpeakingScene(
         }
     }
 
-    val mine = answered ?: run {
-        ImmersiveButton("Szene überspringen", onNext, "lebenstag_skip", primary = false, accent = SkillAccent.Sprechen)
-        return
-    }
+    val mine = answered ?: return
     val check = remember(mine, library) { SpokenNaturalness.check(mine, library.expressions) }
     LtPanel("lebenstag_check") { AlltagCheckView(check) }
 
@@ -518,7 +586,6 @@ private fun SpeakingScene(
     // 5) Optional: keep the conversation going with the KI playing the character.
     if (backend != null) SceneConversation(scene, mine, backend, hasKey, onJournal)
 
-    ImmersiveButton(if (isLast) "Tag abschließen" else "Nächste Szene", onNext, "lebenstag_next", accent = SkillAccent.Sprechen)
 }
 
 @Composable
@@ -606,45 +673,88 @@ private fun SceneConversation(
     firstReply: String,
     backend: PartnerBackend,
     hasKey: () -> Boolean,
-    onJournal: (MistakeCategory, String, String, String) -> Unit
+    onJournal: (suspend (MistakeCategory, String, String, String) -> Boolean)?
 ) {
     val scope = rememberCoroutineScope()
+    val app = LocalContext.current.applicationContext
     val turns = remember(scene.id) { mutableStateListOf<PartnerTurn>() }
     val corrections = remember(scene.id) { mutableStateListOf<PartnerCorrection>() }
     var input by rememberSaveable(scene.id) { mutableStateOf("") }
     var busy by remember(scene.id) { mutableStateOf(false) }
     var failure by remember(scene.id) { mutableStateOf<PartnerFailure?>(null) }
-    val journaled = remember(scene.id) { mutableStateListOf<String>() }
+    var review by remember(scene.id) { mutableStateOf<String?>(null) }
+    var journalReview by remember(scene.id) { mutableStateOf<PartnerChange?>(null) }
+    var journalBusy by remember(scene.id) { mutableStateOf<PartnerChange?>(null) }
+    var journalFailed by remember(scene.id) { mutableStateOf<PartnerChange?>(null) }
+    val journaled = remember(scene.id) { mutableStateListOf<PartnerChange>() }
+    var request by remember(scene.id) { mutableStateOf<Job?>(null) }
+    var generation by remember(scene.id) { mutableStateOf(0L) }
     val maxTurns = 3
-
-    fun send(text: String) {
+    fun cancelReply() {
+        generation++
+        request?.cancel()
+        request = null
+        review = null
+        busy = false
+    }
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    DisposableEffect(lifecycle, scene.id) {
+        val listener = LifecycleEventObserver { _, e ->
+            if (e == Lifecycle.Event.ON_STOP || e == Lifecycle.Event.ON_DESTROY) cancelReply()
+        }
+        lifecycle.addObserver(listener)
+        onDispose { lifecycle.removeObserver(listener); cancelReply() }
+    }
+    fun propose(text: String) {
         val clean = ConversationPartner.sanitize(text, ConversationPartner.MAX_LEARNER_CHARS)
-        if (busy || clean.isBlank()) return
+        if (!busy && clean.isNotBlank()) review = clean
+    }
+    fun send(clean: String) {
+        if (busy || review != clean || clean.isBlank() || turns.count { it.fromLearner } >= maxTurns) return
+        review = null
         failure = null
         busy = true
-        scope.launch {
-            // The scene's own lines open the conversation, as the partner's turns.
-            val history = scene.lines.map { PartnerTurn(false, it.text) } + turns.toList()
-            val outcome: Pair<PartnerFailure?, com.example.PartnerReply?> = try {
-                if (!withContext(Dispatchers.IO) { hasKey() }) PartnerFailure.NO_KEY to null
-                else {
-                    val raw = backend.ask(ConversationPartner.buildPrompt(sceneScenario(scene), history, clean, wantCorrection = true))
-                    ConversationPartner.parse(raw, clean)?.let { null to it } ?: (PartnerFailure.BAD_REPLY to null)
+        val ticket = ++generation
+        val history = scene.lines.map { PartnerTurn(false, it.text) } + turns.toList()
+        request = scope.launch {
+            try {
+                if (!withContext(Dispatchers.IO) { hasKey() }) {
+                    if (generation == ticket) failure = PartnerFailure.NO_KEY
+                    return@launch
                 }
-            } catch (c: CancellationException) {
-                throw c
-            } catch (e: Exception) {
-                ConversationPartner.classify(e) to null
-            }
-            val r = outcome.second
-            if (r == null) failure = outcome.first
-            else {
-                turns += PartnerTurn(true, clean)
-                turns += PartnerTurn(false, r.reply)
-                r.correction?.let { corrections += it }
-                input = ""
-            }
-            busy = false
+                val response = backend.ask(ConversationPartner.buildPrompt(sceneScenario(scene), history, clean, wantCorrection = true))
+                if (generation != ticket) return@launch
+                val parsed = ConversationPartner.parse(response, clean)
+                if (parsed == null) failure = PartnerFailure.BAD_REPLY
+                else {
+                    turns += PartnerTurn(true, clean)
+                    turns += PartnerTurn(false, parsed.reply)
+                    parsed.correction?.let { corrections += it }
+                    input = ""
+                }
+            } catch (cancelled: CancellationException) { throw cancelled }
+            catch (error: Exception) { if (generation == ticket) failure = ConversationPartner.classify(error) }
+            finally { if (generation == ticket) { busy = false; request = null } }
+        }
+    }
+    fun save(ch: PartnerChange) {
+        if (journalReview != ch || journalBusy != null || ch in journaled) return
+        journalReview = null
+        journalFailed = null
+        journalBusy = ch
+        scope.launch {
+            try {
+                val context = "KI-Vorschlag, Lebenstag: ${scene.place}"
+                val ok = if (onJournal != null) onJournal(ch.category, ch.original, ch.corrected, context)
+                else withContext(Dispatchers.IO) {
+                    val result = ErrorJournalStore.saveModelSuggestion(app.errorJournalDataStore,
+                        MistakeObservation(ch.category, MistakeSkill.SPEAKING, ch.original, ch.corrected, context, System.currentTimeMillis() / 1000))
+                    result != ErrorJournalStore.SuggestionReceipt.Unavailable
+                }
+                if (ok) journaled += ch else journalFailed = ch
+            } catch (cancelled: CancellationException) { throw cancelled }
+            catch (_: Exception) { journalFailed = ch }
+            finally { journalBusy = null }
         }
     }
 
@@ -655,10 +765,10 @@ private fun SceneConversation(
         }
         if (turns.isEmpty()) {
             Text(
-                "Die KI spielt die Figur und antwortet auf deinen Satz. Sie korrigiert dich dabei (KI-Einschätzung). Dein Text geht an Gemini (dein Key).",
+                "Optional: Die Figur antwortet mit Gemini. Prüfe deinen Satz vor dem Senden. Korrekturen sind KI-Vorschläge.",
                 style = ltSmall(), color = Color.White.copy(alpha = 0.7f)
             )
-            ImmersiveButton("Mit KI weiterreden", { send(firstReply) }, "lebenstag_ki_start", primary = false, enabled = !busy, accent = SkillAccent.Sprechen)
+            ImmersiveButton("Mit KI weiterreden", { propose(firstReply) }, "lebenstag_ki_start", primary = false, enabled = !busy, accent = SkillAccent.Sprechen)
         }
         turns.forEachIndexed { i, t ->
             Column(Modifier.fillMaxWidth().padding(start = if (t.fromLearner) 28.dp else 0.dp, end = if (t.fromLearner) 0.dp else 28.dp)
@@ -670,58 +780,79 @@ private fun SceneConversation(
         }
         corrections.forEach { c ->
             c.changes.forEach { ch ->
-                val key = ch.original + "|" + ch.corrected
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("„${ch.original}“ → „${ch.corrected}“", style = ltBody(), color = Color.White, modifier = Modifier.weight(1f))
-                    Text(
-                        if (key in journaled) "Im Journal" else "Ins Journal", style = ltSmall(), color = SkillAccent.Sprechen.glow,
-                        modifier = Modifier.clickable(enabled = key !in journaled, role = Role.Button) {
-                            onJournal(ch.category, ch.original, ch.corrected, "Lebenstag: ${scene.place}")
-                            journaled += key
-                        }.heightIn(min = 44.dp).padding(12.dp)
-                    )
+                Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                    Text("„${ch.original}“ → „${ch.corrected}“", style = ltBody(), color = Color.White)
+                    when {
+                        ch in journaled -> Text("Im Journal", style = ltLabel(), color = Color.White)
+                        else -> ImmersiveButton(if (journalBusy == ch) "Wird gespeichert …" else "Ins Journal", { journalReview = ch },
+                            "lebenstag_journal_open_${ch.original.hashCode()}", primary = false, enabled = journalBusy == null,
+                            accent = SkillAccent.Sprechen)
+                    }
+                    if (ch == journalFailed) Text("Nicht gespeichert. Versuch es noch einmal.", style = ltSmall(), color = Color(0xFFFFB4A8))
                 }
             }
         }
         if (corrections.isNotEmpty()) Text("Korrekturen: KI-Einschätzung (modellgeschätzt).", style = ltSmall(), color = Color.White.copy(alpha = 0.5f))
-        if (busy) Text("Die KI antwortet …", style = ltBody(), color = Color.White.copy(alpha = 0.7f))
+        if (busy) ImmersiveButton("KI-Anfrage abbrechen", ::cancelReply, "lebenstag_ki_cancel", primary = false, accent = SkillAccent.Sprechen)
         failure?.let { Text(it.messageDe, style = ltBody(), color = Color.White.copy(alpha = 0.9f), modifier = Modifier.testTag("lebenstag_ki_error")) }
         val learnerTurns = turns.count { it.fromLearner }
         if (turns.isNotEmpty() && learnerTurns < maxTurns) {
             AlltagSpeakOrType(input, { input = it }, "lebenstag_ki_input")
-            ImmersiveButton("Senden", { send(input) }, "lebenstag_ki_send", enabled = !busy && input.isNotBlank(), accent = SkillAccent.Sprechen)
+            ImmersiveButton("Nachricht prüfen", { propose(input) }, "lebenstag_ki_send", enabled = !busy && input.isNotBlank(), accent = SkillAccent.Sprechen)
+        }
+        val preview = review
+        if (preview != null) LtPanel("lebenstag_ki_review") {
+            Text("An Gemini senden?", style = daylightSerif(23.sp), color = Color.White)
+            Text("Gemini erhält diesen Satz sowie die letzten Beiträge und die Rollenbeschreibung.", style = ltSmall(), color = Color.White)
+            Text(preview, style = ltBody(), color = Color.White, modifier = Modifier.testTag("lebenstag_ki_preview"))
+            ImmersiveButton("Bestätigen und senden", { send(preview) }, "lebenstag_ki_confirm", accent = SkillAccent.Sprechen)
+            ImmersiveButton("Nicht senden", { review = null }, "lebenstag_ki_keep_private", primary = false, accent = SkillAccent.Sprechen)
+        }
+        val suggestion = journalReview
+        if (suggestion != null) LtPanel("lebenstag_journal_review") {
+            Text("Textstelle ins Journal?", style = daylightSerif(23.sp), color = Color.White)
+            Text("Diese Textstelle und der KI-Vorschlag können in einer Sicherung deiner Lerndaten enthalten sein.", style = ltSmall(), color = Color.White)
+            Text("„${suggestion.original}“ → „${suggestion.corrected}“", style = ltBody(), color = Color.White)
+            ImmersiveButton("Textstelle speichern", { save(suggestion) }, "lebenstag_journal_confirm", accent = SkillAccent.Sprechen)
+            ImmersiveButton("Nicht übernehmen", { journalReview = null }, "lebenstag_journal_cancel", primary = false, accent = SkillAccent.Sprechen)
         }
     }
 }
 
 /** A real listening break: the Alltagsdeutsch fast dictation over a talk podcast of the scene's pack. */
 @Composable
-private fun ListeningScene(scene: LifeScene, library: AlltagLibrary, onDictationMiss: (String, String) -> Unit, onNext: () -> Unit) {
+private fun ListeningScene(scene: LifeScene, library: AlltagLibrary, onDictationMiss: (String, String) -> Unit, onCheckedOriginal: () -> Unit) {
     SceneHeader(scene)
-    Text("ECHT · KEINE KI", style = DaylightLabel, color = SkillAccent.Hoeren.dot, modifier = Modifier.testTag("lebenstag_real_tag"))
+    Text("ORIGINALAUDIO", style = DaylightLabel, color = SkillAccent.Hoeren.dot, modifier = Modifier.testTag("lebenstag_real_tag"))
     val pool = remember(scene.pack, library) { library.inPack(scene.pack) }
-    AlltagListeningRoom(scene.pack, pool, onDictationMiss)
-    ImmersiveButton("Weiter im Tag", onNext, "lebenstag_next", accent = SkillAccent.Sprechen)
+    AlltagListeningRoom(scene.pack, pool, onDictationMiss, onCheckedOriginal = onCheckedOriginal)
 }
 
 @Composable
-private fun RecapView(recap: LifeDayRecap, day: LifeDay, onAgain: () -> Unit, onExit: () -> Unit) {
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(top = 18.dp).testTag("lebenstag_recap"), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+private fun ColumnScope.RecapView(recap: LifeDayRecap, day: LifeDay, skipped: Int, legacy: Int, saveError: Boolean,
+    saving: Boolean, onAgain: () -> Unit, onExit: () -> Unit) {
+    Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(top = 18.dp).testTag("lebenstag_recap"), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Text("FEIERABEND", style = DaylightLabel, color = SkillAccent.Sprechen.glow)
-        Text("${day.title}\ngeschafft.", style = daylightSerif(44.sp, lineHeightEm = 1.02f), color = Color.White, modifier = Modifier.semantics { heading() })
+        Text(day.title, style = daylightSerif(44.sp, lineHeightEm = 1.02f), color = Color.White, modifier = Modifier.semantics { heading() })
         LtPanel("lebenstag_recap_numbers") {
-            Text("${recap.scenesDone} von ${recap.scenesTotal} Szenen", style = ltLabel().copy(fontSize = 18.sp), color = Color.White)
-            Text("${recap.replies} Antworten von dir", style = ltBody(), color = Color.White.copy(alpha = 0.85f))
-            if (recap.gistAsked > 0) Text("Beim Zuhören verstanden: ${recap.gistRight} von ${recap.gistAsked}", style = ltBody(), color = Color.White.copy(alpha = 0.85f))
-            recap.averageNaturalness?.let { Text("Natürlichkeit im Schnitt: $it/100 (regelbasiert)", style = ltBody(), color = Color.White.copy(alpha = 0.85f)) }
+            Text("${recap.scenesDone} von ${recap.scenesTotal} Szenen geübt", style = ltLabel().copy(fontSize = 18.sp), color = Color.White)
+            if (skipped > 0) Text("$skipped ohne gewertete Übung", style = ltBody(), color = Color.White.copy(alpha = .80f))
+            if (legacy > 0) Text("$legacy frühere Szenen ohne getrennten Übungsnachweis", style = ltBody(), color = Color.White.copy(alpha = .80f))
+            Text(if (recap.replies == 1) "1 Antwort in diesem Besuch" else "${recap.replies} Antworten in diesem Besuch", style = ltBody(), color = Color.White.copy(alpha = 0.85f))
+            if (recap.gistAsked > 0) Text("Situationsfragen: ${recap.gistRight} von ${recap.gistAsked} richtig", style = ltBody(), color = Color.White.copy(alpha = 0.85f))
+            recap.averageNaturalness?.let { Text("Merkmale im Antworttext: $it/100 (Regeln, keine Aussprachebewertung)", style = ltBody(), color = Color.White.copy(alpha = 0.85f)) }
         }
         LtPanel("lebenstag_recap_phrases") {
             Text("Wendungen, die du selbst benutzt hast", style = ltSmall(), color = Color.White.copy(alpha = 0.6f))
-            if (recap.phrasesUsed.isEmpty()) Text("Heute noch keine. Morgen kommen sie wieder.", style = ltBody(), color = Color.White.copy(alpha = 0.85f))
+            if (recap.phrasesUsed.isEmpty()) Text("In diesem Besuch noch keine.", style = ltBody(), color = Color.White.copy(alpha = 0.85f))
             recap.phrasesUsed.forEach { Text(it, style = daylightSerif(22.sp), color = Color.White) }
         }
-        ImmersiveButton("Den Tag nochmal", onAgain, "lebenstag_again", primary = false, accent = SkillAccent.Sprechen)
-        ImmersiveButton("Anderer Tag", onExit, "lebenstag_back_to_days", accent = SkillAccent.Sprechen)
-        Spacer(Modifier.height(24.dp))
+        LifeDayPhotoCredit()
+        Spacer(Modifier.height(14.dp))
     }
+    if (saveError) Text("Der Neustart konnte nicht gespeichert werden.", color = Color(0xFFFFB4A8), style = ltSmall())
+    ImmersiveButton(if (saving) "Wird gespeichert …" else "Den Tag nochmal", onAgain, "lebenstag_again",
+        primary = false, accent = SkillAccent.Sprechen, enabled = !saving)
+    Spacer(Modifier.height(8.dp))
+    ImmersiveButton("Anderer Tag", onExit, "lebenstag_back_to_days", accent = SkillAccent.Sprechen)
 }

@@ -195,7 +195,7 @@ fun OwnTextFeedbackScreen(
                 val outcome = if (onJournal != null) {
                     if (onJournal(candidate)) ErrorJournalStore.SuggestionReceipt.Saved else ErrorJournalStore.SuggestionReceipt.Unavailable
                 } else withContext(Dispatchers.IO) {
-                    ErrorJournalStore.saveOwnTextSuggestion(app.errorJournalDataStore, MistakeObservation(candidate.category,
+                    ErrorJournalStore.saveModelSuggestion(app.errorJournalDataStore, MistakeObservation(candidate.category,
                         MistakeSkill.WRITING, candidate.quote, candidate.correction, "KI-Vorschlag: ${candidate.explanation}", System.currentTimeMillis() / 1000))
                 }
                 when (outcome) {

@@ -9,6 +9,7 @@ import com.example.domain.lebenstag.LifeDayParser
 import com.example.domain.lebenstag.LifeDayPlanner
 import com.example.domain.lebenstag.LifeDayProgress
 import com.example.domain.lebenstag.LifeDayRecap
+import com.example.domain.lebenstag.LifeSceneOutcome
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -72,18 +73,18 @@ class LifeDaysTest {
     @Test fun progressResumesTodayRestartsTomorrowAndCountsFinishedRuns() {
         val day = book.day("training")!!
         var p = LifeDayProgress()
-        p = LifeDayPlanner.recordScene(p, day, day.scenes[0].id, 50)
-        p = LifeDayPlanner.recordScene(p, day, day.scenes[1].id, 50)
+        p = LifeDayPlanner.recordScene(p, day, day.scenes[0].id, 50, LifeSceneOutcome.Practiced)
+        p = LifeDayPlanner.recordScene(p, day, day.scenes[1].id, 50, LifeSceneOutcome.Practiced)
         assertEquals(2, LifeDayPlanner.resumeIndex(day, p, 50))
         assertEquals(0, LifeDayPlanner.resumeIndex(day, p, 51))
         assertEquals(p, LifeDayProgress.decode(p.encode()))
-        day.scenes.drop(2).forEach { p = LifeDayPlanner.recordScene(p, day, it.id, 50) }
+        day.scenes.drop(2).forEach { p = LifeDayPlanner.recordScene(p, day, it.id, 50, LifeSceneOutcome.Practiced) }
         assertEquals(1, p.finishedRuns)
         // Replaying a finished scene the same day does not count a second run.
-        p = LifeDayPlanner.recordScene(p, day, day.scenes[0].id, 50)
+        p = LifeDayPlanner.recordScene(p, day, day.scenes[0].id, 50, LifeSceneOutcome.Practiced)
         assertEquals(1, p.finishedRuns)
         // Next day starts fresh.
-        p = LifeDayPlanner.recordScene(p, day, day.scenes[0].id, 51)
+        p = LifeDayPlanner.recordScene(p, day, day.scenes[0].id, 51, LifeSceneOutcome.Practiced)
         assertEquals(setOf(day.scenes[0].id), p.doneScenes)
     }
 
@@ -108,4 +109,21 @@ class LifeDaysTest {
         assertEquals(60, r.averageNaturalness)
         assertEquals(null, LifeDayRecap.of(day, emptySet(), 0, emptyList(), 0, 0, emptyList()).averageNaturalness)
     }
+
+    @Test fun navigatingPastAnUntouchedSceneDoesNotCreatePracticeEvidence() {
+        val day = book.days.first()
+        val id = day.scenes.first().id
+        val legacy = LifeDayProgress.decode("50;3;$id")
+        assertEquals(setOf(id), legacy.doneScenes)
+        assertTrue(legacy.practiced.isEmpty())
+        val skip = LifeDayPlanner.recordScene(LifeDayPlanner.restart(legacy, 50), day, id, 50, LifeSceneOutcome.Skipped)
+        assertEquals(setOf(id), skip.skipped)
+        assertTrue(skip.practiced.isEmpty())
+        assertEquals(1, LifeDayPlanner.resumeIndex(day, skip, 50))
+        val actual = LifeDayPlanner.recordScene(skip, day, id, 50, LifeSceneOutcome.Practiced)
+        assertEquals(setOf(id), actual.practiced)
+        assertTrue(actual.skipped.isEmpty())
+        assertEquals(actual, LifeDayProgress.decode(actual.encode()))
+    }
+
 }

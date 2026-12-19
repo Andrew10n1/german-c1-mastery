@@ -189,8 +189,8 @@ class ErrorJournalStoreTest {
     @Test fun anAdoptedSuggestionIsDurableButNeverCountsTwice() = runBlocking {
         val store = newStore("own-text.preferences_pb")
         val receipt = ErrorJournalStore.SuggestionReceipt.Saved
-        assertEquals(receipt, ErrorJournalStore.saveOwnTextSuggestion(store, obs(at = 3_000L)))
-        assertEquals(ErrorJournalStore.SuggestionReceipt.AlreadyThere, ErrorJournalStore.saveOwnTextSuggestion(store, obs(at = 4_000L)))
+        assertEquals(receipt, ErrorJournalStore.saveModelSuggestion(store, obs(at = 3_000L)))
+        assertEquals(ErrorJournalStore.SuggestionReceipt.AlreadyThere, ErrorJournalStore.saveModelSuggestion(store, obs(at = 4_000L)))
         val row = ErrorJournalStore.readJournal(store) as ErrorJournalStore.JournalRead.Ready
         assertEquals(1, row.records.single().occurrences)
         assertEquals(3_000L, row.records.single().lastSeenEpochSec)

@@ -113,7 +113,7 @@ object ErrorJournalStore {
     internal enum class SuggestionReceipt { Saved, AlreadyThere, Unavailable }
 
     /** Explicit adoption of a model suggestion is never counted as another observed slip. */
-    internal suspend fun saveOwnTextSuggestion(
+    internal suspend fun saveModelSuggestion(
         dataStore: DataStore<Preferences>, observation: MistakeObservation,
     ): SuggestionReceipt {
         val key = ErrorJournalEngine.keyOf(observation.category, observation.wrongForm, observation.correctForm)

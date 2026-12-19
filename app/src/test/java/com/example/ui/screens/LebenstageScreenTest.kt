@@ -40,7 +40,8 @@ class LebenstageScreenTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
 
     @Before fun clearProgress() {
-        listOf("lebenstag_progress", "alltag_progress").forEach {
+        java.io.File(compose.activity.filesDir, LifeDayProgressStorage.DIR).deleteRecursively()
+        listOf(LifeDayProgressStorage.LEGACY_PREFS, "alltag_progress").forEach {
             compose.activity.getSharedPreferences(it, android.content.Context.MODE_PRIVATE).edit().clear().commit()
         }
     }
@@ -118,14 +119,20 @@ class LebenstageScreenTest {
         assertEquals(listOf("mit sich reden lassen"), used)
         // KI continuation: the character answers, labelled KI; the scene lines went in as the conversation so far.
         compose.onNodeWithTag("lebenstag_ki_start").performScrollTo().performClick()
+        compose.onNodeWithTag("lebenstag_ki_preview").performScrollTo().assertTextContains("Ich kann jedoch morgen nicht", substring = true)
+        assertTrue(prompts.isEmpty())
+        compose.onNodeWithTag("lebenstag_ki_keep_private").performScrollTo().performClick()
+        assertTrue(prompts.isEmpty())
+        compose.onNodeWithTag("lebenstag_ki_start").performScrollTo().performClick()
+        compose.onNodeWithTag("lebenstag_ki_confirm").performScrollTo().performClick()
         // The key check runs on Dispatchers.IO, outside the Compose idle clock.
         compose.waitUntil(10_000) { compose.onAllNodesWithTag("lebenstag_ki_turn_1").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithTag("lebenstag_ki_turn_1").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("KI · Meister Kraus", useUnmergedTree = true).assertExists()
         assertTrue(prompts.single().contains("dranhängen"))
         // Next scene.
-        compose.onNodeWithTag("lebenstag_next").performScrollTo().performClick()
-        compose.waitForIdle()
+        compose.onNodeWithTag("lebenstag_next").performClick()
+        compose.waitUntil(10_000) { compose.onAllNodes(androidx.compose.ui.test.hasText("15:00")).fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithTag("lebenstag_scene_time").assertTextContains("15:00")
     }
 
@@ -136,10 +143,30 @@ class LebenstageScreenTest {
         compose.waitForIdle()
         compose.onNodeWithTag("lebenstag_reply").performScrollTo().performTextInput("Sorry, ich hab's halt total verpennt.")
         compose.onNodeWithTag("lebenstag_answer").performScrollTo().performClick()
-        compose.onNodeWithTag("lebenstag_next").performScrollTo().performClick()
-        compose.waitForIdle()
+        compose.onNodeWithTag("lebenstag_next").performClick()
+        compose.waitUntil(10_000) { compose.onAllNodesWithTag("lebenstag_recap").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithTag("lebenstag_recap").assertExists()
-        compose.onNodeWithText("1 von 1 Szenen").assertExists()
-        compose.onNodeWithText("1 Antworten von dir").assertExists()
+        compose.onNodeWithText("1 von 1 Szenen geübt").assertExists()
+        compose.onNodeWithText("1 Antwort in diesem Besuch").assertExists()
     }
+
+    @Test fun aSkippedSceneIsOnlyNavigationAndRestartClearsTheCurrentRun() {
+        compose.setContent {
+            GermanC1Theme { LebenstageScreen(onBack = {}, backend = null, loadBook = { book }, loadLibrary = { lib }) }
+        }
+        compose.onNodeWithTag("lebenstag_day_stuttgart").performClick()
+        compose.onNodeWithTag("lebenstag_skip").performClick()
+        compose.waitUntil(10_000) { compose.onAllNodesWithTag("lebenstag_recap").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("0 von 1 Szenen geübt").assertExists()
+        compose.onNodeWithText("1 ohne gewertete Übung").assertExists()
+        val previous = readLifeDayProgress(compose.activity, "stuttgart")
+        assertEquals(setOf("s3"), previous.skipped)
+        assertTrue(previous.practiced.isEmpty())
+        compose.onNodeWithTag("lebenstag_again").performClick()
+        compose.waitUntil(10_000) { compose.onAllNodesWithTag("lebenstag_scene_time").fetchSemanticsNodes().isNotEmpty() }
+        val reopened = readLifeDayProgress(compose.activity, "stuttgart")
+        assertTrue(reopened.doneScenes.isEmpty())
+        assertEquals(previous.finishedRuns, reopened.finishedRuns)
+    }
+
 }

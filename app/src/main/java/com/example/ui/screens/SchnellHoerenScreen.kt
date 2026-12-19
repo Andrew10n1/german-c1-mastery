@@ -183,7 +183,8 @@ internal fun SchnellHoerenRoom(data: NativeSpeedClips?, onBack: () -> Unit, onMi
                             audioUrl = selected.audioUrl,
                             cues = schnellHoerenCues(selected),
                             seedKey = "schnell:" + selected.id,
-                            noteDe = "Text: Whisper-Transkript, modellgeschätzt.",
+                            noteDe = "Text: Whisper-Transkript, modellgeschätzt. Der Vergleich zählt nicht als Hörergebnis.",
+                            publisherEvidence = false,
                             onMiss = onMiss
                         )
                     }

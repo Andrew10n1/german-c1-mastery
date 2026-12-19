@@ -66,7 +66,9 @@ internal fun livingPodcastTranscriptExtras(
                 // 12 Dec 2026: the episode's fastest lines as dictation with speed control (owner focus: fast speech).
                 if (audioUrl != null && audioUrl.startsWith("https://")) {
                     val onMiss = LocalTranscriptDictationMiss.current
-                    FastSpeechDiktatSection(audioUrl, transcript.cues, seedKey = "fast:" + transcript.sourceUrl, onMiss = onMiss)
+                    FastSpeechDiktatSection(audioUrl, transcript.cues, seedKey = "fast:" + transcript.sourceUrl, onMiss = onMiss,
+                        publisherEvidence = transcript.provenance == "PUBLISHER_SUPPLIED_UNVERIFIED_TRANSCRIPT",
+                        noteDe = if (machine) "Text: automatische Mitschrift, modellgeschätzt. Der Vergleich zählt nicht als Hörergebnis." else null)
                 }
                 LivingTranscriptExercises(text, machineTranscript = machine)
             }
