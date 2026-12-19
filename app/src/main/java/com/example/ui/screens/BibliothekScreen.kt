@@ -50,6 +50,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.stateDescription
@@ -65,6 +66,10 @@ import com.example.data.resource.GermanLearningResource
 import com.example.data.resource.GermanResourceFormat
 import com.example.ui.ds.DsSpace
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
 
 /** Short German label for a saved source's format, e.g. "Podcast". */
 internal fun libraryFormatLabel(format: GermanResourceFormat): String = when (format) {
@@ -102,9 +107,12 @@ fun BibliothekScreen(
     isLoading: Boolean = false,
     errorMessage: String? = null,
     focusWords: Boolean = false,
+    recommendationsLoading: Boolean = false,
+    recommendationsError: String? = null,
 ) {
     // 3 Dec 2026 (Instinct, Andrew): two tabs, 0 Wörter (one clean list + one primary button), 1 Texte.
     var filter by rememberSaveable { mutableStateOf(0) }
+    val tabs = rememberSaveableStateHolder()
     androidx.compose.runtime.LaunchedEffect(focusWords) { if (focusWords) filter = 0 }
     BibliothekPage(
         modifier = modifier,
@@ -174,7 +182,8 @@ fun BibliothekScreen(
             return@BibliothekPage
         }
 
-        if (savedWords.isEmpty() && savedResources.isEmpty() && starterResources.isEmpty()) {
+        val noRecommendationsYet = recommendationsLoading || recommendationsError != null
+        if (savedWords.isEmpty() && savedResources.isEmpty() && starterResources.isEmpty() && !noRecommendationsYet) {
             EmptyBibliothek(onExploreMore)
             return@BibliothekPage
         }
@@ -189,41 +198,48 @@ fun BibliothekScreen(
                 tag = "library_empty_words"
             )
         }
-        if (savedResources.isEmpty() && starterResources.isEmpty() && filter == 1) {
-            // 6 Dec 2026 (worker 3, item 5): a designed state - title, one sentence, one action.
-            BibliothekEmptyPanel(
-                title = "Noch keine gemerkten Texte",
-                body = "Merke dir Artikel und Podcasts in Entdecken, dann bleiben sie hier.",
-                actionLabel = "Zu Entdecken",
-                onAction = onOpenReadingRoom,
-                tag = "library_empty_texts"
-            )
+        if (filter == 0 && savedWords.isNotEmpty()) {
+            tabs.SaveableStateProvider("words") {
+                WordsWall(
+                    words = savedWords,
+                    dueReviewCount = dueReviewCount,
+                    onOpenWord = onOpenWord,
+                    onReviewWords = onReviewWords,
+                    onOpenWordSource = onOpenWordSource
+                )
+            }
+        } else if (filter == 1) {
+            when {
+                savedResources.isNotEmpty() -> tabs.SaveableStateProvider("saved-sources") {
+                    SourcesIndex(savedResources, "GEMERKTE QUELLEN", onOpenResource, onExploreMore)
+                }
+                starterResources.isNotEmpty() -> tabs.SaveableStateProvider("discovery") {
+                    SourcesIndex(starterResources, "ZUM ENTDECKEN", onOpenResource, onExploreMore)
+                }
+                noRecommendationsYet -> LibraryRecommendationsStatus(recommendationsLoading, onRetry)
+                else -> BibliothekEmptyPanel(
+                    title = "Noch keine gemerkten Texte",
+                    body = "Merke dir Artikel und Podcasts in Entdecken, dann bleiben sie hier.",
+                    actionLabel = "Zu Entdecken",
+                    onAction = onOpenReadingRoom,
+                    tag = "library_empty_texts"
+                )
+            }
         }
-        if (savedWords.isNotEmpty() && filter == 0) {
-            WordsWall(
-                words = savedWords,
-                dueReviewCount = dueReviewCount,
-                onOpenWord = onOpenWord,
-                onReviewWords = onReviewWords,
-                onOpenWordSource = onOpenWordSource
-            )
-        }
+    }
+}
 
-        if (savedResources.isNotEmpty() && filter == 1) {
-            SourcesIndex(
-                resources = savedResources,
-                heading = "GEMERKTE QUELLEN",
-                onOpenResource = onOpenResource,
-                onExploreMore = onExploreMore
-            )
-        } else if (starterResources.isNotEmpty() && filter == 1) {
-            SourcesIndex(
-                resources = starterResources,
-                heading = "ZUM ENTDECKEN",
-                onOpenResource = onOpenResource,
-                onExploreMore = onExploreMore
-            )
-        }
+@Composable
+private fun LibraryRecommendationsStatus(loading: Boolean, onRetry: () -> Unit) {
+    Box(Modifier.fillMaxWidth().height(1.dp).background(SbeColors.Hairline))
+    Column(Modifier.fillMaxWidth().testTag("library_recommendations_status"),
+        verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+        Text("Noch keine gemerkten Texte", style = daylightSerif(26.sp), color = SbeColors.TextPrimary)
+        Text(if (loading) "Vorschläge werden geladen …" else "Neue Vorschläge konnten nicht geladen werden.",
+            style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal), color = SbeColors.TextSecondary,
+            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+        if (!loading) com.example.ui.ds.AppButton("Vorschläge neu laden", onRetry,
+            style = com.example.ui.ds.AppButtonStyle.Secondary, tag = "library_recommendations_retry")
     }
 }
 
@@ -439,6 +455,7 @@ private fun SourcesIndex(
 ) {
     var expanded by rememberSaveable { mutableStateOf(false) }
     var sourceQuery by rememberSaveable { mutableStateOf("") }
+    val largeText = LocalDensity.current.fontScale > 1.2f
     val filteredResources = remember(resources, sourceQuery) {
         val query = sourceQuery.trim().lowercase()
         val searched = if (query.isBlank()) resources else resources.filter { resource ->
@@ -501,20 +518,21 @@ private fun SourcesIndex(
                     .border(1.dp, SbeColors.Hairline, rowShape)
                     .heightIn(min = 64.dp)
                     .padding(DsSpace.lg),
-                verticalAlignment = Alignment.Top
+                verticalAlignment = Alignment.Top,
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 Text(
                     text = (index + 1).toString().padStart(2, '0'),
                     style = DaylightLabel,
                     color = SbeColors.TextTertiary,
-                    modifier = Modifier.width(30.dp).padding(top = 6.dp)
+                    modifier = Modifier.widthIn(min = 26.dp).padding(top = 6.dp)
                 )
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = resource.title,
                         style = daylightSerif(24.sp),
                         color = SbeColors.TextPrimary,
-                        maxLines = 3,
+                        maxLines = if (largeText) Int.MAX_VALUE else 3,
                         overflow = TextOverflow.Ellipsis
                     )
                     // 6 Dec 2026 (worker 3, item 3): format (when not already the group header),
@@ -659,6 +677,7 @@ private fun BibliothekPage(
     hero: @Composable () -> Unit,
     content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit
 ) {
+    val largeText = LocalDensity.current.fontScale > 1.2f
     androidx.compose.runtime.CompositionLocalProvider(
         androidx.compose.material3.LocalContentColor provides SbeColors.TextPrimary
     ) {
@@ -667,7 +686,9 @@ private fun BibliothekPage(
                 hero()
                 Box(Modifier.fillMaxWidth()) {
                     // The moving shelf sits behind the real tabs and collection, with no extra layout height.
-                    EditorialDeskPlane(archivePosition, fadeTo = SbeColors.Canvas, witnessTag = "library_archive_scene")
+                    EditorialDeskPlane(archivePosition, modifier = Modifier.clipToBounds(),
+                        height = if (largeText) 86.dp else 130.dp,
+                        fadeTo = SbeColors.Canvas, witnessTag = "library_archive_scene")
                     Column(
                         modifier = Modifier
                             .align(Alignment.TopCenter)
@@ -812,7 +833,7 @@ private fun BibliothekHero(summary: String, onOpenReadingRoom: () -> Unit) {
                 text = summary,
                 style = DaylightLabel.copy(fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.sp, fontWeight = FontWeight.Normal),
                 color = SbeColors.TextSecondary,
-                maxLines = 3,
+                maxLines = if (LocalDensity.current.fontScale > 1.2f) Int.MAX_VALUE else 3,
                 overflow = TextOverflow.Ellipsis
             )
         }

@@ -787,8 +787,8 @@ fun GermanC1AppRoot(
                                 }
                             },
                             onRetry = viewModel::refreshExploreResources,
-                            isLoading = exploreUiState.isLoading,
-                            errorMessage = exploreUiState.error.takeIf { exploreUiState.report == null }
+                            recommendationsLoading = exploreUiState.isLoading,
+                            recommendationsError = exploreUiState.error.takeIf { exploreUiState.report == null }
                         )
                         WordMeaningSheet(
                             state = wordLookupState,
