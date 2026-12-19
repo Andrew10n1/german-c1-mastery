@@ -49,12 +49,21 @@ internal fun EditorialPinnedPracticeRoom(
     backTag: String,
     onBack: () -> Unit,
     artwork: @Composable BoxScope.() -> Unit,
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
+) = EditorialPinnedPracticeRoom(backTag, onBack, backVisible = true, artwork = artwork, content = content)
+
+@Composable
+internal fun EditorialPinnedPracticeRoom(
+    backTag: String,
+    onBack: () -> Unit,
+    backVisible: Boolean,
+    artwork: @Composable BoxScope.() -> Unit,
+    content: @Composable () -> Unit,
 ) {
     Box(Modifier.fillMaxSize().background(Immersive.Base)) {
         artwork()
         Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().imePadding()) {
-            Box(Modifier.padding(start = 20.dp, top = 8.dp, bottom = 6.dp)) {
+            if (backVisible) Box(Modifier.padding(start = 20.dp, top = 8.dp, bottom = 6.dp)) {
                 Box(Modifier.size(48.dp).clip(RoundedCornerShape(12.dp)).background(Immersive.Surface2)
                     .pressScale(onBack).testTag(backTag), contentAlignment = Alignment.Center) {
                     Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Zurück", tint = Color.White)

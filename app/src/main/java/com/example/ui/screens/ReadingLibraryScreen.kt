@@ -10,14 +10,14 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
 import androidx.compose.animation.togetherWith
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.aspectRatio
@@ -32,7 +32,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
@@ -45,46 +44,45 @@ import com.example.ui.ds.DaylightLabel
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.example.R
+import androidx.compose.ui.unit.sp
 import com.example.data.curriculum.C1CurriculumRepository
 import com.example.domain.model.C1ReadingPassage
 import com.example.domain.model.ReadingComprehensionTask
 import com.example.ui.components.WordLookupUiState
 import com.example.ui.components.ReadingContext
 import com.example.ui.components.WordMeaningSheet
-import com.example.ui.ds.DsStateKind
-import com.example.ui.ds.DsStateView
-import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsKickerStyle
-import com.example.ui.ds.DsMood
-import com.example.ui.ds.DsPill
 import com.example.ui.ds.DsSpace
-import com.example.ui.ds.accentFor
-import com.example.ui.theme.AmbientVibeBackdrop
 import com.example.ui.theme.DsArticleTitle
 import com.example.ui.theme.DsReadingBody
 import com.example.ui.theme.LocalVibePalette
-import com.example.ui.theme.edgeVignette
+import com.example.ui.theme.renderAnimationsStatic
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * Lesebibliothek — the Annotated Reader composition. The reading passage IS
@@ -135,186 +133,108 @@ fun ReadingLibraryScreen(
     passagesOverride: List<C1ReadingPassage>? = null,
     // Opens a unit's authentic anchor in the native article reader overlay.
     onOpenAnchor: (resourceId: String) -> Unit = {},
-    practiceOnly: Boolean = false
+    practiceOnly: Boolean = false,
+    onBack: (() -> Unit)? = null,
 ) {
-    val palette = LocalVibePalette.current
-    // Reduced motion is read once here (directive §5.3): every animation
-    // in this screen collapses to a jump when it is on.
-    var selectedDomain by remember { mutableStateOf<String?>(null) }
     var openPassageId by rememberSaveable { mutableStateOf<String?>(null) }
-    BackHandler(enabled = openPassageId != null) { openPassageId = null }
+    val close: () -> Unit = { if (openPassageId != null) openPassageId = null else onBack?.invoke() }
+    BackHandler(enabled = openPassageId != null && wordLookupState is WordLookupUiState.Idle, onBack = close)
     var retryKey by remember { mutableStateOf(0) }
-
-    // Repository loads synchronously from bundled assets; keep honest
-    // loading/error frames around it instead of assuming success.
-    // LocalContext is captured before produceState: composable calls
-    // cannot happen inside the try block below.
-    val libraryAppContext = LocalContext.current.applicationContext
-    val libraryState: LibraryUiState by produceState<LibraryUiState>(
-        initialValue = LibraryUiState.Loading, retryKey
-    ) {
-        try {
-            val repo = C1CurriculumRepository.getInstance(libraryAppContext)
-            val passages = passagesOverride ?: repo.getReadingPassages()
-            val anchors = if (!practiceOnly && passagesOverride == null) repo.getAllAuthenticAnchors()
-                .filter { it.availability != com.example.domain.model.AuthenticAnchorAvailability.UNRESOLVED }
-            else emptyList()
-            value = if (passages.isEmpty() && anchors.isEmpty()) LibraryUiState.Empty
-            else LibraryUiState.Ready(passages, anchors)
+    val context = LocalContext.current.applicationContext
+    val libraryState: LibraryUiState by produceState<LibraryUiState>(LibraryUiState.Loading, context, retryKey, passagesOverride, practiceOnly) {
+        if (passagesOverride != null) {
+            value = if (passagesOverride.isEmpty()) LibraryUiState.Empty else LibraryUiState.Ready(passagesOverride)
+            return@produceState
+        }
+        value = LibraryUiState.Loading
+        value = try {
+            withContext(Dispatchers.IO) {
+                val repo = C1CurriculumRepository.getInstance(context)
+                val passages = repo.getReadingPassages()
+                val anchors = if (!practiceOnly) repo.getAllAuthenticAnchors()
+                    .filter { it.availability != com.example.domain.model.AuthenticAnchorAvailability.UNRESOLVED }
+                else emptyList()
+                if (passages.isEmpty() && anchors.isEmpty()) LibraryUiState.Empty else LibraryUiState.Ready(passages, anchors)
+            }
+        } catch (c: CancellationException) {
+            throw c
         } catch (error: Exception) {
-            value = LibraryUiState.Error(error.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal."))
+            LibraryUiState.Error(error.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal."))
         }
     }
-
-    val scrollState = rememberScrollState()
-    // Opening a passage always starts the page at the top — the progress
-    // hairline in the reader then measures the passage itself.
-    LaunchedEffect(openPassageId) { scrollState.scrollTo(0) }
-    // DsScreen scaffold, inlined (29 Nov 2026, visual pass): the same ambient
-    // backdrop, edge vignette and 620dp capped measure Heute uses — the
-    // library previously stretched full-width with a bare Material background
-    // and no cap. Kept inline (instead of DsScreen) because the reader's
-    // progress hairline needs this screen's own scroll state, which DsScreen
-    // does not expose.
+    val compact = LocalDensity.current.fontScale > 1.2f
+    val shelfScroll = rememberScrollState()
+    // Scroll and exact answers belong to the passage, never to the list or the next passage.
+    val passageStates = rememberSaveableStateHolder()
+    val motion = com.example.ui.ds.LocalSonareReveal.current && !renderAnimationsStatic
     DaylightNightScope {
-    Box(
-        modifier = modifier.fillMaxSize().background(
-            androidx.compose.ui.graphics.Brush.verticalGradient(
-                0f to DaylightColors.Night,
-                0.4f to com.example.ui.ds.HubAccent.Wortschatz.deep,
-                1f to DaylightColors.Night
-            )
-        )
-    ) {
-        // 6 Dec 2026 (worker 3, rc-2 critique): the Journal hub scene (dots gathering into rings)
-        // is off-spec - no rings. The flat night-to-Wortschatz gradient above carries the frame.
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .verticalScroll(scrollState)
-                .padding(horizontal = DsSpace.screenX),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Column(
-                modifier = Modifier
-                    .widthIn(max = 620.dp)
-                    .fillMaxWidth()
-                    .padding(bottom = DsSpace.xxxl),
-                verticalArrangement = Arrangement.spacedBy(DsSpace.sectionGap)
-            ) {
-            when (val state = libraryState) {
-                LibraryUiState.Loading -> LibraryLoadingFrame()
-                LibraryUiState.Empty -> LibraryEmptyFrame(
-                    actionLabel = "Erneut laden",
-                    onAction = { retryKey++ }
-                )
-                is LibraryUiState.Error -> LibraryErrorFrame(
-                    message = state.message,
-                    onRetry = { retryKey++ }
-                )
-                is LibraryUiState.Ready -> {
-                    val domains = state.passages.map { it.domain }.distinct()
-                    val filtered = state.passages.filter { selectedDomain == null || it.domain == selectedDomain }
-                    val openPassage = state.passages.firstOrNull { it.id == openPassageId }
-
-                    AnimatedContent(
-                        targetState = openPassage,
+        EditorialPinnedPracticeRoom("reading_library_back", close, backVisible = onBack != null || openPassageId != null, artwork = {
+            Box(Modifier.matchParentSize().background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(
+                DaylightColors.Night, com.example.ui.ds.HubAccent.Wortschatz.deep, DaylightColors.Night,
+            ))))
+            DaylightGrain(modifier = Modifier.matchParentSize())
+        }) {
+            Box(modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+                val page = Modifier.widthIn(max = 620.dp).fillMaxWidth().padding(horizontal = DsSpace.screenX)
+                when (val state = libraryState) {
+                    LibraryUiState.Loading -> Column(page.verticalScroll(rememberScrollState())) { LibraryLoadingFrame() }
+                    LibraryUiState.Empty -> Column(page.verticalScroll(rememberScrollState())) {
+                        LibraryEmptyFrame(actionLabel = "Erneut laden", onAction = { retryKey++ })
+                    }
+                    is LibraryUiState.Error -> Column(page.verticalScroll(rememberScrollState())) {
+                        LibraryErrorFrame(state.message, onRetry = { retryKey++ })
+                    }
+                    is LibraryUiState.Ready -> AnimatedContent(
+                        targetState = state.passages.firstOrNull { it.id == openPassageId },
                         transitionSpec = {
-                            if (targetState != null) {
-                                // Signature entry: the passage expands from the card into the full
-                                // page — a state resolving (list → reader), so it is
-                                // interaction-driven motion, and it collapses to a
-                                // jump under reduced motion.
-                                (fadeIn(tween(320, easing = FastOutSlowInEasing)) +
-                                    scaleIn(initialScale = 0.94f, animationSpec = tween(320, easing = FastOutSlowInEasing))) togetherWith
-                                    fadeOut(tween(160))
-                            } else {
-                                fadeIn(tween(280, easing = FastOutSlowInEasing)) togetherWith
-                                    (fadeOut(tween(280)) +
-                                        scaleOut(targetScale = 0.96f, animationSpec = tween(280, easing = FastOutSlowInEasing)))
-                            }
+                            val duration = if (motion) 290 else 0
+                            (fadeIn(tween(duration, easing = FastOutSlowInEasing)) +
+                                scaleIn(initialScale = if (motion) .96f else 1f, animationSpec = tween(duration))) togetherWith
+                                fadeOut(tween(if (motion) 165 else 0))
                         },
-                        label = "passage_entry"
+                        contentKey = { it?.id ?: "shelf" },
+                        label = "passage_entry",
+                        modifier = page.fillMaxSize(),
                     ) { targetPassage ->
                         if (targetPassage == null) {
-                        // AnimatedContent stacks its children in a Box, so the list needs its own Column.
-                        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(DsSpace.sectionGap)) {
-                        DaylightProfileHeader(
-                            kicker = "Lesen",
-                            title = if (practiceOnly) "Lesetraining" else "Lesesaal",
-                            subtitle = if (practiceOnly) "Texte und Aufgaben zum Üben." else "Lies, was Menschen schreiben.",
-                            bleed = DsSpace.screenX,
-                            subtitleCaps = false,
-                            height = if (practiceOnly) 160.dp else 236.dp
-                            // 6 Dec 2026 (worker 3, rc-3 critique): the drawn scene behind the title
-                            // is removed; the header leads plain like every other screen.
-                        )
-                        // 30 Nov 2026: the domain chip rail is gone (flat navigation).
-                        if (false && domains.size > 1) {
-                            DomainRail(
-                                domains = domains,
-                                selected = selectedDomain,
-                                onSelect = { domain -> selectedDomain = if (selectedDomain == domain) null else domain }
-                            )
-                        }
-                        when {
-                            filtered.isEmpty() && selectedDomain != null -> LibraryEmptyFrame(
-                                hint = "Keine Passage in dieser Domäne. Wähle eine andere Spur.",
-                                actionLabel = "Alle Domänen zeigen",
-                                onAction = { selectedDomain = null }
-                            )
-                            else -> {
-                                if (state.anchors.isNotEmpty() && selectedDomain == null) {
-                                    Text(
-                                        "AUTHENTISCHE QUELLEN",
-                                        style = DaylightLabel,
-                                        color = androidx.compose.ui.graphics.Color.White,
-                                        modifier = Modifier.testTag("lesesaal_anchor_header")
-                                    )
-                                    state.anchors.forEach { anchor ->
-                                        AnchorListCard(
-                                            anchor = anchor,
-                                            onOpen = {
-                                                onOpenAnchor(
-                                                    com.example.data.curriculum.AuthenticReadingLoader.resourceIdFor(anchor.unitId)
-                                                )
-                                            }
-                                        )
-                                    }
-                                    Text(
-                                        com.example.ui.components.AI_LERNTEXT_LABEL + " · ÜBUNGSMATERIAL",
-                                        style = DaylightLabel,
-                                        color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.85f),
-                                        modifier = Modifier.testTag("lesesaal_ai_header")
-                                    )
+                            Column(Modifier.fillMaxSize().verticalScroll(shelfScroll).padding(bottom = 32.dp),
+                                verticalArrangement = Arrangement.spacedBy(DsSpace.sectionGap)) {
+                                Text("LESEN · ${if (practiceOnly) "STUDIO" else "BIBLIOTHEK"}", style = DaylightLabel,
+                                    color = com.example.ui.ds.HubAccent.Wortschatz.glow, modifier = Modifier.padding(top = 18.dp))
+                                Text(if (practiceOnly) "Lesetraining" else "Lesesaal",
+                                    style = com.example.ui.ds.daylightSerif(if (compact) 30.sp else 44.sp, lineHeightEm = 1.08f),
+                                    color = androidx.compose.ui.graphics.Color.White, modifier = Modifier.screenHeading())
+                                Text(if (practiceOnly) "Wähle einen Übungstext und prüfe dein Verständnis." else "Lies, was Menschen schreiben.",
+                                    style = MaterialTheme.typography.bodyMedium, color = androidx.compose.ui.graphics.Color.White.copy(alpha = .8f))
+                                if (state.anchors.isNotEmpty()) {
+                                    Text("AUTHENTISCHE QUELLEN", style = DaylightLabel, color = androidx.compose.ui.graphics.Color.White,
+                                        modifier = Modifier.testTag("lesesaal_anchor_header"))
+                                    state.anchors.forEach { anchor -> AnchorListCard(anchor) {
+                                        onOpenAnchor(com.example.data.curriculum.AuthenticReadingLoader.resourceIdFor(anchor.unitId))
+                                    } }
                                 }
-                                filtered.forEach { passage ->
-                                    PassageCard(
-                                        passage = passage,
-                                        onOpen = { openPassageId = passage.id }
-                                    )
+                                if (state.passages.isNotEmpty()) {
+                                    Text("ÜBUNGSTEXTE", style = DaylightLabel, color = androidx.compose.ui.graphics.Color.White,
+                                        modifier = Modifier.testTag("lesesaal_ai_header"))
+                                    state.passages.forEach { passage ->
+                                        PassageCard(passage) { if (openPassageId == null) openPassageId = passage.id }
+                                    }
+                                }
+                            }
+                        } else passageStates.SaveableStateProvider(targetPassage.id) {
+                            val textScroll = rememberScrollState()
+                            Column(Modifier.fillMaxSize()) {
+                                ReadingLibraryProgress(textScroll)
+                                Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(textScroll).padding(top = 18.dp, bottom = 34.dp)) {
+                                    PassageReader(targetPassage, savedWordLemmas, onWordTapped,
+                                        onClose = { if (openPassageId == targetPassage.id) openPassageId = null })
                                 }
                             }
                         }
-                        }
-                        // 6 Dec 2026 (worker 3, rc-3 critique): the closing drawn scene is removed.
-                        // A short list simply ends; no filler rings.
-                    } else {
-                        PassageReader(
-                            passage = targetPassage,
-                            savedWordLemmas = savedWordLemmas,
-                            scrollState = scrollState,
-                            onWordTapped = onWordTapped,
-                            onClose = { openPassageId = null }
-                        )
-                    }
                     }
                 }
             }
-            }
         }
-        DaylightGrain(modifier = Modifier.matchParentSize())
-    }
     }
     WordMeaningSheet(
         state = wordLookupState,
@@ -322,61 +242,6 @@ fun ReadingLibraryScreen(
         onDismiss = onDismissWordSheet
     )
 }
-/** Quiet domain filter rail: one accent tick per active lane, annotation-style. */
-@Composable
-private fun DomainRail(
-    domains: List<String>,
-    selected: String?,
-    onSelect: (String) -> Unit
-) {
-    val haptics = LocalHapticFeedback.current
-    Column(
-        Modifier.semantics {
-            contentDescription = "Domänen-Spuren: Passagen nach Domäne filtern"
-        }
-    ) {
-        Row(
-            modifier = Modifier.horizontalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
-        ) {
-            domains.forEach { domain ->
-                val isSel = selected == domain
-                val chipAlpha by animateFloatAsState(
-                    targetValue = if (isSel) 1f else 0.6f,
-                    animationSpec = tween(180), label = "chip_$domain"
-                )
-                Box(
-                    modifier = Modifier
-                        .graphicsLayer { alpha = chipAlpha }
-                        .background(
-                            if (isSel) LocalVibePalette.current.primaryAccent.copy(alpha = 0.16f)
-                            else LocalVibePalette.current.textPrimary.copy(alpha = 0.05f)
-                        )
-                        .selectable(
-                            selected = isSel,
-                            role = Role.Tab,
-                            onClick = {
-                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                onSelect(domain)
-                            }
-                        )
-                        .padding(horizontal = DsSpace.sm, vertical = 6.dp)
-                        .minimumInteractiveComponentSize()
-                        .testTag("domain_chip_$domain")
-                ) {
-                    Text(
-                        text = domainLabel(domain),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = if (isSel) LocalVibePalette.current.primaryAccent
-                        else LocalVibePalette.current.textSecondary,
-                        fontWeight = if (isSel) FontWeight.SemiBold else FontWeight.Normal
-                    )
-                }
-            }
-        }
-    }
-}
-
 /** One passage as a page: serif title, annotation rail on the leading edge. */
 @Composable
 private fun PassageCard(passage: C1ReadingPassage, onOpen: () -> Unit) {
@@ -417,18 +282,14 @@ private fun PassageCard(passage: C1ReadingPassage, onOpen: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Text(
-                text = "LESEBIBLIOTHEK · DOMÄNE ${domainLabel(passage.domain).uppercase()}",
+                text = passage.visibleSourceKind(),
                 style = DsKickerStyle,
                 color = com.example.ui.ds.HubAccent.Wortschatz.glow,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
             )
             Text(
                 text = passage.title,
                 style = DsArticleTitle,
                 color = androidx.compose.ui.graphics.Color.White,
-                maxLines = 3,
-                overflow = TextOverflow.Ellipsis
             )
             Text(
                 text = "~${passage.wordCount / 200 + 1} Min · ${passage.cefrLevel}",
@@ -440,20 +301,30 @@ private fun PassageCard(passage: C1ReadingPassage, onOpen: () -> Unit) {
                     text = credit,
                     style = MaterialTheme.typography.labelSmall,
                     color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.7f),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
                 )
             }
         }
     }
 }
 
-/** The open page: full passage, word-tap glossing, annotation rail beside it. */
+/** This measures the current passage's scroll, not learning or evidence. */
+@Composable
+private fun ReadingLibraryProgress(scrollState: ScrollState) {
+    val fraction = if (scrollState.maxValue > 0) scrollState.value.toFloat() / scrollState.maxValue else 0f
+    Box(Modifier.fillMaxWidth().height(3.dp).background(androidx.compose.ui.graphics.Color.White.copy(alpha = .14f)).testTag("reading_progress")) {
+        Box(Modifier.fillMaxWidth(fraction.coerceIn(0f, 1f)).height(3.dp).background(com.example.ui.ds.HubAccent.Wortschatz.glow))
+    }
+}
+
+private fun C1ReadingPassage.visibleSourceKind(): String =
+    if (source.contains("KI-generiert", ignoreCase = true)) "KI-LERNTEXT · KEIN VERLAGSTEXT" else "ÜBUNGSTEXT"
+
+/** The open page: full passage, word-tap glossing and its own comprehension check. */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun PassageReader(
     passage: C1ReadingPassage,
     savedWordLemmas: List<String>,
-    scrollState: ScrollState,
     onWordTapped: (String, String, String, String?) -> Unit,
     onClose: () -> Unit
 ) {
@@ -463,34 +334,19 @@ private fun PassageReader(
     // (Bug scan A-14, 29 Nov 2026.) The answers were plain remember and
     // vanished on rotation/process death; the map is rememberSaveable now.
     var marginaleAnswers by rememberSaveable(passage.id) { mutableStateOf(mapOf<Int, Int>()) }
+    val questions = remember { BringIntoViewRequester() }
+    val scope = rememberCoroutineScope()
     Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
-        // Quiet progress cue: an amber hairline that fills as the page is read.
-        val readFraction = if (scrollState.maxValue > 0) {
-            scrollState.value.toFloat() / scrollState.maxValue.toFloat()
-        } else 0f
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(3.dp)
-                .background(androidx.compose.ui.graphics.Color.White.copy(alpha = 0.14f), RoundedCornerShape(palette.visualStyle.trackRadiusDp.dp))
-        ) {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth(readFraction.coerceIn(0.02f, 1f))
-                    .height(3.dp)
-                    .background(com.example.ui.ds.HubAccent.Wortschatz.glow, RoundedCornerShape(palette.visualStyle.trackRadiusDp.dp))
-                    .testTag("reading_progress")
-            )
-        }
         Text(
-            text = "LESEBIBLIOTHEK · DOMÄNE ${domainLabel(passage.domain).uppercase()}",
+            text = passage.visibleSourceKind(),
             style = DsKickerStyle,
             color = com.example.ui.ds.HubAccent.Wortschatz.glow
         )
         Text(
             text = passage.title,
             style = DsArticleTitle,
-            color = androidx.compose.ui.graphics.Color.White
+            color = androidx.compose.ui.graphics.Color.White,
+            modifier = Modifier.screenHeading(),
         )
         // Verified licensed photo first (photo-licences lane, 29 Nov 2026):
         // same precedence fix as PassageCard — the licensed map used to be
@@ -531,9 +387,9 @@ private fun PassageReader(
                 ground = palette.cardSurface
             )
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-            DsPill(text = passage.textType, mood = DsMood.NEUTRAL)
-            DsPill(text = "~${passage.wordCount / 200 + 1} Min", mood = DsMood.NEUTRAL)
+        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+            Text("${domainLabel(passage.domain)} · ca. ${passage.wordCount / 200 + 1} Min", style = MaterialTheme.typography.bodyMedium,
+                color = androidx.compose.ui.graphics.Color.White.copy(alpha = .8f))
         }
         // Annotation rail: provenance, level, and margin notes on the source.
         com.example.ui.ds.GlassPanel {
@@ -543,8 +399,12 @@ private fun PassageReader(
                 AnnotationLine("Länge", "${passage.wordCount} Wörter")
             }
         }
+        if (passage.comprehensionTasks.isNotEmpty()) com.example.ui.ds.AppButton("Zu den Fragen", {
+            scope.launch { questions.bringIntoView() }
+        }, style = com.example.ui.ds.AppButtonStyle.Secondary, tag = "reading_questions_jump")
         ReadingContext(
             title = passage.title,
+            showTitle = false,
             bodyParagraphs = passage.text.split(Regex("\\n\\s*\\n")).filter { it.isNotBlank() },
             // Saved vocabulary is highlighted in accent — visible mastery footprint.
             highlightedWords = savedWordLemmas,
@@ -553,7 +413,7 @@ private fun PassageReader(
                 onWordTapped(word, sentence, passage.title, "lesesaal://passage/${passage.id}")
             },
             wrapInStageSurface = false,
-            headerExtra = {}
+            textTestTag = "reading_first_paragraph"
         )
         if (passage.comprehensionTasks.isNotEmpty()) {
             Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
@@ -567,7 +427,8 @@ private fun PassageReader(
                         "MARGINALE · VERSTÄNDNIS"
                     },
                     style = DsKickerStyle,
-                    color = com.example.ui.ds.HubAccent.Wortschatz.glow
+                    color = com.example.ui.ds.HubAccent.Wortschatz.glow,
+                    modifier = Modifier.bringIntoViewRequester(questions).testTag("reading_check_status").semantics { liveRegion = LiveRegionMode.Polite },
                 )
                 passage.comprehensionTasks.forEachIndexed { index, task ->
                     MarginQuestionCard(
@@ -643,6 +504,7 @@ private fun MarginQuestionCard(
                     )
                     Text(
                         text = option,
+                        modifier = Modifier.weight(1f),
                         style = MaterialTheme.typography.bodyMedium,
                         color = if (revealed && !isAnswer && !chosen) androidx.compose.ui.graphics.Color.White.copy(alpha = 0.8f)
                         else androidx.compose.ui.graphics.Color.White
@@ -673,19 +535,13 @@ private fun MarginQuestionCard(
 
 @Composable
 private fun AnnotationLine(label: String, value: String) {
-    val palette = LocalVibePalette.current
-    Row {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.labelMedium,
-            color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.82f),
-            modifier = Modifier.width(72.dp)
-        )
-        Text(
-            text = value,
-            style = MaterialTheme.typography.bodySmall,
-            color = androidx.compose.ui.graphics.Color.White
-        )
+    val tint = androidx.compose.ui.graphics.Color.White
+    if (LocalDensity.current.fontScale > 1.2f) Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Text(label, style = MaterialTheme.typography.labelMedium, color = tint.copy(alpha = .82f))
+        Text(value, style = MaterialTheme.typography.bodySmall, color = tint)
+    } else Row {
+        Text(label, style = MaterialTheme.typography.labelMedium, color = tint.copy(alpha = .82f), modifier = Modifier.width(72.dp))
+        Text(value, style = MaterialTheme.typography.bodySmall, color = tint, modifier = Modifier.weight(1f))
     }
 }
 

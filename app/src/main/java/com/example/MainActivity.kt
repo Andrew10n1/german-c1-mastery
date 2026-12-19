@@ -633,7 +633,8 @@ fun GermanC1AppRoot(
                             savedWordLemmas = savedWords.map { it.word.lemma },
                             // Authentic unit anchors open in the native reader
                             // overlay rendered just below this route.
-                            onOpenAnchor = { resourceId -> viewModel.openLessonArticle(resourceId) }
+                            onOpenAnchor = { resourceId -> viewModel.openLessonArticle(resourceId) },
+                            onBack = { popOrGoHome() },
                         )
                         com.example.ui.screens.ArticleReaderOverlay(
                             state = articleReaderState,
@@ -661,7 +662,8 @@ fun GermanC1AppRoot(
                                 )
                             },
                             savedWordLemmas = savedWords.map { it.word.lemma },
-                            practiceOnly = true
+                            practiceOnly = true,
+                            onBack = { popOrGoHome() },
                         )
                     }
 
