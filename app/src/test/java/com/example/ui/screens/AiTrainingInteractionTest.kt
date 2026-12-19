@@ -193,7 +193,7 @@ class AiTrainingInteractionTest {
 
     @Test
     fun debrief_showsFeedback_acceptFires() {
-        var accepted = false
+        val saved = androidx.compose.runtime.mutableStateOf<CoachFeedbackRequest?>(null)
         val debrief = CoachDebrief(
             sessionTitleDe = "Sprachgefühl · Sprechfokus",
             durationMinutes = 14,
@@ -210,13 +210,15 @@ class AiTrainingInteractionTest {
                 CoachPlanItem(CoachPlanKind.MORE_SPEAKING, "Lektüre", "Feuilleton-Text, 6 Min.")
             ),
             assessedSkills = listOf(C1SkillDomain.READING, C1SkillDomain.LISTENING),
-            nextSessionSummaryDe = "Nächste Session: 15 Min, Schreibfokus"
+            nextSessionSummaryDe = "Nächste Session: 15 Min, Schreibfokus",
+            sessionId = "session-accept-ui"
         )
         compose.setContent {
             GermanC1Theme {
                 CoachDebriefScreen(
                     debrief = debrief,
-                    onAccept = { accepted = true },
+                    onAccept = { saved.value = CoachFeedbackRequest(1_700_000_000_000L, true, sessionId = debrief.sessionId) },
+                    savedResponse = saved.value,
                     onAdjust = {},
                     onDisagree = {},
                     onClose = {}
@@ -235,7 +237,8 @@ class AiTrainingInteractionTest {
         compose.onNodeWithText("Weiter").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Ja, klingt gut").performScrollTo().assertIsDisplayed().performClick()
         compose.waitForIdle()
-        compose.onNodeWithText("Coach-Vorschlag: Nächste Session: 15 Min, Schreibfokus (Plan bestätigt)").assertExists()
+        compose.onNodeWithText("Bestätigt: der Plan passt so.").assertExists()
+        compose.onNodeWithText("Coach-Vorschlag: Nächste Session: 15 Min, Schreibfokus").assertExists()
     }
 
     @Test

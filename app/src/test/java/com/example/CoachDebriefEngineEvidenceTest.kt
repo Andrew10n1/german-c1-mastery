@@ -138,8 +138,7 @@ class CoachDebriefEngineEvidenceTest {
             debrief,
             LearnerResponse(accepted = false, disagreementDe = "kannte ich, konnte es nur nicht abrufen")
         )
-        val retrain = disagreed.plan.single { it.kind == CoachPlanKind.RETRAIN_EXPRESSIONS }
-        assertTrue(retrain.headlineDe.contains("Abruf"))
+        assertEquals(debrief, disagreed)
     }
 
     @Test

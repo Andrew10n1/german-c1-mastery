@@ -911,7 +911,12 @@ fun GermanC1AppRoot(
                             adaptation = adaptation,
                             lastCoachDebrief = lastDebrief,
                             currentPriorityDe = priority,
-                            onOpenDebrief = { navController.navigate(ROUTE_DEBRIEF) { launchSingleTop = true } },
+                            onOpenDebrief = {
+                                navController.navigate(ROUTE_DEBRIEF) { launchSingleTop = true }
+                                lastDebrief?.sessionId?.takeIf { it.isNotBlank() }?.let {
+                                    navController.currentBackStackEntry?.savedStateHandle?.set("debrief_session_id", it)
+                                }
+                            },
                             onOpenProgress = { openSubScreen(ROUTE_FORTSCHRITT) },
                             onTalkToCoach = { openSubScreen(ROUTE_SPEAK) },
                             onBack = { popOrGoHome() },
@@ -1646,7 +1651,11 @@ fun GermanC1AppRoot(
                                 viewModel.prepareNextStintForDebrief { offset ->
                                     if (navController.currentDestination?.route == ROUTE_SESSION) {
                                         navController.navigate(ROUTE_DEBRIEF) { launchSingleTop = true }
-                                        if (offset != null) navController.currentBackStackEntry?.savedStateHandle?.set("debrief_next_offset", offset)
+                                        navController.currentBackStackEntry?.savedStateHandle?.apply {
+                                            if (offset != null) set("debrief_next_offset", offset)
+                                            postSessionAdaptation?.coachDebrief?.sessionId?.takeIf { it.isNotBlank() }
+                                                ?.let { set("debrief_session_id", it) }
+                                        }
                                     }
                                 }
                             },
@@ -1780,43 +1789,56 @@ fun GermanC1AppRoot(
                     composable(ROUTE_DEBRIEF) { backStack ->
                         val sessionRoute = navController.previousBackStackEntry?.destination?.route
                         val expectedNextOffset by backStack.savedStateHandle.getStateFlow<Int?>("debrief_next_offset", null).collectAsStateWithLifecycle()
+                        val reportId by backStack.savedStateHandle.getStateFlow<String?>("debrief_session_id", null).collectAsStateWithLifecycle()
                         val length by viewModel.sessionLength.collectAsStateWithLifecycle()
                         val progress by viewModel.sessionProgress.collectAsStateWithLifecycle()
-                        val nextTitle = if (sessionRoute == ROUTE_SESSION && state.dailyStintOffset == expectedNextOffset) {
+                        val history by viewModel.coachFeedbackRequests.collectAsStateWithLifecycle()
+                        val historyRead by viewModel.coachHistoryRead.collectAsStateWithLifecycle()
+                        val historyReady = historyRead == com.example.ui.CoachHistoryRead.Ready
+                        val historyFailed = historyRead == com.example.ui.CoachHistoryRead.Failed
+                        val writeState by viewModel.coachResponseWrite.collectAsStateWithLifecycle()
+                        val planReceipt by viewModel.coachPlanReceipt.collectAsStateWithLifecycle()
+                        val adaptation by viewModel.postSessionAdaptation.collectAsStateWithLifecycle()
+                        val restoredDebrief by viewModel.lastCoachDebrief.collectAsStateWithLifecycle()
+                        val liveDebrief = adaptation?.coachDebrief
+                        val debrief = if (reportId != null) listOfNotNull(liveDebrief, restoredDebrief).firstOrNull { it.sessionId == reportId }
+                            else if (sessionRoute == ROUTE_SESSION) liveDebrief else restoredDebrief ?: liveDebrief
+                        val linkedAdaptation = adaptation?.takeIf { it.coachDebrief?.sessionId == debrief?.sessionId }
+                        val savedResponse = com.example.domain.engine.CoachFeedbackRequest.latestFor(history, debrief?.sessionId)
+                        val planIsCurrent = planReceipt?.let { it.plan == state && it.responses == history } == true
+                        val canShowNext = sessionRoute == ROUTE_SESSION && expectedNextOffset != null &&
+                            state.dailyStintOffset == expectedNextOffset && historyReady && planIsCurrent
+                        val nextTitle = if (canShowNext) {
                             val resolved = viewModel.sessionRestorePlan(state.dailySessionQueue, length, progress)
                             com.example.ui.screens.heutePath(state.dailySessionQueue, resolved.completedBeatIds, resolved.skippedBeatIds)
                                 ?.nextBeat?.let(com.example.ui.screens.SessionStepTitles::dailyCover)
                         } else null
                         val closeDebrief: () -> Unit = {
                             if (sessionRoute == ROUTE_SESSION) {
-                                // A completed in-flow session returns to its caller, not to
-                                // a second completion screen. Debriefs opened from Coach
-                                // or elsewhere still return one destination.
-                                if (expectedNextOffset == null) viewModel.advanceStintCycle() else viewModel.prepareNewSession()
+                                if (expectedNextOffset == null && debrief != null) viewModel.advanceStintCycle() else viewModel.prepareNewSession()
                                 if (!navController.popBackStack(ROUTE_SESSION, inclusive = true)) popOrGoHome()
                             } else popOrGoHome()
                         }
                         androidx.activity.compose.BackHandler(onBack = closeDebrief)
-                        val adaptation = viewModel.postSessionAdaptation.collectAsStateWithLifecycle().value
-                        val restoredDebrief = viewModel.lastCoachDebrief.collectAsStateWithLifecycle().value
-                        val debrief = adaptation?.coachDebrief ?: restoredDebrief
-                        val savedResponse = viewModel.lastCoachResponseFor(debrief?.sessionId)
                         if (debrief != null) {
                             com.example.ui.screens.CoachDebriefScreen(
                                 debrief = debrief,
-                                onAccept = { viewModel.recordCoachPlanResponse(true, emptyList(), null) },
-                                onAdjust = { changes -> viewModel.recordCoachPlanResponse(false, changes, null) },
-                                onDisagree = { text -> viewModel.recordCoachPlanResponse(false, emptyList(), text) },
+                                onAccept = { viewModel.recordCoachPlanResponse(true, emptyList(), null, debrief) },
+                                onAdjust = { changes -> viewModel.recordCoachPlanResponse(false, changes, null, debrief) },
+                                onDisagree = { text -> viewModel.recordCoachPlanResponse(false, emptyList(), text, debrief) },
                                 onClose = closeDebrief,
-                                adjustmentSummaryDe = adaptation?.coachAdjustmentSummaryDe,
                                 savedResponse = savedResponse,
-                                stepsDone = adaptation?.completedSectorsCount,
+                                stepsDone = linkedAdaptation?.completedSectorsCount,
                                 resolvedNextLessonTitle = nextTitle,
-                                currentNextLessonPending = sessionRoute == ROUTE_SESSION && expectedNextOffset != null && state.dailyStintOffset != expectedNextOffset
+                                currentNextLessonPending = sessionRoute == ROUTE_SESSION && expectedNextOffset != null && !canShowNext,
+                                replyHistoryReady = historyReady,
+                                replyHistoryFailed = historyFailed,
+                                onReloadResponses = viewModel::reloadCoachHistory,
+                                writeState = writeState,
+                                onRetryResponse = { viewModel.retryCoachPlanResponse(debrief.sessionId) }
                             )
                         } else {
-                            // No debrief evidence yet: return home honestly.
-                            LaunchedEffect(Unit) { closeDebrief() }
+                            com.example.ui.screens.CoachDebriefUnavailable(historyReady, historyFailed, viewModel::reloadCoachHistory, closeDebrief)
                         }
                     }
 

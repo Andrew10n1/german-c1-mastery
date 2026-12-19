@@ -88,11 +88,10 @@ class CoachDebriefEngineTest {
         assertFalse(adjusted.feedback.strength != d.feedback.strength)
     }
 
-    @Test fun `disagreement reframes retrieval failure`() {
+    @Test fun `a note does not create retrieval evidence`() {
         val obs = listOf(CoachObservation(C1SkillDomain.VOCABULARY, 60))
         val d = CoachDebriefEngine.build("Session", 35, obs, unresolvedExpressions = listOf("etwas"))
         val adjusted = CoachDebriefEngine.applyResponse(d, LearnerResponse(false, disagreementDe = "Ich kenne es, konnte es nur nicht abrufen"))
-        assertTrue(adjusted.feedback.pattern.contains("berücksichtigt"))
-        assertTrue(adjusted.plan.any { it.headlineDe.contains("Abruf") })
+        assertEquals(d, adjusted)
     }
 }

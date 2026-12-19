@@ -33,6 +33,7 @@ import com.example.domain.engine.createDiagnosticController
 import com.example.domain.engine.CoachDebrief
 import com.example.domain.engine.CoachDebriefCodec
 import com.example.domain.engine.CoachFeedbackRequest
+import com.example.domain.engine.CoachFeedbackPolicy
 import com.example.domain.engine.LearningInsightEngine
 import com.example.domain.engine.MasterControlState
 import com.example.domain.engine.enrollVocabularyCards
@@ -97,6 +98,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -285,19 +287,12 @@ class MainViewModel internal constructor(
     private val _lastCoachDebrief = MutableStateFlow<CoachDebrief?>(null)
     val lastCoachDebrief: StateFlow<CoachDebrief?> = _lastCoachDebrief.asStateFlow()
 
-    /**
-     * The learner's latest answer to the debrief identified by [sessionId]
-     * (CoachDebrief.sessionId, a stable per-session identity — not the session
-     * title, which repeats across sessions). Restored with the persisted
-     * requests. Returns null when no answer exists for that debrief — a saved
-     * answer is never shown under the wrong debrief.
-     */
-    fun lastCoachResponseFor(sessionId: String?): CoachFeedbackRequest? {
-        if (sessionId.isNullOrBlank()) return null
-        return _coachFeedbackRequests.value
-            .filter { it.sessionId == sessionId }
-            .maxByOrNull { it.recordedAtMs }
-    }
+    private val _coachResponseWrite = MutableStateFlow<CoachResponseWriteState>(CoachResponseWriteState.Idle)
+    val coachResponseWrite = _coachResponseWrite.asStateFlow()
+    private val _coachHistoryRead = MutableStateFlow(CoachHistoryRead.Loading)
+    internal val coachHistoryRead = _coachHistoryRead.asStateFlow()
+    private val _coachPlanReceipt = MutableStateFlow<CoachPlanReceipt?>(null)
+    val coachPlanReceipt = _coachPlanReceipt.asStateFlow()
 
     /** LearningInsightEngine output for the Fortschritt screen (wired 25 Nov 2026). */
     val learningInsights: StateFlow<LearningInsightEngine.WeeklyReport> = combine(
@@ -582,7 +577,10 @@ class MainViewModel internal constructor(
         // used to read _remindersEnabled before this collector ever ran.
         var reminderScheduleReconciled = false
         launchGuarded {
-            contentDataStore.data.collect { prefs ->
+            contentDataStore.data.catch { error ->
+                _coachHistoryRead.value = CoachHistoryRead.Failed
+                throw error
+            }.collect { prefs ->
                 _contentInterests.value = prefs[ContentPrefs.INTEREST_TOPICS].orEmpty().toSet()
                 _contentFields.value = prefs[ContentPrefs.FACHGEBIETE].orEmpty().toSet()
                 _examEpochDay.value = prefs[ContentPrefs.EXAM_EPOCH_DAY]
@@ -617,11 +615,7 @@ class MainViewModel internal constructor(
                         completedUrls = prefs[ContentPrefs.COMPLETED_RESOURCE_URLS].orEmpty()
                     )
                 }
-                _coachFeedbackRequests.value = CoachFeedbackRequest
-                    .decodeAll(prefs[ContentPrefs.COACH_FEEDBACK_REQUESTS])
-                if (_lastCoachDebrief.value == null) {
-                    _lastCoachDebrief.value = CoachDebriefCodec.decode(prefs[ContentPrefs.LAST_COACH_DEBRIEF])
-                }
+                receiveCoachHistory(prefs)
                 // The themed launcher icons are retired: once per start, make sure the standard
                 // alias is the enabled one (repairs installs that had switched to a themed icon).
                 if (!launcherIconRestored) {
@@ -967,9 +961,9 @@ class MainViewModel internal constructor(
                     delay(300_000L)
                 }
             },
-            diagnosticController.observeSavedWords()
-        ) { tasks, prompts, authentic, _, saved ->
-            AdaptiveSources(tasks, prompts, authentic.first, authentic.second, saved.map { it.word })
+            combine(diagnosticController.observeSavedWords(), coachFeedbackRequests) { words, replies -> words to replies }
+        ) { tasks, prompts, authentic, _, (saved, replies) ->
+            AdaptiveSources(tasks, prompts, authentic.first, authentic.second, saved.map { it.word }, replies)
         }
     ) { base, offset, cmdConfig, observations, adaptiveData ->
         ControlStateSources(
@@ -985,7 +979,7 @@ class MainViewModel internal constructor(
             adaptiveData.authenticStages,
             adaptiveData.savedWords,
             evpmPredictions = evpmPredictionState.value,
-            coachFeedbackRequests = _coachFeedbackRequests.value
+            coachFeedbackRequests = adaptiveData.replies
         )
     }
 
@@ -1036,7 +1030,7 @@ class MainViewModel internal constructor(
             .flatMap { f -> List(((profile.fields[f.id] ?: 50)).div(25).coerceAtLeast(1)) { f.contextTrackIds }.flatten() }
         val core = sources.core
         val mut = sources.mutations
-        if (core.pillars.isEmpty()) null
+        val planned = if (core.pillars.isEmpty()) null
         else diagnosticController.buildMasterControlState(
             pillars = core.pillars,
             errorPatterns = core.errors,
@@ -1117,6 +1111,8 @@ class MainViewModel internal constructor(
                 )
             }
         }
+        _coachPlanReceipt.value = planned?.let { CoachPlanReceipt(it, sources.coachFeedbackRequests) }
+        planned
     }.flowOn(Dispatchers.Default)
         .stateIn(
         scope = viewModelScope,
@@ -2956,47 +2952,59 @@ class MainViewModel internal constructor(
         writingEvaluationJob = launchGuarded { runWritingEvaluation(attempt) }
     }
 
-    /**
-     * Learner responded to the AI Coach Debrief (§7.19). The answer is persisted and
-     * actually reshapes the next session: skill re-weighting, session length and
-     * difficulty flow through CoachFeedbackPolicy into the stint optimizer.
-     */
-    fun recordCoachPlanResponse(
-        accepted: Boolean,
-        changes: List<String>,
-        disagreement: String?,
-        debrief: CoachDebrief? = _lastCoachDebrief.value
-    ) {
-        com.example.diagnostics.FunnelLog.log(
-            java.io.File(getApplication<Application>().filesDir, "diagnostics"),
-            "coach_debrief_response",
-            mapOf(
-                "accepted" to accepted,
-                "changes" to changes.joinToString("|"),
-                "disagreement" to disagreement
-            )
-        )
-        val request = CoachFeedbackRequest(
-            recordedAtMs = System.currentTimeMillis(),
-            accepted = accepted,
-            requestedChanges = changes,
-            disagreementDe = disagreement?.takeIf { it.isNotBlank() },
-            sessionId = debrief?.sessionId?.ifBlank { null }
-        )
-        _coachFeedbackRequests.value = _coachFeedbackRequests.value + request
-        debrief?.let { _lastCoachDebrief.value = it }
+    private fun receiveCoachHistory(prefs: androidx.datastore.preferences.core.Preferences) {
+        if (_lastCoachDebrief.value == null) {
+            _lastCoachDebrief.value = CoachDebriefCodec.decode(prefs[ContentPrefs.LAST_COACH_DEBRIEF])
+        }
+        try {
+            _coachFeedbackRequests.value = CoachResponseStore.read(prefs)
+            _coachHistoryRead.value = CoachHistoryRead.Ready
+        } catch (error: IllegalStateException) {
+            _coachHistoryRead.value = CoachHistoryRead.Failed
+        }
+    }
+
+    fun reloadCoachHistory() {
+        if (_coachHistoryRead.value == CoachHistoryRead.Loading) return
+        _coachHistoryRead.value = CoachHistoryRead.Loading
         launchGuarded {
-            contentDataStore.edit { prefs ->
-                prefs[ContentPrefs.COACH_FEEDBACK_REQUESTS] = CoachFeedbackRequest
-                    .encodeAll(_coachFeedbackRequests.value)
-                debrief?.let { prefs[ContentPrefs.LAST_COACH_DEBRIEF] = CoachDebriefCodec.encode(it) }
+            try {
+                receiveCoachHistory(contentDataStore.data.first())
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                _coachHistoryRead.value = CoachHistoryRead.Failed
             }
         }
-        if (!accepted) {
-            // "Anpassen"/"Nicht einverstanden" rebuilds the next session WITHOUT
-            // discarding evidence: bump the stint offset so the planner re-runs on
-            // the same learner model, now including the persisted request.
-            stintOffsetFlow.value += 1
+    }
+
+    /** Adjust only after the exact debrief reply has been saved locally. */
+    fun recordCoachPlanResponse(accepted: Boolean, changes: List<String>, disagreement: String?, debrief: CoachDebrief) {
+        if (debrief.sessionId.isBlank() || _coachHistoryRead.value != CoachHistoryRead.Ready || _coachResponseWrite.value is CoachResponseWriteState.Saving) return
+        val checkedChanges = changes.filter { it in CoachFeedbackPolicy.offeredChanges }.distinct()
+        val note = disagreement?.trim()?.takeIf { it.isNotBlank() }
+        if (!accepted && checkedChanges.isEmpty() && note == null) return
+        val request = CoachFeedbackRequest(System.currentTimeMillis(), accepted, checkedChanges, note, debrief.sessionId)
+        writeCoachResponse(request)
+    }
+
+    fun retryCoachPlanResponse(sessionId: String) {
+        val failed = _coachResponseWrite.value as? CoachResponseWriteState.Failed ?: return
+        if (failed.request.sessionId == sessionId) writeCoachResponse(failed.request)
+    }
+
+    private fun writeCoachResponse(request: CoachFeedbackRequest) {
+        _coachResponseWrite.value = CoachResponseWriteState.Saving(request)
+        launchGuarded {
+            try {
+                _coachFeedbackRequests.value = CoachResponseStore.save(contentDataStore, request)
+                _coachResponseWrite.value = CoachResponseWriteState.Idle
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                _coachResponseWrite.value = CoachResponseWriteState.Failed(request)
+                android.util.Log.w("MainViewModel", "Could not save Coach response", error)
+            }
         }
     }
 
@@ -3473,7 +3481,8 @@ class MainViewModel internal constructor(
         val prompts: List<AdaptiveTaskPromptEntity>,
         val authenticLessons: List<com.example.data.local.AuthenticLessonEntity>,
         val authenticStages: List<com.example.data.local.AuthenticLessonStageEntity>,
-        val savedWords: List<com.example.data.local.SavedWordSenseEntity>
+        val savedWords: List<com.example.data.local.SavedWordSenseEntity>,
+        val replies: List<CoachFeedbackRequest>
     )
 
     private data class ControlStateSources(

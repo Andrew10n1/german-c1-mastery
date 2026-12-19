@@ -58,14 +58,14 @@ class CoachFeedbackPolicyTest {
     }
 
     @Test
-    fun `free-text disagreement mentioning Sprechen is honoured`() {
+    fun `a free-text note does not reweight Sprechen or turn a negation into consent`() {
         val a = CoachFeedbackPolicy.adjustments(
             listOf(
-                CoachFeedbackRequest(now(), accepted = false, disagreementDe = "Ich will deutlich mehr Sprechen üben")
+                CoachFeedbackRequest(now(), accepted = false, disagreementDe = "Ich will nicht mehr Sprechen üben")
             ),
             nowMs = now()
         )
-        assertTrue(a.skillBonuses.getValue(C1SkillDomain.SPEAKING) > 0f)
+        assertTrue(a.skillBonuses.isEmpty())
     }
 
     @Test
@@ -86,7 +86,7 @@ class CoachFeedbackPolicyTest {
         )
         assertTrue(a.skillBonuses.isEmpty())
         assertEquals(0, a.goalMinutesDelta)
-        assertEquals("Dein Plan bleibt, wie er ist – du hast zugestimmt.", a.summaryDe(20))
+        assertEquals("Aus den Antworten ergibt sich keine Planänderung.", a.summaryDe(20))
     }
 
     @Test
@@ -243,9 +243,30 @@ class CoachFeedbackPolicyTest {
 
     @Test
     fun `feedback request with separator characters in a change survives a round trip`() {
-        val request = CoachFeedbackRequest(now(), accepted = false, requestedChanges = listOf("mehr ~ Sprechen"), sessionId = "s1")
-        val all = CoachFeedbackRequest.decodeAll(CoachFeedbackRequest.encodeAll(listOf(request, request)))
-        assertEquals(2, all.size)
+        val request = CoachFeedbackRequest(now(), accepted = false, requestedChanges = listOf("mehr ~ Sprechen"),
+            disagreementDe = "Einwand: ö | ä; ß ~ zwei Zeilen\nokay", sessionId = "s1")
+        val all = CoachFeedbackRequest.decodeAllChecked(CoachFeedbackRequest.encodeAll(listOf(request, request)))
+        assertEquals(listOf(request, request), all)
+    }
+
+    @Test
+    fun `a revised response replaces same-session changes without touching other sessions`() {
+        val old = CoachFeedbackRequest(now() - 100L, false, listOf("kürzere Sessions"), sessionId = "s1")
+        val other = CoachFeedbackRequest(now() - 50L, false, listOf("mehr Schreiben"), sessionId = "s2")
+        val new = CoachFeedbackRequest(now(), false, listOf("mehr Sprechen"), sessionId = "s1")
+        val accepted = new.copy(accepted = true, requestedChanges = emptyList())
+        val history = listOf(old, other, new)
+        assertEquals(0, CoachFeedbackPolicy.adjustments(history, now()).goalMinutesDelta)
+        assertEquals(setOf(C1SkillDomain.WRITING, C1SkillDomain.SPEAKING), CoachFeedbackPolicy.adjustments(history, now()).skillBonuses.keys)
+        assertEquals(accepted, CoachFeedbackRequest.latestFor(history + accepted, "s1"))
+        assertEquals(setOf(C1SkillDomain.WRITING), CoachFeedbackPolicy.adjustments(history + accepted, now()).skillBonuses.keys)
+    }
+
+    @Test
+    fun `v1 is still readable but malformed history cannot be overwritten`() {
+        val old = "1|1700000000000|0|mehr Schreiben|notiert|session-v1"
+        assertEquals("session-v1", CoachFeedbackRequest.decodeAllChecked(old)?.single()?.sessionId)
+        assertNull(CoachFeedbackRequest.decodeAllChecked("$old~broken"))
     }
 
     private fun now(): Long = 1_700_000_000_000L

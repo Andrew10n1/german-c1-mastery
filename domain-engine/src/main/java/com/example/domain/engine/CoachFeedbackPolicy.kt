@@ -24,42 +24,54 @@ data class CoachFeedbackRequest(
         !sessionId.isNullOrBlank() && sessionId == debrief.sessionId
 
     fun encode(): String = listOf(
-        FORMAT_VERSION.toString(),
-        recordedAtMs.toString(),
-        if (accepted) "1" else "0",
-        requestedChanges.joinToString(LIST_SEP) { sanitize(it) },
-        sanitize(disagreementDe.orEmpty()),
-        sanitize(sessionId.orEmpty())
+        "2", recordedAtMs.toString(), if (accepted) "1" else "0",
+        requestedChanges.joinToString(LIST_SEP) { encodeField(it) },
+        encodeField(disagreementDe.orEmpty()), encodeField(sessionId.orEmpty())
     ).joinToString(FIELD_SEP)
 
-    private fun sanitize(text: String) =
-        text.replace(FIELD_SEP, " ").replace(LIST_SEP, " ").replace(RECORD_SEP, " ")
-
     companion object {
-        private const val FORMAT_VERSION = 1
         private const val FIELD_SEP = "|"
         private const val LIST_SEP = ";"
         private const val RECORD_SEP = "~"
 
+        private fun encodeField(text: String): String = text.encodeToByteArray().joinToString("") {
+            (it.toInt() and 0xff).toString(16).padStart(2, '0')
+        }
+
+        private fun decodeField(text: String): String? {
+            if (text.length % 2 != 0) return null
+            val bytes = ByteArray(text.length / 2)
+            for (i in bytes.indices) bytes[i] = text.substring(i * 2, i * 2 + 2).toIntOrNull(16)?.toByte() ?: return null
+            return bytes.decodeToString()
+        }
+
         fun decode(raw: String?): CoachFeedbackRequest? {
             if (raw.isNullOrBlank()) return null
             val parts = raw.split(FIELD_SEP)
-            if (parts.size < 4) return null
+            val version = parts.firstOrNull()
+            if (version !in setOf("1", "2") || parts.size < (if (version == "2") 6 else 4)) return null
             val at = parts[1].toLongOrNull() ?: return null
-            return CoachFeedbackRequest(
-                recordedAtMs = at,
-                accepted = parts[2] == "1",
-                requestedChanges = parts[3].split(LIST_SEP).filter { it.isNotBlank() },
-                disagreementDe = parts.getOrNull(4)?.takeIf { it.isNotBlank() },
-                sessionId = parts.getOrNull(5)?.takeIf { it.isNotBlank() }
-            )
+            if (parts[2] !in setOf("0", "1")) return null
+            fun text(value: String): String? = if (version == "2") decodeField(value) else value
+            val changes = parts[3].split(LIST_SEP).filter { it.isNotBlank() }.map { text(it) ?: return null }
+            val note = text(parts.getOrNull(4).orEmpty()) ?: return null
+            val session = text(parts.getOrNull(5).orEmpty()) ?: return null
+            return CoachFeedbackRequest(at, parts[2] == "1", changes, note.takeIf { it.isNotBlank() }, session.takeIf { it.isNotBlank() })
         }
 
-        fun encodeAll(requests: List<CoachFeedbackRequest>): String =
-            requests.joinToString(RECORD_SEP) { it.encode() }
+        fun latestFor(requests: List<CoachFeedbackRequest>, sessionId: String?): CoachFeedbackRequest? {
+            if (sessionId.isNullOrBlank()) return null
+            return requests.asReversed().filter { it.sessionId == sessionId }.maxByOrNull { it.recordedAtMs }
+        }
+
+        fun encodeAll(requests: List<CoachFeedbackRequest>): String = requests.joinToString(RECORD_SEP) { it.encode() }
 
         fun decodeAll(raw: String?): List<CoachFeedbackRequest> =
-            raw?.split(RECORD_SEP)?.mapNotNull { decode(it) }.orEmpty()
+            raw?.split(RECORD_SEP)?.mapNotNull(::decode).orEmpty()
+
+        /** A write must not discard an unreadable older answer. */
+        fun decodeAllChecked(raw: String?): List<CoachFeedbackRequest>? =
+            if (raw.isNullOrBlank()) emptyList() else raw.split(RECORD_SEP).map { decode(it) ?: return null }
     }
 }
 
@@ -84,7 +96,7 @@ data class CoachAdjustments(
         if (goalMinutesDelta != 0) {
             parts += "${(currentGoalMinutes + goalMinutesDelta).coerceIn(5, 45)} Min statt $currentGoalMinutes Min"
         }
-        if (parts.isEmpty()) return "Dein Plan bleibt, wie er ist – du hast zugestimmt."
+        if (parts.isEmpty()) return "Aus den Antworten ergibt sich keine Planänderung."
         return "Nächste Session: " + parts.joinToString(", ") + "."
     }
 
@@ -113,20 +125,19 @@ object CoachFeedbackPolicy {
     private const val FRESHNESS_MS = 14L * 24 * 60 * 60 * 1000
     private const val MAX_BONUS = 2.5f
 
-    /**
-     * Maps the debrief's adjust options and the learner's free-text disagreement to
-     * skill weights. "weniger Grammatik" lowers grammar beats (negative EV bonus);
-     * "mehr Sprechen"/"mehr Schreiben" raise them — so the promised change is real.
-     */
+    val offeredChanges = listOf("mehr Sprechen", "weniger Grammatik", "mehr Schreiben", "leichteres Hören",
+        "schwerere Inhalte", "kürzere Sessions", "anderes Thema")
+
+    /** Use the newest answer per session. A written note is not a plan instruction. */
     fun adjustments(requests: List<CoachFeedbackRequest>, nowMs: Long = System.currentTimeMillis()): CoachAdjustments {
         val fresh = requests.filter { nowMs - it.recordedAtMs in 0..FRESHNESS_MS }
+        val current = fresh.filter { it.sessionId.isNullOrBlank() } + fresh.filterNot { it.sessionId.isNullOrBlank() }
+            .groupBy { it.sessionId }.values.mapNotNull { replies -> replies.asReversed().maxByOrNull { it.recordedAtMs } }
         var adjustments = CoachAdjustments()
-        for (request in fresh) {
-            val labels = request.requestedChanges.map { it.lowercase() } +
-                listOfNotNull(request.disagreementDe?.lowercase())
-            for (label in labels) {
-                adjustments = CoachAdjustments.merge(adjustments, adjustmentsForLabel(label))
-            }
+        for (request in current) {
+            if (request.accepted) continue
+            val labels = request.requestedChanges.map { it.trim().lowercase() }.distinct()
+            for (label in labels) adjustments = CoachAdjustments.merge(adjustments, adjustmentsForLabel(label))
         }
         return adjustments
     }

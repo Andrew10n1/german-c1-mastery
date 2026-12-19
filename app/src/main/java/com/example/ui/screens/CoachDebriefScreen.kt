@@ -5,6 +5,8 @@ import com.example.ui.ds.sonareSettle
 import com.example.ui.ds.rememberSonareFill
 import com.example.ui.ds.GlassPanel
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,6 +17,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.background
@@ -29,29 +33,29 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.platform.testTag
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import com.example.ui.ds.accentFor
 import com.example.domain.engine.CoachDebrief
-import com.example.domain.engine.CoachDebriefEngine
+import com.example.domain.engine.CoachFeedbackPolicy
 import com.example.domain.engine.CoachFeedbackRequest
 import com.example.domain.engine.CoachPlanItem
-import com.example.domain.engine.LearnerResponse
+import com.example.ui.CoachResponseWriteState
 import com.example.ui.ds.DaylightColors
-import com.example.ui.ds.DsCard
-import com.example.ui.ds.DsButton
 import com.example.ui.ds.PaletteB
-import com.example.ui.ds.DsButtonTone
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsSpace
 import com.example.ui.theme.LocalVibePalette
+import kotlinx.coroutines.launch
 
 /**
  * Dedicated AI Coach Debrief after every completed daily session (§7.15–7.20).
@@ -76,6 +80,7 @@ import com.example.ui.theme.LocalVibePalette
  * debrief_skill_bars / debrief_continue).
  */
 @Composable
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 fun CoachDebriefScreen(
     debrief: CoachDebrief,
     onAccept: () -> Unit,
@@ -88,40 +93,48 @@ fun CoachDebriefScreen(
     stepsDone: Int? = null,
     stepsTotal: Int? = null,
     resolvedNextLessonTitle: String? = null,
-    currentNextLessonPending: Boolean = false
+    currentNextLessonPending: Boolean = false,
+    replyHistoryReady: Boolean = true,
+    replyHistoryFailed: Boolean = false,
+    onReloadResponses: () -> Unit = {},
+    writeState: CoachResponseWriteState = CoachResponseWriteState.Idle,
+    onRetryResponse: () -> Unit = {}
 ) {
     val palette = daylightNightPalette(LocalVibePalette.current)
-    var current by remember { mutableStateOf(debrief) }
-    var showAdjust by remember { mutableStateOf(false) }
-    var showDisagree by remember { mutableStateOf(false) }
-    var chosenChanges by remember { mutableStateOf<Set<String>>(emptySet()) }
-    var disagreeText by remember { mutableStateOf("") }
-    // Only an answer given to THIS debrief counts as saved: it survives process death,
-    // so a restart shows it instead of asking again, while a new session's debrief
-    // never inherits the answer to an earlier one.
+    val current = debrief
     val linkedResponse = savedResponse?.takeIf { it.answers(debrief) }
-    var answered by remember(debrief.sessionId) { mutableStateOf(linkedResponse != null) }
-    // (Bug scan S-08, 29 Nov 2026.) answered was seeded once, so a saved
-    // response arriving late (async load) never flipped it and the learner
-    // could answer twice. Sync it when the linked response arrives; the
-    // "Antwort ändern" path still works because it sets answered = false
-    // without changing linkedResponse, so this effect does not re-fire.
+    val writing = (writeState as? CoachResponseWriteState.Saving)?.request?.takeIf { it.answers(debrief) }
+    val failed = (writeState as? CoachResponseWriteState.Failed)?.request?.takeIf { it.answers(debrief) }
+    var editing by rememberSaveable(debrief.sessionId) { mutableStateOf(false) }
+    var form by rememberSaveable(debrief.sessionId) { mutableStateOf(1) }
+    var chosenChanges by rememberSaveable(debrief.sessionId) { mutableStateOf(arrayListOf<String>()) }
+    var disagreeText by rememberSaveable(debrief.sessionId) { mutableStateOf("") }
     LaunchedEffect(linkedResponse) {
-        if (linkedResponse != null) answered = true
+        if (linkedResponse != null) {
+            editing = false
+            form = 1
+        }
     }
-
-    LaunchedEffect(debrief) { current = debrief }
 
     val step = when {
-        answered && linkedResponse != null -> 0
-        showAdjust -> 2
-        showDisagree -> 3
-        else -> 1
+        replyHistoryFailed -> 8
+        !replyHistoryReady -> 4
+        debrief.sessionId.isBlank() -> 5
+        writing != null -> 6
+        failed != null && !editing -> 7
+        linkedResponse != null && !editing -> 0
+        else -> form
     }
-    val chapter = when (step) { 0 -> .92f; 2 -> .61f; 3 -> .75f; else -> .34f }
+    val chapter = when (step) { 0 -> .92f; 2 -> .61f; 3 -> .75f; 6 -> .82f; 7 -> .51f; else -> .34f }
     val large = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.25f
     val move = com.example.ui.ds.LocalSonareReveal.current && !com.example.ui.theme.renderAnimationsStatic
-    EditorialCoachStudio(modifier, chapter, "debrief_back", onClose, depthOnScroll = true, useSoundMark = true) {
+    val planAnchor = remember(debrief.sessionId) { BringIntoViewRequester() }
+    val scope = rememberCoroutineScope()
+    EditorialCoachStudio(modifier, chapter, "debrief_back", onClose, depthOnScroll = true, useSoundMark = true,
+        fixedSideControl = {
+            com.example.ui.ds.AppButton("Zum Plan", { scope.launch { planAnchor.bringIntoView() } },
+                style = com.example.ui.ds.AppButtonStyle.Secondary, tag = "debrief_jump_plan", fullWidth = false)
+        }) {
         SbeKicker("Dein Coach")
         SbeTitle("Rückblick", size = if (large) 36.sp else 46.sp)
         val ivory = DaylightColors.Ivory
@@ -133,7 +146,7 @@ fun CoachDebriefScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
         ) {
-            if (best != null) {
+            if (best != null && current.scoredTaskCount != 0) {
                 ScoreRing(
                     fraction = best.value.coerceIn(0, 100) / 100f,
                     centerText = "${best.value} %",
@@ -146,12 +159,16 @@ fun CoachDebriefScreen(
             ) {
                 Text("✓", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Medium), color = PaletteB.AccentVioletLight)
                 Text(
-                    "Sitzung geschafft",
+                    if (current.scoredTaskCount == 0) "Sitzung beendet" else "Sitzung geschafft",
                     style = com.example.ui.ds.daylightSerif(20.sp, italic = true),
                     color = ivory,
-                    maxLines = 1,
                     modifier = Modifier.testTag("debrief_title")
                 )
+            }
+            if (current.scoredTaskCount == 0) {
+                Text("Keine bewertete Aufgabe in diesem Rückblick.", color = palette.textSecondary,
+                    style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center,
+                    modifier = Modifier.testTag("debrief_no_scored_tasks"))
             }
             val elapsed = current.elapsedDurationMinutes
             val planned = current.plannedDurationMinutes
@@ -163,74 +180,77 @@ fun CoachDebriefScreen(
                     planned != null && planned > 0 -> "$elapsed von $planned Min"
                     else -> "$elapsed Min"
                 })
-                if (stepsDone != null) add(if (stepsTotal != null && stepsTotal > 0) "$stepsDone/$stepsTotal Schritte" else "$stepsDone Schritte")
+                if (stepsDone != null) add(if (stepsTotal != null && stepsTotal > 0) "$stepsDone von $stepsTotal Schritten bearbeitet" else "$stepsDone Schritte bearbeitet")
             }.joinToString(" · ")
             if (stats.isNotEmpty()) {
                 Text(
                     stats,
                     style = MaterialTheme.typography.labelMedium,
                     color = ivory.copy(alpha = 0.6f),
-                    maxLines = 1,
                     textAlign = TextAlign.Center
                 )
             }
         }
 
-        // The coach uses the shared glass panel with one short takeaway.
-        GlassPanel(
-            modifier = Modifier.sonareSettle(delayMs = 320).testTag("debrief_coach_card")
-        ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+        // Without assessed work, the score-free notice above is the whole evidence section.
+        if (current.scoredTaskCount != 0) {
+            // The coach uses the shared glass panel with one short takeaway.
+            GlassPanel(
+                modifier = Modifier.sonareSettle(delayMs = 320).testTag("debrief_coach_card")
             ) {
-                Text("✦", style = MaterialTheme.typography.titleSmall, color = PaletteB.AccentVioletLight)
-                Text("Dein Coach", style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = ivory)
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                ) {
+                    Text("✦", style = MaterialTheme.typography.titleSmall, color = PaletteB.AccentVioletLight)
+                    Text("Dein Coach", style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = ivory)
+                }
+                Text(
+                    current.feedback.strength,
+                    style = com.example.ui.ds.daylightSerif(18.sp, lineHeightEm = 1.3f),
+                    color = ivory.copy(alpha = 0.92f),
+                )
             }
-            Text(
-                current.feedback.strength,
-                style = com.example.ui.ds.daylightSerif(18.sp, lineHeightEm = 1.3f),
-                color = ivory.copy(alpha = 0.92f),
-            )
-        }
 
-        // Skill coverage as flat bars - one per skill, no header.
-        if ((current.scoredTaskCount ?: 0) > 1 && current.skillScores.isNotEmpty()) {
-            val entries = current.skillScores.entries.sortedByDescending { it.value }
-            val top = entries.maxOf { it.value }
-            Row(
-                modifier = Modifier.fillMaxWidth().testTag("debrief_skill_bars"),
-                horizontalArrangement = Arrangement.spacedBy(DsSpace.lg)
-            ) {
-                entries.forEachIndexed { i, (skill, score) ->
-                    SkillArc(
-                        fraction = rememberSonareFill(score.coerceIn(0, 100) / 100f, delayMs = 450 + i * 90, durationMs = 600),
-                        label = "$score %",
-                        skillDe = skill.labelDe,
-                        highlight = score == top,
-                        modifier = Modifier.weight(1f)
-                    )
+            // Skill coverage as flat bars - one per skill, no header.
+            if ((current.scoredTaskCount ?: 0) > 1 && current.skillScores.isNotEmpty()) {
+                val entries = current.skillScores.entries.sortedByDescending { it.value }
+                val top = entries.maxOf { it.value }
+                val width = if (large) 2 else 3
+                Column(Modifier.fillMaxWidth().testTag("debrief_skill_bars"), verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                    entries.chunked(width).forEachIndexed { row, set ->
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                            set.forEachIndexed { i, (skill, score) ->
+                                SkillArc(
+                                    fraction = rememberSonareFill(score.coerceIn(0, 100) / 100f,
+                                        delayMs = 450 + (row * width + i) * 90, durationMs = 600),
+                                    label = "$score %", skillDe = skill.labelDe, highlight = score == top,
+                                    modifier = Modifier.weight(1f)
+                                )
+                            }
+                        }
+                    }
                 }
             }
-        }
 
-        // Four readings of the session just finished (§3.5): visual chips, each with
-        // a drawn glyph, the concept in 1-2 words, the reading cut to one line.
-        DaylightSectionHeader(title = "FEHLER UND KORREKTUR")
-        val readings = listOf(
-            Triple(1, "Grammatisch richtig", current.feedback.correction ?: "Keine Korrektur vermerkt."),
-            Triple(2, "Natürlichkeit", current.feedback.pattern),
-            Triple(3, "Präzision", current.feedback.weakness ?: "Kein Schwachpunkt vermerkt."),
-            Triple(4, "C1-Alternative", current.feedback.retention ?: "Nichts zu wiederholen.")
-        )
-        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-            if (large) {
-                readings.forEach { (number, title, text) -> ErrorChip(number, title, text, Modifier.fillMaxWidth()) }
-            } else {
-                readings.chunked(2).forEach { pair ->
-                    Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-                        pair.forEach { (number, title, text) ->
-                            ErrorChip(number, title, text, Modifier.weight(1f).sonareSettle(delayMs = 560 + number * 60))
+            // Four readings of the session just finished (§3.5): visual chips, each with
+            // a drawn glyph, the concept in 1-2 words, the reading cut to one line.
+            DaylightSectionHeader(title = "FEHLER UND KORREKTUR")
+            val readings = listOf(
+                Triple(1, "Korrektur", current.feedback.correction ?: "Keine Korrektur vermerkt."),
+                Triple(2, "Muster", current.feedback.pattern),
+                Triple(3, "Ansatzpunkt", current.feedback.weakness ?: "Kein Schwachpunkt vermerkt."),
+                Triple(4, "Wiederholung", current.feedback.retention ?: "Nichts zu wiederholen.")
+            )
+            Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                if (large) {
+                    readings.forEach { (number, title, text) -> ErrorChip(number, title, text, Modifier.fillMaxWidth()) }
+                } else {
+                    readings.chunked(2).forEach { pair ->
+                        Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                            pair.forEach { (number, title, text) ->
+                                ErrorChip(number, title, text, Modifier.weight(1f).sonareSettle(delayMs = 560 + number * 60))
+                            }
                         }
                     }
                 }
@@ -238,7 +258,9 @@ fun CoachDebriefScreen(
         }
 
         // The plan: summary line, then a drawn timeline of the next steps.
-        DaylightSectionHeader(title = "NÄCHSTE SESSION")
+        Box(Modifier.bringIntoViewRequester(planAnchor).testTag("debrief_plan_anchor")) {
+            DaylightSectionHeader(title = "NÄCHSTE SESSION")
+        }
         val chosenNext = when {
             resolvedNextLessonTitle != null -> "Als Nächstes: $resolvedNextLessonTitle"
             currentNextLessonPending -> "Dein nächster Schritt wird vorbereitet."
@@ -264,12 +286,21 @@ fun CoachDebriefScreen(
         }
         if (current.plan.isNotEmpty()) {
             DaylightSectionHeader(title = "COACH-VORSCHLÄGE")
-            PlanTimeline(plan = current.plan.take(3))
+            PlanTimeline(plan = current.plan)
         }
 
-        // Learner can respond (§7.19). Andrew's call (3 Dec 2026): no section
-        // header - the actions speak for themselves.
-        // Step change (11 Dec 2026, motion pass): answer, adjust and feedback cross-fade (no travel).
+        fun editResponse() {
+            chosenChanges = ArrayList(failed?.requestedChanges ?: linkedResponse?.requestedChanges.orEmpty())
+            disagreeText = failed?.disagreementDe ?: linkedResponse?.disagreementDe.orEmpty()
+            form = when {
+                failed == null -> 1
+                chosenChanges.isNotEmpty() -> 2
+                disagreeText.isNotBlank() -> 3
+                else -> 1
+            }
+            editing = true
+        }
+
         androidx.compose.animation.AnimatedContent(
             targetState = step,
             transitionSpec = {
@@ -277,75 +308,77 @@ fun CoachDebriefScreen(
                 else androidx.compose.animation.ContentTransform(androidx.compose.animation.EnterTransition.None, androidx.compose.animation.ExitTransition.None)
             },
             label = "debriefStep"
-        ) { s ->
-        Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
-            if (s == 0 && linkedResponse != null) {
-                val answerDe = when {
-                    linkedResponse.isPlainAccept() -> "Bestätigt: der Plan passt so."
-                    linkedResponse.disagreementDe != null -> "Rückmeldung gespeichert: „${linkedResponse.disagreementDe}“"
-                    else -> "Anpassung gespeichert: ${linkedResponse.requestedChanges.joinToString(", ")}"
+        ) { page ->
+            Column(Modifier.fillMaxWidth().testTag("debrief_response_phase"), verticalArrangement = Arrangement.spacedBy(18.dp)) {
+                when (page) {
+                    0 -> if (linkedResponse != null) {
+                        val answer = when {
+                            linkedResponse.isPlainAccept() -> "Bestätigt: der Plan passt so."
+                            linkedResponse.disagreementDe != null -> "Notiz auf diesem Gerät gespeichert: „${linkedResponse.disagreementDe}“"
+                            else -> "Anpassung gespeichert: ${linkedResponse.requestedChanges.joinToString(", ")}"
+                        }
+                        Text(answer, style = MaterialTheme.typography.bodyMedium,
+                            color = palette.accentFor(DsMood.SUCCESS), modifier = Modifier.testTag("debrief_response_saved")
+                                .semantics { liveRegion = LiveRegionMode.Polite })
+                        com.example.ui.ds.ImmersiveButton("Antwort ändern", ::editResponse, "debrief_change_answer", primary = false)
+                    }
+                    1 -> {
+                        DsGlowButton(text = "Ja, klingt gut", onClick = { editing = false; onAccept() }, mood = DsMood.SUCCESS,
+                            testTag = "debrief_accept")
+                        val adjust: @Composable (Modifier) -> Unit = { mod ->
+                            com.example.ui.ds.ImmersiveButton("Anpassen", { form = 2; editing = true }, "debrief_adjust", modifier = mod, primary = false)
+                        }
+                        val note: @Composable (Modifier) -> Unit = { mod ->
+                            com.example.ui.ds.ImmersiveButton("Feedback", { form = 3; editing = true }, "debrief_feedback", modifier = mod, primary = false)
+                        }
+                        if (large) { adjust(Modifier.fillMaxWidth()); note(Modifier.fillMaxWidth()) }
+                        else Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.lg)) { adjust(Modifier.weight(1f)); note(Modifier.weight(1f)) }
+                    }
+                    2 -> {
+                        CoachFeedbackPolicy.offeredChanges.forEach { option ->
+                            com.example.ui.ds.GlassChoiceChip(
+                                label = option, selected = option in chosenChanges, modifier = Modifier.fillMaxWidth(),
+                                onClick = { chosenChanges = ArrayList(if (option in chosenChanges) chosenChanges - option else chosenChanges + option) }
+                            )
+                        }
+                        DsGlowButton(text = "Plan anpassen", onClick = { editing = false; onAdjust(chosenChanges.toList()) },
+                            enabled = chosenChanges.isNotEmpty(), mood = DsMood.PRIMARY, testTag = "debrief_save_adjustments")
+                        com.example.ui.ds.ImmersiveButton("Zur Auswahl", { form = 1 }, "debrief_answer_choices", primary = false)
+                    }
+                    3 -> {
+                        Text("Die Notiz bleibt auf diesem Gerät. Planänderungen wählst du unter Anpassen.",
+                            color = palette.textSecondary, style = MaterialTheme.typography.bodySmall)
+                        com.example.ui.ds.GlassTextField(value = disagreeText, onValueChange = { disagreeText = it },
+                            placeholder = "Was stimmt an der Einschätzung nicht?", maxLines = 4)
+                        DsGlowButton(text = "Notiz speichern", onClick = { editing = false; onDisagree(disagreeText.trim()) },
+                            enabled = disagreeText.isNotBlank(), mood = DsMood.PRIMARY, testTag = "debrief_save_note")
+                        com.example.ui.ds.ImmersiveButton("Zur Auswahl", { form = 1 }, "debrief_answer_choices", primary = false)
+                    }
+                    4 -> Text("Gespeicherte Antworten werden geladen …", color = palette.textSecondary)
+                    5 -> Text("Dieser ältere Rückblick lässt sich nur ansehen.", color = palette.textSecondary)
+                    6 -> Text("Antwort wird auf diesem Gerät gespeichert …", color = palette.textSecondary,
+                        modifier = Modifier.testTag("debrief_response_saving").semantics { liveRegion = LiveRegionMode.Polite })
+                    8 -> GlassPanel {
+                        Text("Gespeicherte Antworten lassen sich gerade nicht öffnen.", color = palette.textPrimary)
+                        DsGlowButton(text = "Antworten erneut laden", onClick = onReloadResponses,
+                            mood = DsMood.PRIMARY, testTag = "debrief_reload_responses")
+                    }
+                    7 -> GlassPanel {
+                        Text("Die Antwort wurde nicht gespeichert.", color = palette.textPrimary,
+                            modifier = Modifier.testTag("debrief_response_error").semantics { liveRegion = LiveRegionMode.Polite })
+                        DsGlowButton(text = "Erneut speichern", onClick = onRetryResponse, mood = DsMood.PRIMARY, testTag = "debrief_response_retry")
+                        com.example.ui.ds.ImmersiveButton("Antwort bearbeiten", ::editResponse, "debrief_response_edit_failed", primary = false)
+                    }
                 }
-                Text(
-                    answerDe,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = palette.accentFor(DsMood.SUCCESS)
-                )
-                com.example.ui.ds.ImmersiveButton(text = "Antwort ändern", onClick = { answered = false }, tag = "debrief_change_answer", primary = false)
-            } else {
-            if (s == 1) {
-                DsGlowButton(text = "Ja, klingt gut", onClick = {
-                    current = CoachDebriefEngine.applyResponse(current, LearnerResponse(true))
-                    answered = true
-                    onAccept()
-                }, mood = DsMood.SUCCESS)
-                Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.lg)) {
-                    // 3 Dec 2026, Instinct (lane A): ghost actions are filled DsButton Secondary
-                    // now (owner decision via Main); weights keep them side by side.
-                    com.example.ui.ds.ImmersiveButton(text = "Anpassen", onClick = { showAdjust = true }, tag = "debrief_adjust", modifier = Modifier.weight(1f), primary = false)
-                    com.example.ui.ds.ImmersiveButton(text = "Feedback", onClick = { showDisagree = true }, tag = "debrief_feedback", modifier = Modifier.weight(1f), primary = false)
-                }
-            } else if (s == 2) {
-                val options = listOf("mehr Sprechen", "weniger Grammatik", "mehr Schreiben", "leichteres Hören", "schwerere Inhalte", "kürzere Sessions", "anderes Thema")
-                options.forEach { option ->
-                    com.example.ui.ds.GlassChoiceChip(
-                        label = if (option in chosenChanges) "✓ $option" else "$option",
-                        selected = option in chosenChanges,
-                        modifier = Modifier.fillMaxWidth(),
-                        onClick = { chosenChanges = if (option in chosenChanges) chosenChanges - option else chosenChanges + option }
-                    )
-                }
-                DsGlowButton(text = "Plan anpassen", onClick = {
-                    current = CoachDebriefEngine.applyResponse(current, LearnerResponse(false, chosenChanges.toList()))
-                    answered = true
-                    onAdjust(chosenChanges.toList())
-                    showAdjust = false
-                }, mood = DsMood.PRIMARY)
-            } else {
-                com.example.ui.ds.GlassTextField(
-                    value = disagreeText,
-                    onValueChange = { disagreeText = it },
-                    placeholder = "Was stimmt an der Einschätzung nicht?",
-                    maxLines = 4
-                )
-                DsGlowButton(text = "Feedback senden", onClick = {
-                    current = CoachDebriefEngine.applyResponse(current, LearnerResponse(false, disagreementDe = disagreeText))
-                    answered = true
-                    onDisagree(disagreeText)
-                    showDisagree = false
-                }, enabled = disagreeText.isNotBlank(), mood = DsMood.PRIMARY)
             }
-            }
-        }
         }
 
-        // Keep Continue in the same scroll as feedback so no action sits under a bar.
-        DsGlowButton(
-            text = "Weiter",
-            onClick = onClose,
-            mood = DsMood.PRIMARY,
-            testTag = "debrief_continue",
-            modifier = Modifier.fillMaxWidth()
-        )
+        // The retry stays the primary action when a save fails.
+        if (failed != null || writing != null) {
+            com.example.ui.ds.ImmersiveButton("Weiter", onClose, "debrief_continue", primary = false)
+        } else {
+            DsGlowButton("Weiter", onClose, mood = DsMood.PRIMARY, testTag = "debrief_continue")
+        }
     }
 }
 
@@ -415,8 +448,6 @@ private fun SkillArc(
             skillDe,
             style = MaterialTheme.typography.bodySmall,
             color = DaylightColors.Ivory.copy(alpha = 0.65f),
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
             textAlign = TextAlign.Center
         )
     }
@@ -482,51 +513,32 @@ private fun ChipGlyph(number: Int) {
  *  numbered label (the "1. <headline>" node keeps AiTrainingInteractionTest green). */
 @Composable
 private fun PlanTimeline(plan: List<CoachPlanItem>) {
-    if (plan.isEmpty()) return
     val palette = daylightNightPalette(LocalVibePalette.current)
-    Box(modifier = Modifier.fillMaxWidth().padding(top = DsSpace.xs)) {
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 44.dp)
-                .padding(top = 6.dp)
-                .height(1.5.dp)
-                .background(DaylightColors.Ivory.copy(alpha = 0.14f))
-        )
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
-        ) {
-            plan.forEachIndexed { index, item ->
-                Column(
-                    modifier = Modifier.weight(1f),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .width(18.dp)
-                            .height(2.dp)
-                            .background(PaletteB.PrimaryFill)
-                    )
-                    Spacer(Modifier.height(DsSpace.xs))
-                    Text(
-                        "${index + 1}. ${item.headlineDe}",
-                        style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
-                        color = palette.textPrimary,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        textAlign = TextAlign.Center
-                    )
-                    Text(
-                        item.detailDe,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = palette.textSecondary,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        textAlign = TextAlign.Center
-                    )
+    Column(Modifier.fillMaxWidth().testTag("debrief_plan_timeline"), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
+        plan.forEachIndexed { index, item ->
+            Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                Box(Modifier.padding(top = 9.dp).size(5.dp).background(PaletteB.PrimaryFill, CircleShape))
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+                    Text("${index + 1}. ${item.headlineDe}",
+                        style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
+                    Text(item.detailDe, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
                 }
             }
         }
+    }
+}
+
+@Composable
+fun CoachDebriefUnavailable(ready: Boolean, failed: Boolean, onReload: () -> Unit, onClose: () -> Unit) {
+    EditorialCoachStudio(Modifier, .25f, "debrief_back", onClose, useSoundMark = true) {
+        SbeKicker("Dein Coach")
+        SbeTitle("Rückblick")
+        val message = when {
+            failed -> "Der gespeicherte Rückblick lässt sich gerade nicht öffnen."
+            ready -> "Für diese Sitzung ist kein Rückblick gespeichert."
+            else -> "Rückblick wird geladen …"
+        }
+        Text(message, color = DaylightColors.Ivory, modifier = Modifier.testTag("debrief_unavailable"))
+        if (failed) DsGlowButton(text = "Erneut laden", onClick = onReload, mood = DsMood.PRIMARY, testTag = "debrief_reload_responses")
     }
 }

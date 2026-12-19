@@ -229,13 +229,9 @@ object CoachDebriefEngine {
         )
     }
 
-    /**
-     * Learner response: "Anpassen" recalculates the plan WITHOUT touching evidence.
-     * Disagreement marks an expression as "recognized but not retrievable today" rather
-     * than as unknown — a temporary retrieval failure, not a knowledge gap.
-     */
+    /** Preview explicit plan options. A free-text note cannot change the recorded evidence. */
     fun applyResponse(debrief: CoachDebrief, response: LearnerResponse): CoachDebrief {
-        var plan = debrief.plan
+        val plan = debrief.plan
         if (response.accepted) return debrief.copy(
             nextSessionSummaryDe = debrief.nextSessionSummaryDe + " (Plan bestätigt)"
         )
@@ -245,25 +241,16 @@ object CoachDebriefEngine {
                 change.contains("sprechen", true) -> extra += CoachPlanItem(CoachPlanKind.MORE_SPEAKING, "Mehr Sprechen", "Wie gewünscht mehr Sprechanteil.")
                 change.contains("grammatik", true) -> extra += CoachPlanItem(CoachPlanKind.SKIP_MASTERED, "Weniger Grammatik", "Grammatik vorerst reduzieren.")
                 change.contains("schreiben", true) -> extra += CoachPlanItem(CoachPlanKind.MORE_WRITING, "Mehr Schreiben", "Schreibanteil erhöhen.")
-                change.contains("einfach", true) -> extra += CoachPlanItem(CoachPlanKind.EASIER_LISTENING, "Leichteres Hören", "Kürzere, langsamere Audioausschnitte.")
+                change.contains("leicht", true) || change.contains("einfach", true) -> extra += CoachPlanItem(CoachPlanKind.EASIER_LISTENING, "Leichteres Hören", "Kürzere, langsamere Audioausschnitte.")
                 change.contains("schwer", true) || change.contains("challenge", true) -> extra += CoachPlanItem(CoachPlanKind.HARDER_CONTENT, "Anspruchsvoller", "Schwierigkeit erhöhen.")
-                change.contains("kurz", true) -> extra += CoachPlanItem(CoachPlanKind.SHORTER_SESSION, "Kürzere Sessions", "Sessiondauer reduzieren.")
+                change.contains("kürz", true) || change.contains("kurz", true) -> extra += CoachPlanItem(CoachPlanKind.SHORTER_SESSION, "Kürzere Sessions", "Sessiondauer reduzieren.")
                 change.contains("thema", true) -> extra += CoachPlanItem(CoachPlanKind.TOPIC_CHANGE, "Anderes Thema", "Thema wechseln.")
             }
         }
-        response.disagreementDe?.takeIf { it.isNotBlank() }?.let {
-            // Reframe: recognised but not retrievable today, not "unknown".
-            plan = plan.filter { it.kind != CoachPlanKind.RETRAIN_EXPRESSIONS } + CoachPlanItem(
-                CoachPlanKind.RETRAIN_EXPRESSIONS, "Abruf statt Neulernen",
-                "Du kennst den Ausdruck – wir üben nur den Abruf, nicht die Bedeutung."
-            )
-        }
+        if (extra.isEmpty()) return debrief
         return debrief.copy(
             plan = (plan + extra).distinctBy { it.kind },
-            nextSessionSummaryDe = "Plan nach deinem Feedback angepasst – deine Lerndaten bleiben erhalten.",
-            feedback = debrief.feedback.copy(
-                pattern = debrief.feedback.pattern + if (response.disagreementDe != null) " Dein Hinweis wurde berücksichtigt." else ""
-            )
+            nextSessionSummaryDe = "Plan nach deinen gewählten Optionen angepasst."
         )
     }
 }
