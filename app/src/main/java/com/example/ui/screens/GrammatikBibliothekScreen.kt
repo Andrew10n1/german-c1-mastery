@@ -1,29 +1,70 @@
 package com.example.ui.screens
 
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.data.curriculum.GrammarClozeItem
+import com.example.data.curriculum.GrammarClozeLoader
 import com.example.data.curriculum.GrammarLibraryTopics
 import com.example.data.curriculum.GrammarTopicEntry
 import com.example.ui.ds.AppButton
 import com.example.ui.ds.AppButtonStyle
-import com.example.ui.ds.SonareColor
-import com.example.ui.ds.SonareType
+import com.example.ui.ds.DaylightColors
+import com.example.ui.ds.DaylightLabel
+import com.example.ui.ds.GlassPanel
 import com.example.ui.ds.daylightSerif
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
-/**
- * Grammatik-Bibliothek (12 Dec 2026, owner wave 4): short explanations of the topics the learner's mistakes fall into.
- * Each topic opens to a short explanation (labelled "modellgeschätzt", owner rule 1), up to three real sentences from the
- * bundled banks with their source, and a link to a free human-written page. Opened from Fortschritt > Werkzeuge and from
- * any mistake (Fehlermuster, Fehler-Journal); [openTopicId] arrives opened and first.
- * Tags: grammar_library_screen, grammar_topic_<id>, grammar_topic_toggle_<id>, grammar_topic_text_<id>, grammar_topic_link_<id>.
- */
+@Composable
+internal fun GrammatikBibliothekRoute(openTopicId: String?, onBack: () -> Unit) {
+    val context = LocalContext.current.applicationContext
+    val uri = LocalUriHandler.current
+    val bank by produceState<List<GrammarClozeItem>?>(null, context) {
+        value = withContext(Dispatchers.IO) { GrammarClozeLoader.load(context) }
+    }
+    val entries = remember(bank) {
+        GrammarLibraryTopics.all.map { topic -> GrammarLibraryTopics.entry(topic, bank.orEmpty()) }
+    }
+    GrammatikBibliothekScreen(entries, onBack, openTopicId = openTopicId, onOpenUrl = uri::openUri,
+        loadingExamples = bank == null)
+}
+
+/** Topic and reference library. A link from a mistake returns directly to that mistake. */
 @Composable
 fun GrammatikBibliothekScreen(
     entries: List<GrammarTopicEntry>,
@@ -31,67 +72,104 @@ fun GrammatikBibliothekScreen(
     modifier: Modifier = Modifier,
     openTopicId: String? = null,
     onOpenUrl: (String) -> Unit = {},
+    loadingExamples: Boolean = false,
 ) {
-    val ordered = entries.sortedBy { if (it.topic.id == openTopicId) 0 else 1 }
-    LaneHDaylightScreen(
-        kicker = "Grammatik",
-        hero = LaneHHero.LADDER,
-        showScene = false,
-        title = "Kurz erklärt.",
-        subtitle = "Die Regeln hinter deinen Fehlern, mit echten Sätzen.",
-        onBack = onBack,
-        modifier = modifier.testTag("grammar_library_screen"),
-    ) {
-        InsightNote(GrammarLibraryTopics.EXPLANATION_LABEL + " Die Beispiele sind echte Sätze mit Quelle.")
-        InsightSection("${ordered.size} Themen") {
-            ordered.forEachIndexed { i, entry ->
-                GrammarTopicRow(entry, initiallyOpen = entry.topic.id == openTopicId, divider = i < ordered.lastIndex, onOpenUrl = onOpenUrl)
+    var topicId by rememberSaveable(openTopicId) { mutableStateOf(openTopicId) }
+    var fromMistake by rememberSaveable(openTopicId) { mutableStateOf(openTopicId != null) }
+    var query by rememberSaveable { mutableStateOf("") }
+    val focus = LocalFocusManager.current
+    val shelf = rememberLazyListState()
+    val filteredShelf = rememberLazyListState()
+    LaunchedEffect(query.trim()) { if (query.isNotBlank()) filteredShelf.scrollToItem(0) }
+    val pages = rememberSaveableStateHolder()
+    val selected = entries.firstOrNull { it.topic.id == topicId }
+    val visible = remember(entries, query) { entries.filter { it.topic.titleDe.contains(query.trim(), ignoreCase = true) } }
+    val close = {
+        if (selected == null || fromMistake) onBack() else topicId = null
+    }
+    BackHandler(enabled = selected != null && !fromMistake, onBack = close)
+    val compact = LocalDensity.current.fontScale > 1.2f
+    val chapter = rememberSonareCinematicChapter(if (selected == null) .24f else .67f)
+    Box(modifier.fillMaxSize().testTag("grammar_library_screen")) {
+        EditorialPinnedPracticeRoom("laneh-back", close, artwork = {
+            Box(Modifier.matchParentSize().statusBarsPadding()) {
+                SonareCinematicBay(chapter, if (compact) 150.dp else 230.dp, if (compact) .51f else .75f,
+                    modifier = Modifier.padding(top = 48.dp, start = 14.dp, end = 14.dp), photoRes = null,
+                    surfaceTag = "grammar-library-scene", textLegibilityFade = .88f)
+            }
+        }) {
+            if (selected == null) {
+                LazyColumn(Modifier.fillMaxSize().padding(horizontal = 20.dp).testTag("grammar_library_shelf"),
+                    state = if (query.isBlank()) shelf else filteredShelf, verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                    item("introduction") {
+                        Column(Modifier.padding(top = 10.dp), verticalArrangement = Arrangement.spacedBy(11.dp)) {
+                            Text("GRAMMATIK-BIBLIOTHEK", style = DaylightLabel, color = DaylightColors.Cream)
+                            Text("Kurz erklärt.", style = daylightSerif(40.sp), color = DaylightColors.Ivory,
+                                modifier = Modifier.semantics { heading() })
+                            OutlinedTextField(query, { query = it.take(100) }, singleLine = true,
+                                label = { Text("Thema suchen") }, modifier = Modifier.fillMaxWidth().testTag("grammar_library_search"))
+                            Text(if (visible.size == 1) "1 Thema" else "${visible.size} Themen", style = MaterialTheme.typography.bodyMedium,
+                                color = DaylightColors.Ivory)
+                            if (visible.isEmpty()) InsightNote(if (entries.isEmpty()) "Keine Themen verfügbar." else "Kein Thema passt zu deiner Suche.",
+                                Modifier.testTag("grammar_library_empty"))
+                        }
+                    }
+                    items(visible, key = { it.topic.id }) { entry ->
+                        AppButton(entry.topic.titleDe, { focus.clearFocus(); topicId = entry.topic.id; fromMistake = false },
+                            style = AppButtonStyle.Secondary,
+                            tag = "grammar_topic_toggle_${entry.topic.id}")
+                    }
+                    item("foot") { Box(Modifier.padding(bottom = 22.dp)) }
+                }
+            } else pages.SaveableStateProvider(selected.topic.id) {
+                Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp)
+                    .padding(top = 10.dp, bottom = 30.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                    Text("GRAMMATIK-BIBLIOTHEK", style = DaylightLabel, color = DaylightColors.Cream)
+                    Text(selected.topic.titleDe, style = daylightSerif(37.sp), color = DaylightColors.Ivory,
+                        modifier = Modifier.semantics { heading() })
+                    GrammarTopicDetail(selected, loadingExamples, onOpenUrl)
+                    AppButton("Alle Themen", { topicId = null; fromMistake = false }, style = AppButtonStyle.Secondary,
+                        tag = "grammar_topic_all")
+                }
             }
         }
     }
 }
 
 @Composable
-private fun GrammarTopicRow(entry: GrammarTopicEntry, initiallyOpen: Boolean, divider: Boolean, onOpenUrl: (String) -> Unit) {
+private fun GrammarTopicDetail(entry: GrammarTopicEntry, loadingExamples: Boolean, onOpenUrl: (String) -> Unit) {
     val topic = entry.topic
-    var open by rememberSaveable(topic.id) { mutableStateOf(initiallyOpen) }
-    InsightRow(Modifier.testTag("grammar_topic_${topic.id}"), divider = divider) {
-        Text(topic.titleDe, style = daylightSerif(22.sp), color = SonareColor.TextPrimary)
-        AppButton(
-            text = if (open) "Schließen" else "Erklärung lesen",
-            onClick = { open = !open },
-            style = AppButtonStyle.Tertiary,
-            tag = "grammar_topic_toggle_${topic.id}",
-            fullWidth = false,
-        )
-        if (open) {
-            if (topic.explanationDe.isNotBlank()) {
-                Text(
-                    topic.explanationDe,
-                    style = InsightBodyStyle,
-                    color = SonareColor.TextPrimary,
-                    modifier = Modifier.testTag("grammar_topic_text_${topic.id}"),
-                )
-                Text("modellgeschätzt", style = SonareType.kicker, color = SonareColor.TextTertiary)
-            } else {
-                PublishedGrammarGuide(topic.id, onOpenUrl)
-            }
-            entry.examples.forEachIndexed { index, ex ->
-                Text("„${ex.sentence}“", style = daylightSerif(19.sp), color = SonareColor.TextPrimary)
-                GrammarExampleCredit(ex.sourceLabel, ex.author, ex.licence, ex.sourceUrl, ex.licenceUrl,
-                    tag = "grammar_topic_credit_${topic.id}_$index", onOpenUrl = onOpenUrl)
-            }
-            topic.reference?.let { ref ->
-                AppButton(
-                    text = "Mehr: ${ref.label}",
-                    onClick = { onOpenUrl(ref.url) },
-                    style = AppButtonStyle.Tertiary,
-                    tag = "grammar_topic_link_${topic.id}",
-                    fullWidth = false,
-                )
+    var linkError by rememberSaveable(topic.id) { mutableStateOf(false) }
+    val open: (String) -> Unit = { url ->
+        linkError = runCatching { onOpenUrl(url) }.isFailure
+    }
+    if (topic.explanationDe.isNotBlank()) {
+        GlassPanel {
+            Text(GrammarLibraryTopics.EXPLANATION_LABEL, style = MaterialTheme.typography.bodyMedium, color = DaylightColors.Cream,
+                modifier = Modifier.testTag("grammar_topic_model_${topic.id}"))
+            Text(topic.explanationDe, style = MaterialTheme.typography.bodyLarge, color = DaylightColors.Ivory,
+                modifier = Modifier.testTag("grammar_topic_text_${topic.id}"))
+        }
+    } else {
+        PublishedGrammarGuide(topic.id, open)
+    }
+    topic.reference?.let { ref ->
+        AppButton(ref.label, { open(ref.url) }, style = AppButtonStyle.Tertiary, tag = "grammar_topic_link_${topic.id}")
+    }
+    if (linkError) Text("Der Link ließ sich nicht öffnen.", style = MaterialTheme.typography.bodyMedium,
+        color = DaylightColors.Cream, modifier = Modifier.testTag("grammar_topic_link_error").semantics { liveRegion = LiveRegionMode.Polite })
+    if (entry.examples.isNotEmpty()) {
+        Text("Echte Beispiele", style = daylightSerif(27.sp), color = DaylightColors.Ivory,
+            modifier = Modifier.semantics { heading() })
+        entry.examples.forEachIndexed { index, example ->
+            GlassPanel {
+                Text("„${example.sentence}“", style = daylightSerif(22.sp), color = DaylightColors.Ivory)
+                GrammarExampleCredit(example.sourceLabel, example.author, example.licence, example.sourceUrl, example.licenceUrl,
+                    tag = "grammar_topic_credit_${topic.id}_$index", onOpenUrl = open)
             }
         }
-    }
+    } else if (loadingExamples) InsightLoading("Beispiele werden geladen …", tag = "grammar_topic_examples_loading")
+    else if (topic.patternIds.isNotEmpty()) InsightNote("Für dieses Thema sind gerade keine Beispielsätze verfügbar.")
 }
 
 /** Credit remains visible beside a sourced sentence; source and license are separate optional links. */

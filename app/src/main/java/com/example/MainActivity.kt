@@ -1082,25 +1082,9 @@ fun GermanC1AppRoot(
                             }
                         )
                     ) { backStack ->
-                        val context = LocalContext.current
-                        val topicId = backStack.arguments?.getString("topic")
-                        // Topics show at once; the real example sentences follow when the banks are loaded.
-                        val entries by produceState(
-                            com.example.data.curriculum.GrammarLibraryTopics.all.map { com.example.data.curriculum.GrammarTopicEntry(it, emptyList()) }
-                        ) {
-                            value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-                                val items = runCatching { com.example.data.curriculum.GrammarClozeLoader.load(context.applicationContext) }
-                                    .getOrDefault(emptyList())
-                                com.example.data.curriculum.GrammarLibraryTopics.all.map {
-                                    com.example.data.curriculum.GrammarLibraryTopics.entry(it, items)
-                                }
-                            }
-                        }
-                        com.example.ui.screens.GrammatikBibliothekScreen(
-                            entries = entries,
-                            openTopicId = topicId,
+                        com.example.ui.screens.GrammatikBibliothekRoute(
+                            openTopicId = backStack.arguments?.getString("topic"),
                             onBack = { popOrGoHome() },
-                            onOpenUrl = { url -> runCatching { uriHandler.openUri(url) } },
                         )
                     }
 

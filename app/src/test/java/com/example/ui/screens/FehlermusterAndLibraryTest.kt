@@ -8,6 +8,9 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.performTextInput
 import com.example.SonareRobolectricTestRunner
 import com.example.data.curriculum.GrammarLibraryExample
 import com.example.data.curriculum.GrammarLibraryTopics
@@ -76,7 +79,10 @@ class FehlermusterAndLibraryTest {
         assertEquals(listOf("https://sites.lsa.umich.edu/german-resources/grammatik/wortstellung/"), urls)
         // Other topics stay closed until tapped.
         assertEquals(0, compose.onAllNodesWithTag("grammar_topic_text_passiv", useUnmergedTree = true).fetchSemanticsNodes().size)
-        compose.onNodeWithTag("grammar_topic_toggle_passiv", useUnmergedTree = true).performScrollTo().performClick()
+        compose.onNodeWithTag("grammar_topic_all").performScrollTo().performClick()
+        compose.onNodeWithTag("grammar_library_search").performScrollTo().performTextInput("Passiv")
+        compose.onNodeWithTag("grammar_library_shelf").performScrollToNode(hasTestTag("grammar_topic_toggle_passiv"))
+        compose.onNodeWithTag("grammar_topic_toggle_passiv").performClick()
         compose.onNodeWithTag("grammar_topic_text_passiv", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
     }
 
