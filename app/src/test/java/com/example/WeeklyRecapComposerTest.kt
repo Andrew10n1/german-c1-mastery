@@ -105,6 +105,30 @@ class WeeklyRecapComposerTest {
     }
 
     @Test
+    fun invalidAttemptsAndTheUtcDayStraddlingTheWeekCannotEarnEvidence() {
+        val start = weekStart - 3_600_000 // Local Monday is 23:00 Sunday UTC.
+        val previous = start - 7 * day - 3_600_000 // Previous local Monday was an hour earlier in UTC.
+        val attempts = listOf(
+            FastSpeechAttempt(start + 1000, 1f, 5, 5),
+            FastSpeechAttempt(start + 1000, Float.NaN, 5, 5),
+            FastSpeechAttempt(start + 1000, 1f, 7, 5),
+            FastSpeechAttempt(now + 1, 1f, 5, 5),
+            FastSpeechAttempt(previous + 1000, 1f, 2, 5),
+            FastSpeechAttempt(previous - 1000, 1f, 5, 5),
+        )
+        val recap = WeeklyRecapComposer.compose(emptyList(), attempts,
+            listOf(PhraseUse(3, start / day), PhraseUse(3, weekStart / day), PhraseUse(3, now / day + 1)),
+            listOf(mistake("future", 2, true, 3, now + 1)), start, now, previousWeekStartMs = previous)
+        assertEquals(1, recap.fastSpeech.lines)
+        assertEquals(40, recap.fastSpeech.previousWeekPercent)
+        assertEquals(1, recap.phrases.newlyMastered)
+        assertEquals(2, recap.phrases.totalMastered)
+        assertEquals(0, recap.mistakes.recurringFixedThisWeek)
+        assertNull(FastSpeechLog.decode("123,1.0,8,7"))
+        assertNull(AlltagUseReader.decode("5,3,broken,20000,20001"))
+    }
+
+    @Test
     fun logRoundTrips() {
         val a = FastSpeechAttempt(123L, 1.25f, 4, 7)
         assertEquals(a, FastSpeechLog.decode(FastSpeechLog.encode(a)))

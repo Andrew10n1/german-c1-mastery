@@ -1466,88 +1466,10 @@ fun GermanC1AppRoot(
                     }
 
                     composable(ROUTE_WOCHEN_BRIEF) {
-                        val context = LocalContext.current
-                        val savedWords by viewModel.savedWords.collectAsStateWithLifecycle()
-                        val learningObservations by viewModel.learningObservations.collectAsStateWithLifecycle()
-                        val lessonStages by viewModel.authenticLessonStages.collectAsStateWithLifecycle()
-                        val journalRecords by produceState<List<com.example.domain.errorjournal.MistakeRecord>?>(null) {
-                            value = com.example.data.settings.ErrorJournalStore.load(context.errorJournalDataStore)
-                        }
-                        journalRecords?.let { records ->
-                            val stats = com.example.domain.errorjournal.ErrorJournalEngine.stats(records)
-                            // Bug sweep 12 Dec 2026: java.time needs API 26 (minSdk 24, no desugaring), so the Wochenbrief
-                            // crashed on Android 7.x. Calendar gives the same local week start and ISO week number.
-                            val now = java.util.Calendar.getInstance().apply {
-                                firstDayOfWeek = java.util.Calendar.MONDAY
-                                minimalDaysInFirstWeek = 4
-                            }
-                            val isoWeek = now.get(java.util.Calendar.WEEK_OF_YEAR)
-                            val weekStartMillis = (now.clone() as java.util.Calendar).apply {
-                                add(java.util.Calendar.DAY_OF_YEAR, -6)
-                                set(java.util.Calendar.HOUR_OF_DAY, 0)
-                                set(java.util.Calendar.MINUTE, 0)
-                                set(java.util.Calendar.SECOND, 0)
-                                set(java.util.Calendar.MILLISECOND, 0)
-                            }.timeInMillis
-                            val weekStartEpochSec = weekStartMillis / 1000
-                            val nowEpochSec = System.currentTimeMillis() / 1000
-                            // Real inputs only (3 Dec 2026, Instinct): sessions = distinct
-                            // session ids with scored evidence this week; minutes = estimated
-                            // minutes of authentic lesson stages completed this week; words =
-                            // saved this week by createdAt; mistakesNew = journal records first
-                            // seen this week.
-                            val weekObservations = learningObservations.filter { it.createdAt >= weekStartMillis }
-                            val sessionsThisWeek = weekObservations.mapNotNull { it.sessionId }.distinct().size
-                            val minutesThisWeek = lessonStages
-                                .filter { it.status == "COMPLETED" && (it.completedAt ?: 0L) >= weekStartMillis }
-                                .sumOf { it.estimatedMinutes }
-                            val wordsSavedThisWeek = savedWords.count { it.word.createdAt >= weekStartMillis }
-                            val digest = com.example.domain.errorjournal.ErrorJournalEngine
-                                .digest(records, nowEpochSec, limit = 3)
-                            val topThemes = digest.map { entry ->
-                                com.example.ui.screens.journalCategoryLabel(entry.record.category)
-                            }
-                            val dueReviews = savedWords.count {
-                                ((it.nextReviewAt ?: Long.MAX_VALUE) / 1000) <= nowEpochSec
-                            }
-                            val focus = com.example.domain.weeklyletter.WeeklyLetterFocus.choose(
-                                topMistakeThemes = topThemes,
-                                sessionsThisWeek = sessionsThisWeek,
-                                dueReviews = dueReviews,
-                            )
-                            val letterContext = com.example.domain.weeklyletter.WeeklyLetterContext(
-                                learnerName = "",
-                                weekLabel = "KW $isoWeek",
-                                sessionsCompleted = sessionsThisWeek,
-                                minutesLearned = minutesThisWeek,
-                                wordsSaved = wordsSavedThisWeek,
-                                mistakesNew = records.count { it.firstSeenEpochSec >= weekStartEpochSec },
-                                mistakesMastered = stats.mastered,
-                                topMistakeThemes = topThemes,
-                                nextWeekFocus = focus,
-                            )
-                            // Weekly recap (12 Dec 2026): measured ability, fast speech, phrases, recurring mistakes.
-                            val recap by produceState<com.example.domain.weeklyletter.WeeklyRecapComposer.Recap?>(null, weekStartMillis / 86_400_000L) {
-                                value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-                                    runCatching {
-                                        val (observations, ledger) = viewModel.diagnosticController.weeklyRecapInputs()
-                                        com.example.domain.weeklyletter.WeeklyRecapComposer.compose(
-                                            observations = observations,
-                                            fastSpeech = com.example.FastSpeechLog.load(context),
-                                            phrases = com.example.AlltagUseReader.load(context),
-                                            mistakes = ledger,
-                                            weekStartMs = weekStartMillis,
-                                            nowMs = System.currentTimeMillis(),
-                                        )
-                                    }.getOrNull()
-                                }
-                            }
-                            com.example.ui.screens.WochenBriefScreen(
-                                letter = com.example.domain.weeklyletter.WeeklyLetterComposer.compose(letterContext),
-                                onBack = { popOrGoHome() },
-                                recap = recap,
-                            )
-                        }
+                        com.example.ui.screens.WochenBriefRoute(
+                            onBack = { popOrGoHome() },
+                            recapInputs = viewModel.diagnosticController::weeklyRecapInputs,
+                        )
                     }
 
                     composable(

@@ -31,7 +31,7 @@ class WeeklyLetterComposerTest {
         assertTrue(letter.body.contains("5 Einheiten"))
         assertTrue(letter.body.contains("140 Minuten"))
         assertTrue(letter.body.contains("23 neue Wörter"))
-        assertTrue(letter.body.contains("2 Fehler gelten jetzt als gemeistert"))
+        assertTrue(letter.body.contains("Journalstand: 2 Einträge sind als erledigt markiert"))
         assertTrue(letter.body.contains("Genus, Wortstellung"))
         assertTrue(letter.body.contains("Hörverstehen: Nachrichten"))
         assertTrue(letter.offlineFallback)
@@ -44,13 +44,13 @@ class WeeklyLetterComposerTest {
         )
         assertTrue(letter.body.contains("1 Einheit "))
         assertTrue(letter.body.contains("1 neues Wort ist"))
-        assertTrue(letter.body.contains("1 Fehler gilt"))
+        assertTrue(letter.body.contains("1 Eintrag ist als erledigt markiert"))
     }
 
     @Test
     fun `quiet week gets an honest re-entry line without fake numbers`() {
         val letter = WeeklyLetterComposer.compose(
-            active.copy(sessionsCompleted = 0, minutesLearned = 0, wordsSaved = 0, mistakesMastered = 0, topMistakeThemes = emptyList()),
+            active.copy(sessionsCompleted = 0, minutesLearned = 0, wordsSaved = 0, mistakesNew = 0, mistakesMastered = 0, topMistakeThemes = emptyList()),
         )
         assertTrue(letter.body.contains("Wiedereinstieg"))
         assertFalse(letter.body.contains("0 Einheiten"))

@@ -24,7 +24,8 @@ object WeeklyRecapComposer {
 
     /** One checked Schnell-Diktat line: the publisher's transcript line, played at [speed]. */
     data class FastSpeechAttempt(val atMs: Long, val speed: Float, val correctWords: Int, val totalWords: Int) {
-        val perfect: Boolean get() = totalWords > 0 && correctWords >= totalWords
+        val usable: Boolean get() = speed.isFinite() && speed > 0f && totalWords > 0 && correctWords in 0..totalWords
+        val perfect: Boolean get() = usable && correctWords == totalWords
     }
 
     /** One everyday expression's own-use record (Alltagsdeutsch: mastered = used on 3 different days). */
@@ -83,11 +84,14 @@ object WeeklyRecapComposer {
         mistakes: List<MistakeLedgerEntity>,
         weekStartMs: Long,
         nowMs: Long,
+        previousWeekStartMs: Long = weekStartMs - 7 * DAY_MS,
     ): Recap {
         val skills = skillMoves(observations, weekStartMs, nowMs)
-        val fast = fastSpeechWeek(fastSpeech, weekStartMs, nowMs)
-        val phraseWeek = phraseWeek(phrases, weekStartMs / DAY_MS)
-        val mistakeWeek = mistakeWeek(mistakes, weekStartMs)
+        val fast = fastSpeechWeek(fastSpeech, weekStartMs, nowMs, previousWeekStartMs)
+        // Phrase logs only store a UTC day. Its start must be within the week to attribute it to this week.
+        val firstCertainUtcDay = Math.floorDiv(weekStartMs, DAY_MS) + if (Math.floorMod(weekStartMs, DAY_MS) == 0L) 0 else 1
+        val phraseWeek = phraseWeek(phrases, firstCertainUtcDay, Math.floorDiv(nowMs, DAY_MS))
+        val mistakeWeek = mistakeWeek(mistakes, weekStartMs, nowMs)
         val milestones = milestones(skills, fast, phraseWeek, mistakeWeek)
         val noEvidence = skills.none { it.newObservations > 0 } && fast.lines == 0 &&
             phraseWeek.newlyMastered == 0 && mistakeWeek.recurringFixedThisWeek == 0 && mistakeWeek.recurringBackThisWeek == 0
@@ -126,12 +130,13 @@ object WeeklyRecapComposer {
         )
     }
 
-    fun fastSpeechWeek(attempts: List<FastSpeechAttempt>, weekStartMs: Long, nowMs: Long): FastSpeechWeek {
-        val week = attempts.filter { it.atMs in weekStartMs..nowMs && it.totalWords > 0 }
-        val previous = attempts.filter { it.atMs in (weekStartMs - 7 * DAY_MS) until weekStartMs && it.totalWords > 0 }
+    fun fastSpeechWeek(attempts: List<FastSpeechAttempt>, weekStartMs: Long, nowMs: Long,
+        previousWeekStartMs: Long = weekStartMs - 7 * DAY_MS): FastSpeechWeek {
+        val week = attempts.filter { it.atMs in weekStartMs..nowMs && it.usable }
+        val previous = attempts.filter { it.atMs in previousWeekStartMs until weekStartMs && it.usable }
         fun pct(list: List<FastSpeechAttempt>): Int? =
             if (list.isEmpty()) null
-            else (100.0 * list.sumOf { it.correctWords.coerceAtMost(it.totalWords) } / list.sumOf { it.totalWords }).roundToInt()
+            else (100.0 * list.sumOf { it.correctWords.toLong() } / list.sumOf { it.totalWords.toLong() }).roundToInt()
         return FastSpeechWeek(
             lines = week.size,
             wordsUnderstoodPercent = pct(week),
@@ -140,16 +145,17 @@ object WeeklyRecapComposer {
         )
     }
 
-    fun phraseWeek(phrases: List<PhraseUse>, weekStartEpochDay: Long): PhraseWeek {
-        val mastered = phrases.filter { it.usedDays >= 3 }
-        // usedDays == 3 means the third own-use day was the last one, so its date is when the phrase became mastered.
+    fun phraseWeek(phrases: List<PhraseUse>, weekStartEpochDay: Long, nowEpochDay: Long = Long.MAX_VALUE): PhraseWeek {
+        val witnessed = phrases.filter { it.usedDays > 0 && it.lastUsedEpochDay in 0..nowEpochDay }
+        val mastered = witnessed.filter { it.usedDays >= 3 }
+        // With exactly three use-days, the last date is also the third date. With four or more, it is not known.
         val newly = mastered.count { it.usedDays == 3 && it.lastUsedEpochDay >= weekStartEpochDay }
-        return PhraseWeek(newly, mastered.size, phrases.count { it.usedDays in 1..2 })
+        return PhraseWeek(newly, mastered.size, witnessed.count { it.usedDays in 1..2 })
     }
 
-    /** Ledger facts: a repair pass or a resolution also stamps lastSeenAt, a fresh occurrence resets the passes to 0. */
-    fun mistakeWeek(mistakes: List<MistakeLedgerEntity>, weekStartMs: Long): MistakeWeek {
-        val recurring = mistakes.filter { it.occurrences >= 2 }
+    /** Ledger facts: a repair pass or a resolution also stamps lastSeenAt; a fresh occurrence resets the passes to 0. */
+    fun mistakeWeek(mistakes: List<MistakeLedgerEntity>, weekStartMs: Long, nowMs: Long = Long.MAX_VALUE): MistakeWeek {
+        val recurring = mistakes.filter { it.occurrences >= 2 && it.lastSeenAt <= nowMs }
         return MistakeWeek(
             recurringFixedThisWeek = recurring.count { it.isResolved && it.lastSeenAt >= weekStartMs },
             recurringBackThisWeek = recurring.count { !it.isResolved && it.remediationPasses == 0 && it.lastSeenAt >= weekStartMs },
@@ -162,8 +168,8 @@ object WeeklyRecapComposer {
         tier(fast.perfectAtFullSpeed, intArrayOf(5, 15, 30))?.let { t ->
             out += Milestone(
                 "fast_speech_$t",
-                "Schnelle Sprache: $t Sätze",
-                "${fast.perfectAtFullSpeed} schnellste Originalsätze diese Woche Wort für Wort verstanden, " +
+                "Schnelle Sprache: $t Diktatversuche",
+                "${fast.perfectAtFullSpeed} Diktatversuche diese Woche ohne Wortfehler, " +
                     "in Originaltempo oder schneller.",
             )
         }
@@ -172,9 +178,9 @@ object WeeklyRecapComposer {
         ) {
             out += Milestone(
                 "fast_speech_gain",
-                "Ohr wird schneller",
+                "Mehr Wörter im Schnell-Diktat",
                 "Schnell-Diktat: ${fast.wordsUnderstoodPercent} % der Wörter verstanden, letzte Woche ${fast.previousWeekPercent} % " +
-                    "(${fast.lines} Sätze).",
+                    "(${fast.lines} Versuche).",
             )
         }
         tier(phrases.newlyMastered, intArrayOf(1, 5, 15))?.let { t ->

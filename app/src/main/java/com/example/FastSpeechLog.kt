@@ -19,9 +19,13 @@ object FastSpeechLog {
         prefs.edit().putString(KEY, lines.joinToString("\n")).apply()
     }
 
-    fun load(context: Context): List<FastSpeechAttempt> =
-        context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-            .getString(KEY, "").orEmpty().lines().mapNotNull(::decode)
+    fun load(context: Context): List<FastSpeechAttempt> = entries(context).mapNotNull(::decode)
+
+    /** A damaged result is not evidence that the learner did no dictation. */
+    fun loadStrict(context: Context): List<FastSpeechAttempt> = entries(context).map { checkNotNull(decode(it)) }
+
+    private fun entries(context: Context) = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        .getString(KEY, "").orEmpty().lines().filter { it.isNotBlank() }
 
     fun encode(a: FastSpeechAttempt): String = "${a.atMs},${a.speed},${a.correctWords},${a.totalWords}"
 
@@ -33,7 +37,7 @@ object FastSpeechLog {
             speed = p[1].trim().toFloatOrNull() ?: return null,
             correctWords = p[2].trim().toIntOrNull() ?: return null,
             totalWords = p[3].trim().toIntOrNull() ?: return null,
-        )
+        ).takeIf { it.atMs > 0 && it.usable }
     }
 }
 
@@ -45,13 +49,19 @@ object AlltagUseReader {
     private const val PREFS = "alltag_progress"
 
     fun load(context: Context): List<com.example.domain.weeklyletter.WeeklyRecapComposer.PhraseUse> =
-        context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).all.values.mapNotNull { raw ->
-            decode(raw as? String)
-        }
+        values(context).mapNotNull { decode(it as? String) }
+
+    fun loadStrict(context: Context): List<com.example.domain.weeklyletter.WeeklyRecapComposer.PhraseUse> =
+        values(context).map { checkNotNull(decode(it as? String)) }
+
+    private fun values(context: Context) = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).all.values
 
     fun decode(raw: String?): com.example.domain.weeklyletter.WeeklyRecapComposer.PhraseUse? {
-        val p = raw?.split(',')?.mapNotNull { it.trim().toLongOrNull() } ?: return null
-        if (p.size < 4) return null
-        return com.example.domain.weeklyletter.WeeklyRecapComposer.PhraseUse(usedDays = p[1].toInt(), lastUsedEpochDay = p[3])
+        val p = raw?.split(',')?.map { it.trim().toLongOrNull() ?: return null } ?: return null
+        if (p.size != 4 || p[0] !in 0..Int.MAX_VALUE.toLong() || p[1] !in 0..Int.MAX_VALUE.toLong()) return null
+        val uses = p[1].toInt()
+        val lastDay = p[3]
+        if (uses > 0 && lastDay < 0) return null
+        return com.example.domain.weeklyletter.WeeklyRecapComposer.PhraseUse(usedDays = uses, lastUsedEpochDay = lastDay)
     }
 }

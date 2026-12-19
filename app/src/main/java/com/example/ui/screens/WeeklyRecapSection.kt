@@ -21,6 +21,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.coerceAtLeast
 import androidx.compose.ui.unit.dp
@@ -43,7 +44,7 @@ internal fun WeeklyRecapSection(recap: WeeklyRecapComposer.Recap, modifier: Modi
         if (recap.noEvidence) {
             InsightSection("Wochenrückblick") {
                 Text(
-                    "Diese Woche gibt es noch keine Messung. Sobald du sprichst, hörst oder übst, steht hier, was du nachweislich besser kannst.",
+                    "Noch keine Messdaten für diese Woche. Hier erscheinen nur gespeicherte Nachweise.",
                     style = InsightBodyStyle,
                     color = SonareColor.TextSecondary,
                     modifier = Modifier.padding(vertical = SonareSpace.sm).testTag("weekly_recap_empty"),
@@ -56,8 +57,8 @@ internal fun WeeklyRecapSection(recap: WeeklyRecapComposer.Recap, modifier: Modi
             Text(
                 when (n) {
                     0 -> "Diese Woche noch kein neuer Nachweis."
-                    1 -> "1 Fortschritt belegt."
-                    else -> "$n Fortschritte belegt."
+                    1 -> "1 Ergebnis belegt."
+                    else -> "$n Ergebnisse belegt."
                 },
                 style = SonareType.title2,
                 color = SonareColor.TextPrimary,
@@ -70,7 +71,7 @@ internal fun WeeklyRecapSection(recap: WeeklyRecapComposer.Recap, modifier: Modi
         }
 
         if (recap.skills.isNotEmpty()) {
-            InsightSection("Fähigkeiten, gemessen") {
+            InsightSection("Fähigkeiten") {
                 recap.skills.take(6).forEach { s -> SkillRow(s) }
                 InsightNote(
                     "Balken: wahrscheinliche Spanne (80 %). Strich: interne Zielmarke ${WeeklyRecapComposer.TARGET.roundToInt()}. " +
@@ -86,13 +87,13 @@ internal fun WeeklyRecapSection(recap: WeeklyRecapComposer.Recap, modifier: Modi
                     Text("Diese Woche kein Schnell-Diktat.", style = InsightBodyStyle, color = SonareColor.TextSecondary)
                 } else {
                     Text(
-                        "${f.wordsUnderstoodPercent} % der Wörter verstanden in ${f.lines} ${if (f.lines == 1) "schnellem Satz" else "schnellen Sätzen"}.",
+                        "${f.wordsUnderstoodPercent} % der Wörter richtig in ${f.lines} ${if (f.lines == 1) "Diktatversuch" else "Diktatversuchen"}.",
                         style = InsightBodyStyle,
                         color = SonareColor.TextPrimary,
                     )
                     Text(
                         listOfNotNull(
-                            "${f.perfectAtFullSpeed} davon Wort für Wort in Originaltempo",
+                            "${f.perfectAtFullSpeed} davon fehlerfrei in Originaltempo oder schneller",
                             f.previousWeekPercent?.let { "letzte Woche $it %" },
                         ).joinToString(" · "),
                         style = InsightCaptionStyle,
@@ -168,21 +169,19 @@ private fun MilestoneRow(m: WeeklyRecapComposer.Milestone) {
 @Composable
 private fun SkillRow(s: WeeklyRecapComposer.SkillMove) {
     InsightRow(modifier = Modifier.testTag("weekly_recap_skill_${s.skill.id.lowercase()}")) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        val status = when (s.move) {
+            Move.UP -> "gestiegen"
+            Move.DOWN -> "gesunken"
+            Move.FIRST -> "erste Messung"
+            Move.NOISE -> "nicht eindeutig"
+        }
+        val tone = if (s.move == Move.UP) SonareColor.SuccessText else SonareColor.TextSecondary
+        if (LocalDensity.current.fontScale > 1.25f) {
+            Text(s.skill.labelDe, style = SonareType.uiLabel, color = SonareColor.TextPrimary)
+            Text(status, style = InsightCaptionStyle, color = tone)
+        } else Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(s.skill.labelDe, style = SonareType.uiLabel, color = SonareColor.TextPrimary, modifier = Modifier.weight(1f))
-            Text(
-                when (s.move) {
-                    Move.UP -> "gestiegen"
-                    Move.DOWN -> "gesunken"
-                    Move.FIRST -> "erste Messung"
-                    Move.NOISE -> "unverändert"
-                },
-                style = SonareType.uiLabel,
-                color = when (s.move) {
-                    Move.UP -> SonareColor.SuccessText
-                    else -> SonareColor.TextSecondary
-                },
-            )
+            Text(status, style = InsightCaptionStyle, color = tone)
         }
         RangeBar(s.now.low, s.now.high, s.now.mean)
         Text(WeeklyRecapComposer.moveLineDe(s), style = InsightCaptionStyle, color = SonareColor.TextSecondary)

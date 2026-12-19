@@ -3,6 +3,8 @@ package com.example.ui.screens
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
 import com.example.domain.weeklyletter.WeeklyLetterComposer
 import com.example.domain.weeklyletter.WeeklyLetterContext
 import com.example.ui.theme.GermanC1Theme
@@ -41,7 +43,7 @@ class WochenBriefScreenTest {
             }
         }
         compose.onNodeWithText("Dein Wochenbrief").assertExists()
-        compose.onNodeWithText("KW 49 · Lokal erstellt, ohne KI.").assertExists()
+        compose.onNodeWithText("Lokal erstellt, ohne KI.").assertExists()
         compose.onNodeWithText("Hallo Andrew,", substring = true).assertExists()
         compose.onNodeWithText("Hörverstehen: Nachrichten", substring = true).assertExists()
     }
@@ -53,8 +55,8 @@ class WochenBriefScreenTest {
                 WochenBriefScreen(letter = letter.copy(offlineFallback = false), onBack = {})
             }
         }
-        compose.onNodeWithText("KW 49 · Von deinem KI-Coach geschrieben.").assertExists()
-        compose.onNodeWithText("KW 49 · Lokal erstellt, ohne KI.").assertDoesNotExist()
+        compose.onNodeWithText("Von deinem KI-Coach geschrieben.").assertExists()
+        compose.onNodeWithText("Lokal erstellt, ohne KI.").assertDoesNotExist()
     }
 
     @Test
@@ -79,10 +81,12 @@ class WochenBriefScreenTest {
                 WochenBriefScreen(letter = letter, onBack = {}, recap = recap)
             }
         }
-        compose.onNodeWithText("2 Fortschritte belegt.").assertExists()
-        compose.onNodeWithText("Schnelle Sprache: 5 Sätze").assertExists()
+        compose.onNodeWithTag("weekly_tab_recap").performClick()
+        compose.onNodeWithText("2 Ergebnisse belegt.").assertExists()
+        compose.onNodeWithText("Schnelle Sprache: 5 Diktatversuche").assertExists()
         compose.onNodeWithText("Erste Wendung sitzt").assertExists()
         compose.onNodeWithText("Keine Prüfungsnote und kein C1-Nachweis.", substring = true).assertExists()
+        compose.onNodeWithTag("weekly_tab_letter").performClick()
         compose.onNodeWithText("Hallo Andrew,", substring = true).assertExists()
     }
 
@@ -94,6 +98,7 @@ class WochenBriefScreenTest {
                 WochenBriefScreen(letter = letter, onBack = {}, recap = recap)
             }
         }
-        compose.onNodeWithText("Diese Woche gibt es noch keine Messung.", substring = true).assertExists()
+        compose.onNodeWithTag("weekly_tab_recap").performClick()
+        compose.onNodeWithText("Noch keine Messdaten für diese Woche.", substring = true).assertExists()
     }
 }
