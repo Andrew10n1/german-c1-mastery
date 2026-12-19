@@ -269,7 +269,9 @@ internal fun androidx.compose.foundation.layout.ColumnScope.MirrorPane(
     var speed by rememberSaveable { mutableFloatStateOf(1.0f) }
     var marks by remember(clip.id, index) { mutableStateOf<List<MarkedWord>>(emptyList()) }
     var armedFor by remember(clip.id) { mutableIntStateOf(-1) }
-    var permissionRequestedFor by remember(clip.id) { mutableIntStateOf(-1) }
+    var permissionRequestedFor by remember { mutableStateOf<TempoMicCue?>(null) }
+    val mountedCue = remember(clip.id, clip.audioUrl) { Any() }
+    var captureEpoch by remember(mountedCue) { mutableIntStateOf(0) }
     var ready by remember(clip.id) { mutableStateOf(false) }
     var failed by remember(clip.id) { mutableStateOf(false) }
     var preparing by remember(clip.id) { mutableStateOf(true) }
@@ -280,6 +282,7 @@ internal fun androidx.compose.foundation.layout.ColumnScope.MirrorPane(
     var consent by remember { mutableStateOf<Boolean?>(null) }
     var consentError by remember { mutableStateOf(false) }
     var captureError by remember(clip.id, index) { mutableStateOf<String?>(null) }
+    var micNotice by remember(clip.id, index) { mutableStateOf<String?>(null) }
     var active by remember(lifecycle) { mutableStateOf(lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) }
     var requestedReload by remember(clip.id) { mutableIntStateOf(0) }
     val haptic = rememberResultHaptics()
@@ -293,7 +296,8 @@ internal fun androidx.compose.foundation.layout.ColumnScope.MirrorPane(
     fun cancelCapture() {
         val hadCapture = armedFor >= 0 || speech.isListening || speech.awaitingResult
         armedFor = -1
-        permissionRequestedFor = -1
+        captureEpoch++
+        micNotice = null
         speech.cancelListening()
         if (hadCapture) captureError = "Aufnahme beendet. Du kannst es erneut versuchen."
     }
@@ -368,23 +372,40 @@ internal fun androidx.compose.foundation.layout.ColumnScope.MirrorPane(
     }
 
     val canCapture = activeRoom && audioPlayable && playbackReachedCue && !playing && !seeking && consent == true && speech.isAvailable
+    fun micTarget() = TempoMicCue(mountedCue, index, captureEpoch)
     fun startCapture() {
-        if (!canCapture || armedFor >= 0) return
+        if (!canCapture || !active || !lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) || armedFor >= 0) return
         captureError = null
+        micNotice = null
         armedFor = index
         speech.startListening()
     }
     val micLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         val request = permissionRequestedFor
-        permissionRequestedFor = -1
-        if (request != index) return@rememberLauncherForActivityResult
-        if (granted) startCapture() else captureError = "Mikrofonzugriff verweigert. Ändere die Berechtigung in den Android-Einstellungen."
+        permissionRequestedFor = null
+        if (request != micTarget() || !active || paused || consent != true || !lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
+            return@rememberLauncherForActivityResult
+        }
+        // This callback grants access, not a new capture action. Android may
+        // deliver it after a room, playback or visible cue transition.
+        micNotice = if (granted) "Mikrofon bereit. Tippe erneut auf ${if (marks.isNotEmpty()) "Nochmal" else "Sprechen"}."
+            else "Mikrofon nicht erlaubt. Du kannst die Berechtigung in Android ändern oder ohne Wertung weitergehen."
     }
     fun toggleRecord() {
         if (speech.isListening) { speech.stopListening(); return }
-        if (!canCapture || armedFor >= 0 || permissionRequestedFor >= 0) return
+        if (!canCapture || !active || !lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) ||
+            armedFor >= 0 || permissionRequestedFor != null) return
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) startCapture()
-        else { permissionRequestedFor = index; micLauncher.launch(Manifest.permission.RECORD_AUDIO) }
+        else {
+            captureError = null
+            micNotice = null
+            permissionRequestedFor = micTarget()
+            try { micLauncher.launch(Manifest.permission.RECORD_AUDIO) }
+            catch (_: IllegalStateException) {
+                permissionRequestedFor = null
+                micNotice = "Die Mikrofon-Abfrage konnte nicht geöffnet werden. Tippe erneut auf Sprechen."
+            }
+        }
     }
     LaunchedEffect(speech.isListening, speech.awaitingResult, speech.finalTranscription, speech.errorMessage, armedFor, activeRoom, consent) {
         val target = line ?: return@LaunchedEffect
@@ -496,6 +517,8 @@ internal fun androidx.compose.foundation.layout.ColumnScope.MirrorPane(
             Text(line.text, style = daylightReading(24.sp, 1.32f), color = Color.White, modifier = Modifier.testTag("schnell_hoeren_line"))
         }
         captureError?.let { Text(it, style = sLabel(14), color = SchnellMuted, modifier = Modifier.testTag("schnell_hoeren_mic_error")) }
+        micNotice?.let { Text(it, style = sLabel(14), color = SchnellMuted,
+            modifier = Modifier.testTag("schnell_hoeren_mic_notice").semantics { liveRegion = LiveRegionMode.Polite }) }
         if (failed || ready && !audioPlayable) {
             Text("Die Aufnahme lässt sich gerade nicht abspielen. Ohne Original gibt es hier keine Wertung.",
                 style = sLabel(14), color = SchnellMuted, modifier = Modifier.testTag("schnell_hoeren_error"))
@@ -545,9 +568,14 @@ internal fun androidx.compose.foundation.layout.ColumnScope.MirrorPane(
     val originalCaption = if (seeking) "Abbrechen" else if (playing) "Pause" else "Original"
     val originalIcon = if (playing || seeking) Icons.Rounded.Pause else Icons.Rounded.PlayArrow
     val originalEnabled = activeRoom && audioPlayable && armedFor < 0
-    val recordCaption = when { speech.isListening -> "Stopp"; marks.isNotEmpty() -> "Nochmal"; else -> "Sprechen" }
+    val recordCaption = when {
+        speech.isListening -> "Stopp"
+        permissionRequestedFor != null -> "Mikrofon-Abfrage"
+        marks.isNotEmpty() -> "Nochmal"
+        else -> "Sprechen"
+    }
     val recordIcon = when { speech.isListening -> Icons.Rounded.Stop; marks.isNotEmpty() -> Icons.Rounded.Refresh; else -> Icons.Rounded.Mic }
-    val recordEnabled = speech.isListening || (canCapture && armedFor < 0 && permissionRequestedFor < 0)
+    val recordEnabled = speech.isListening || (canCapture && armedFor < 0 && permissionRequestedFor == null)
     val nextCaption = if (marks.isNotEmpty()) "Weiter" else "Auslassen"
     val nextEnabled = activeRoom && armedFor < 0
     val original = { if (playing || seeking) pauseOriginal() else { captureError = null; playLine() } }
@@ -604,3 +632,6 @@ private fun SchnellPill(text: String, description: String, tag: String, onClick:
         contentAlignment = Alignment.Center
     ) { Text(text, style = sLabel(13, FontWeight.Medium), color = Color.White) }
 }
+
+/** A pending Android permission dialog belongs to one particular visible cue and room visit. */
+private data class TempoMicCue(val mount: Any, val index: Int, val visit: Int)
