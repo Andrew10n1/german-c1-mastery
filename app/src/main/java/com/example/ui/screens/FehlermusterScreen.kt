@@ -6,17 +6,25 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextOverflow
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.curriculum.GrammarLibraryTopic
@@ -43,12 +51,11 @@ internal fun fehlermusterSourceLabel(source: MistakeTrends.Source): String = whe
 
 /** "1 Muster wird seltener, 2 kommen häufiger." with German singular/plural. */
 internal fun fehlermusterLeadSupport(shrinking: Int, growing: Int): String =
-    "$shrinking Muster " + (if (shrinking == 1) "wird" else "werden") + " seltener, " +
-        "$growing " + (if (growing == 1) "kommt" else "kommen") + " häufiger."
+    "$shrinking seltener gezählt · $growing häufiger gezählt"
 
 internal fun fehlermusterCountLine(p: MistakeTrends.Pattern): String = buildString {
     append("${p.totalOccurrences}× insgesamt · ${p.open} offen")
-    if (p.recurring > 0) append(" · ${p.recurring} kommen wieder")
+    if (p.recurring > 0) append(" · ${p.recurring} wiederholt")
     if (p.mastered > 0) append(" · ${p.mastered} gemeistert")
 }
 
@@ -86,25 +93,23 @@ fun FehlermusterScreen(
             )
             return@LaneHDaylightScreen
         }
-        val shrinking = rows.count { it.trend.verdict == MistakeTrends.Verdict.SHRINKING || it.trend.verdict == MistakeTrends.Verdict.QUIET }
+        val shrinking = rows.count { it.trend.verdict == MistakeTrends.Verdict.SHRINKING }
         val growing = rows.count { it.trend.verdict == MistakeTrends.Verdict.GROWING }
         val measured = rows.any { it.trend.verdict != MistakeTrends.Verdict.NOT_ENOUGH_WEEKS }
         InsightLead(
             kicker = "Stand",
             headline = "${rows.sumOf { it.pattern.open }} offen",
             support = if (measured) fehlermusterLeadSupport(shrinking, growing)
-            else "Der Wochenverlauf beginnt jetzt; nach vier Wochen siehst du, was seltener wird.",
+            else "Noch fehlen vergleichbare Wochenstände.",
             headlineTag = "fehlermuster_lead",
         )
         AppButton("Schwachstellen üben", onPractice, style = AppButtonStyle.Primary, tag = "fehlermuster_practice")
         val maxWeek = rows.flatMap { it.trend.weekly }.maxOfOrNull { it ?: 0 }?.coerceAtLeast(1) ?: 1
+        InsightNote("Balken: Änderung seit dem letzten Wochenstand. Lücke: kein Vergleich. Die laufende Woche bleibt aus dem Trend heraus.")
         InsightSection("Nach Muster") {
             rows.forEachIndexed { i, row -> FehlermusterRowView(row, maxWeek, divider = i < rows.lastIndex, onOpenTopic = onOpenTopic) }
         }
-        InsightNote(
-            "Die Balken zählen, wie oft ein Muster pro Woche neu vorkam (die letzten ${MistakeTrends.WEEKS} Wochen, rechts die aktuelle). " +
-                "Eine Lücke heißt: in der Woche keine Zählung. Seltener heißt weniger gezählt, nicht automatisch gelernt."
-        )
+
         AppButton("Alle Grammatik-Themen", onOpenLibrary, style = AppButtonStyle.Tertiary, tag = "fehlermuster_library")
     }
 }
@@ -123,8 +128,6 @@ private fun FehlermusterRowView(row: FehlermusterRow, maxWeek: Int, divider: Boo
                 "„$wrong“ → „$right“",
                 style = daylightSerif(19.sp),
                 color = SonareColor.TextPrimary,
-                maxLines = 3,
-                overflow = TextOverflow.Ellipsis,
             )
         }
         WeekBars(row.trend.weekly, maxWeek, Modifier.testTag("fehlermuster_trend_${p.key}"))
@@ -144,23 +147,27 @@ private fun FehlermusterRowView(row: FehlermusterRow, maxWeek: Int, divider: Boo
 /** Eight small columns, oldest left; a missing week is a hairline stub. Decorative: the sentence carries the meaning. */
 @Composable
 private fun WeekBars(weekly: List<Int?>, maxWeek: Int, modifier: Modifier = Modifier) {
-    val desc = weekly.joinToString(", ") { it?.toString() ?: "keine Zählung" }
-    Row(
-        modifier.fillMaxWidth().height(36.dp).semantics { contentDescription = "Neu pro Woche: $desc" },
-        horizontalArrangement = Arrangement.spacedBy(SonareSpace.xs),
-        verticalAlignment = Alignment.Bottom,
-    ) {
-        weekly.forEachIndexed { i, v ->
-            val h = if (v == null) 2.dp else (4 + 32 * v / maxWeek).dp
-            Box(
-                Modifier.width(18.dp).height(h).clip(RoundedCornerShape(2.dp)).background(
-                    when {
-                        v == null -> SonareColor.Surface2
-                        i == weekly.lastIndex -> SonareColor.AccentText
-                        else -> SonareColor.Accent.copy(alpha = 0.55f)
-                    }
-                )
-            )
+    val desc = weekly.mapIndexed { i, value ->
+        val ago = weekly.lastIndex - i
+        val week = if (ago == 0) "Laufende Woche" else if (ago == 1) "Vor einer Woche" else "Vor $ago Wochen"
+        "$week: ${value?.let { "$it gezählt" } ?: "kein Vergleich"}"
+    }.joinToString("; ")
+    Column(modifier.fillMaxWidth().semantics { contentDescription = desc }, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Row(Modifier.fillMaxWidth().height(40.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.Bottom) {
+            weekly.forEachIndexed { i, v ->
+                val running = i == weekly.lastIndex
+                val h = if (v == null) 2.dp else (4 + 34 * v / maxWeek).dp
+                Box(Modifier.weight(1f).height(h).clip(RoundedCornerShape(3.dp)).background(when {
+                    v == null -> SonareColor.TextSecondary.copy(alpha = .28f)
+                    running -> SonareColor.AccentText.copy(alpha = .65f)
+                    else -> SonareColor.Accent
+                }))
+            }
+        }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text("Früher", style = InsightCaptionStyle, color = SonareColor.TextSecondary, modifier = Modifier.weight(1f))
+            Text("Laufende Woche", style = InsightCaptionStyle, color = SonareColor.TextSecondary,
+                textAlign = androidx.compose.ui.text.style.TextAlign.End, modifier = Modifier.weight(2f))
         }
     }
 }
@@ -179,19 +186,39 @@ fun FehlermusterLoading(onBack: () -> Unit, modifier: Modifier = Modifier) {
     }
 }
 
+@Composable
+internal fun FehlermusterRoute(onBack: () -> Unit, onOpenTopic: (String) -> Unit, onOpenLibrary: () -> Unit, onPractice: () -> Unit) {
+    val context = LocalContext.current.applicationContext
+    var retry by remember { mutableIntStateOf(0) }
+    val result by produceState<Result<List<FehlermusterRow>>?>(null, context, retry) {
+        value = null
+        value = try { Result.success(withContext(Dispatchers.IO) { loadFehlermusterRows(context) }) }
+        catch (cancelled: CancellationException) { throw cancelled }
+        catch (error: Exception) { Result.failure(error) }
+    }
+    val read = result
+    if (read == null) FehlermusterLoading(onBack)
+    else if (read.isFailure) LaneHDaylightScreen("Fehlermuster", "Wochenstände", onBack, hero = LaneHHero.JOURNAL, showScene = false) {
+        InsightNote("Die Wochenstände lassen sich gerade nicht öffnen.", modifier = Modifier.testTag("fehlermuster_read_failed"))
+        AppButton("Erneut laden", { retry += 1 }, tag = "fehlermuster_retry")
+    }
+    else FehlermusterScreen(read.getOrThrow(), onBack, onOpenTopic = onOpenTopic, onOpenLibrary = onOpenLibrary, onPractice = onPractice)
+}
+
 /** Builds the rows from the ledger, the Fehler-Journal and the stored weeks. IO; call off the main thread. */
 suspend fun loadFehlermusterRows(context: android.content.Context): List<FehlermusterRow> {
     val ledger = com.example.data.local.AppDatabase.getInstance(context).diagnosticDao().getMistakeLedgerOnce()
-    val journal = com.example.data.settings.ErrorJournalStore.load(context.errorJournalDataStore)
-    val patterns = MistakeTrends.patterns(ledger, journal)
+    val journal = com.example.data.settings.ErrorJournalStore.readJournal(context.errorJournalDataStore)
+    if (journal !is com.example.data.settings.ErrorJournalStore.JournalRead.Ready || journal.unreadableRows != 0) throw java.io.IOException("Unreadable journal")
+    val patterns = MistakeTrends.patterns(ledger, journal.records)
     val now = System.currentTimeMillis()
     val week = com.example.domain.engine.ProgressSeries.weekStart(
         com.example.domain.engine.ProgressSeries.epochDay(now, java.util.TimeZone.getDefault())
     )
     val log = com.example.domain.engine.MistakeWeekLog(com.example.domain.engine.ListeningTime.progressDir(context.filesDir))
     // Keep this week's point current before reading, so the newest bar matches the counts above it.
-    if (patterns.isNotEmpty()) log.record(week, patterns)
-    val rows = log.load()
+    if (patterns.isNotEmpty()) log.recordChecked(week, patterns)
+    val rows = log.loadChecked()
     return patterns.map { p ->
         FehlermusterRow(p, MistakeTrends.trend(p.key, rows, week), fehlermusterTopic(p))
     }

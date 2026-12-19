@@ -20,8 +20,9 @@ fun MainViewModel.recordMistakeWeek() {
     launchGuarded(Dispatchers.IO) {
         runCatching {
             val ledger = AppDatabase.getInstance(app).diagnosticDao().getMistakeLedgerOnce()
-            val journal = ErrorJournalStore.load(app.errorJournalDataStore)
-            val patterns = MistakeTrends.patterns(ledger, journal)
+            val journal = ErrorJournalStore.readJournal(app.errorJournalDataStore)
+            if (journal !is ErrorJournalStore.JournalRead.Ready || journal.unreadableRows != 0) return@runCatching
+            val patterns = MistakeTrends.patterns(ledger, journal.records)
             if (patterns.isEmpty()) return@runCatching
             val now = System.currentTimeMillis()
             val week = ProgressSeries.weekStart(ProgressSeries.epochDay(now, TimeZone.getDefault()))

@@ -1026,24 +1026,12 @@ fun GermanC1AppRoot(
 
                     // 12 Dec 2026 (owner wave 4): Fehlermuster, error patterns over weeks; rules open in the library.
                     composable(ROUTE_FEHLERMUSTER) {
-                        val context = LocalContext.current
-                        val rows by produceState<List<com.example.ui.screens.FehlermusterRow>?>(null) {
-                            value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-                                runCatching { com.example.ui.screens.loadFehlermusterRows(context.applicationContext) }.getOrDefault(emptyList())
-                            }
-                        }
-                        val current = rows
-                        if (current == null) {
-                            com.example.ui.screens.FehlermusterLoading(onBack = { popOrGoHome() })
-                        } else {
-                            com.example.ui.screens.FehlermusterScreen(
-                                rows = current,
-                                onBack = { popOrGoHome() },
-                                onOpenTopic = { id -> navController.navigate(grammatikBibliothekRoute(id)) { launchSingleTop = true } },
-                                onOpenLibrary = { navController.navigate(ROUTE_GRAMMATIK_BIBLIOTHEK) { launchSingleTop = true } },
-                                onPractice = { openRoomDetail(ROUTE_SCHWACHSTELLEN) },
-                            )
-                        }
+                        com.example.ui.screens.FehlermusterRoute(
+                            onBack = { popOrGoHome() },
+                            onOpenTopic = { id -> navController.navigate(grammatikBibliothekRoute(id)) { launchSingleTop = true } },
+                            onOpenLibrary = { navController.navigate(ROUTE_GRAMMATIK_BIBLIOTHEK) { launchSingleTop = true } },
+                            onPractice = { openRoomDetail(ROUTE_SCHWACHSTELLEN) },
+                        )
                     }
 
                     composable(

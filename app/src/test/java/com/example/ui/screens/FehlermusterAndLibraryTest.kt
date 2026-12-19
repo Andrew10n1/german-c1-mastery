@@ -37,7 +37,7 @@ class FehlermusterAndLibraryTest {
         latestWrong = "weil ich habe keine Zeit", latestRight = "weil ich keine Zeit habe",
         lastSeenMs = 0, journalCategory = MistakeCategory.WORD_ORDER
     )
-    private val trend = MistakeTrends.Trend("j:WORD_ORDER", listOf(null, null, null, null, 4, 3, 1, 0), 1, 7, MistakeTrends.Verdict.SHRINKING)
+    private val trend = MistakeTrends.Trend("j:WORD_ORDER", listOf(null, null, null, 4, 3, 1, 0, 12), 1, 7, MistakeTrends.Verdict.SHRINKING)
 
     @Test
     fun fehlermusterRowShowsTrendAndOpensItsRule() {
@@ -48,7 +48,7 @@ class FehlermusterAndLibraryTest {
             GermanC1Theme { FehlermusterScreen(listOf(row), onBack = {}, onOpenTopic = { opened += it }, onPractice = { practice++ }) }
         }
         compose.onNodeWithTag("fehlermuster_row_j:WORD_ORDER").performScrollTo().assertIsDisplayed()
-        compose.onNodeWithText("Wird seltener: zuletzt 1× in zwei Wochen, davor 7×.").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Seltener gezählt: zuletzt 1×, davor 7×.").performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("fehlermuster_rule_j:WORD_ORDER", useUnmergedTree = true).performScrollTo().performClick()
         assertEquals(listOf("verbstellung"), opened)
         compose.onNodeWithTag("fehlermuster_practice", useUnmergedTree = true).performScrollTo().performClick()

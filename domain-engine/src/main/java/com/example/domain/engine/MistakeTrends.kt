@@ -16,7 +16,7 @@ import java.io.File
 object MistakeTrends {
     /** Weeks shown on the screen. */
     const val WEEKS = 8
-    /** Stored weeks needed before a pattern gets a verdict (two to compare against two). */
+    /** Four comparable past intervals: the running week never decides a verdict. */
     const val MIN_WEEKS_FOR_VERDICT = 4
 
     enum class Source { JOURNAL, LEDGER }
@@ -90,24 +90,23 @@ object MistakeTrends {
         )
     }
 
-    /**
-     * Weekly new occurrences for [key] over the [WEEKS] weeks ending with [currentWeek] (a Monday epoch day), from the
-     * stored running totals. A week counts only when it and an earlier week are stored; a gap (weeks without the app)
-     * is credited to the next stored week, which is what the totals can tell. Totals that went down count as 0.
-     */
+    /** Differences require adjacent saved snapshots with nondecreasing running totals. */
     fun trend(key: String, log: List<MistakeWeekLog.Row>, currentWeek: Long): Trend {
-        val totals = log.filter { it.key == key }.associate { it.weekStart to it.totalOccurrences }.toSortedMap()
+        val totals = log.filter { it.key == key }.associate { it.weekStart to it.totalOccurrences }
         val weeks = (WEEKS - 1 downTo 0).map { currentWeek - 7L * it }
         val weekly = weeks.map { w ->
             val now = totals[w] ?: return@map null
-            val prev = totals.headMap(w).values.lastOrNull() ?: return@map null
-            (now - prev).coerceAtLeast(0)
+            val prev = totals[w - 7L] ?: return@map null
+            if (now < prev) null else now - prev
         }
-        val known = weekly.filterNotNull()
-        val recent = weekly.takeLast(2).sumOf { it ?: 0 }
-        val before = weekly.dropLast(2).takeLast(2).sumOf { it ?: 0 }
+        val comparable = weekly.dropLast(1).takeLast(MIN_WEEKS_FOR_VERDICT)
+        if (comparable.size != MIN_WEEKS_FOR_VERDICT || comparable.any { it == null }) {
+            return Trend(key, weekly, 0, 0, Verdict.NOT_ENOUGH_WEEKS)
+        }
+        val counted = comparable.filterNotNull()
+        val recent = counted.takeLast(2).sum()
+        val before = counted.take(2).sum()
         val verdict = when {
-            known.size < MIN_WEEKS_FOR_VERDICT - 1 -> Verdict.NOT_ENOUGH_WEEKS
             recent == 0 && before == 0 -> Verdict.QUIET
             recent < before -> Verdict.SHRINKING
             recent > before -> Verdict.GROWING
@@ -116,14 +115,15 @@ object MistakeTrends {
         return Trend(key, weekly, recent, before, verdict)
     }
 
-    /** One honest German line for a trend: counts, not a promise. */
+    /** Describes only differences between saved counters, not activity or mastery. */
     fun sentence(t: Trend): String = when (t.verdict) {
-        Verdict.NOT_ENOUGH_WEEKS -> "Verlauf startet: nach vier Wochen mit der App kann Sonare sagen, ob das Muster seltener wird."
-        Verdict.QUIET -> "In den letzten vier Wochen nicht mehr aufgetreten."
-        Verdict.SHRINKING -> "Wird seltener: zuletzt ${t.recent}× in zwei Wochen, davor ${t.before}×."
-        Verdict.GROWING -> "Kommt häufiger: zuletzt ${t.recent}× in zwei Wochen, davor ${t.before}×."
-        Verdict.STEADY -> "Gleich häufig: ${t.recent}× in den letzten zwei Wochen wie davor."
+        Verdict.NOT_ENOUGH_WEEKS -> "Noch kein Vergleich. Es fehlen lückenlose Wochenstände."
+        Verdict.QUIET -> "Zwischen den verglichenen Wochenständen wurde kein neuer Fall gezählt."
+        Verdict.SHRINKING -> "Seltener gezählt: zuletzt ${t.recent}×, davor ${t.before}×."
+        Verdict.GROWING -> "Häufiger gezählt: zuletzt ${t.recent}×, davor ${t.before}×."
+        Verdict.STEADY -> "Gleich oft gezählt: jeweils ${t.recent}×."
     }
+
 }
 
 /**
@@ -136,27 +136,30 @@ class MistakeWeekLog(private val dir: File) {
 
     private val file get() = File(dir, FILE_NAME)
 
-    fun load(): List<Row> = synchronized(lock) {
-        runCatching {
-            if (!file.exists()) return@runCatching emptyList<Row>()
-            file.readLines().mapNotNull { parse(it) }
-        }.getOrDefault(emptyList())
+    fun load(): List<Row> = runCatching { loadChecked() }.getOrDefault(emptyList())
+
+    fun loadChecked(): List<Row> = synchronized(lock) {
+        if (!file.exists()) emptyList() else file.readLines().filter(String::isNotBlank).map {
+            parse(it) ?: throw java.io.IOException("Unreadable saved week")
+        }
     }
 
     fun record(weekStart: Long, patterns: List<MistakeTrends.Pattern>) {
-        synchronized(lock) {
-            runCatching {
-                dir.mkdirs()
-                val kept = (if (file.exists()) file.readLines().mapNotNull { parse(it) } else emptyList())
-                    .filter { it.weekStart != weekStart && it.weekStart >= weekStart - 7L * KEEP_WEEKS }
-                val now = patterns.map { Row(weekStart, it.key, it.totalOccurrences, it.open) }
-                val text = (kept + now).sortedWith(compareBy({ it.weekStart }, { it.key }))
-                    .joinToString("") { "${it.weekStart}\t${it.key}\t${it.totalOccurrences}\t${it.open}\n" }
-                val tmp = File(dir, "$FILE_NAME.tmp")
-                tmp.writeText(text)
-                if (!tmp.renameTo(file)) { file.delete(); tmp.renameTo(file) }
-            }
-        }
+        runCatching { recordChecked(weekStart, patterns) }
+    }
+
+    /** Same-directory replacement. A failed commit leaves the previous observations in place. */
+    fun recordChecked(weekStart: Long, patterns: List<MistakeTrends.Pattern>) = synchronized(lock) {
+        if (!dir.isDirectory && !dir.mkdirs()) throw java.io.IOException("Cannot create progress directory")
+        val kept = loadChecked().filter { it.weekStart != weekStart && it.weekStart >= weekStart - 7L * KEEP_WEEKS }
+        val now = patterns.map { Row(weekStart, it.key, it.totalOccurrences, it.open) }
+        val text = (kept + now).sortedWith(compareBy({ it.weekStart }, { it.key }))
+            .joinToString("") { "${it.weekStart}\t${it.key}\t${it.totalOccurrences}\t${it.open}\n" }
+        val tmp = File(dir, "$FILE_NAME.tmp")
+        try {
+            tmp.writeText(text)
+            if (!tmp.renameTo(file)) throw java.io.IOException("Could not save week")
+        } finally { if (tmp.exists()) tmp.delete() }
     }
 
     private fun parse(line: String): Row? {

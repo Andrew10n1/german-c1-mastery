@@ -55,29 +55,48 @@ class MistakeTrendsTest {
 
     @Test
     fun weeklyCountsAreDifferencesOfStoredTotals() {
-        val t = MistakeTrends.trend("j:WORD_ORDER", rows(0 to 10, 1 to 14, 2 to 17, 3 to 18, 4 to 18), week0 + 7L * 4)
+        val t = MistakeTrends.trend("j:WORD_ORDER", rows(0 to 10, 1 to 14, 2 to 17, 3 to 18, 4 to 18, 5 to 100), week0 + 7L * 5)
         assertEquals(MistakeTrends.WEEKS, t.weekly.size)
-        assertEquals(listOf<Int?>(null, null, null, null, 4, 3, 1, 0), t.weekly)
+        assertEquals(listOf<Int?>(null, null, null, 4, 3, 1, 0, 82), t.weekly)
         assertEquals(1, t.recent)
         assertEquals(7, t.before)
         assertEquals(Verdict.SHRINKING, t.verdict)
-        assertTrue(MistakeTrends.sentence(t).startsWith("Wird seltener"))
+        assertTrue(MistakeTrends.sentence(t).startsWith("Seltener gezählt"))
     }
 
     @Test
     fun tooFewWeeksGiveNoVerdictAndGapsStayEmpty() {
         val t = MistakeTrends.trend("j:WORD_ORDER", rows(0 to 3, 2 to 5), week0 + 7L * 2)
         assertNull(t.weekly[t.weekly.size - 2])
-        assertEquals(2, t.weekly.last())
+        assertNull(t.weekly.last())
         assertEquals(Verdict.NOT_ENOUGH_WEEKS, t.verdict)
     }
 
     @Test
     fun risingQuietAndDroppedTotals() {
-        assertEquals(Verdict.GROWING, MistakeTrends.trend("j:WORD_ORDER", rows(0 to 0, 1 to 1, 2 to 1, 3 to 4, 4 to 8), week0 + 28).verdict)
-        assertEquals(Verdict.QUIET, MistakeTrends.trend("j:WORD_ORDER", rows(0 to 5, 1 to 5, 2 to 5, 3 to 5, 4 to 5), week0 + 28).verdict)
-        // A total that went down (a journal entry removed) counts as 0, never negative.
-        assertEquals(0, MistakeTrends.trend("j:WORD_ORDER", rows(0 to 5, 1 to 2), week0 + 7).weekly.last())
+        assertEquals(Verdict.GROWING, MistakeTrends.trend("j:WORD_ORDER", rows(0 to 0, 1 to 1, 2 to 1, 3 to 4, 4 to 8, 5 to 8), week0 + 35).verdict)
+        assertEquals(Verdict.QUIET, MistakeTrends.trend("j:WORD_ORDER", rows(0 to 5, 1 to 5, 2 to 5, 3 to 5, 4 to 5, 5 to 25), week0 + 35).verdict)
+        // A lower total breaks the comparison instead of becoming a fabricated zero.
+        assertNull(MistakeTrends.trend("j:WORD_ORDER", rows(0 to 5, 1 to 2), week0 + 7).weekly.last())
+    }
+
+    @Test
+    fun aGapInRecentIntervalsCannotBeFilledByOlderHistory() {
+        val t = MistakeTrends.trend("j:WORD_ORDER", rows(0 to 5, 1 to 10, 2 to 15, 3 to 20, 5 to 31, 6 to 31, 7 to 31), week0 + 49)
+        assertNull(t.weekly[4]); assertNull(t.weekly[5]); assertEquals(0, t.weekly[6])
+        assertEquals(Verdict.NOT_ENOUGH_WEEKS, t.verdict)
+    }
+
+    @Test
+    fun checkedWriteCannotReplaceUnreadablePastObservations() {
+        val dir = Files.createTempDirectory("progress-damaged").toFile()
+        val file = java.io.File(dir, MistakeWeekLog.FILE_NAME)
+        val bad = "unreadable fixture"; file.writeText(bad)
+        val log = MistakeWeekLog(dir)
+        val pattern = MistakeTrends.patterns(emptyList(), listOf(journal("x", MistakeCategory.WORD_ORDER, 2)))
+        assertTrue(runCatching { log.recordChecked(week0, pattern) }.isFailure)
+        assertTrue(runCatching { log.loadChecked() }.isFailure)
+        assertEquals(bad, file.readText())
     }
 
     @Test
