@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.Column
@@ -82,6 +83,8 @@ import com.example.audio.rememberGermanSpeechRecognizerController
 import com.example.data.settings.ContentPrefs
 import com.example.data.settings.contentDataStore
 import com.example.domain.engine.FastSpeechDictation
+import com.example.ui.ds.AppButton
+import com.example.ui.ds.AppButtonStyle
 import com.example.ui.ds.DaylightLabel
 import com.example.ui.ds.GlassChip
 import com.example.ui.ds.Immersive
@@ -490,11 +493,42 @@ internal fun androidx.compose.foundation.layout.ColumnScope.MirrorPane(
         return
     }
 
+    val originalCaption = if (seeking) "Abbrechen" else if (playing) "Pause" else "Original"
+    val originalIcon = if (playing || seeking) Icons.Rounded.Pause else Icons.Rounded.PlayArrow
+    val originalEnabled = activeRoom && audioPlayable && armedFor < 0
+    val recordCaption = when {
+        speech.isListening -> "Stopp"
+        !embedded && permissionRequestedFor != null -> "Mikrofon-Abfrage"
+        marks.isNotEmpty() -> "Nochmal"
+        else -> "Sprechen"
+    }
+    val recordIcon = when { speech.isListening -> Icons.Rounded.Stop; marks.isNotEmpty() -> Icons.Rounded.Refresh; else -> Icons.Rounded.Mic }
+    val recordEnabled = speech.isListening || (canCapture && armedFor < 0 && permissionRequestedFor == null)
+    val nextCaption = if (marks.isNotEmpty()) "Weiter" else "Auslassen"
+    val nextEnabled = activeRoom && armedFor < 0
+    val original = { if (playing || seeking) pauseOriginal() else { captureError = null; playLine() } }
+
     val heroModifier = if (embedded) Modifier.fillMaxWidth()
         else Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())
     Column(heroModifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        if (embedded) Text("ZEILE ${index + 1} VON ${lines.size}", style = DaylightLabel, color = SchnellMuted,
-            modifier = Modifier.testTag("tempo_step_line_count"))
+        if (embedded) {
+            Text("ZEILE ${index + 1} VON ${lines.size}", style = DaylightLabel, color = SchnellMuted,
+                modifier = Modifier.testTag("tempo_step_line_count"))
+            // Keep the cue controls above variable receipts, permissions and transcripts.
+            // A short status or a full result should not put the next action below the fold.
+            DailyTempoActionBank(
+                original = TempoAction(originalCaption, originalIcon, originalEnabled,
+                    originalEnabled && (!playbackReachedCue || playing || seeking), original),
+                record = TempoAction(recordCaption, recordIcon, recordEnabled,
+                    recordEnabled && (marks.isEmpty() || speech.isListening), ::toggleRecord),
+                next = TempoAction(nextCaption, null, nextEnabled,
+                    marks.isNotEmpty() && nextEnabled && !speech.isListening && !playing && !seeking, { next(shownIndex) })
+            )
+            if (permissionRequestedFor != null) {
+                Text("Android fragt nach dem Mikrofonzugriff.", style = sLabel(14), color = SchnellMuted,
+                    modifier = Modifier.testTag("tempo_mic_permission_wait").semantics { liveRegion = LiveRegionMode.Polite })
+            }
+        }
         val headline = when {
             marks.isNotEmpty() -> "Was erkannt wurde"
             failed || ready && !audioPlayable -> "Original nicht verfügbar"
@@ -565,40 +599,45 @@ internal fun androidx.compose.foundation.layout.ColumnScope.MirrorPane(
             SchnellPill("Quelle", "Folge beim Anbieter öffnen", "schnell_hoeren_source") { cancelCapture(); pauseOriginal(); uri.openUri(clip.episodeUrl) }
         }
     }
-    val originalCaption = if (seeking) "Abbrechen" else if (playing) "Pause" else "Original"
-    val originalIcon = if (playing || seeking) Icons.Rounded.Pause else Icons.Rounded.PlayArrow
-    val originalEnabled = activeRoom && audioPlayable && armedFor < 0
-    val recordCaption = when {
-        speech.isListening -> "Stopp"
-        permissionRequestedFor != null -> "Mikrofon-Abfrage"
-        marks.isNotEmpty() -> "Nochmal"
-        else -> "Sprechen"
-    }
-    val recordIcon = when { speech.isListening -> Icons.Rounded.Stop; marks.isNotEmpty() -> Icons.Rounded.Refresh; else -> Icons.Rounded.Mic }
-    val recordEnabled = speech.isListening || (canCapture && armedFor < 0 && permissionRequestedFor == null)
-    val nextCaption = if (marks.isNotEmpty()) "Weiter" else "Auslassen"
-    val nextEnabled = activeRoom && armedFor < 0
-    val original = { if (playing || seeking) pauseOriginal() else { captureError = null; playLine() } }
-    if (embedded) {
-        val primary = com.example.ui.ds.AppButtonStyle.Primary
-        val secondary = com.example.ui.ds.AppButtonStyle.Secondary
-        val cueAction = if (originalEnabled && (!playbackReachedCue || playing || seeking)) primary else secondary
-        val speechAction = if (recordEnabled && (marks.isEmpty() || speech.isListening)) primary else secondary
-        val progressAction = if (marks.isNotEmpty() && nextEnabled && !speech.isListening && !playing && !seeking) primary else secondary
-        FlowRow(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            com.example.ui.ds.AppButton(originalCaption, original, style = cueAction, icon = originalIcon,
-                enabled = originalEnabled, fullWidth = false, tag = "schnell_hoeren_original")
-            com.example.ui.ds.AppButton(recordCaption, ::toggleRecord, style = speechAction, icon = recordIcon,
-                enabled = recordEnabled, fullWidth = false, tag = "schnell_hoeren_record")
-            com.example.ui.ds.AppButton(nextCaption, { next(shownIndex) }, style = progressAction,
-                trailingIcon = Icons.AutoMirrored.Rounded.ArrowForward, enabled = nextEnabled, fullWidth = false, tag = "schnell_hoeren_next")
-        }
-    } else {
+    if (!embedded) {
         Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.Bottom) {
             SchnellRoundAction(originalIcon, originalCaption, 56.dp, "schnell_hoeren_original", enabled = originalEnabled, onClick = original)
             SchnellRoundAction(recordIcon, recordCaption, 80.dp, "schnell_hoeren_record", primary = true, enabled = recordEnabled) { toggleRecord() }
             SchnellRoundAction(Icons.AutoMirrored.Rounded.ArrowForward, nextCaption, 56.dp, "schnell_hoeren_next", enabled = nextEnabled) { next(shownIndex) }
+        }
+    }
+}
+
+private data class TempoAction(
+    val text: String,
+    val icon: androidx.compose.ui.graphics.vector.ImageVector?,
+    val enabled: Boolean,
+    val primary: Boolean,
+    val onClick: () -> Unit,
+)
+
+@Composable
+private fun DailyTempoActionBank(original: TempoAction, record: TempoAction, next: TempoAction) {
+    val spacing = 8.dp
+    val button: @Composable (TempoAction, String, Modifier, Boolean) -> Unit = { action, tag, modifier, forward ->
+        AppButton(action.text, action.onClick, modifier = modifier,
+            style = if (action.primary) AppButtonStyle.Primary else AppButtonStyle.Secondary,
+            icon = action.icon, trailingIcon = if (forward) Icons.AutoMirrored.Rounded.ArrowForward else null,
+            enabled = action.enabled, tag = tag)
+    }
+    BoxWithConstraints(Modifier.fillMaxWidth().testTag("tempo_step_action_bank")) {
+        val twoColumns = maxWidth >= 316.dp && LocalDensity.current.fontScale <= 1.12f
+        Column(verticalArrangement = Arrangement.spacedBy(spacing)) {
+            if (twoColumns) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(spacing)) {
+                    button(original, "schnell_hoeren_original", Modifier.weight(1f), false)
+                    button(record, "schnell_hoeren_record", Modifier.weight(1f), false)
+                }
+            } else {
+                button(original, "schnell_hoeren_original", Modifier, false)
+                button(record, "schnell_hoeren_record", Modifier, false)
+            }
+            button(next, "schnell_hoeren_next", Modifier, true)
         }
     }
 }

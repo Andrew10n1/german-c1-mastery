@@ -26,6 +26,7 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -129,6 +130,18 @@ class TempoMicPermissionHostTest {
                 compose.mainClock.advanceTimeBy(180)
             }
             val mic = node("schnell_hoeren_record")
+            fun cueControlLayout(): List<List<Float>> {
+                val lineAnchor = node("tempo_step_line_count").fetchSemanticsNode().boundsInRoot
+                val stage = node("schnell_hoeren_stage").fetchSemanticsNode().boundsInRoot
+                return listOf("schnell_hoeren_original", "schnell_hoeren_record", "schnell_hoeren_next").map { tag ->
+                    val bounds = node(tag).assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+                    assertTrue("$tag must stay within the action band above the changing stage", bounds.bottom <= stage.top)
+                    listOf(bounds.left - lineAnchor.left, bounds.top - lineAnchor.top,
+                        bounds.right - lineAnchor.left, bounds.bottom - lineAnchor.top)
+                }
+            }
+            val initialControls = cueControlLayout()
+            mic.assertIsNotEnabled()
             fun answer(granted: Boolean) {
                 compose.runOnIdle { owner.activityResultRegistry.dispatchResult(requests.last(), granted) }
                 compose.mainClock.advanceTimeBy(260)
@@ -141,6 +154,7 @@ class TempoMicPermissionHostTest {
             mic.assertIsEnabled().performSemanticsAction(SemanticsActions.OnClick)
             compose.mainClock.advanceTimeBy(200)
             assertEquals("mic notice=${compose.onAllNodesWithTag("schnell_hoeren_mic_notice").fetchSemanticsNodes().map { it.config }} permission=${compose.activity.checkSelfPermission(Manifest.permission.RECORD_AUDIO)}", 1, requests.size)
+            assertEquals("requesting permission must not move cue controls", initialControls, cueControlLayout())
             val pendingClick = mic.fetchSemanticsNode().config.getOrNull(SemanticsActions.OnClick)?.action
             compose.runOnIdle { pendingClick?.invoke() }
             assertEquals("a repeated tap while Android is pending must not open a second request", 1, requests.size)
@@ -162,6 +176,9 @@ class TempoMicPermissionHostTest {
             node("schnell_hoeren_mic_notice").assertTextContains("Tippe erneut auf Sprechen", substring = true)
             notRecording()
             compose.mainClock.autoAdvance = true
+            node("tempo_step_line_count").performScrollTo().assertIsDisplayed()
+            assertEquals("grant receipt must not move cue controls", initialControls, cueControlLayout())
+            snap("01-cue-controls-after-grant-200")
             node("schnell_hoeren_mic_notice").performScrollTo().assertIsDisplayed()
             snap("01-granted-not-recording-200")
             mic.assertIsEnabled().performSemanticsAction(SemanticsActions.OnClick)
@@ -177,6 +194,10 @@ class TempoMicPermissionHostTest {
             compose.mainClock.advanceTimeBy(650)
             node("schnell_hoeren_result").assertTextContains("Wörtern erkannt", substring = true)
             compose.mainClock.autoAdvance = true
+            node("tempo_step_line_count").performScrollTo().assertIsDisplayed()
+            assertEquals("long comparison must not move cue controls", initialControls, cueControlLayout())
+            node("schnell_hoeren_next").assertTextContains("Weiter")
+            snap("03-cue-controls-on-comparison-200")
             node("schnell_hoeren_result").performScrollTo().assertIsDisplayed()
             snap("02-explicit-tap-compared-200")
         } finally {
