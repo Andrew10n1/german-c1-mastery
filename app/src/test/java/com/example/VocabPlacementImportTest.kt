@@ -80,6 +80,23 @@ class VocabPlacementImportTest {
         assertEquals(listOf("Vogel"), o.unmatched)
     }
 
+    @Test fun ambiguousNounsAreNotSelectedAndExplicitArticlesDisambiguate() {
+        val deck = listOf(card("volume", "der Band"), card("ribbon", "das Band"), card("move", "umziehen"),
+            card("dress", "sich umziehen"), card("morning", "der Morgen"), card("tomorrow", "morgen"))
+        val result = VocabImport.preview("Band; Das Band; sich umziehen; Morgen; morgen; die Band", deck)
+        assertEquals(listOf("ribbon", "dress", "morning", "tomorrow"), result.matched.map { it.id })
+        assertEquals("Band", result.ambiguous.single().phrase)
+        assertEquals(setOf("volume", "ribbon"), result.ambiguous.single().cards.map { it.id }.toSet())
+        assertEquals(listOf("die Band"), result.unmatched)
+    }
+
+    @Test fun anOverlongPasteEntryIsReportedRatherThanSilentlyDropped() {
+        val tooLong = "Wort".repeat(11)
+        val result = VocabImport.preview("Hund\n$tooLong", listOf(card("dog", "der Hund")))
+        assertEquals(listOf("dog"), result.matched.map { it.id })
+        assertEquals(listOf(tooLong), result.overlong)
+    }
+
     @Test fun sharedScheduleControlsFreshAndDueBeforeExactTimestamp() {
         val due = card("due", "Hund")
         val delayed = card("delayed", "Katze")

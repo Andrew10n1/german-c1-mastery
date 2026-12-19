@@ -120,6 +120,8 @@ class PrimaryNavigationDeviceTest {
         android.os.SystemClock.sleep(500)
         capture("vocab-adaptive-placement-result")
         compose.onNodeWithTag("vocab_placement_apply").performClick()
+        await("vocab_placement_done")
+        compose.onNodeWithTag("vocab_placement_done").performScrollTo().performClick()
         await("flashcards_start")
         val afterPlacement = runBlocking { dao.getAllSrsStatesOnce().associateBy { it.cardId } }
         val seeded = (afterPlacement - original.keys).values.single()
@@ -136,6 +138,8 @@ class PrimaryNavigationDeviceTest {
         await("vocab_import_apply")
         val importStart = System.currentTimeMillis()
         compose.onNodeWithTag("vocab_import_apply").performScrollTo().performClick()
+        await("vocab_import_done")
+        compose.onNodeWithTag("vocab_import_done").performScrollTo().performClick()
         await("flashcards_start")
         val afterImport = runBlocking { dao.getAllSrsStatesOnce().associateBy { it.cardId } }
         val imported = (afterImport - afterPlacement.keys).values.single()

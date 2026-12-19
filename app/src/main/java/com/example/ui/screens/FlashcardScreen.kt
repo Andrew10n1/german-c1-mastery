@@ -174,15 +174,15 @@ fun FlashcardScreen(
     // Bug sweep 12 Dec 2026 (BA-09): the learner's local day, like the rest of the app. The UTC day flipped at
     // 01:00/02:00 in Germany, so late-evening reviews counted for the previous day.
     val today = com.example.domain.engine.ProgressSeries.epochDay(now, java.util.TimeZone.getDefault())
-    var tool by remember { mutableStateOf(VocabTool.None) }
+    var tool by rememberSaveable { mutableStateOf(VocabTool.None) }
     var running by remember { mutableStateOf(false) }
     var colloquialOnly by remember { mutableStateOf(false) }
     var round by remember { mutableIntStateOf(0) }
     var roundChapter by remember(round) { mutableStateOf(.48f) }
+    var toolChapter by remember(tool) { mutableStateOf(VocabToolChapter.PROMPT) }
     val focus = rememberSonareCinematicChapter(when {
         running -> roundChapter
-        tool == VocabTool.Import -> .72f
-        tool == VocabTool.Placement -> .60f
+        tool != VocabTool.None -> toolChapter.position
         data == null || sharedSchedule == null -> .12f
         else -> .29f
     })
@@ -214,8 +214,8 @@ fun FlashcardScreen(
                     requireNotNull(onEnroll)(ids - store.load().keys, days)
                 }
                 when (tool) {
-                    VocabTool.Placement -> VocabPlacementScreen(library, d.ranker, enroll, closeTool, closeTool)
-                    VocabTool.Import -> VocabImportScreen(library, enroll, closeTool, closeTool)
+                    VocabTool.Placement -> VocabPlacementScreen(library, d.ranker, enroll, closeTool, closeTool) { toolChapter = it }
+                    VocabTool.Import -> VocabImportScreen(library, enroll, closeTool, closeTool) { toolChapter = it }
                     VocabTool.None -> androidx.compose.runtime.key(round) {
                         Overview(d, store, today, schedule, now, onStart = { onlyColloquial -> colloquialOnly = onlyColloquial; running = true },
                             onBack = onBack, onTool = if (onEnroll != null) { chosen -> tool = chosen } else null)
