@@ -52,6 +52,9 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.example.audio.rememberGeminiLiveVoiceController
 import com.example.audio.rememberHybridC1AudioController
 import com.example.domain.engine.DailySessionBeat
@@ -233,39 +236,49 @@ fun SessionPlayerScreen(
         liveVoiceController.stopSession()
     }
 
-    // The session audio stops when the screen leaves composition.
-    DisposableEffect(Unit) {
-        onDispose { stopAudio() }
+    fun stopSessionSound() {
+        stopAudio()
+        com.example.ui.sound.FocusStageSoundManager.stopAmbience()
     }
 
-    // Sound language (item 2): the session's world ambience follows the active
-    // beat's scene (Platz -> Uni -> Kantine -> Büro); muted in Profil, silent
-    // when the mute is on. (Bug scan A-12, 29 Nov 2026: the old
-    // DisposableEffect(Unit) read the first beat's scene once and never
-    // followed the session, so the whole session played the first beat's
-    // ambience — or silence. The audio stop stays in its own Unit effect so
-    // a scene change never stops session audio.)
-    // The cue decision lives in SessionPlayerTransitions (pure, tested).
-    val ambienceScene = session.activeBeat?.personalizedExercise?.visualSceneType
-    DisposableEffect(ambienceScene) {
-        val ambienceCue = SessionPlayerTransitions.ambienceCueFor(ambienceScene)
-        ambienceCue?.let { com.example.ui.sound.FocusStageSoundManager.startAmbience(it) }
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    var foreground by remember(lifecycle) { mutableStateOf(lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) }
+    DisposableEffect(lifecycle, audioController, liveVoiceController) {
+        val observer = LifecycleEventObserver { _, event ->
+            when (event) {
+                Lifecycle.Event.ON_START -> foreground = true
+                Lifecycle.Event.ON_STOP -> {
+                    foreground = false
+                    stopSessionSound()
+                }
+                else -> Unit
+            }
+        }
+        lifecycle.addObserver(observer)
         onDispose {
-            com.example.ui.sound.FocusStageSoundManager.stopAmbience()
+            lifecycle.removeObserver(observer)
+            stopSessionSound()
         }
     }
 
-    // Hardware Back mid-session asks first (7 Dec 2026, UX audit P1-6): it used to leave at once.
-    // The cover (nothing started) and a finished stint still leave immediately. Progress is
-    // persisted per beat, so leaving does not lose it.
+    // Leaving or pausing stops speech and clips; only decorative ambience may
+    // return when the learner is back on the stage. A clip needs a new Play tap.
     var confirmExit by remember { mutableStateOf(false) }
-    BackHandler {
-        if (showCover || session.isStintCompleted) {
-            stopAudio()
-            onExitToHome()
-        } else {
-            confirmExit = true
+    @Suppress("UNUSED_VARIABLE") val audioRevision = sessionUiRevision
+    val soundAvailable = foreground && !session.paused && !confirmExit
+    val ambienceScene = session.activeBeat?.personalizedExercise?.visualSceneType
+    DisposableEffect(ambienceScene, soundAvailable) {
+        if (soundAvailable) SessionPlayerTransitions.ambienceCueFor(ambienceScene)?.let {
+            com.example.ui.sound.FocusStageSoundManager.startAmbience(it)
         }
+        onDispose { com.example.ui.sound.FocusStageSoundManager.stopAmbience() }
+    }
+
+    // Hardware Back mid-session asks first. The cover and a finished stint
+    // leave immediately. Progress is already persisted per resolved beat.
+    BackHandler {
+        stopSessionSound()
+        if (showCover || session.isStintCompleted) onExitToHome() else confirmExit = true
     }
     if (confirmExit) {
         com.example.ui.ds.ImmersiveDialog(
@@ -282,8 +295,7 @@ fun SessionPlayerScreen(
                     "Verlassen",
                     {
                         confirmExit = false
-                        stopAudio()
-                        com.example.ui.sound.FocusStageSoundManager.stopAmbience()
+                        stopSessionSound()
                         onExitToHome()
                     },
                     "session_exit_leave",
@@ -376,8 +388,7 @@ fun SessionPlayerScreen(
         etaMinutes = session.etaMinutes,
         modifier = modifier,
         onExit = {
-            stopAudio()
-            com.example.ui.sound.FocusStageSoundManager.stopAmbience()
+            stopSessionSound()
             onExitToHome()
         },
         // While the cover is up the header stays hidden, so the cover is the
@@ -401,8 +412,7 @@ fun SessionPlayerScreen(
                         },
                     onBegin = { begunQueueKey = coverKey },
                     onExit = {
-                        stopAudio()
-                        com.example.ui.sound.FocusStageSoundManager.stopAmbience()
+                        stopSessionSound()
                         onExitToHome()
                     }
                 )
@@ -529,7 +539,7 @@ fun SessionPlayerScreen(
                                     tag = "session_pause",
                                     onClick = {
                                         session.togglePause()
-                                        if (session.paused) stopAudio()
+                                        if (session.paused) stopSessionSound()
                                         // S-01: the controller is unobserved — bump
                                         // the revision so the label/scrim recompose.
                                         sessionUiRevision += 1
@@ -646,7 +656,7 @@ fun SessionPlayerScreen(
                                           DaylightNightScope {
                                           androidx.compose.runtime.CompositionLocalProvider(
                                               com.example.ui.ds.LocalFlatCards provides true,
-                                              LocalDailyTempoPaused provides (session.paused || confirmExit || session.activeBeat?.id != beatForRender.id)
+                                              LocalDailyTempoPaused provides (!soundAvailable || session.activeBeat?.id != beatForRender.id)
                                           ) {
                                           Box(Modifier.fillMaxSize()) {
                                           SessionReadingTheme {
@@ -745,8 +755,7 @@ fun SessionPlayerScreen(
                                       com.example.ui.ds.ImmersiveButton(
                                           text = "Sitzung verlassen",
                                           onClick = {
-                                              stopAudio()
-                                              com.example.ui.sound.FocusStageSoundManager.stopAmbience()
+                                              stopSessionSound()
                                               onExitToHome()
                                           },
                                           tag = "session_pause_leave",
