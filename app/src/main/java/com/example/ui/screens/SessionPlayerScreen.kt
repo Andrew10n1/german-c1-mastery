@@ -475,7 +475,9 @@ fun SessionPlayerScreen(
                         // once, as soon as the coach debrief exists. Back returns to this card, which keeps
                         // its buttons; it does not re-open (saved flag).
                         var debriefAutoOpened by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
-                        val debriefReady = postSessionAdaptation?.coachDebrief != null && placeNotice.state == com.example.ui.SessionPlaceWriteState.Settled
+                        val hasReview = hasSessionReviewEvidence(session.completedCount, postSessionAdaptation?.scoredAssessmentCount)
+                        val debriefReady = hasReview && postSessionAdaptation?.coachDebrief != null &&
+                            placeNotice.state == com.example.ui.SessionPlaceWriteState.Settled
                         LaunchedEffect(debriefReady) {
                             if (debriefReady && !debriefAutoOpened) {
                                 debriefAutoOpened = true
@@ -484,9 +486,13 @@ fun SessionPlayerScreen(
                         }
                         Column(modifier = Modifier.fillMaxSize().drawBehind { drawRect(androidx.compose.ui.graphics.Brush.radialGradient(listOf(com.example.ui.ds.PaletteB.AccentViolet.copy(alpha = 0.30f), androidx.compose.ui.graphics.Color.Transparent), center = androidx.compose.ui.geometry.Offset(size.width * 0.5f, size.height * 0.18f), radius = size.width)) }.verticalScroll(scrollState).sonareSettle()) {
                             SessionPlaceSaveWarning(placeNotice)
+                            // All distinct steps are resolved in this branch. Exclude navigation-only skips.
+                            val resolvedBeats = queue.distinctBy { it.id }
+                            val skippedIds = session.skippedBeatIds
+                            val completedBeats = resolvedBeats.filterNot { it.id in skippedIds }
                             StintCompletedCard(
                                 completedCount = session.completedCount,
-                                totalSectorsCount = session.totalCount,
+                                totalSectorsCount = resolvedBeats.size,
                                 overallIndexPercent = controlState.overallC1Index.toInt(),
                                 cefrLevel = controlState.cefrLevel,
                                 hasScoredEvidence = controlState.hasScoredSkillEvidence &&
@@ -495,11 +501,7 @@ fun SessionPlayerScreen(
                                         controlState.scoredSkillCount
                                     ),
                                 adaptationSummary = postSessionAdaptation,
-                                practicedSkills = queue.map { it.targetPillar.titleDe }.distinct(),
-                                expressionsEncountered = queue.sumOf { it.srsCards.size },
-                                keyCorrectionDe = controlState.dominantErrorArchetype?.labelDe
-                                    ?: postSessionAdaptation?.weakestPillarLabel?.takeIf { it.isNotBlank() }
-                                    ?: "",
+                                completedPillars = completedBeats.map { it.targetPillar.titleDe }.distinct(),
                                 onBackToHome = { requestExit() },
                                 onNextStint = {
                                     onAdvanceStintCycle()

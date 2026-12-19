@@ -14,6 +14,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.Icons
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -25,20 +27,16 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.domain.model.PostSessionAdaptationSummary
-import com.example.ui.ds.DsCard
-import com.example.ui.ds.DsGhostAction
+import com.example.ui.ds.AppButton
+import com.example.ui.ds.AppButtonStyle
 import com.example.ui.ds.DsAmberAnnotation
-import com.example.ui.ds.DsGlowButton
-import com.example.ui.ds.DsKickerStyle
 import com.example.ui.ds.DsLinearProgress
 import com.example.ui.ds.DsMonoValue
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsPill
-import com.example.ui.ds.DsProgressRing
 import com.example.ui.ds.DsSpace
 import com.example.ui.ds.DsStatTile
 import com.example.ui.ds.accentFor
-import com.example.ui.icons.AppIcon
 import com.example.ui.theme.LocalVibePalette
 
 /**
@@ -78,6 +76,10 @@ internal fun sessionCompletionSubtitle(
 internal fun trajectoryPendingLabel(scoredCount: Int): String =
     "noch nicht eingestuft · ${scoredCount.coerceIn(0, 10)}/10 Bewertungen"
 
+/** Navigation can finish a session without establishing any practice or score. */
+internal fun hasSessionReviewEvidence(completedCount: Int, scoredCount: Int?): Boolean =
+    completedCount > 0 || (scoredCount ?: 0) > 0
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun StintCompletedCard(
@@ -87,9 +89,7 @@ internal fun StintCompletedCard(
     cefrLevel: String = "C1.1",
     hasScoredEvidence: Boolean = false,
     adaptationSummary: PostSessionAdaptationSummary?,
-    practicedSkills: List<String> = emptyList(),
-    expressionsEncountered: Int = 0,
-    keyCorrectionDe: String = "",
+    completedPillars: List<String> = emptyList(),
     onBackToHome: () -> Unit = {},
     onNextStint: () -> Unit,
     onOpenEngine: () -> Unit,
@@ -97,6 +97,22 @@ internal fun StintCompletedCard(
 ) {
     DaylightNightScope {
     val palette = daylightNightPalette(LocalVibePalette.current)
+    val scoredCount = adaptationSummary?.scoredAssessmentCount
+    val fullyWorked = completedCount > 0 && completedCount == totalSectorsCount
+
+    if (!hasSessionReviewEvidence(completedCount, scoredCount)) {
+        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.lg)) {
+            BeatPanel(modifier = Modifier.testTag("session_complete_hero")) {
+                Text("Sitzung beendet", style = com.example.ui.ds.daylightSerif(36.sp, italic = true), color = palette.textPrimary)
+                Text("Keine Aufgabe abgeschlossen", style = MaterialTheme.typography.titleMedium,
+                    color = palette.textPrimary, modifier = Modifier.testTag("session_no_completed_tasks"))
+                Text("Übersprungene Schritte zählen nicht als geübt.", style = MaterialTheme.typography.bodyMedium,
+                    color = palette.textSecondary)
+            }
+            StintClosingActions(onBackToHome, onNextStint, onOpenEngine)
+        }
+        return@DaylightNightScope
+    }
 
     val effectiveTrajectory = if (hasScoredEvidence) {
         adaptationSummary?.c1TrajectoryPercent?.takeIf { it > 0 } ?: overallIndexPercent
@@ -118,51 +134,53 @@ internal fun StintCompletedCard(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
         ) {
-            val ring = com.example.ui.ds.rememberSonareFill(1f, durationMs = 1100)
-            val check = com.example.ui.ds.rememberSonareFill(1f, delayMs = 700, durationMs = 400)
-            Box(Modifier.size(168.dp), contentAlignment = Alignment.Center) {
-                androidx.compose.foundation.Canvas(Modifier.fillMaxSize()) {
-                    val stroke = 7.dp.toPx()
-                    val r = size.minDimension / 2f - stroke
-                    drawCircle(
-                        brush = androidx.compose.ui.graphics.Brush.radialGradient(
-                            listOf(com.example.ui.ds.SonareColor.Accent.copy(alpha = 0.32f * ring), androidx.compose.ui.graphics.Color.Transparent)
-                        ),
-                        radius = size.minDimension / 2f
-                    )
-                    drawCircle(
-                        color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.08f),
-                        radius = r,
-                        style = androidx.compose.ui.graphics.drawscope.Stroke(stroke)
-                    )
-                    drawArc(
-                        brush = androidx.compose.ui.graphics.Brush.sweepGradient(
-                            listOf(
-                                com.example.ui.ds.SonareColor.AccentDeep,
-                                com.example.ui.ds.SonareColor.Accent,
-                                com.example.ui.ds.SonareColor.AccentText,
-                                com.example.ui.ds.SonareColor.AccentDeep
-                            )
-                        ),
-                        startAngle = -90f,
-                        sweepAngle = 360f * ring,
-                        useCenter = false,
-                        topLeft = androidx.compose.ui.geometry.Offset(stroke, stroke),
-                        size = androidx.compose.ui.geometry.Size(r * 2, r * 2),
-                        style = androidx.compose.ui.graphics.drawscope.Stroke(stroke, cap = androidx.compose.ui.graphics.StrokeCap.Round)
+            if (fullyWorked) {
+                val ring = com.example.ui.ds.rememberSonareFill(1f, durationMs = 1100)
+                val check = com.example.ui.ds.rememberSonareFill(1f, delayMs = 700, durationMs = 400)
+                Box(Modifier.size(168.dp), contentAlignment = Alignment.Center) {
+                    androidx.compose.foundation.Canvas(Modifier.fillMaxSize()) {
+                        val stroke = 7.dp.toPx()
+                        val r = size.minDimension / 2f - stroke
+                        drawCircle(
+                            brush = androidx.compose.ui.graphics.Brush.radialGradient(
+                                listOf(com.example.ui.ds.SonareColor.Accent.copy(alpha = 0.32f * ring), androidx.compose.ui.graphics.Color.Transparent)
+                            ),
+                            radius = size.minDimension / 2f
+                        )
+                        drawCircle(
+                            color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.08f),
+                            radius = r,
+                            style = androidx.compose.ui.graphics.drawscope.Stroke(stroke)
+                        )
+                        drawArc(
+                            brush = androidx.compose.ui.graphics.Brush.sweepGradient(
+                                listOf(
+                                    com.example.ui.ds.SonareColor.AccentDeep,
+                                    com.example.ui.ds.SonareColor.Accent,
+                                    com.example.ui.ds.SonareColor.AccentText,
+                                    com.example.ui.ds.SonareColor.AccentDeep
+                                )
+                            ),
+                            startAngle = -90f,
+                            sweepAngle = 360f * ring,
+                            useCenter = false,
+                            topLeft = androidx.compose.ui.geometry.Offset(stroke, stroke),
+                            size = androidx.compose.ui.geometry.Size(r * 2, r * 2),
+                            style = androidx.compose.ui.graphics.drawscope.Stroke(stroke, cap = androidx.compose.ui.graphics.StrokeCap.Round)
+                        )
+                    }
+                    androidx.compose.material3.Icon(
+                        androidx.compose.material.icons.Icons.Rounded.Check,
+                        contentDescription = null,
+                        tint = com.example.ui.ds.SonareColor.TextPrimary,
+                        modifier = Modifier
+                            .size(56.dp)
+                            .graphicsLayer { alpha = check; scaleX = 0.7f + 0.3f * check; scaleY = 0.7f + 0.3f * check }
                     )
                 }
-                androidx.compose.material3.Icon(
-                    androidx.compose.material.icons.Icons.Rounded.Check,
-                    contentDescription = null,
-                    tint = com.example.ui.ds.SonareColor.TextPrimary,
-                    modifier = Modifier
-                        .size(56.dp)
-                        .graphicsLayer { alpha = check; scaleX = 0.7f + 0.3f * check; scaleY = 0.7f + 0.3f * check }
-                )
             }
             Text(
-                text = "Sitzung geschafft",
+                text = if (fullyWorked) "Sitzung geschafft" else "Sitzung beendet",
                 style = com.example.ui.ds.daylightSerif(44.sp, italic = true),
                 color = palette.textPrimary,
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center
@@ -172,7 +190,7 @@ internal fun StintCompletedCard(
                     elapsedMinutes = adaptationSummary?.elapsedDurationMinutes,
                     completedCount = completedCount,
                     totalCount = totalSectorsCount.coerceAtLeast(completedCount),
-                    scoredCount = adaptationSummary?.scoredAssessmentCount
+                    scoredCount = scoredCount
                 ),
                 style = com.example.ui.ds.DaylightLabel,
                 color = palette.textSecondary,
@@ -222,36 +240,12 @@ internal fun StintCompletedCard(
             }
         }
 
-        // §7.7: what was learned / practiced / encountered, plus the key correction.
-        if (practicedSkills.isNotEmpty() || expressionsEncountered > 0 || keyCorrectionDe.isNotBlank()) {
+        // The queue lists intentions. Only steps actually completed can name a practiced area.
+        if (completedPillars.isNotEmpty()) {
             BeatPanel(modifier = Modifier.testTag("post_session_learned_card")) {
-                Text(
-                    text = "GELERNT & GEÜBT",
-                    style = com.example.ui.ds.DaylightLabel,
-                    color = palette.textSecondary
-                )
-                if (practicedSkills.isNotEmpty()) {
-                    Text(
-                        text = "Geübt: " + practicedSkills.joinToString(" · "),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = palette.textPrimary
-                    )
-                }
-                if (expressionsEncountered > 0) {
-                    Text(
-                        text = "$expressionsEncountered Ausdrücke begegnet" +
-                            (adaptationSummary?.retentionReviewCount?.takeIf { it > 0 }?.let { " · $it aktiv wiederholt" } ?: ""),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = palette.textSecondary
-                    )
-                }
-                if (keyCorrectionDe.isNotBlank()) {
-                    Text(
-                        text = "Wichtigste Korrektur: $keyCorrectionDe",
-                        style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
-                        color = palette.accentFor(DsMood.PRIMARY)
-                    )
-                }
+                Text("BEARBEITETE BEREICHE", style = com.example.ui.ds.DaylightLabel, color = palette.textSecondary)
+                Text(completedPillars.joinToString(" · "), style = MaterialTheme.typography.bodySmall,
+                    color = palette.textPrimary)
             }
         }
 
@@ -495,26 +489,19 @@ internal fun StintCompletedCard(
             }
         }
 
-        // ACTIONS
-        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
-            BeatPrimary(
-                text = "Zurück zur Übersicht",
-                onClick = onBackToHome,
-                icon = AppIcon.CHEVRON_LEFT,
-                testTag = "finish_session_to_home_btn"
-            )
-            BeatPrimary(
-                text = "Nächste Sitzung direkt starten",
-                onClick = onNextStint,
-                mood = DsMood.SECONDARY,
-                icon = AppIcon.PLAY,
-                testTag = "start_next_stint_btn"
-            )
-            BeatGhost(
-                text = "Sitzungslänge und Planung anpassen",
-                onClick = onOpenEngine
-            )
-        }
+        StintClosingActions(onBackToHome, onNextStint, onOpenEngine)
     }
+    }
+}
+
+@Composable
+private fun StintClosingActions(onBackToHome: () -> Unit, onNextStint: () -> Unit, onOpenEngine: () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+        AppButton(text = "Zurück zur Übersicht", onClick = onBackToHome,
+            icon = Icons.AutoMirrored.Rounded.ArrowBack, tag = "finish_session_to_home_btn")
+        AppButton(text = "Nächste Sitzung", onClick = onNextStint,
+            style = AppButtonStyle.Secondary, tag = "start_next_stint_btn")
+        AppButton(text = "Sitzungslänge und Planung anpassen", onClick = onOpenEngine,
+            style = AppButtonStyle.Tertiary)
     }
 }

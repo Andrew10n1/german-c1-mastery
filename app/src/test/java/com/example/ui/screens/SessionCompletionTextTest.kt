@@ -1,6 +1,8 @@
 package com.example.ui.screens
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** Completion screen wording (2 Dec 2026, Instinct): no bare "0 Min", no claims before data. */
@@ -15,6 +17,13 @@ class SessionCompletionTextTest {
 
     @Test fun noClaimsWhileSummaryMissing() {
         assertEquals("Zeit wird berechnet · 3/4 Schritte", sessionCompletionSubtitle(null, 3, 4, null))
+    }
+
+    @Test fun reviewRequiresAnActualCompletionOrARecordedScore() {
+        assertFalse(hasSessionReviewEvidence(0, null))
+        assertFalse(hasSessionReviewEvidence(0, 0))
+        assertTrue(hasSessionReviewEvidence(1, null))
+        assertTrue(hasSessionReviewEvidence(0, 1))
     }
 
     @Test fun trajectoryShowsProgressToTheFloor() {

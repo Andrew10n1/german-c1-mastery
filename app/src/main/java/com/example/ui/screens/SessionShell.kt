@@ -242,7 +242,8 @@ internal fun SessionHeader(
                 onExit?.let { SessionExitDisc(it) }
                 Column(modifier = Modifier.weight(1f).padding(top = if (compactMeta) 0.dp else 4.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                     Text(
-                        text = if (compactMeta) "Schritt $currentSector von $totalSectors" else "SCHRITT $currentSector VON $totalSectors · ≈ $etaMinutes MIN",
+                        text = if (compactMeta) "Schritt $currentSector von $totalSectors"
+                        else "SCHRITT $currentSector VON $totalSectors" + (if (activeBeat != null) " · ≈ $etaMinutes MIN" else ""),
                         style = if (compactMeta) com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.15.sp)
                             else com.example.ui.ds.DaylightLabel,
                         color = com.example.ui.ds.SonareColor.TextSecondary,
@@ -279,7 +280,7 @@ internal fun SessionHeader(
 
             // Give phase and remaining time the full measure at large text,
             // instead of placing two tall labels between the fixed controls.
-            if (compactMeta) FlowRow(Modifier.fillMaxWidth().testTag("session_compact_meta"),
+            if (compactMeta && activeBeat != null) FlowRow(Modifier.fillMaxWidth().testTag("session_compact_meta"),
                 horizontalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterHorizontally),
                 verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 phase?.let {
