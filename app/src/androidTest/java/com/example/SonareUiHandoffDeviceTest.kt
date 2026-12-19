@@ -54,9 +54,14 @@ class SonareUiHandoffDeviceTest {
         await("speak_hero_subtitle")
         compose.onNodeWithText("Sag es auf Deutsch.").assertIsDisplayed()
         compose.onNodeWithTag("speak_hero_subtitle").assertIsDisplayed()
-            .assertTextContains("Wähle ein Thema, tippe das Mikrofon, sprich frei.")
+            .assertTextContains("Sprich mit Gemini Live oder übe mit vorbereiteten Szenarien ohne Mikrofon.")
         capture("ui3-sprechen-header")
-        compose.onNodeWithTag("speak_back_btn").performClick()
+        val back = compose.onNodeWithTag("speak_back_btn")
+        val anchor = back.fetchSemanticsNode().boundsInRoot
+        compose.onNodeWithTag("speak_practice_jump").performScrollTo().performClick()
+        compose.onNodeWithTag("speak_practice_header").assertIsDisplayed()
+        assertEquals(anchor, back.fetchSemanticsNode().boundsInRoot)
+        back.performClick()
         await("studio_header")
     }
 

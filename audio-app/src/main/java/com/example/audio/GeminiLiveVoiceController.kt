@@ -38,6 +38,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -209,6 +210,7 @@ class GeminiLiveVoiceController(
     }
 
     private var liveSession: GeminiLiveSession? = null
+    private var preflightJob: Job? = null
     private var connectionJob: Job? = null
     private var micStreamJob: Job? = null
     private var receiveJob: Job? = null
@@ -228,7 +230,7 @@ class GeminiLiveVoiceController(
     private var vadVoicedSampleCount = 0
 
     fun selectPersona(persona: LiveRoleplayPersona) {
-        if (connectionState == LiveConnectionState.LIVE || connectionState == LiveConnectionState.CONNECTING) {
+        if (preflightJob?.isActive == true || connectionState == LiveConnectionState.LIVE || connectionState == LiveConnectionState.CONNECTING) {
             stopSession()
         }
         activePersona = persona
@@ -293,9 +295,13 @@ class GeminiLiveVoiceController(
         // consent, do NOT open the WebSocket and send NO audio; surface
         // liveConsentRequired so the UI shows the consent dialog, and keep an
         // honest message for surfaces that only read errorMessage.
+        stopSession()
         liveConsentRequired = false
-        scope.launch {
-            if (!hasLiveVoiceConsent()) {
+        preflightJob = scope.launch {
+            val consented = hasLiveVoiceConsent()
+            // The preference read can suspend before CONNECTING. Leaving or changing rooms cancels that attempt too.
+            ensureActive()
+            if (!consented) {
                 liveConsentRequired = true
                 errorMessage = "Für das Live-Gespräch ist deine Zustimmung nötig: deine Stimme wird in Echtzeit an Google Gemini Live übertragen. Bitte stimme im Dialog zu."
                 return@launch
@@ -315,7 +321,6 @@ class GeminiLiveVoiceController(
             return
         }
 
-        stopSession(clearTranscript = false)
         activePersona = persona
         conversationTurns.clear()
         liveUserTranscript = ""
@@ -384,7 +389,7 @@ class GeminiLiveVoiceController(
             } catch (e: Exception) {
                 Log.e(TAG, "Gemini Live connection failed", e)
                 connectionState = LiveConnectionState.ERROR
-                errorMessage = "Gemini Live nicht verfügbar (${e.userFacingGerman("Netzwerk prüfen")}). Prüfe deinen Gemini API-Schlüssel in den Profileinstellungen. Du kannst jederzeit unten im Schreib-/Diktat-Modus weiterüben."
+                errorMessage = "Gemini Live nicht verfügbar (${e.userFacingGerman("Netzwerk prüfen")}). Prüfe deinen Gemini API-Schlüssel in den Profileinstellungen. Vortrag und vorgegebene Gespräche kannst du weiter ohne Mikrofon üben."
                 cleanupAudioHardware()
             }
         }
@@ -420,6 +425,8 @@ class GeminiLiveVoiceController(
     }
 
     fun stopSession(clearTranscript: Boolean = false) {
+        preflightJob?.cancel()
+        preflightJob = null
         consentWatchJob?.cancel()
         phonemeCloudJob?.cancel()
         micStreamJob?.cancel()

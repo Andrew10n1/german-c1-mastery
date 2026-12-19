@@ -41,15 +41,15 @@ internal fun EditorialVoiceRoom(chapter: VoiceRoomChapter, homeScrollPx: () -> I
     val motion = LocalSonareReveal.current && !renderAnimationsStatic
     val scene = updateTransition(VoiceRoomPose(chapter, close.value), label = "speaking_room_camera")
     val timing = tween<Float>(if (motion) 460 else 0, easing = SonareMotion.EaseEnter)
-    val x = scene.animateFloat({ timing }, label = "speaking_room_lateral") { it.chapter.lateral() - it.focus * .048f }
+    val x = scene.animateFloat({ timing }, label = "speaking_room_lateral") { it.chapter.lateral() - it.focus * .048f + if (it.chapter == VoiceRoomChapter.HOME) .16f else 0f }
     val y = scene.animateFloat({ timing }, label = "speaking_room_vertical") {
-        if (it.chapter == VoiceRoomChapter.HOME) .25f else .09f - .18f * it.focus
+        .09f - .18f * it.focus
     }
     val scale = scene.animateFloat({ timing }, label = "speaking_room_depth") {
         if (it.chapter == VoiceRoomChapter.HOME) 1f else .74f - .36f * it.focus
     }
     val grade = scene.animateFloat({ timing }, label = "speaking_room_grade") {
-        if (it.chapter == VoiceRoomChapter.HOME) .83f else .45f - .25f * it.focus
+        if (it.chapter == VoiceRoomChapter.HOME) .68f else .45f - .25f * it.focus
     }
     val homeWeight = scene.animateFloat({ timing }, label = "speaking_home_scroll_weight") {
         if (it.chapter == VoiceRoomChapter.HOME) 1f else 0f

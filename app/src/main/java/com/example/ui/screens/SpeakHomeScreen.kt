@@ -1,12 +1,13 @@
 package com.example.ui.screens
 
-import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -23,6 +24,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.horizontalScroll
@@ -82,7 +86,8 @@ import com.example.domain.engine.SpeakingReformulationLoop
 import com.example.ui.NaturalnessCoachUiState
 import com.example.ui.components.visuallearning.DiscussionMapCard
 import com.example.ui.components.visuallearning.discussionMapFromTopic
-import com.example.ui.ds.DsBackAction
+import com.example.ui.ds.AppButton
+import com.example.ui.ds.AppButtonStyle
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.accentFor
 import com.example.ui.ds.DsSpace
@@ -104,7 +109,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class, ExperimentalFoundationApi::class)
 @Composable
 fun SpeakHomeScreen(
     controlState: MasterControlState,
@@ -182,46 +187,37 @@ fun SpeakHomeScreen(
     var vortragOpen by rememberSaveable { mutableStateOf(false) }
     var partnerOpen by rememberSaveable { mutableStateOf(false) }
     var kiPartnerOpen by rememberSaveable { mutableStateOf(false) }
+    var showMoreSpeak by rememberSaveable { mutableStateOf(false) }
+    val practiceTarget = remember { BringIntoViewRequester() }
+    val hubScope = rememberCoroutineScope()
+    val compact = LocalDensity.current.fontScale > 1.2f
     val chapter = when {
         vortragOpen -> VoiceRoomChapter.PRESENTATION
         partnerOpen -> VoiceRoomChapter.PARTNER
         kiPartnerOpen -> VoiceRoomChapter.CONVERSATION
         else -> VoiceRoomChapter.HOME
     }
+    fun stopLive() = voiceController.stopSession()
+    val closeChapter = { vortragOpen = false; partnerOpen = false; kiPartnerOpen = false }
+    fun enterPractice(action: () -> Unit) {
+        stopLive()
+        action()
+    }
+    // Nested offline topic/turn Back takes the first step; the hub closes only a room's picker.
+    BackHandler(enabled = chapter != VoiceRoomChapter.HOME, onBack = closeChapter)
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { stopLive() }
     EditorialVoiceRoom(chapter, homeScrollPx = { scrollState.value }) {
         when (chapter) {
-            VoiceRoomChapter.PRESENTATION -> Sprechen1VortragRoute(onBack = { vortragOpen = false })
-            VoiceRoomChapter.PARTNER -> Sprechen2PartnerRoute(onBack = { partnerOpen = false })
-            VoiceRoomChapter.CONVERSATION -> ConversationPartnerRoute(onBack = { kiPartnerOpen = false })
+            VoiceRoomChapter.PRESENTATION -> Sprechen1VortragRoute(onBack = closeChapter)
+            VoiceRoomChapter.PARTNER -> Sprechen2PartnerRoute(onBack = closeChapter)
+            VoiceRoomChapter.CONVERSATION -> ConversationPartnerRoute(onBack = closeChapter)
             VoiceRoomChapter.HOME -> {
-    com.example.ui.ds.ImmersiveBackdrop(
-        accent = com.example.ui.ds.SkillAccent.Sprechen,
-        modifier = modifier,
-        decor = com.example.ui.ds.HeroDecor.Dots
-    ) {
+    SpeakingRehearsalFrame("speak_back_btn", { stopLive(); onBack() }, showPhoto = true) {
     Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .statusBarsPadding()
-            .navigationBarsPadding()
-            .verticalScroll(scrollState)
-            .padding(horizontal = DsSpace.screenX, vertical = DsSpace.lg),
+        modifier = Modifier.fillMaxSize().then(modifier).verticalScroll(scrollState)
+            .padding(horizontal = DsSpace.screenX).padding(top = if (compact) 47.dp else 74.dp, bottom = 30.dp),
         verticalArrangement = Arrangement.spacedBy(DsSpace.lg)
     ) {
-        // §06 (29 Nov 2026): the speaking experience owns the screen — the
-        // dock hides on ROUTE_SPEAK, so this is the one quiet way back.
-        // DsBackAction is the nav-design lane's shared back control
-        // (DesignSystem.kt); it must land before or with this file.
-        Box(
-            Modifier.size(48.dp).clip(CircleShape).background(com.example.ui.ds.Immersive.Surface1)
-                .pressScale(onBack).testTag("speak_back_btn"),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Zurück", tint = androidx.compose.ui.graphics.Color.White, modifier = Modifier.size(24.dp))
-        }
-        // The orb is rendered behind the real root/subscreen by the shared voice room. This space keeps
-        // the original title and persona controls in their foreground positions on the hub.
-        Spacer(Modifier.fillMaxWidth().height(200.dp).testTag("speak_hub_orb"))
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(
                 text = "SPRECHEN",
@@ -230,17 +226,21 @@ fun SpeakHomeScreen(
             )
             Text(
                 text = "Sag es auf Deutsch.",
-                style = com.example.ui.ds.daylightSerif(48.sp, lineHeightEm = 1.0f),
+                style = com.example.ui.ds.daylightSerif(if (compact) 32.sp else 50.sp, lineHeightEm = 1.09f),
                 color = androidx.compose.ui.graphics.Color.White,
                 modifier = Modifier.semantics { heading() }
             )
             Text(
-                text = "Wähle ein Thema, tippe das Mikrofon, sprich frei.",
+                text = "Sprich mit Gemini Live oder übe mit vorbereiteten Szenarien ohne Mikrofon.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.72f),
                 modifier = Modifier.padding(top = 4.dp).testTag("speak_hero_subtitle")
             )
         }
+        Text("Foto: Bahnfrend · CC BY-SA\u00A04.0", style = MaterialTheme.typography.bodySmall,
+            color = androidx.compose.ui.graphics.Color.White.copy(alpha = .68f), modifier = Modifier.testTag("speak_room_photo_credit"))
+        AppButton("Zu den Übungen", { hubScope.launch { practiceTarget.bringIntoView() } },
+            style = AppButtonStyle.Secondary, tag = "speak_practice_jump")
         // Chips sit straight on the canvas under their kicker: one box less above the voice deck.
         Column(modifier = Modifier.fillMaxWidth().testTag("speak_persona_panel"), verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
             Text("GESPRÄCHSPARTNER", style = com.example.ui.ds.DaylightLabel, color = SpeakAccent.glow)
@@ -385,7 +385,7 @@ fun SpeakHomeScreen(
             }
         }
 
-        SpeakModesHeader()
+        SpeakModesHeader(Modifier.bringIntoViewRequester(practiceTarget))
 
         var tileIndex = 0
         if (onOpenLebenstage != null) {
@@ -396,7 +396,7 @@ fun SpeakHomeScreen(
                 badge = "Szenen KI-geschrieben · Wendungen echt",
                 tag = "speak_lebenstage_btn",
                 index = tileIndex++,
-                onClick = { onOpenLebenstage() }
+                onClick = { enterPractice(onOpenLebenstage) }
             )
         }
         if (onOpenBundestag != null) {
@@ -406,26 +406,26 @@ fun SpeakHomeScreen(
                 subtitle = "Echte Reden hören und nachsprechen",
                 tag = "speak_bundestag_btn",
                 index = tileIndex++,
-                onClick = { onOpenBundestag() }
+                onClick = { enterPractice(onOpenBundestag) }
             )
         }
         SpeakModeTile(
             icon = com.example.ui.icons.AppIcon.SPEAK,
-            title = "Teil 1 Vortrag: Themen",
+            title = "Teil 1: Vortrag",
             subtitle = "12 Vortragsthemen mit Redemitteln",
-            badge = "KI-entworfen (modellgeschätzt)",
+            badge = "KI-entworfen · ungeprüft",
             tag = "speak_vortrag_btn",
             index = tileIndex++,
-            onClick = { vortragOpen = true }
+            onClick = { enterPractice { vortragOpen = true } }
         )
         SpeakModeTile(
             icon = com.example.ui.icons.AppIcon.CONVERSATION,
-            title = "Teil 2 Gespräch: Partner",
+            title = "Teil 2: Partnergespräch",
             subtitle = "Gesprächsszenarien mit Partner",
-            badge = "KI-entworfen (modellgeschätzt)",
+            badge = "KI-entworfen · ungeprüft",
             tag = "speak_partner_btn",
             index = tileIndex++,
-            onClick = { partnerOpen = true }
+            onClick = { enterPractice { partnerOpen = true } }
         )
         SpeakModeTile(
             icon = com.example.ui.icons.AppIcon.ADAPTATION,
@@ -434,7 +434,7 @@ fun SpeakHomeScreen(
             badge = "Korrektur als KI-Einschätzung",
             tag = "speak_ki_partner_btn",
             index = tileIndex++,
-            onClick = { kiPartnerOpen = true }
+            onClick = { enterPractice { kiPartnerOpen = true } }
         )
 
         if (speakingRecordings.isEmpty()) {
@@ -446,7 +446,6 @@ fun SpeakHomeScreen(
             )
         }
 
-        var showMoreSpeak by rememberSaveable { mutableStateOf(false) }
         Row(
             Modifier
                 .fillMaxWidth()
@@ -1617,11 +1616,11 @@ private fun SpeakStageCaption() {
 }
 
 @Composable
-private fun SpeakModesHeader() {
-    Column(Modifier.fillMaxWidth().padding(top = DsSpace.sm), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+private fun SpeakModesHeader(modifier: Modifier = Modifier) {
+    Column(modifier.fillMaxWidth().padding(top = DsSpace.sm).testTag("speak_practice_header"), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text("ÜBUNGSARTEN", style = com.example.ui.ds.DaylightLabel, color = SpeakAccent.glow)
         Text(
-            "Gezielt trainieren, ohne Prüfungsdruck.",
+            "Vortrag und vorgegebenes Gespräch kannst du ohne Aufnahme üben.",
             style = MaterialTheme.typography.bodyMedium,
             color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.72f)
         )
@@ -1640,6 +1639,7 @@ private fun SpeakModeTile(
     badge: String? = null
 ) {
     val shape = RoundedCornerShape(20.dp)
+    val compact = LocalDensity.current.fontScale > 1.2f
     Row(
         Modifier
             .fillMaxWidth()
@@ -1654,7 +1654,7 @@ private fun SpeakModeTile(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        Box(
+        if (!compact) Box(
             Modifier.size(48.dp).clip(RoundedCornerShape(14.dp))
                 .background(com.example.ui.ds.Immersive.Violet.copy(alpha = 0.16f)),
             contentAlignment = Alignment.Center
@@ -1676,7 +1676,7 @@ private fun SpeakModeTile(
                 )
             }
         }
-        Icon(
+        if (!compact) Icon(
             Icons.AutoMirrored.Rounded.KeyboardArrowRight,
             contentDescription = null,
             tint = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.5f),
