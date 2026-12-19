@@ -41,7 +41,6 @@ import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
@@ -51,14 +50,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.data.local.DailyActivityEntity
 import com.example.data.local.LearningObservationEntity
-import com.example.domain.engine.CurriculumCoverageAnalyzer
 import com.example.domain.engine.LearnerEvidenceEngine
 import com.example.domain.engine.LearningInsightEngine
 import com.example.domain.engine.ProficiencyProfileSnapshot
@@ -75,8 +72,6 @@ import com.example.ui.ds.DsSectionHeader
 import com.example.ui.ds.DsSpace
 import com.example.ui.ds.accentFor
 import com.example.ui.theme.LocalVibePalette
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 
 /**
  * Fortschritt — one of the five primary destinations (master spec §5.4):
@@ -124,7 +119,6 @@ fun FortschrittScreen(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
-    var showAllCurriculumMappings by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     EditorialCoachStudio(modifier, .11f, "fortschritt_back_btn", onBack, depthOnScroll = true) {
         SbeKicker("Dein Stand")
         SbeTitle("Fortschritt", size = 46.sp)
@@ -217,106 +211,7 @@ fun FortschrittScreen(
             else -> {}
         }
 
-        // Curriculum coverage (spec items 12–13): syllabus linked to units, gaps explicit,
-        // authored can-do statements — no invented percentage.
-        // (Bug scan A-01 + A-18, 29 Nov 2026.) Two asset files were read and
-        // parsed on the main thread inside remember during composition, and a
-        // missing marker made indexOf return -1 so substring threw — the
-        // runCatching swallowed it and the card silently vanished. The load
-        // now runs on Dispatchers.IO, both marker positions are checked
-        // before slicing, and a failed load renders an explicit error card
-        // instead of disappearing without a trace.
-        val coverageContext = LocalContext.current
-        var curriculumCoverage by remember { mutableStateOf<CurriculumCoverageAnalyzer.Report?>(null) }
-        var coverageFailed by remember { mutableStateOf(false) }
-        LaunchedEffect(coverageContext) {
-            val loaded = withContext(Dispatchers.IO) {
-                runCatching {
-                    val mapJson = coverageContext.assets.open("c1_curriculum_map.json").bufferedReader().use { it.readText() }
-                    val bundleJson = coverageContext.assets.open("c1_repo_bundle.json").bufferedReader().use { it.readText() }
-                    val start = bundleJson.indexOf("\"curriculumUnits\"")
-                    val end = if (start >= 0) bundleJson.indexOf("visualLessonDecks", start) else -1
-                    if (start < 0 || end < 0) return@runCatching null
-                    val section = bundleJson.substring(start, end)
-                    val unitIds = Regex("\"id\"\\s*:\\s*\"([^\"]+)\"").findAll(section).map { it.groupValues[1] }.toList()
-                    CurriculumCoverageAnalyzer.analyze(mapJson, unitIds)
-                }.getOrNull()
-            }
-            if (loaded == null) coverageFailed = true else curriculumCoverage = loaded
-        }
-        curriculumCoverage?.let { coverage ->
-            GlassPanel {
-                DsSectionHeader(title = "Lehrplan-Abdeckung")
-                CurriculumCoverageMeter(coverage = coverage)
-                Spacer(modifier = Modifier.height(DsSpace.sm))
-                Text(
-                    text = "${coverage.grammarCoverage.size} Grammatikthemen, ${coverage.functionCoverage.size} Sprachhandlungen",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = palette.textSecondary
-                )
-                if (!coverage.isComplete) {
-                    Spacer(modifier = Modifier.height(DsSpace.sm))
-                    if (coverage.grammarGapIds.isNotEmpty() || coverage.functionGapIds.isNotEmpty()) {
-                        Text(
-                            text = "Offen im Lehrplan: " +
-                                (coverage.grammarGapIds + coverage.functionGapIds).joinToString(", "),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = palette.textSecondary
-                        )
-                    }
-                    if (coverage.unmappedUnitIds.isNotEmpty()) {
-                        Text(
-                            text = "Noch nicht zugeordnet: " + coverage.unmappedUnitIds.joinToString(", "),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = palette.textSecondary
-                        )
-                    }
-                }
-                Spacer(modifier = Modifier.height(DsSpace.sm))
-                coverage.mappings.take(if (showAllCurriculumMappings) coverage.mappings.size else 3).forEach { mapping ->
-                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(
-                            mapping.ability,
-                            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
-                            color = palette.textPrimary,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                        Text(
-                            mapping.unitId + " · " + mapping.grammarTopicIds.joinToString(", "),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = palette.textSecondary,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
-                }
-                if (coverage.mappings.size > 3) {
-                    com.example.ui.ds.DsGhostAction(
-                        text = if (showAllCurriculumMappings) "Weniger anzeigen" else "Alle ${coverage.mappings.size} Kann-Beschreibungen",
-                        onClick = { showAllCurriculumMappings = !showAllCurriculumMappings },
-                        testTag = "fortschritt_curriculum_show_all"
-                    )
-                } else {
-                    Text(
-                        text = "${coverage.mappings.size} Einheiten im Lehrplan",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = palette.textSecondary
-                    )
-                }
-            }
-        }
-        // A-18: a failed load is shown, not silently swallowed.
-        if (coverageFailed) {
-            GlassPanel {
-                DsSectionHeader(title = "Lehrplan-Abdeckung")
-                Text(
-                    text = "Noch nicht geladen.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = palette.textSecondary
-                )
-            }
-        }
+        CurriculumCoverageSection()
 
         // Visual Memory Wall: mastered competencies as drawn tokens (recall layer)
         if (proficiencyProfile.demonstratedCompetencies.isNotEmpty()) {
@@ -720,72 +615,6 @@ private fun WeeklyProgressCard(report: WeeklyProgressReport) {
         }
     }
 }
-
-/**
- * Syllabus coverage at a glance: one tick per curriculum unit, filled when a can-do
- * statement is attached to it, plus the grammar and function ratios. Static on purpose —
- * the numbers are evidence, not a bar that fills while you wait.
- */
-@Composable
-private fun CurriculumCoverageMeter(
-    coverage: CurriculumCoverageAnalyzer.Report,
-    modifier: Modifier = Modifier
-) {
-    val palette = LocalVibePalette.current
-    val accent = com.example.ui.ds.HubAccent.Coach.glow
-    val unlinked = palette.textSecondary.copy(alpha = 0.35f)
-    val unmapped = coverage.unmappedUnitIds.toSet()
-    val units = coverage.mappings.map { it.unitId } + coverage.unmappedUnitIds
-    val grammarTotal = coverage.grammarCoverage.size + coverage.grammarGapIds.size
-    val functionTotal = coverage.functionCoverage.size + coverage.functionGapIds.size
-
-    Row(
-        modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(DsSpace.lg)
-    ) {
-        CoverageRatio(label = "Grammatik", covered = coverage.grammarCoverage.size, total = grammarTotal)
-        CoverageRatio(label = "Sprachhandlungen", covered = coverage.functionCoverage.size, total = functionTotal)
-    }
-    Spacer(modifier = Modifier.height(DsSpace.sm))
-    if (units.isNotEmpty()) {
-        Canvas(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(12.dp)
-                .testTag("coverage_unit_strip")
-        ) {
-            val gap = 2.dp.toPx()
-            val cell = ((size.width - gap * (units.size - 1)) / units.size).coerceAtLeast(1f)
-            val corner = CornerRadius(2.dp.toPx())
-            units.forEachIndexed { index, unitId ->
-                drawRoundRect(
-                    color = if (unitId in unmapped) unlinked else accent,
-                    topLeft = Offset(index * (cell + gap), 0f),
-                    size = Size(cell, size.height),
-                    cornerRadius = corner
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun CoverageRatio(label: String, covered: Int, total: Int) {
-    val palette = LocalVibePalette.current
-    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Text(
-            text = if (total > 0) "$covered/$total" else "–",
-            style = MaterialTheme.typography.titleMedium.copy(fontFeatureSettings = "tnum"),
-            color = palette.textPrimary
-        )
-        Text(
-            text = label,
-            style = MaterialTheme.typography.labelSmall,
-            color = palette.textSecondary
-        )
-    }
-}
-
 
 /**
  * Fortschritt hero, editorial (7 Dec 2026, UX slice B2; UNCOMPILED, not emulator-verified). Title block, the
