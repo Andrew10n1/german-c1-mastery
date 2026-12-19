@@ -1,15 +1,26 @@
 package com.example.ui.screens
 
 import androidx.activity.ComponentActivity
-import androidx.compose.ui.semantics.SemanticsProperties
-import androidx.compose.ui.test.SemanticsMatcher
-import androidx.compose.ui.test.assert
-import androidx.compose.ui.test.assertIsNotEnabled
-import androidx.compose.ui.test.assertIsOff
-import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.assertTextContains
 import com.example.data.curriculum.HoerbuchClip
 import com.example.data.curriculum.HoerbuchLabels
 import com.example.data.curriculum.HoerbuchLibrary
@@ -42,10 +53,11 @@ class HoerbuchScreenTest {
     private val labels = HoerbuchLabels("Freiwillige von LibriVox", "Projekt Gutenberg", "automatisch zugeordnet", "")
     private val lib = HoerbuchLibrary(listOf(work), listOf(clip), labels)
 
-    private fun show(library: HoerbuchLibrary, tapped: MutableList<Triple<String, String, String>> = mutableListOf(), clipId: String? = null) {
+    private fun show(library: HoerbuchLibrary, clipId: String? = null, fontScale: Float = 1f) {
         compose.setContent {
-            GermanC1Theme {
-                HoerbuchScreen(onBack = {}, library = library, initialClipId = clipId, onWordTapped = { w, s, t -> tapped.add(Triple(w, s, t)) })
+            val density = LocalDensity.current
+            CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale)) {
+                GermanC1Theme { HoerbuchScreen(onBack = {}, library = library, initialClipId = clipId) }
             }
         }
     }
@@ -74,11 +86,11 @@ class HoerbuchScreenTest {
         compose.onNodeWithTag("hoerbuch_list").assertDoesNotExist()
     }
 
-    @Test fun openingAClipShowsBlindListenFirstThenTheTranscript() {
+    @Test fun openingAClipKeepsTheTextHiddenUntilRequested() {
         show(lib)
         compose.onNodeWithTag("hoerbuch_clip_c1").performClick()
         compose.onNodeWithTag("hoerbuch_title").assertExists()
-        compose.onNodeWithTag("hoerbuch_blind_hint").assertExists()
+        compose.onNodeWithTag("hoerbuch_text_toggle").assertExists()
         compose.onNodeWithTag("hoerbuch_sentence_0").assertDoesNotExist()
         compose.onNodeWithTag("hoerbuch_text_toggle").performClick()
         compose.onNodeWithTag("hoerbuch_sentence_0").assertExists()
@@ -86,40 +98,64 @@ class HoerbuchScreenTest {
         compose.onNodeWithTag("hoerbuch_blind_hint").assertDoesNotExist()
     }
 
-    @Test fun missingAudioFileShowsTheFailedStateInsteadOfCrashing() {
+    @Test fun retryOnMissingAudioDoesNotStartPlaybackOrHideTranscript() {
         show(lib, clipId = "c1")
-        compose.waitForIdle()
         compose.onNodeWithTag("hoerbuch_failed").assertExists()
-        // pressing play on a failed clip must be a no-op, not a crash
-        compose.onNodeWithTag("hoerbuch_play").performClick()
-        compose.onNodeWithTag("hoerbuch_failed").assertExists()
-    }
-
-    @Test fun playerPinsTheTransportBarWithSpeedChipsAndSpokenSeekState() {
-        show(lib, clipId = "c1")
-        compose.onNodeWithTag("hoerbuch_speed_0_75").assertExists()
-        compose.onNodeWithTag("hoerbuch_speed_1").assertIsSelected()
-        compose.onNodeWithTag("hoerbuch_back5").assertExists()
-        compose.onNodeWithTag("hoerbuch_next_sentence").assertExists()
-        compose.onNodeWithTag("hoerbuch_strip").assertExists()
-        compose.onNodeWithTag("hoerbuch_seek").assert(
-            SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "0 Sekunden von 1 Minute 1 Sekunde")
-        )
-    }
-
-    @Test fun transportOnAFailedClipIsDisabledAndLoopStaysOff() {
-        show(lib, clipId = "c1")
-        compose.waitForIdle()
-        compose.onNodeWithTag("hoerbuch_failed").assertExists()
-        compose.onNodeWithTag("hoerbuch_loop").assertIsNotEnabled()
-        compose.onNodeWithTag("hoerbuch_loop").assertIsOff()
-    }
-
-    @Test fun speedChoiceSurvivesTogglingTheText() {
-        show(lib, clipId = "c1")
-        compose.onNodeWithTag("hoerbuch_speed_1_25").performClick()
+        compose.onNodeWithTag("hoerbuch_play").assertDoesNotExist()
         compose.onNodeWithTag("hoerbuch_text_toggle").performClick()
-        compose.onNodeWithTag("hoerbuch_speed_1_25").assertIsSelected()
+        compose.onNodeWithTag("hoerbuch_retry").performClick()
+        compose.onNodeWithTag("hoerbuch_failed").assertExists()
+        compose.onNodeWithTag("hoerbuch_seek").assertDoesNotExist()
+        compose.onNodeWithTag("hoerbuch_sentence_0").assertExists()
+    }
+
+    @Test fun sourceSheetKeepsReaderTextAndAlignmentCredits() {
+        show(lib, clipId = "c1")
+        compose.onNodeWithTag("hoerbuch_info_btn").performClick()
+        compose.onNodeWithTag("hoerbuch_info_line_0").assertTextContains("LibriVox", substring = true)
+        compose.onNodeWithTag("hoerbuch_info_line_1").assertTextContains("Projekt Gutenberg", substring = true)
+        compose.onNodeWithTag("hoerbuch_info_line_2").assertTextContains("automatisch zugeordnet", substring = true)
+        compose.onNodeWithTag("hoerbuch_info_line_4").assertExists()
+    }
+
+    @Test
+    @Config(qualifiers = "w320dp-h620dp-xxhdpi")
+    fun compactAt200PercentKeepsFailureTextAndReturnReachable() {
+        show(lib, clipId = "c1", fontScale = 2f)
+        val chapter = compose.onNodeWithTag("hoerbuch_compact_player")
+        chapter.performScrollToNode(hasTestTag("hoerbuch_retry"))
+        compose.onNodeWithTag("hoerbuch_retry").assertIsDisplayed()
+        chapter.performScrollToNode(hasTestTag("hoerbuch_text_toggle"))
+        compose.onNodeWithTag("hoerbuch_text_toggle").performClick()
+        chapter.performScrollToNode(hasTestTag("hoerbuch_sentence_0"))
+        compose.onNodeWithTag("hoerbuch_sentence_0").assertIsDisplayed()
+        compose.onNodeWithTag("hoerbuch_player_back").performClick()
+        compose.onNodeWithTag("hoerbuch_list").assertExists()
+    }
+
+    @Test
+    @Config(qualifiers = "w320dp-h620dp-xxhdpi")
+    fun compactTransportWrapsChoicesAndKeepsPlayAndSkipUsableAt200Percent() {
+        var plays = 0
+        var skip = 0L
+        val speed = mutableIntStateOf(AudioTransportLogic.DEFAULT_SPEED_INDEX)
+        compose.setContent {
+            val density = LocalDensity.current
+            CompositionLocalProvider(LocalDensity provides Density(density.density, 2f)) {
+                GermanC1Theme {
+                    Box(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 18.dp)) {
+                        CompactChapterTransport(false, 7_000L, 61_000L, speed.intValue, false, true, true, 0, 0,
+                            onPlay = { plays++ }, onSeek = {}, onSkip = { skip = it }, onPrevious = {}, onNext = {},
+                            onLoop = {}, onSpeed = { speed.intValue = it }, onRepeats = {})
+                    }
+                }
+            }
+        }
+        compose.onNodeWithTag("hoerbuch_play").performClick()
+        compose.onNodeWithTag("hoerbuch_back5").performScrollTo().performClick()
+        compose.onNodeWithTag("hoerbuch_speed_1_25").performScrollTo().performClick().assertIsSelected()
+        assertEquals(1, plays)
+        assertEquals(-AudioTransportLogic.SKIP_MS, skip)
     }
 
     @Test fun libraryRowsShowReaderAndLengthAndSummariseTheWork() {

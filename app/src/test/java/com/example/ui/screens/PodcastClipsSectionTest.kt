@@ -199,6 +199,24 @@ class PodcastClipsSectionTest {
         node("podcast_clip_1_reveal").assertExists()
     }
 
+    @Test fun seekingKeepsTheStopActionInPlaceAndPauseOffersRetry() {
+        show(cues, fontScale = 2f)
+        compose.waitUntil(5_000) { compose.onAllNodesWithTagCount("podcast_clip_1") > 0 }
+        val action = node("podcast_clip_1_play")
+        action.performScrollTo()
+        val before = action.fetchSemanticsNode().boundsInRoot.top
+        startRequest()
+        action.assertTextContains("Clip stoppen")
+        assertEquals(before, action.fetchSemanticsNode().boundsInRoot.top, 1f)
+        val stale = fake.started
+        compose.activityRule.scenario.moveToState(Lifecycle.State.STARTED)
+        compose.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
+        compose.runOnIdle { fake.state = FastDictationSample(fake.end, true); stale(true) }
+        action.assertTextContains("Erneut hören")
+        node("podcast_clip_1_error").assertExists()
+        node("podcast_clip_1_reveal").assertDoesNotExist()
+    }
+
     private fun showWithQuestions(dir: File, generate: suspend (String) -> String, hasKey: Boolean = true) =
         show(cues, dir, generate, hasKey)
 

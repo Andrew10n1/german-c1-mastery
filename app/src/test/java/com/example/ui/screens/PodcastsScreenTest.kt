@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.Text
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertTextContains
@@ -16,12 +17,16 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.hasTestTag
 import com.example.audio.PodcastCatalogue
 import com.example.audio.PodcastCatalogueEntry
 import com.example.audio.PodcastCatalogueLoader
 import com.example.audio.PodcastEpisodeItem
 import com.example.audio.PodcastLocalAsrRepository
 import com.example.audio.PodcastTranscriptStatus
+import com.example.audio.PublishedTranscript
+import com.example.audio.PublishedTranscriptCue
 import com.example.ui.theme.GermanC1Theme
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
@@ -98,13 +103,14 @@ class PodcastsScreenTest {
         online: Boolean = true,
         asrAvailable: Boolean = true,
         initialEntryId: String? = null,
-        onBack: () -> Unit = {}
+        onBack: () -> Unit = {},
+        preview: PublishedTranscript? = null
     ) {
         compose.setContent {
             GermanC1Theme {
                 PodcastsScreen(
                     onBack = onBack, catalogue = catalogue, online = online, asrAvailable = asrAvailable,
-                    initialEntryId = initialEntryId, player = stubPlayer
+                    initialEntryId = initialEntryId, player = stubPlayer, previewTranscript = preview
                 )
             }
         }
@@ -182,6 +188,9 @@ class PodcastsScreenTest {
         compose.onAllNodesWithTag("podcast_detail_licence").assertCountEquals(0)
         compose.onNodeWithTag("podcast_detail_warning").assertExists()
         compose.onNodeWithTag("podcast_attribution").assertExists()
+        compose.onNodeWithTag("podcast_episode_title").assertTextEquals("Folge mit Ton")
+        compose.onNodeWithTag("podcast_credit").assertTextContains("Testverlag", substring = true)
+        compose.onNodeWithTag("podcast_credit_license").assertTextEquals("CC BY-SA 4.0")
         compose.onAllNodesWithTag("podcast_open_licence").assertCountEquals(0)
     }
 
@@ -241,6 +250,29 @@ class PodcastsScreenTest {
         compose.onNodeWithTag("podcasts_back").performClick()
         compose.waitForIdle()
         assertEquals(1, left)
+    }
+
+    @Test fun returnKeepsThePreviouslyVisibleCatalogueRow() {
+        val extra = (1..20).map { i ->
+            page.replace("\"p1\"", "\"extra_$i\"").replace("example.org/seite", "example.org/seite-$i")
+        }
+        show(catalogue = catalogue(audio, *extra.toTypedArray()))
+        val row = "podcast_row_extra_18"
+        compose.onNodeWithTag("podcasts_list").performScrollToNode(hasTestTag(row))
+        compose.onNodeWithTag(row).performClick()
+        compose.onNodeWithTag("podcast_detail_extra_18").assertExists()
+        compose.onNodeWithTag("podcasts_back").performClick()
+        compose.onNodeWithTag(row).assertIsDisplayed()
+    }
+
+    @Test fun transcriptNoneDoesNotAcceptPreviewOrOfferLocalCreation() {
+        val noTranscript = audio.replace("ki_moeglich", "keins")
+        val preview = PublishedTranscript("https://example.org/transcript.vtt", listOf(PublishedTranscriptCue("Test", 0L, 1000L)))
+        show(catalogue = catalogue(noTranscript), initialEntryId = "a1", preview = preview)
+        compose.onNodeWithTag("stub_player").assertExists()
+        assertFalse(shownPlayers.last().third)
+        compose.onNodeWithTag("podcast_transcript_create").assertDoesNotExist()
+        compose.onNodeWithTag("podcast_clips_slot").assertDoesNotExist()
     }
 
     @Test fun chipsHelperMatchesTheCards() {

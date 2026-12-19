@@ -1,13 +1,16 @@
 package com.example.ui.screens
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -159,7 +162,9 @@ private fun ClipList(
     }
     DisposableEffect(audio, lifecycle) {
         val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_STOP) end()
+            if (event == Lifecycle.Event.ON_PAUSE || event == Lifecycle.Event.ON_STOP) {
+                if (requested != null) end(notComplete)
+            }
         }
         lifecycle.addObserver(observer)
         onDispose { lifecycle.removeObserver(observer); end() }
@@ -205,6 +210,7 @@ private fun ClipList(
                 var last = clip.startMs
                 while (generation == ticket && phase == PodcastClipPhase.Playing) {
                     delay(60)
+                    if (generation != ticket || phase != PodcastClipPhase.Playing) break
                     val sample = audio.sample()
                     val eof = sample.naturalEndMs?.takeIf { it in clip.endMs..(clip.endMs + 140) }
                     val cursor = eof ?: sample.positionMs
@@ -234,14 +240,40 @@ private fun ClipList(
     ready.clips.forEach { clip ->
         val i = clip.index
         val active = requested?.index == i
-        Column(Modifier.fillMaxWidth().testTag("podcast_clip_$i"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            HorizontalDivider(color = SbeColors.Hairline)
+        val problem = issue?.takeIf { it.first == i }?.second
+        val shape = RoundedCornerShape(16.dp)
+        Column(
+            Modifier.fillMaxWidth().clip(shape)
+                .background(Brush.verticalGradient(listOf(SbeColors.Surface2, SbeColors.Surface1)))
+                .border(1.dp, if (active) SonareRooms.Hoeren.ink else SbeColors.Hairline, shape)
+                .padding(14.dp).testTag("podcast_clip_$i"),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
             Text("Clip $i · ${clipTimeDe(clip.durationMs)}", style = daylightSerif(25.sp, lineHeightEm = 1.12f),
                 color = SbeColors.TextPrimary, modifier = Modifier.semantics { heading() }.testTag("podcast_clip_${i}_title"))
-            ClipText("${clipTimeDe(clip.startMs)} bis ${clipTimeDe(clip.endMs)} in der Folge", 14.sp,
+            ClipText("Aus der Folge: ${clipTimeDe(clip.startMs)} bis ${clipTimeDe(clip.endMs)}", 14.sp,
                 SbeColors.TextSecondary, "podcast_clip_${i}_source_range")
             ClipText("${clipSuitabilityDe(clip.score)} · ${clip.wordsPerMinute} Wörter/Min. · ${String.format(Locale.GERMANY, "%.0f", clip.avgSentenceWords)} Wörter/Satz",
                 13.sp, SbeColors.TextSecondary, "podcast_clip_${i}_meta")
+            AppButton(
+                text = when {
+                    active -> "Clip stoppen"
+                    problem != null -> "Erneut hören"
+                    i in heard -> "Clip nochmal hören"
+                    else -> "Clip hören"
+                },
+                onClick = {
+                    end()
+                    if (!active && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+                        onStartClip()
+                        elapsedSeconds = 0
+                        requested = clip
+                        phase = PodcastClipPhase.Loading
+                    }
+                },
+                style = AppButtonStyle.Secondary,
+                tag = "podcast_clip_${i}_play"
+            )
             if (active) {
                 val status = when (phase) {
                     PodcastClipPhase.Loading -> "Audio lädt …"
@@ -253,24 +285,10 @@ private fun ClipList(
                     modifier = Modifier.then(if (phase == PodcastClipPhase.Playing) Modifier else Modifier.semantics { liveRegion = LiveRegionMode.Polite })
                         .testTag("podcast_clip_${i}_status"))
             }
-            issue?.takeIf { it.first == i }?.let { (_, message) ->
+            problem?.let { message ->
                 Text(message, style = DaylightLabel, color = SbeColors.TextPrimary,
                     modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }.testTag("podcast_clip_${i}_error"))
             }
-            AppButton(
-                text = if (active) "Clip stoppen" else if (i in heard) "Clip nochmal hören" else "Clip hören",
-                onClick = {
-                    end()
-                    if (!active && lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
-                        onStartClip()
-                        elapsedSeconds = 0
-                        requested = clip
-                        phase = PodcastClipPhase.Loading
-                    }
-                },
-                style = AppButtonStyle.Secondary,
-                tag = "podcast_clip_${i}_play"
-            )
             if (i in heard) {
                 val visible = i in shown
                 AppButton(text = if (visible) "Transkript ausblenden" else "Transkript zeigen",

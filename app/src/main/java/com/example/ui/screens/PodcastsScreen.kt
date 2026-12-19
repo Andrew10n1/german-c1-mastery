@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -49,13 +50,18 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.UriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -206,6 +212,7 @@ fun PodcastsScreen(
     val selected = ready?.catalogue?.entry(selectedId.orEmpty())
     val videoFeed = videoFeeds.firstOrNull { it.id == videoFeedId }
     val videoListPosition = rememberLazyListState()
+    val podcastListPosition = rememberLazyListState()
     val keepEditorialCover = continueExploreCover && !videoOnly && videoFeed == null && ytChannel == null && liveFeed == null
 
     var activeVideo by remember { mutableStateOf<CatalogueVideo?>(null) }
@@ -333,7 +340,8 @@ fun PodcastsScreen(
                         onOpenYouTubeChannel = { ytChannelId = it.id },
                         liveFeeds = registryFeeds,
                         onOpenLiveFeed = { liveFeedId = it.id },
-                        modifier = Modifier.weight(1f), showHarbourCover = !keepEditorialCover
+                        modifier = Modifier.weight(1f), showHarbourCover = !keepEditorialCover,
+                        listPosition = podcastListPosition
                     )
                 }
             }
@@ -401,7 +409,7 @@ internal fun podcastMetaLine(entry: PodcastCatalogueEntry): String = listOfNotNu
     entry.publishedOn
 ).joinToString(" · ")
 
-/** True when the learner may start a local (KI) transcript for this entry right now. */
+/** Catalogue eligibility; current device support and connectivity are checked at the action. */
 internal fun podcastCanOfferAsr(entry: PodcastCatalogueEntry): Boolean =
     entry.isStreamable && entry.transcript == PodcastTranscriptStatus.ASR_POSSIBLE
 
@@ -752,7 +760,7 @@ private fun PodcastDetail(
     val show = catalogue.show(entry.showId)
     val uri = LocalUriHandler.current
     val chips = podcastChips(entry)
-    val episode = remember(entry.id) { entry.toEpisodeItem(show?.title ?: entry.publisher) }
+    val episode = remember(entry, show?.title) { entry.toEpisodeItem(show?.title ?: entry.publisher) }
     Box(modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
         Column(
             modifier = Modifier
@@ -764,7 +772,7 @@ private fun PodcastDetail(
                 .testTag("podcast_detail_${entry.id}"),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            Column {
+            if (episode != null) PodcastEpisodeCover(entry, show?.title ?: entry.publisher) else Column {
                 SbeKicker(show?.title ?: entry.publisher)
                 Spacer(Modifier.height(6.dp))
                 // Editorial standard (12 Dec 2026): the episode title at cover scale with the Hören ink rule under it.
@@ -807,16 +815,18 @@ private fun PodcastDetail(
                         tag = "podcast_detail_offline_ready"
                     )
                 }
-                val showTranscript = rememberTranscriptVisibility(entry, episode, previewTranscript != null)
+                val eligiblePreview = previewTranscript?.takeIf { entry.transcript != PodcastTranscriptStatus.NONE }
+                val showTranscript = rememberTranscriptVisibility(entry, episode, eligiblePreview != null)
                 val episodeAudio = if (player == null) androidx.compose.runtime.key(episode.audioUrl) { rememberHybridC1AudioController() } else null
                 if (player != null) {
                     player(entry, episode, showTranscript.value)
                 } else if (episodeAudio != null) {
-                    DefaultPlayer(entry, episode, showTranscript.value, previewTranscript, episodeAudio, onWordTapped)
+                    DefaultPlayer(entry, episode, showTranscript.value, eligiblePreview, episodeAudio, onWordTapped)
                 }
                 if (podcastCanOfferAsr(entry) && !showTranscript.value) {
                     TranscriptActionCard(entry, episode, asrAvailable, online, onStart = { showTranscript.request() })
                 }
+                AttributionCard(entry, onOpenPage = { uri.openSafely(entry.pageUrl) })
                 OfflineDownloadCard(entry, episode, offlineCopyState, download.state, download.available)
                 // 9 Dec 2026: practice clips cut from the on-device transcript (empty state says to create one first).
                 if (podcastCanOfferAsr(entry)) androidx.compose.runtime.key(episode.audioUrl) {
@@ -844,15 +854,54 @@ private fun PodcastDetail(
                 LinkOnlyCard(entry, onOpenPage = { uri.openSafely(entry.pageUrl) })
             }
 
-            AttributionCard(entry, onOpenPage = { uri.openSafely(entry.pageUrl) })
+            if (episode == null) AttributionCard(entry, onOpenPage = { uri.openSafely(entry.pageUrl) })
+        }
+    }
+}
+
+/** A stationary radio dial sits behind the episode identity; only the player conveys progress. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun PodcastEpisodeCover(entry: PodcastCatalogueEntry, source: String) {
+    val ink = com.example.ui.ds.SonareRooms.Hoeren.ink
+    val shape = RoundedCornerShape(20.dp)
+    val titleSize = if (LocalDensity.current.fontScale > 1.35f) 25.sp else 34.sp
+    Box(
+        Modifier.fillMaxWidth().clip(shape)
+            .background(Brush.verticalGradient(listOf(SbeColors.Surface2, SbeColors.Surface1)))
+            .border(1.dp, SbeColors.Hairline, shape)
+            .testTag("podcast_episode_cover")
+    ) {
+        Canvas(Modifier.matchParentSize()) {
+            val center = Offset(size.width * .90f, size.height * .16f)
+            val radius = size.width * .31f
+            drawCircle(Brush.radialGradient(listOf(ink.copy(alpha = .17f), Color.Transparent), center, radius), radius, center)
+            repeat(3) { i ->
+                val r = radius * (.55f + i * .19f)
+                drawArc(ink.copy(alpha = .20f - i * .04f), 26f, 220f, false,
+                    center - Offset(r, r), Size(r * 2, r * 2), style = Stroke(1.dp.toPx()))
+            }
+        }
+        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            PodBody(source, color = SbeColors.TextSecondary, size = 14.sp, tag = "podcast_episode_source")
+            Text(entry.title, style = com.example.ui.ds.daylightSerif(titleSize, lineHeightEm = 1.12f),
+                color = SbeColors.TextPrimary, modifier = Modifier.semantics { heading() }.testTag("podcast_episode_title"))
+            Box(Modifier.width(36.dp).height(2.dp).background(ink))
+            podcastMetaLine(entry).takeIf { it.isNotEmpty() }?.let { PodBody(it, color = SbeColors.TextSecondary, size = 14.sp) }
+            entry.topicDe?.let { PodBody(it, color = SbeColors.TextSecondary) }
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                PodChip(entry.transcript.chipDe, strong = false, tag = "podcast_detail_transcript")
+            }
         }
     }
 }
 
 /** Whether the transcript section of the player is visible, and the explicit request that turns it on. */
-private class TranscriptVisibility(private val requested: androidx.compose.runtime.MutableState<Boolean>, private val auto: Boolean) {
-    val value: Boolean get() = requested.value || auto
-    fun request() { requested.value = true }
+private class TranscriptVisibility(
+    private val requested: MutableState<Boolean>, private val auto: Boolean, private val canRequest: Boolean
+) {
+    val value: Boolean get() = auto || canRequest && requested.value
+    fun request() { if (canRequest) requested.value = true }
 }
 
 @Composable
@@ -862,17 +911,20 @@ private fun rememberTranscriptVisibility(
     hasPreview: Boolean
 ): TranscriptVisibility {
     val context = LocalContext.current
-    val requested = rememberSaveable(entry.id) { mutableStateOf(false) }
+    val requested = rememberSaveable(entry.id, entry.transcript.name) { mutableStateOf(false) }
     // A transcript made earlier on this device is shown right away; creating one is never automatic.
-    val cached by produceState(false, episode.audioUrl) {
-        value = withContext(Dispatchers.IO) { PodcastLocalAsrRepository(context).cached(episode) != null }
+    val eligible = podcastCanOfferAsr(entry)
+    val cached by androidx.compose.runtime.key(episode.audioUrl, eligible) {
+        produceState(false) {
+            if (eligible) value = withContext(Dispatchers.IO) { PodcastLocalAsrRepository(context).cached(episode) != null }
+        }
     }
     val auto = when (entry.transcript) {
         PodcastTranscriptStatus.PUBLISHED -> true
         PodcastTranscriptStatus.ASR_POSSIBLE -> cached || hasPreview
         PodcastTranscriptStatus.NONE -> false
     }
-    return remember(requested.value, auto) { TranscriptVisibility(requested, auto) }
+    return remember(requested, auto, eligible) { TranscriptVisibility(requested, auto, eligible) }
 }
 
 @Composable
@@ -1135,7 +1187,10 @@ private fun AttributionCard(entry: PodcastCatalogueEntry, onOpenPage: () -> Unit
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         SbeKicker("Quelle", color = SbeColors.TextTertiary)
-        PodBody(entry.attributionDe, color = SbeColors.TextSecondary, size = 14.sp)
+        PodBody(entry.attributionDe, color = SbeColors.TextSecondary, size = 14.sp, tag = "podcast_credit")
+        if (entry.isStreamable) {
+            PodBody(podcastChips(entry).licence, color = SbeColors.TextSecondary, size = 14.sp, tag = "podcast_credit_license")
+        }
         if (entry.showsVerificationNote) {
             PodBody(entry.verificationNoteDe, color = SbeColors.TextTertiary, size = 13.sp, tag = "podcast_verification_note")
         }

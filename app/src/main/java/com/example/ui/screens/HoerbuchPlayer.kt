@@ -38,12 +38,16 @@ internal class HoerbuchPlayer(
 
     val loaded: Boolean get() = mp != null
 
-    fun load(assetPath: String): Boolean {
+    fun load(assetPath: String): Boolean = load(assetPath, toastOnFailure = true)
+
+    fun load(assetPath: String, toastOnFailure: Boolean): Boolean {
         release()
         var created: MediaPlayer? = null
         return try {
             context.assets.openFd(assetPath).use { fd ->
-                created = MediaPlayer().apply {
+                val player = MediaPlayer()
+                created = player
+                player.apply {
                     setDataSource(fd.fileDescriptor, fd.startOffset, fd.length)
                     setOnCompletionListener(::onPlayerCompleted)
                     setOnErrorListener { player, _, _ -> onPlayerError(player) }
@@ -54,7 +58,9 @@ internal class HoerbuchPlayer(
             true
         } catch (_: Throwable) {
             runCatching { created?.release() }
-            runCatching { Toast.makeText(context, "Die Aufnahme lässt sich gerade nicht abspielen.", Toast.LENGTH_SHORT).show() }
+            if (toastOnFailure) runCatching {
+                Toast.makeText(context, "Die Aufnahme lässt sich gerade nicht abspielen.", Toast.LENGTH_SHORT).show()
+            }
             false
         }
     }
@@ -115,6 +121,38 @@ internal class HoerbuchPlayer(
         runCatching { mp?.seekTo(ms.coerceIn(0L, if (d > 0) d else ms).toInt()) }
     }
 
+    /** Consumption player only: report the decoder's settled position before it plays or moves its clock. */
+    fun seekForPlayback(ms: Long, onSettled: (Long?) -> Unit) {
+        val player = mp
+        val duration = durationMs()
+        if (player == null || duration <= 0L) { onSettled(null); return }
+        val target = ms.coerceIn(0L, duration)
+        clearSegment()
+        val generation = seekGeneration
+        val current = positionMs()
+        if (abs(current - target) <= 25L && target != 0L && target != duration) {
+            onSettled(current)
+            return
+        }
+        runCatching {
+            player.setOnSeekCompleteListener {
+                if (mp === player && seekGeneration == generation) {
+                    val settled = positionMs()
+                    // Older seek completions can arrive before the latest request. The caller bounds the wait.
+                    if (abs(settled - target) <= 260L) {
+                        runCatching { player.setOnSeekCompleteListener(null) }
+                        onSettled(settled)
+                    }
+                }
+            }
+            if (Build.VERSION.SDK_INT >= 26) player.seekTo(target, MediaPlayer.SEEK_CLOSEST)
+            else @Suppress("DEPRECATION") player.seekTo(target.toInt())
+        }.onFailure {
+            clearSegment()
+            onSettled(null)
+        }
+    }
+
     /** Play only [startMs]..[endMs]; the screen stops it when [segmentEndMs] is reached. */
     fun playSegment(startMs: Long, endMs: Long): Boolean {
         segmentEndMs = endMs
@@ -156,6 +194,10 @@ internal class HoerbuchPlayer(
             return true
         }
         return false
+    }
+
+    fun setSegmentEnd(endMs: Long) {
+        segmentEndMs = endMs
     }
 
     fun clearSegment() {

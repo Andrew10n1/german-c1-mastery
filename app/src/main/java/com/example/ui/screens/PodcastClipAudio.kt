@@ -13,41 +13,54 @@ internal class PodcastClipAudio(context: Context) : FastDictationAudio {
     private val source = AndroidFastDictationAudio(context, listeningKey = "podcast-practice-clip")
     private val manager = context.getSystemService(AudioManager::class.java)
     private var request: AudioFocusRequest? = null
-    private var legacyHeld = false
+    private var legacyListener: AudioManager.OnAudioFocusChangeListener? = null
+    private var focusEpoch = 0L
+    private var generation = 0L
     private var reportError: () -> Unit = {}
-    private val listener = AudioManager.OnAudioFocusChangeListener { change ->
-        if (change < 0 && (request != null || legacyHeld)) {
-            stopCue()
-            reportError()
-        }
-    }
 
     override fun prepare(url: String, ready: () -> Unit, error: () -> Unit) {
+        val ticket = ++generation
         reportError = error
-        source.prepare(url, ready, error)
+        source.prepare(url, { if (ticket == generation) ready() }, { if (ticket == generation) error() })
     }
 
     override fun playCue(start: Long, end: Long, speed: Float, started: (Boolean) -> Unit) {
         if (!claimFocus()) { started(false); return }
-        source.playCue(start, end, speed) { started(it) }
+        val ticket = generation
+        source.playCue(start, end, speed) { ok ->
+            if (ticket == generation) {
+                if (!ok) releaseFocus()
+                started(ok)
+            }
+        }
     }
 
     override fun sample() = source.sample()
 
     override fun stopCue() {
-        source.stopCue()
+        ++generation
         releaseFocus()
+        source.stopCue()
     }
 
     override fun release() {
+        ++generation
         reportError = {}
-        source.release()
         releaseFocus()
+        source.release()
     }
 
     private fun claimFocus(): Boolean {
         val audio = manager ?: return false
         releaseFocus()
+        val focusTicket = focusEpoch
+        val listener = AudioManager.OnAudioFocusChangeListener { change ->
+            if (change < 0 && focusTicket == focusEpoch && (request != null || legacyListener != null)) {
+                val interrupted = reportError
+                stopCue()
+                interrupted()
+            }
+        }
         if (Build.VERSION.SDK_INT >= 26) {
             val next = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
                 .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
@@ -56,21 +69,23 @@ internal class PodcastClipAudio(context: Context) : FastDictationAudio {
                 .build()
             if (audio.requestAudioFocus(next) != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) return false
             request = next
-            return true
+        } else {
+            @Suppress("DEPRECATION")
+            val result = audio.requestAudioFocus(listener, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
+            if (result != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) return false
+            legacyListener = listener
         }
-        @Suppress("DEPRECATION")
-        val result = audio.requestAudioFocus(listener, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
-        legacyHeld = result == AudioManager.AUDIOFOCUS_REQUEST_GRANTED
-        return legacyHeld
+        return true
     }
 
     @Suppress("DEPRECATION")
     private fun releaseFocus() {
         val old = request
-        val wasLegacy = legacyHeld
+        val legacy = legacyListener
         request = null
-        legacyHeld = false
+        legacyListener = null
+        ++focusEpoch
         if (Build.VERSION.SDK_INT >= 26 && old != null) manager?.abandonAudioFocusRequest(old)
-        if (wasLegacy) manager?.abandonAudioFocus(listener)
+        if (legacy != null) manager?.abandonAudioFocus(legacy)
     }
 }
