@@ -1,14 +1,23 @@
 package com.example.ui.screens
 
-import com.example.ui.ds.GlassPanel
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
@@ -17,32 +26,37 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.domain.registerladder.RegisterLadder
+import com.example.domain.registerladder.RegisterLadderEntry
 import com.example.domain.registerladder.RegisterLevel
+import com.example.domain.registerladder.RegisterQuizItem
+import com.example.ui.ds.AppButton
+import com.example.ui.ds.AppButtonStyle
 import com.example.ui.ds.DaylightColors
-import com.example.ui.ds.DsSpace
+import com.example.ui.ds.DaylightLabel
+import com.example.ui.ds.DaylightPlaces
+import com.example.ui.ds.GlassPanel
+import com.example.ui.ds.Immersive
+import com.example.ui.ds.SonareColor
 import com.example.ui.ds.daylightSerif
-
-/**
- * Register-Leiter screen — Lane H, 2 Dec 2026 (Instinct). UNCOMPILED locally.
- *
- * Two modes: browse the authored ladders, or quiz yourself on which
- * expression fits a register. Content comes from [RegisterLadder.entries].
- */
+import com.example.ui.ds.screenHeading
+import java.util.Locale
 
 internal fun registerLevelLabel(level: RegisterLevel): String = when (level) {
     RegisterLevel.COLLOQUIAL -> "Umgangssprachlich"
@@ -52,199 +66,196 @@ internal fun registerLevelLabel(level: RegisterLevel): String = when (level) {
 
 internal const val REGISTER_PAGE_SIZE = 4
 
+/** Compare the same thought in three registers, then check a choice privately in the same room. */
 @Composable
-fun RegisterLeiterScreen(
-    onBack: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    var quizMode by remember { mutableStateOf(false) }
-
-    LaneHDaylightScreen(
-        kicker = "Register-Leiter",
-        hero = LaneHHero.LADDER,
-        title = if (quizMode) "Welches Wort passt?" else "Drei Leitern, ein Wissen.",
-        subtitle = if (quizMode) "Wähle den Ausdruck, der zum Register passt."
-        else "Dieselbe Sache, dreimal gesagt: locker, neutral, formell.",
-        onBack = onBack,
-        modifier = modifier,
-    ) {
-        if (quizMode) {
-            RegisterQuiz(onExitQuiz = { quizMode = false })
-        } else {
-            // Render ladders in pages: a short first screen keeps the tree small.
-            var visibleCount by remember { mutableIntStateOf(REGISTER_PAGE_SIZE) }
-            RegisterLadder.entries.take(visibleCount).forEach { entry ->
-                var showDetails by remember(entry.concept) { mutableStateOf(false) }
-                GlassPanel {
-                    Text(
-                        text = entry.concept.uppercase(),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = DaylightColors.Cream,
-                    )
-                    RegisterLevel.entries.forEach { level ->
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(DsSpace.md),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Text(
-                                text = registerLevelLabel(level),
-                                style = MaterialTheme.typography.labelMedium,
-                                color = DaylightColors.Ivory.copy(alpha = 0.78f),
-                                modifier = Modifier.weight(0.38f),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                            Text(
-                                text = entry.expressionFor(level),
-                                style = daylightSerif(18.sp),
-                                color = DaylightColors.Ivory,
-                                modifier = Modifier.weight(0.62f),
-                                maxLines = 2,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        }
+fun RegisterLeiterScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
+    val questions = remember { RegisterLadder.fullSpreadEntries() }
+    var quizMode by rememberSaveable { mutableStateOf(false) }
+    var roundsStarted by rememberSaveable { mutableStateOf(false) }
+    var index by rememberSaveable { mutableIntStateOf(0) }
+    var correctCount by rememberSaveable { mutableIntStateOf(0) }
+    var picked by rememberSaveable { mutableStateOf<String?>(null) }
+    val entry = if (quizMode) questions.getOrNull(index) else null
+    val done = quizMode && entry == null
+    val item = entry?.let {
+        val target = if (index == 0) RegisterLevel.FORMAL else RegisterLevel.entries[index % RegisterLevel.entries.size]
+        remember(it.id, index) { requireNotNull(RegisterLadder.quizItem(it.id, target, shuffleSeed = index)) }
+    }
+    val chosen = picked?.takeIf { it in item?.options.orEmpty() }
+    val leave = { if (quizMode) quizMode = false else onBack() }
+    BackHandler(enabled = quizMode, onBack = leave)
+    val compact = LocalDensity.current.fontScale > 1.2f
+    val chapter = rememberSonareCinematicChapter(when {
+        !quizMode -> .24f
+        done -> .96f
+        chosen != null -> .68f + .22f * index / questions.size.coerceAtLeast(1)
+        else -> .44f + .24f * index / questions.size.coerceAtLeast(1)
+    })
+    val pages = rememberSaveableStateHolder()
+    Box(modifier.fillMaxSize()) {
+        EditorialPinnedPracticeRoom("laneh-back", leave, artwork = {
+            Box(Modifier.matchParentSize().statusBarsPadding()) {
+                SonareCinematicBay(chapter, if (compact) 140.dp else 226.dp, if (compact) .52f else .82f,
+                    modifier = Modifier.padding(start = 14.dp, end = 14.dp, top = 42.dp),
+                    photoRes = DaylightPlaces.stuttgartSchillerplatz, surfaceTag = "register-scene",
+                    textLegibilityFade = if (compact) .94f else .81f)
+            }
+        }) {
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+                if (!quizMode) {
+                    pages.SaveableStateProvider("register-shelf") {
+                        RegisterShelf(questions.isNotEmpty(), when {
+                            !roundsStarted -> "Quiz starten"
+                            index >= questions.size -> "Quizergebnis ansehen"
+                            else -> "Quiz fortsetzen"
+                        }, onQuiz = { roundsStarted = true; quizMode = true })
                     }
-                    com.example.ui.ds.AppButton(
-                        text = if (showDetails) "Details ausblenden" else "Details",
-                        onClick = { showDetails = !showDetails },
-                        style = com.example.ui.ds.AppButtonStyle.Tertiary,
-                        tag = "register-details-toggle",
-                        fullWidth = false,
-                    )
-                    if (showDetails) {
-                        Text(
-                            text = entry.note,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = DaylightColors.Ivory.copy(alpha = 0.92f),
-                        )
+                } else key(index) {
+                    val shownIndex = index
+                    val confirm: (() -> Unit)? = when {
+                        done -> leave
+                        item != null && chosen != null -> {
+                            {
+                                if (index == shownIndex && picked == chosen) {
+                                    if (chosen == item.correctOption) correctCount++
+                                    picked = null
+                                    index++
+                                }
+                            }
+                        }
+                        else -> null
+                    }
+                    Column(Modifier.widthIn(max = 620.dp).fillMaxSize().testTag("register-quiz")) {
+                        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())
+                            .padding(start = 21.dp, end = 21.dp, top = 9.dp, bottom = 14.dp),
+                            verticalArrangement = Arrangement.spacedBy(13.dp)) {
+                            if (item != null) {
+                                RegisterTitle("FRAGE ${index + 1} VON ${questions.size}", "Was passt?")
+                                RegisterQuestion(item, chosen) { option ->
+                                    if (index == shownIndex && picked == null) picked = option
+                                }
+                            } else {
+                                RegisterTitle("QUIZ · ERGEBNIS", "Deine Runde")
+                                GlassPanel {
+                                    Text("$correctCount von ${questions.size} passend", style = daylightSerif(27.sp),
+                                        color = SonareColor.TextPrimary, modifier = Modifier.testTag("register-quiz-total"))
+                                    Text("Nur dieses Quiz. Keine Niveauwertung.", style = MaterialTheme.typography.bodyMedium,
+                                        color = SonareColor.TextSecondary)
+                                }
+                                AppButton("Neue Runde", { index = 0; correctCount = 0; picked = null },
+                                    style = AppButtonStyle.Secondary, tag = "register-quiz-restart")
+                            }
+                            RegisterCredits()
+                        }
+                        if (confirm != null) {
+                            Column(Modifier.fillMaxWidth().background(Immersive.Base)
+                                .padding(start = 21.dp, end = 21.dp, top = 8.dp, bottom = 10.dp),
+                                verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                if (item != null) Text(
+                                    if (chosen == item.correctOption) "Richtig." else "Passend wäre: ${item.correctOption}",
+                                    style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
+                                    color = SonareColor.TextPrimary, modifier = Modifier.testTag("register-feedback"),
+                                )
+                                AppButton(when {
+                                    done -> "Zurück zur Leiter"
+                                    index + 1 == questions.size -> "Ergebnis"
+                                    else -> "Weiter"
+                                }, confirm, tag = if (done) "register-quiz-done" else "register-next")
+                            }
+                        }
                     }
                 }
             }
-            if (visibleCount < RegisterLadder.entries.size) {
-                DaylightPrimaryButton(
-                    text = "Mehr Leitern zeigen",
-                    onClick = { visibleCount += REGISTER_PAGE_SIZE },
-                    testTag = "register-show-more",
-                )
-            }
-            DaylightPrimaryButton(
-                text = "Quiz starten",
-                onClick = { quizMode = true },
-                testTag = "register-start-quiz",
-            )
         }
-        // Audit fix (3 Dec 2026, Instinct): the ladder content is marked as
-        // machine-reviewed so nobody reads it as an editor-curated source.
-        Text(
-            text = RegisterLadder.CONTENT_REVIEW_NOTE,
-            style = MaterialTheme.typography.bodySmall,
-            color = DaylightColors.Ivory.copy(alpha = 0.72f),
-            modifier = Modifier.testTag("register-review-note"),
-        )
     }
 }
 
 @Composable
-private fun RegisterQuiz(onExitQuiz: () -> Unit) {
-    val quizEntries = remember { RegisterLadder.fullSpreadEntries() }
-    var index by remember { mutableIntStateOf(0) }
-    var target by remember { mutableStateOf(RegisterLevel.FORMAL) }
-    var picked by remember { mutableStateOf<String?>(null) }
-
-    if (index >= quizEntries.size) {
-        GlassPanel {
-            Text(
-                text = "Geschafft.",
-                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                color = DaylightColors.Ivory,
-            )
-            Text(
-                text = "${quizEntries.size} Registerfragen beantwortet.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = DaylightColors.Ivory.copy(alpha = 0.92f),
-            )
-        }
-        DaylightPrimaryButton(text = "Zurück zur Leiter", onClick = onExitQuiz, testTag = "register-quiz-done")
-        return
+private fun RegisterShelf(quizAvailable: Boolean, quizLabel: String, onQuiz: () -> Unit) {
+    var visibleCount by rememberSaveable { mutableIntStateOf(REGISTER_PAGE_SIZE) }
+    Column(Modifier.widthIn(max = 620.dp).fillMaxSize().verticalScroll(rememberScrollState())
+        .padding(start = 21.dp, end = 21.dp, top = 9.dp, bottom = 24.dp).testTag("register-shelf"),
+        verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        RegisterTitle("REGISTER-LEITER", "Ein Gedanke. Drei Töne.")
+        Text("Locker, neutral oder formell.",
+            style = MaterialTheme.typography.bodyMedium, color = SonareColor.TextSecondary)
+        if (quizAvailable) AppButton(quizLabel, onQuiz, tag = "register-start-quiz")
+        RegisterLadder.entries.take(visibleCount).forEach { entry -> key(entry.id) { RegisterCard(entry) } }
+        if (visibleCount < RegisterLadder.entries.size) AppButton("Mehr Leitern zeigen", { visibleCount += REGISTER_PAGE_SIZE },
+            style = AppButtonStyle.Secondary, tag = "register-show-more")
+        RegisterCredits()
     }
+}
 
-    val entry = quizEntries[index]
-    val item = remember(entry.id, target) {
-        RegisterLadder.quizItem(entry.id, target, shuffleSeed = index)!!
-    }
+@Composable
+private fun RegisterTitle(kicker: String, title: String) {
+    Text(kicker, style = DaylightLabel, color = SonareColor.AccentText)
+    Text(title, style = daylightSerif(39.sp, lineHeightEm = 1.05f), color = SonareColor.TextPrimary,
+        modifier = Modifier.screenHeading())
+}
 
-    GlassPanel {
-        Text(
-            text = "FRAGE ${index + 1} VON ${quizEntries.size}",
-            style = MaterialTheme.typography.labelSmall,
-            color = DaylightColors.Cream,
-        )
-        Text(
-            text = "„${item.concept}“ · ${registerLevelLabel(item.targetLevel)}?",
-            style = daylightSerif(22.sp),
-            color = DaylightColors.Ivory,
-        )
-        item.options.forEach { option ->
-            val isCorrect = option == item.correctOption
-            val showState = picked != null
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 56.dp)
-                    .clip(androidx.compose.foundation.shape.RoundedCornerShape(12.dp))
-                    .background(
-                        when {
-                            showState && isCorrect -> DaylightColors.Hoeren.copy(alpha = 0.16f)
-                            showState && option == picked -> DaylightColors.Sprechen.copy(alpha = 0.16f)
-                            else -> androidx.compose.ui.graphics.Color.White.copy(alpha = 0.06f)
-                        }
-                    )
-                    .clickable(enabled = picked == null, role = Role.Button) { picked = option }
-                    .padding(horizontal = 16.dp)
-                    .testTag("register-option-$option"),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = option,
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = when {
-                        showState && isCorrect -> DaylightColors.Hoeren
-                        showState && option == picked -> DaylightColors.Sprechen
-                        else -> DaylightColors.Ivory
-                    },
-                    modifier = Modifier.weight(1f),
-                )
-                // Colour is never the only signal: a mark plus a spoken state (WCAG 1.4.1).
-                if (showState && (isCorrect || option == picked)) {
-                    Icon(
-                        if (isCorrect) Icons.Rounded.Check else Icons.Rounded.Close,
-                        contentDescription = if (isCorrect) "Richtig" else "Nicht richtig",
-                        tint = if (isCorrect) DaylightColors.Hoeren else DaylightColors.Sprechen,
-                        modifier = Modifier.size(24.dp).testTag("register-mark-$option"),
-                    )
+@Composable
+private fun RegisterCard(entry: RegisterLadderEntry) {
+    var contextOpen by rememberSaveable { mutableStateOf(false) }
+    val fontScale = LocalDensity.current.fontScale
+    GlassPanel(modifier = Modifier.testTag("register-entry-${entry.id}")) {
+        Text(entry.concept.uppercase(Locale.ROOT), style = DaylightLabel, color = SonareColor.AccentText,
+            modifier = Modifier.screenHeading())
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val stacked = fontScale > 1.25f || maxWidth < 340.dp
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(9.dp)) {
+                RegisterLevel.entries.forEach { level ->
+                    val title = @Composable { labelModifier: Modifier ->
+                        Text(registerLevelLabel(level), color = SonareColor.TextSecondary,
+                            style = MaterialTheme.typography.labelLarge, modifier = labelModifier)
+                    }
+                    val phrase = @Composable { phraseModifier: Modifier ->
+                        Text(entry.expressionFor(level), style = daylightSerif(19.sp, lineHeightEm = 1.15f),
+                            color = SonareColor.TextPrimary, modifier = phraseModifier.testTag("register-phrase-${entry.id}-${level.name}"))
+                    }
+                    if (stacked) Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        title(Modifier)
+                        phrase(Modifier)
+                    } else Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Top) {
+                        title(Modifier.weight(.42f))
+                        phrase(Modifier.weight(.58f))
+                    }
                 }
             }
         }
-        if (picked != null) {
-            Text(
-                text = if (picked == item.correctOption) "Richtig." else "Passend wäre: ${item.correctOption}",
-                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
-                color = DaylightColors.Ivory,
-                modifier = Modifier.testTag("register-feedback"),
-            )
+        AppButton(if (contextOpen) "Gebrauch ausblenden" else "Zum Gebrauch", { contextOpen = !contextOpen },
+            style = AppButtonStyle.Tertiary, tag = "register-details-${entry.id}", fullWidth = false)
+        if (contextOpen) Text(entry.note, style = MaterialTheme.typography.bodyMedium, color = SonareColor.TextSecondary,
+            modifier = Modifier.testTag("register-usage-${entry.id}"))
+    }
+}
+
+@Composable
+private fun RegisterQuestion(item: RegisterQuizItem, chosen: String?, onPick: (String) -> Unit) {
+    GlassPanel {
+        Text("„${item.concept}“ · ${registerLevelLabel(item.targetLevel)}?", style = daylightSerif(23.sp, lineHeightEm = 1.12f),
+            color = SonareColor.TextPrimary, modifier = Modifier.screenHeading().testTag("register-question"))
+        item.options.forEach { option ->
+            val correct = chosen != null && option == item.correctOption
+            val wrong = option == chosen && !correct
+            val markColor = if (correct) SonareColor.SuccessText else SonareColor.ErrorText
+            Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).clip(RoundedCornerShape(12.dp))
+                .background(if (correct || wrong) markColor.copy(alpha = .12f) else Immersive.Surface2)
+                .clickable(enabled = chosen == null, role = Role.Button) { onPick(option) }
+                .padding(horizontal = 12.dp, vertical = 9.dp).testTag("register-option-$option"),
+                horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(option, style = MaterialTheme.typography.bodyLarge, color = SonareColor.TextPrimary, modifier = Modifier.weight(1f))
+                if (correct || wrong) Icon(if (correct) Icons.Rounded.Check else Icons.Rounded.Close,
+                    contentDescription = if (correct) "Richtig" else "Nicht richtig", tint = markColor,
+                    modifier = Modifier.size(24.dp).testTag("register-mark-$option"))
+            }
         }
     }
+}
 
-    if (picked != null) {
-        DaylightPrimaryButton(
-            text = if (index + 1 < quizEntries.size) "Weiter" else "Ergebnis",
-            onClick = {
-                index += 1
-                target = RegisterLevel.entries[index % RegisterLevel.entries.size]
-                picked = null
-            },
-            testTag = "register-next",
-        )
-    }
+@Composable
+private fun RegisterCredits() {
+    Text(RegisterLadder.CONTENT_REVIEW_NOTE, color = SonareColor.TextSecondary, style = MaterialTheme.typography.bodySmall,
+        modifier = Modifier.testTag("register-review-note"))
+    Text("Foto: Julian Herzog · CC BY 4.0", color = DaylightColors.Ivory.copy(alpha = .72f), style = MaterialTheme.typography.bodySmall)
 }
