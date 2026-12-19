@@ -1,10 +1,16 @@
 # Project documentation
 
-- **[How to add a feature](HOW-TO-ADD-A-FEATURE.md)** (12 Dec 2026): modules, feature flags (ship off, hidden switch in Profil > Diagnose), tests, merge gate, rollback.
+- **[How to add a feature](HOW-TO-ADD-A-FEATURE.md)** (updated 19 Dec 2026): module boundaries, risk-based feature flags, tests, landing and rollback.
 
 - **[Phase 2 DataStore public API correction](changes/2026-12-02-phase2-preserve-datastore-public-api.md)**: restored DataStore as an API dependency of `:ui-components` because `FocusStageSoundManager.dataStore` is a public `DataStore<Preferences>` property; also removed a duplicate `map` import. This supersedes the earlier dependency-removal note for `:ui-components`.
 
-## Current authoritative status (5 Dec 2026)
+## Active instructions (19 Dec 2026, Instinct)
+
+- [Retired workflows, 19 Dec 2026](instinct/2026-12-19-retired-workflows.md) (history, not runnable guidance).
+- [Repository instructions](../AGENTS.md), [landing and CI](quality/MAIN-LANDING.md), [agent standard](quality/AGENT-STANDARD.md), and [testing](quality/TESTING_STRATEGY.md) are active. Live Git and Actions are the source for the current SHA and verification.
+- Dated status and run records below are historical. They do not prescribe a branch, old machine, quota, workflow, owner decision or release.
+
+## December status records (historical)
 
 - **[App guide, 5 Dec 2026](APP-GUIDE-2026-12-05.md)**, **[current state](CURRENT-STATE-2026-12-05.md)** and **[open items](OPEN-ITEMS-2026-12-05.md)** (5 Dec 2026 (Berlin), Instinct) replace the 3 Dec pages below. Statements below that CI is not running, that a self-hosted runner is used, or that the app is only "dark editorial with a warm paper reading surface" are historical. The 750-entry collocation bank was removed on 4 Dec 2026.
 
@@ -21,7 +27,7 @@
 
 ## Authoritative status as of 1 Dec 2026 (historical)
 
-- **[Current product and implementation truth](CURRENT-STATE-2026-12-01.md)** is the current snapshot: the 1 Dec work order (overhaul directive, reference comparison, 46/46 authentic primary readings) is implemented and pushed, and none of it is build-verified. Read it before relying on older snapshots. [CURRENT-STATE-2026-11-30.md](CURRENT-STATE-2026-11-30.md) stays as the 30 Nov historical record.
+- **[Current product and implementation truth](CURRENT-STATE-2026-12-01.md)** is the snapshot of that date: the 1 Dec work order (overhaul directive, reference comparison, 46/46 authentic primary readings) is implemented and pushed, and none of it is build-verified. Read it before relying on older snapshots. [CURRENT-STATE-2026-11-30.md](CURRENT-STATE-2026-11-30.md) stays as the 30 Nov historical record.
 - **[Gradle build cache in CI](changes/2026-12-01-gradle-build-cache-ci.md)**: `--build-cache` is now explicit on every ci.yml gate invocation and `android-quality.yml` gained `setup-gradle` so its builds persist the cache too (1 Dec 2026, Instinct).
 - **[Why CI is red](quality/ci-fir-dfa-oom-2026-12-01.md)**: the original failure is Kotlin 2.2.10 K2 data-flow memory pressure. A compiler-stability refactor is now in PR #12, extracting independent builders/projections from `DiagnosticController`; current source-size reduction is documented, but the refactor is not build-verified until Android CI finishes. See [P1 compiler refactor status](changes/2026-12-01-diagnostic-controller-compiler-refactor.md).
 
@@ -90,7 +96,7 @@ The app builds with Gradle (`./gradlew :app:assembleDebug`). The repository also
 > preparing Android Studio SDK / Java 17 on the self-hosted runner, and the new UI has not yet
 > received a current emulator + physical-device screenshot review.
 
-## Current state (27 Nov 2026)
+## Historical state (27 Nov 2026)
 
 Repo status: `main` @ `291f323`; the §47.7 Coach-hub and photography batch (DomainHeroes,
 CoachHubScreen, ExploreScreen, TodayJourney, SpeakHomeScreen, SessionPriorityPlanner + tests) is

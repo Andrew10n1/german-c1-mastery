@@ -1,5 +1,7 @@
 # Themes, visuals, and motion
 
+> **Historical theme and implementation notes (19 Dec 2026, Instinct):** The named palette snapshots below are not a live choice list. Use Sonare’s current dark base, scoped skill accents, shared tokens and [visual acceptance](../quality/VISUAL_ACCEPTANCE.md).
+
 ## Update — 30 Nov 2026 (Sonare brand tokens)
 
 - Current dark canvas: Obsidian `#111214`; card surface: Graphite `#252528`; raised surface: `#2B2C2F`; primary signal: Antique Gold `#D2A452`; text: Editorial Paper `#EEE9DF`.

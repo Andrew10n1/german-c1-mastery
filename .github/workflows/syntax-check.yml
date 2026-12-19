@@ -1,11 +1,6 @@
 name: Kotlin syntax precheck
-# 5 Dec 2026, Instinct. Seconds, no Gradle: catches unbalanced braces/parens in changed
-# .kt files before the 5-15 minute CI runs. Catches the extra-brace compile failure
-# seen on feat/defects-1 (6ffff184).
+# 19 Dec 2026 (Instinct): manual syntax screening; local precheck is also supported.
 on:
-  push:
-    branches: ['feat/**', 'fix/**', 'integ/**', 'ci/**']
-    paths: ['**/*.kt', 'scripts/precheck_kotlin.py']
   workflow_dispatch:
 concurrency:
   group: syntax-check-${{ github.ref }}

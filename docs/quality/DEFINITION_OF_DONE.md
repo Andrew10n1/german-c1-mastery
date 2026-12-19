@@ -1,5 +1,7 @@
 # Definition of Done
 
+19 December 2026 (Instinct). Use the applicable checks below and the canonical [landing and CI procedure](MAIN-LANDING.md), not dated workflow directions.
+
 A task is complete only when all applicable criteria have evidence. A checkbox without evidence is not proof. Report each criterion as **Verified**, **Implemented but not verified**, **Blocked**, or **Not implemented**.
 
 ## Requirement
@@ -64,21 +66,15 @@ A screen rendering, successful compilation, existence of a class, or a test adde
 
 ## Product-Wide Art Direction Acceptance (Owner Visual Reference)
 - [ ] Premium cinematic/editorial visual direction is consistently present across all major app hubs, activities, readers/players, dialogs, and states, not just showcase media screens.
-- [ ] Dark foundation, accents, typography, imagery, composition, depth, motion and spacing form a coherent Ä identity without copying the reference or forcing identical layouts.
+- [ ] Dark foundation, accents, typography, imagery, composition, depth, motion and spacing form a coherent Sonare identity without copying the reference or forcing identical layouts.
 - [ ] Screens are purpose-built. Generic Material/card/dashboard templates are not the final art direction.
 - [ ] Visual learning graphics are accurate and instructional; no decorative filler or fake data visualizations.
-- [ ] Complete journeys across HEUTE, ENTDECKEN, ÜBEN, COACH and PROFIL have been visually inspected, with the weakest surface identified and improved.
+- [ ] Complete journeys across Heute, Entdecken, Studio and Bibliothek, plus contextual Coach, Profil and Fortschritt have been visually inspected, with the weakest surface identified and improved.
 
-## Merging to main (2 Dec 2026, Instinct, owner directive)
-- [ ] Rebase the change onto current main before every merge; no merge commits over stale bases.
-- [ ] CI (ci.yml full gate: unit tests, R8, lint) and the screenshot gate are green on the exact commit that lands on main - a green run on an older SHA is not proof for the merge commit.
-- [ ] If main moved since the last green run, rebase and rerun before merging.
+## Landing and reviewing changed surfaces
 
-## Five-test gate for every screen (2 Dec 2026, Instinct; audit G16)
-Every screen or flow that changes on main passes the spec's five tests before it counts as done. Record the result in the PR or commit note, dated and signed by the reviewer.
-- [ ] Art direction: matches the governing art direction (palette, type, no decorative gradient or glow).
-- [ ] Learning purpose: the screen helps the learner learn something specific, and says so by what it shows.
-- [ ] Hierarchy: one dominant element, readable order, nothing competing with it.
-- [ ] Originality: purpose-built layout, not a generic card or dashboard template.
-- [ ] Execution: device screenshots (or the screenshot gate output) placed beside the reference images, with differences named.
-A screen that fails any test is not merged. Passing screenshot tests only proves rendering, not these five tests.
+- Follow [Landing and CI](MAIN-LANDING.md) on the exact candidate; keep one concise evidence note. No separate screenshot workflow, pull request or routine signature gate. Visual evidence is still required for relevant changes.
+- Art direction: dark Sonare identity, current scoped palette, typography and purposeful depth; no decorative filler or copied reference.
+- Learning purpose: the experience helps the learner do something specific and shows the result honestly.
+- Hierarchy and originality: a readable dominant focus and a layout made for the activity rather than a generic template.
+- Execution: realistic rendered states and actual motion/interaction when material. Comparison shots or clips are useful when they answer the question; they are not substitutes for a working path. Keep functional and visual conclusions separate.

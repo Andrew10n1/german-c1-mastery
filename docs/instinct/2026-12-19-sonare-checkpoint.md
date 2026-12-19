@@ -1,5 +1,7 @@
 # Sonare development handoff
 
+> **History note (19 Dec 2026, Instinct):** This is the earlier checkpoint, not a statement of present branch/visibility or a current landing procedure. Use [landing and CI](../quality/MAIN-LANDING.md); preserve the private-data and artifact boundaries regardless of source visibility.
+
 2026-12-19 · Instinct
 
 ## What is ready to resume
@@ -20,4 +22,4 @@ Exact startup source distinguishes three states. The startup skeleton has no imm
 
 - Require the full official CI and official RC smoke on the exact final code commit, including `RESULT: PASS` and notes in `emulator-smoke/rc_verdict.txt`. Follow the existing rollback-branch and fast-forward rules for `main`. Doc-only changes still require green CI on the exact candidate.
 - Walk actual first open, normal navigation, sustained use, motion and accessibility, failure and return states, and the daily listen → mic → supported or limited result → restart → next route on the final commit. A real cloud-emulator interaction walk is acceptable; a host test or successful install is not a substitute. Compare motion and interaction with both supplied references, without copying their assets or branding.
-- Watch mode with sentence mining and Anki import are not part of acceptance. Do not expand those paths as follow-up to this checkpoint. Keep the repository private. Leave the actual private photos on the device and do not put them in source, CI, artifacts, builds or hosting.
+- Watch mode with sentence mining and Anki import are not part of acceptance. Do not expand those paths as follow-up to this checkpoint. The earlier checkpoint recorded a private-repository preference; it does not record current visibility or authorize a change. Keep app distribution private. Leave the actual private photos on the device and do not put them in source, CI, artifacts, builds or hosting.

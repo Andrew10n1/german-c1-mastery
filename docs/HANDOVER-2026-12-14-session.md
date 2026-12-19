@@ -1,5 +1,7 @@
 # Handover, 14 Dec 2026 (Claude Code session, product work after the landing run)
 
+> **Historical handover (19 Dec 2026, Instinct):** The SHAs, queues, physical-device comments and commands below record that session. Do not execute them as current instructions; follow [landing and CI](quality/MAIN-LANDING.md) and current owner scope.
+
 Read `CLAUDE.md` and `AGENTS.md` first; they are binding. This file says what this session landed, what is
 in flight, what is not done, and how to continue. Everything here was checked against GitHub on 14 Dec 2026,
 about 11:45 UTC. Nothing here was run on a phone: all evidence is CI and the x86_64 API 34 emulator smoke.

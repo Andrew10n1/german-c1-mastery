@@ -1,25 +1,9 @@
 name: Android CI
 
-# Everyday gate. Markdown-only changes skip it (docs/qa/*.json and other data files
-# that unit tests read are NOT ignored). Any code, resource, build, script or
-# workflow change still runs it. Superseded runs on the same ref are cancelled
-# (see concurrency below).
-# Runs on GitHub-hosted ubuntu-latest (16 GB RAM) since 30 Nov 2026: the owner's
-# desktop must not build anymore, and his account's hosted Actions minutes are
-# fully discounted (9,730 Linux min in Nov 2026 at net $0 per billing API).
-# The 16 GB runner also clears the Kotlin FIR heap ceiling that OOMed both the
-# desktop (4g in-process) and Codemagic's 8 GB M2 (5g daemon).
-#
-# Split into parallel jobs on 1 Dec 2026. One job used to run everything in
-# sequence, so nothing could start until :app:compileDebugKotlin finished: on run
-# 46598191754 that single task took 17m48s and every other task was already
-# FROM-CACHE, yet unit tests, lint and the R8 benchmark gate still queued behind
-# it. Each job now gets its own runner, its own timeout, and only the work it
-# owns. Minutes are free for this public repository, so the extra runners cost
-# nothing while the wall clock becomes "compile + slowest branch" instead of the
-# sum. Per-job heap and worker counts stay conservative: gradle.properties keeps
-# the memory-constrained local defaults, and each job overrides only what it
-# needs on its own 16 GB runner.
+# 19 Dec 2026 (Instinct): the main push check is a regression signal. Before
+# landing, dispatch full CI once against the exact candidate. Markdown-only
+# pushes skip this routine trigger, not an explicitly required pre-merge run.
+# Standard hosted capacity is used; confirm entitlement and cost before dispatch.
 on:
   # Push trigger on main (2 Dec 2026, Instinct, owner directive): every pushed
   # main commit gets the gate without a manual dispatch. Markdown-only pushes
@@ -29,15 +13,14 @@ on:
       - main
     paths-ignore:
       - '**/*.md'
-  pull_request:
-    branches:
-      - main
-    paths-ignore:
-      - '**/*.md'
   workflow_dispatch:
     inputs:
       full:
-        description: 'Full gate: also run Android lint and the macrobenchmark R8 job (release-relevant). Default: fast gate (scripts + changed-module tests).'
+        description: 'Run the official full gate: scripts, all unit shards, lint, size/dex and R8.'
+        type: boolean
+        default: false
+      diagnostic_artifacts:
+        description: 'Leave off for the full gate; reviewed reports/cache require separate authorization on a private repository.'
         type: boolean
         default: false
 
@@ -189,7 +172,7 @@ jobs:
           # commit; a multi-commit branch or a squash merge silently under-selected
           # modules (batch 9 merged with the app suite never run). Now: full=true
           # always forces the full gate, pushes diff the event's before-sha, and
-          # dispatches/PRs diff the merge-base with origin/main (fetched here, the
+          # manual dispatches diff the merge-base with origin/main (fetched here, the
           # job checks out with fetch-depth 2). Empty diff stays the safe direction:
           # it selects the full module gate.
           files=""
@@ -314,7 +297,7 @@ jobs:
       # Shared compiled output (1 Dec 2026, Instinct): the lint job reuses this
       # run's task-output build cache instead of recompiling :app's debug variant.
       - name: Share Gradle build cache with downstream jobs
-        if: success() && matrix.shard == 1
+        if: success() && matrix.shard == 1 && inputs.diagnostic_artifacts && github.event.repository.private
         uses: actions/upload-artifact@v4
         with:
           name: gradle-build-cache-${{ github.run_id }}
@@ -327,7 +310,7 @@ jobs:
         run: python3 scripts/ci_diagnose.py --output build/ci-diagnostics --results app/build/test-results/testDebugUnitTest
 
       - name: Upload CI diagnostics
-        if: always()
+        if: always() && inputs.diagnostic_artifacts && github.event.repository.private
         uses: actions/upload-artifact@v4
         with:
           name: ci-diagnostics-unit-tests-${{ matrix.shard }}
@@ -370,7 +353,7 @@ jobs:
           key: ${{ steps.m2cache.outputs.cache-primary-key }}
 
       - name: Upload test reports
-        if: always()
+        if: always() && inputs.diagnostic_artifacts && github.event.repository.private
         uses: actions/upload-artifact@v4
         with:
           name: test-reports-${{ matrix.shard }}
@@ -380,7 +363,7 @@ jobs:
           if-no-files-found: warn
 
       - name: Upload Gradle profile
-        if: always() && matrix.shard == 1
+        if: always() && matrix.shard == 1 && inputs.diagnostic_artifacts && github.event.repository.private
         uses: actions/upload-artifact@v4
         with:
           name: gradle-profile-${{ matrix.shard }}
@@ -389,7 +372,7 @@ jobs:
 
   lint:
     name: Android lint
-    if: github.event_name == 'pull_request' || inputs.full
+    if: inputs.full
     needs: unit-tests
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -410,6 +393,7 @@ jobs:
         # (upload uses if-no-files-found: ignore); lint then compiles without
         # the shared cache instead of failing on the download.
         continue-on-error: true
+        if: inputs.diagnostic_artifacts && github.event.repository.private
         uses: actions/download-artifact@v4
         with:
           name: gradle-build-cache-${{ github.run_id }}
@@ -443,7 +427,7 @@ jobs:
         run: python3 scripts/ci_diagnose.py --output build/ci-diagnostics
 
       - name: Upload CI diagnostics
-        if: always()
+        if: always() && inputs.diagnostic_artifacts && github.event.repository.private
         uses: actions/upload-artifact@v4
         with:
           name: ci-diagnostics-lint
@@ -451,7 +435,7 @@ jobs:
           if-no-files-found: warn
 
       - name: Upload lint reports
-        if: always()
+        if: always() && inputs.diagnostic_artifacts && github.event.repository.private
         uses: actions/upload-artifact@v4
         with:
           name: lint-reports
@@ -463,7 +447,7 @@ jobs:
 
   benchmark:
     name: Macrobenchmark R8 gate
-    if: github.event_name == 'pull_request' || inputs.full
+    if: inputs.full
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -491,7 +475,7 @@ jobs:
         run: python3 scripts/ci_diagnose.py --output build/ci-diagnostics
 
       - name: Upload CI diagnostics
-        if: always()
+        if: always() && inputs.diagnostic_artifacts && github.event.repository.private
         uses: actions/upload-artifact@v4
         with:
           name: ci-diagnostics-benchmark
@@ -543,7 +527,7 @@ jobs:
         run: python3 scripts/perf_gate.py app/build/outputs/apk/personal/app-personal.apk --baselines docs/qa/perf-baselines.json --summary "$GITHUB_STEP_SUMMARY" --out build/perf-measured.json
 
       - name: Upload measured numbers
-        if: always()
+        if: always() && inputs.diagnostic_artifacts && github.event.repository.private
         uses: actions/upload-artifact@v4
         with:
           name: perf-measured

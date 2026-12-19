@@ -1,16 +1,14 @@
-# How to add a feature to Sonare (12 Dec 2026)
+# How to add a feature to Sonare
 
-A short path from idea to main without breaking the app Andrés uses every day. The binding rules stay in
-`AGENTS.md`, `docs/quality/AGENT-STANDARD.md` and `CLAUDE.md`; this page puts them in working order.
+19 December 2026 (Instinct). Use the single [landing procedure](quality/MAIN-LANDING.md).
+
+A short path from idea to main without breaking the learner’s daily app. The current rules are in
+[AGENTS.md](../AGENTS.md) and the [agent standard](quality/AGENT-STANDARD.md); this page puts them in working order.
 
 ## 1. Before you write code
 
-- Check the owner rules in `CLAUDE.md`: free only, no unlabelled AI-written learner content
-  ("modellgeschätzt" label when model-drafted), private distribution, violet-only art direction.
-- Search for an existing implementation first (`grep -rn`). Sonare is large; most "new" features have a half
-  of themselves somewhere already.
-- Write two or three acceptance criteria you can observe on a screen or in a test.
-- Make a branch from current `origin/main`. One feature per branch. Do not stack branches on unmerged work.
+- Read the current [root rules](../AGENTS.md), applicable product requirements and existing implementation. Preserve the free, private distribution, source/AI review and current dark design requirements.
+- Name the visible outcome and the important failure/return cases. Check live main and concurrent ownership. Use an isolated candidate when needed; use no routine pull requests or unapproved remote refs.
 
 ## 2. Where code goes
 
@@ -31,10 +29,9 @@ Dependencies point one way: `app` → `ui-*` → `audio-app` → `domain-*` / `d
 Compose notes: query `clickable` children with `useUnmergedTree = true`; keep code API-24 safe (no
 `java.time` without the existing desugaring patterns).
 
-## 3. Ship it switched off: feature flags
+## 3. Use feature flags when there is a rollout or approval boundary
 
-New user-visible features land behind a switch, default **off**, so main stays safe while the feature
-matures. The mechanism is `app/src/main/java/com/example/FeatureFlags.kt`.
+A risky, experimental or approval-bound path can land default **off**. Do not flag ordinary fixes just for ceremony. The mechanism is `app/src/main/java/com/example/FeatureFlags.kt`.
 
 1. Add an entry to `enum class Feature`:
    ```kotlin
@@ -50,14 +47,13 @@ matures. The mechanism is `app/src/main/java/com/example/FeatureFlags.kt`.
    If the feature has its own route, also guard the route in `MainActivity` the way the exam routes are
    guarded, so a stray `navigate()` cannot reach it.
    Put the route in its own file as `fun NavGraphBuilder.<feature>Route(...)` with plain lambdas for what it needs
-   (see `SchnellHoerenRoute.kt`) and call it from the NavHost in one line. `MainActivity.kt` is 2,100 lines and every
-   branch edits it, so keeping new routes out of it avoids merge conflicts.
+   (see `SchnellHoerenRoute.kt`) and call it from the NavHost in one line. Keep route ownership explicit so independent work does not have to edit the same wiring unnecessarily.
 3. In tests, use `FeatureFlags.override(Feature.MY_FEATURE, true)` and `FeatureFlags.resetOverrides()` in
    teardown. Test both states: off shows nothing, on works.
 4. To try it on the phone: Profil, scroll to "Diagnose", tap the heading **seven times**. The section
    "Versteckte Funktionen" appears with one An/Aus switch per feature. The choice stays on that device only.
-5. To release it to everyone: a later, reviewed change sets `defaultOn = true` (and goes through the gate).
-   Once it has been on for a while, delete the flag and its checks in their own small change.
+5. To enable an approved feature by default: a later, reviewed change sets `defaultOn = true` and goes through the gate. This is not permission to distribute an APK.
+   Retire the flag only after explicit rollout/stability review and preserve device settings and deliberate exclusions.
 
 Worked example: the exams. `ExamFeature.enabled` is now an alias for `Feature.EXAMS` (default off since
 7 Dec), so the Studio "Prüfung" tile and Fortschritt "Prüfungstraining" can be switched on from the hidden
@@ -70,36 +66,19 @@ with their own prefs file, see `SessionLengthPrefs.kt`).
 
 - Robolectric unit tests under `app/src/test/...` with `@RunWith(SonareRobolectricTestRunner::class)`.
   Test what the learner sees and what is stored, not private functions. See `docs/quality/TESTING_STRATEGY.md`.
-- Screenshot ("shot") tests for new screens; look at them with the `visual-preview` skill (cloud sessions
-  have no Android SDK, so you compile and test through CI).
-- Changing a visible string, tag, dock label, Studio tile or the "Weiter" button? Update
-  `tools/emulator/rc_walk.py` in the same change, or RC smoke goes red. A feature that is off by default does
-  not change what the smoke walk sees.
-- Never weaken, skip or delete a test to get green. Never add entries to a lint baseline file.
+- Use relevant visual evidence, including real emulator interaction for motion, accessibility and material route checks. Host screenshots can be useful, but a frozen render is not motion or navigation proof.
+- Update `tools/emulator/rc_walk.py` or related selectors only if the changed behavior, rendered label or state is part of the actual walk. Never weaken, skip or delete a test to force green, or add lint baseline entries.
 
-## 5. The merge gate (every merge to main)
+## 5. Merge
 
-Skills `ci-dispatch` and `sonare-merge-gate` hold the exact commands.
-
-1. Pin the tip sha of your branch. Any new commit restarts the gate.
-2. Full Android CI on that sha with `full=true` (4 unit shards, lint, APK size/dex, R8). Known flaky reds
-   (Maven/Robolectric 429, config-cache 21 s, runner cancel, NDK EOF) clear with rerun-failed-jobs.
-3. RC smoke (emulator walk, about 35 min) green on the same sha.
-4. Rollback point: push current main to a branch `rollback-pre-<name>` (tag pushes are refused from cloud
-   sessions). Never delete rollback branches or tags.
-5. Fast-forward main to your tip, one merge at a time. `git merge-base --is-ancestor origin/main <tip>` must
-   hold; if main moved, merge main into your branch and run the gate again. Never force-push main.
-
-When several sessions work at once, one coordinator hands out merge slots; ask before you push to main.
+Follow the [exact landing procedure](quality/MAIN-LANDING.md). One authorized coordinator serializes the verified rollback and fast-forward; no routine extra approval or PR ritual. Record the actual CI and required RC result on the candidate SHA.
 
 ## 6. If something goes wrong after a merge
 
 - A flagged feature misbehaves: switch it off on the device (hidden section) or set `defaultOn = false`.
-- Main itself is broken: fast-forward is not possible backwards, so revert the merge with `git revert` on a
-  branch and send that through the gate. The `rollback-pre-<name>` branch shows the exact pre-merge state and
+- Main itself is broken: create a reviewed `git revert` candidate from current main and send it through the gate. The `rollback-pre-<name>` branch shows the exact pre-merge state and
   is where an APK can be rebuilt from in an emergency. Do not reset or force-push main.
 
 ## 7. Done means
 
-Emulator-verified on the exact commit (RC smoke), screens looked at, honest labels, and a short note: what
-changed, which runs prove it (ids and sha), what is still unverified (for example "needs a real-phone check").
+Show the implemented behavior, actual relevant visual/device evidence and exact run IDs with the SHA. State what's still unverified. A suitable cloud emulator counts for the interactions it actually proved; a hardware-only claim still needs hardware evidence.

@@ -1,10 +1,12 @@
 # Visual Learning and Premium UX Acceptance
 
+19 December 2026 (Instinct). This is the current visual bar. Historic results below are not an assessment of current main.
+
 This is a mandatory acceptance gate for every user-facing learning screen, activity, and significant UI change. It supplements—not replaces—behavioral acceptance and test evidence.
 
 ## Product requirement
 
-Ä is a **premium, visual-first German learning experience**. Visual teaching, distinctive art direction, graphics, interaction, motion, and feel are product capabilities, not decorative polish. The visual quality must be sustained in actual use, not limited to showcase screenshots.
+Sonare is a **premium, visual-first German learning experience**. Visual teaching, distinctive art direction, graphics, interaction, motion, and feel are product capabilities, not decorative polish. The visual quality must be sustained in actual use, not limited to showcase screenshots.
 
 ## Visual learning
 
@@ -15,25 +17,25 @@ This is a mandatory acceptance gate for every user-facing learning screen, activ
 
 ## Art direction and UI
 
-- Use Ä's documented design system and four dark accent themes consistently.
+- Use Sonare's current dark design system and scoped accents consistently.
 - Material 3 is a technical component foundation, not the final art direction.
 - Screen composition, hierarchy, typography, spacing, density, imagery, contrast, iconography, and color must be deliberate and recognizable.
 - Each activity has its own interface and interaction model. Do not force reading, listening, speaking, writing, grammar, vocabulary, story, retrieval, and feedback into a single generic template.
 - Avoid repetitive card grids, nested cards, dashboard overload, arbitrary gradients, meaningless stats, filler graphics, generic AI-app layouts, and unnecessary decoration.
 - One dominant focus and at most one primary action per screen, unless the task's interaction model genuinely requires otherwise.
-- Motion is purposeful, restrained, responsive, and non-obstructive. Respect accessibility and avoid animation during focused reading unless explicitly needed.
+- Motion is purposeful, restrained, responsive, and non-obstructive. Verify it with actual interaction where material; still images alone do not prove it. Respect reduced motion and avoid motion during focused reading unless it has a real purpose.
 - Include and inspect relevant states: default, selection, reveal, correct/incorrect, hint, loading, processing, success, empty, error, disabled, resume, and interruption.
 
 ## Acceptance checklist
 
 - [ ] Clear purpose and visual hierarchy; dominant focus is obvious.
-- [ ] Design is distinctive, intentional, and aligned with Ä's identity, not generic.
+- [ ] Design is distinctive, intentional, and aligned with Sonare's identity, not generic.
 - [ ] Layout is designed for this activity, not copied without justification.
 - [ ] Meaningful, accurate, high-quality visual teaching is used where it adds value.
 - [ ] Typography, spacing, alignment, contrast, density, and readability are reviewed.
 - [ ] Interaction states and feedback are complete and coherent.
 - [ ] Transitions and motion feel polished and purposeful.
-- [ ] Supported screen sizes, font scaling, dark themes, and accessibility are considered.
+- [ ] Supported screen sizes, font scaling, dark surfaces, and accessibility are considered.
 - [ ] No clipping, overflow, awkward whitespace, or visual clutter.
 - [ ] Rendered screenshots/visual evidence at realistic dimensions have been inspected where feasible.
 - [ ] The complete user journey is cohesive, not just isolated screens.
@@ -55,11 +57,11 @@ A screen that works but fails visual acceptance is not product-complete. Never m
 - [ ] Typography, artwork, motion, hierarchy, spacing, states, and responsive behavior are visually reviewed at realistic sizes.
 - [ ] Contextual learning tools preserve playback/reading position, selection context, and continuity.
 - [ ] Audio/video controls, captions/transcripts, synchronization (when supported), buffering, interruption, recovery, and fallback behaviors are tested.
-- [ ] Accessibility behavior is reviewed (the reduced-motion feature was removed 2 Dec 2026, Instinct — full motion always).
+- [ ] Accessibility behavior is reviewed, including reduced motion and controls that remain usable through transitions.
 - [ ] Rendered evidence is inspected. A default web view/player or static mock does not pass.
  
 ## Product-Wide Premium Experience Review
-- [ ] Ä has a distinctive recognizable visual/interaction identity; this does not look like a generic Android/Material template or clone.
+- [ ] Sonare has a distinctive recognizable visual/interaction identity; this does not look like a generic Android/Material template or clone.
 - [ ] Premium craft: typography, hierarchy, composition, spacing, color, imagery, motion, micro-interactions, control feedback, and state transitions are intentional and refined.
 - [ ] Visuals teach when used: diagrams, sentence architecture, grammar transformations, maps, comparisons, illustrations, and interactive models improve comprehension rather than decorate.
 - [ ] Immersive learning: reading, audio, video, transcripts, conversation, and practice flow together without fragmented feature feel.
@@ -68,14 +70,14 @@ A screen that works but fails visual acceptance is not product-complete. Never m
 - [ ] Whole-app review covers all navigation hubs and core learning journeys; the weakest experience is identified and improved.
 - [ ] Actual rendered evidence is inspected. Code review or static mockups alone are insufficient.
 
-## Owner Reference: Premium Cinematic Editorial Direction Across Ä
+## Owner Reference: Premium Cinematic Editorial Direction Across Sonare
 - [ ] The reference's visual principles are applied app-wide: premium cinematic editorial composition, dark foundations, sophisticated typography, atmospheric but purposeful imagery, controlled accents, depth, polished motion and intentional spacing.
-- [ ] Coverage includes HEUTE, ENTDECKEN, ÜBEN, COACH, PROFIL, activities, navigation, onboarding, dialogs, supporting flows and all meaningful states, not only article/audio/video players.
-- [ ] Each surface has its own purpose-built layout and personality while remaining unmistakably part of Ä. No one-size-fits-all layout, generic Material/card stack or copied reference screen.
+- [ ] Coverage includes Heute, Entdecken, Studio, Bibliothek, contextual Coach and Profil, activities, navigation, onboarding, dialogs, supporting flows and all meaningful states, not only article/audio/video players.
+- [ ] Each surface has its own purpose-built layout and personality while remaining unmistakably part of Sonare. No one-size-fits-all layout, generic Material/card stack or copied reference screen.
 - [ ] Visuals are instructional and accurate where they teach; visual decoration, fake data and meaningless charts are rejected.
 - [ ] Whole-app journey review identifies and fixes the weakest visual/UX surface; evidence includes realistic rendered states, not code-only inspection.
 
-## Current status — 27 Nov 2026 (evening)
+## Historical status — 27 Nov 2026 (evening)
 
 The matrix above is the gate, not a record of passing it. Current state by the status vocabulary
 in "Status reporting":

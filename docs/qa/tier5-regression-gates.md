@@ -1,4 +1,6 @@
-# Tier 5 regression gates
+# Tier 5 regression checks and historical evidence
+
+19 December 2026 (Instinct). The learning-loop invariants remain useful. Visual baselines and live AI goldens are scoped diagnostics, not routine merge gates. A live golden requires material scope and an approved free route; redact results and do not conflate model agreement with teacher review. The [exact landing gate](../quality/MAIN-LANDING.md) is authoritative.
 
 
 ## Update — 29 Nov 2026 (docs sweep W8, HEAD `373cb4f5`)

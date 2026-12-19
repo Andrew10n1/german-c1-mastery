@@ -1,12 +1,7 @@
 name: Android quality
 
-# Heavy gate: runs for release candidates only (release/** branches, v* tags) or
-# manually. Everyday changes are covered by Android CI. A release candidate is
-# NOT ready until this workflow has passed on the exact commit being released;
-# skipped is not passed.
-# Runs on GitHub-hosted ubuntu-latest (16 GB RAM) since 30 Nov 2026: the owner's
-# desktop must not build anymore, and hosted minutes on his account are fully
-# discounted with a $0 budget + usage blocked (verified via live billing reads).
+# 19 Dec 2026 (Instinct): manually scoped quality diagnostics on a standard hosted runner.
+# This is not a push/tag trigger or a substitute for the exact official CI/RC gate.
 on:
   workflow_dispatch:
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """PostToolUse hook: after an edit to a .kt file, run scripts/precheck_kotlin.py on it.
 
-Cloud sessions have no Android SDK, so a bracket slip otherwise surfaces only in a 5-minute CI compile.
+19 December 2026 (Instinct): this is a fast local balance check, not a Kotlin compile.
 Exit 2 feeds the message back to Claude so it fixes the file at once. Silent on success."""
 import json, os, subprocess, sys
 

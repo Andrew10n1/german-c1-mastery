@@ -1,5 +1,7 @@
 # German C1 Mastery — The Experience Design
 
+> **Historical design reference (19 Dec 2026, Instinct):** Keep the useful visual principles; the current owner-approved references, Sonare route map, accents and [visual acceptance](../quality/VISUAL_ACCEPTANCE.md) take precedence over older surface details.
+
 ## Current implementation reality — 30 Nov 2026
 
 This direction remains the visual target, not a declaration of completed redesign. The app shell is now Heute / Entdecken / Studio / Bibliothek. Studio owns skill entry points; Bibliothek owns saved items. The current source changes are incremental: Heute cover framing/spacing, Entdecken masthead composition, Studio photographic sizing/copy, Bibliothek copy, Article Reader label, Session Player stage/waveform sizing, and app-shell dock visibility. These have not received a full Kotlin build or fresh physical-device screenshot review.

@@ -1,17 +1,8 @@
 name: Compile check (GitHub-hosted)
-# Builds a debug APK on GitHub-hosted runners, on demand or for matching pushes.
-# Android CI runs its separate test gate; concurrency cancels superseded runs
-# of this compile workflow on the same ref, not runs of Android CI.
+# 19 Dec 2026 (Instinct): manual, focused build screening. Not the merge gate.
+# No APK/log uploads or external status callback. Android CI remains separate.
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
-      - 'feat/**'
-      - 'fix/**'
-      - 'integ/**'
-    paths-ignore:
-      - '**/*.md'
 concurrency:
   group: compile-check-${{ github.ref }}
   cancel-in-progress: true
@@ -46,18 +37,9 @@ jobs:
           ./gradlew assembleDebug --no-daemon -Dorg.gradle.workers.max=2 \
             -Dorg.gradle.jvmargs="-Xmx4g -XX:MaxMetaspaceSize=768m" \
             -Pkotlin.compiler.execution.strategy=in-process -Pkotlin.incremental=false 2>&1 | tee /tmp/build.log
-      - name: Report result
+      - name: Record compile status
         if: always()
+        env:
+          COMPILE_JOB_STATUS: ${{ job.status }}
         run: |
-          SHA=$(git rev-parse --short HEAD)
-          if [ "${{ job.status }}" = "success" ]; then
-            echo "GH BUILD OK $SHA" | curl -s -d @- https://ntfy.sh/sonare-ci-955e0c374a1ad6e6 || true
-          else
-            { echo "GH BUILD FAILED $SHA"; grep -E '^e: |FAILURE|What went wrong' -A2 /tmp/build.log | head -c 3500; } | curl -s -d @- https://ntfy.sh/sonare-ci-955e0c374a1ad6e6 || true
-          fi
-      - uses: actions/upload-artifact@v4
-        if: success()
-        with:
-          name: app-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
-          retention-days: 3
+          printf 'Compile check (%s): %s\n' "$GITHUB_SHA" "$COMPILE_JOB_STATUS" >> "$GITHUB_STEP_SUMMARY"
