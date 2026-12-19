@@ -5,6 +5,16 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeLeft
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
@@ -14,11 +24,14 @@ import com.example.data.curriculum.LeseSource
 import com.example.data.curriculum.LeseText
 import com.example.data.curriculum.LesetexteLibrary
 import com.example.ui.theme.GermanC1Theme
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 
 /** Originaltexte reader (7 Dec 2026): editorial header, progress through the text, kept controls. */
 @RunWith(SonareRobolectricTestRunner::class)
@@ -63,7 +76,7 @@ class LesetexteReaderTest {
         val answers = mutableListOf<Boolean>()
         openLibrary(libraryOf(realParagraphs)) { _, _, ok -> answers += ok }
         compose.onNodeWithTag("lesetexte_reader").performScrollToIndex(3)
-        compose.onNodeWithTag("article_exercises_note").assertTextContains("ohne KI", substring = true)
+        compose.onNodeWithTag("article_exercises_note").assertTextContains("Ohne KI", substring = true)
         compose.onNodeWithTag("article_exercises_start").performClick()
         compose.waitForIdle()
         compose.onNodeWithTag("lesetexte_reader").performScrollToIndex(3)
@@ -112,4 +125,84 @@ class LesetexteReaderTest {
         compose.onNodeWithTag("lesetexte_size_down").performClick()
         compose.onNodeWithTag("lesetexte_paragraph_0").assertExists()
     }
+
+    @Test
+    @Config(qualifiers = "w320dp-h780dp-xxhdpi")
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    fun backPreservesTheSelectedGenreAndBothShelfScrollPositions() {
+        fun item(id: String, genre: String) = LeseText(
+            id = id, title = "Originaltext $id", author = "Erika Beispiel", year = 1911,
+            genre = genre, register = "", note = "", source = LeseSource("Wikisource",
+                "https://example.invalid/$id", "Gemeinfrei", "Erika Beispiel, 1911", "2026-12-07"),
+            wordCount = 540, paragraphs = listOf(para),
+        )
+        val genres = listOf("Essay und längere Betrachtung", "Glosse und Kommentar", "Rede und Vortrag",
+            "Reisebericht mit Zeitzeugnis", "Wissenschaftsprosa im Original")
+        val lib = LesetexteLibrary(genres.flatMap { genre -> (1..7).map { item("$genre-$it", genre) } },
+            LeseLabels("Echte Texte", "", ""))
+        compose.setContent {
+            val density = LocalDensity.current
+            CompositionLocalProvider(LocalDensity provides Density(density.density, 2f)) {
+                GermanC1Theme { LesetexteScreen(onBack = {}, library = lib) }
+            }
+        }
+        val genre = lib.genres.last()
+        val genresRow = compose.onNodeWithTag("lesetexte_genres", useUnmergedTree = true).performScrollTo()
+        fun scrollRange() = genresRow.fetchSemanticsNode().config[SemanticsProperties.HorizontalScrollAxisRange]
+        fun filterOffset() = scrollRange().value()
+        assertTrue("the genre fixture must overflow, max=${scrollRange().maxValue()}", scrollRange().maxValue() > 0f)
+        repeat(3) { genresRow.performTouchInput { swipeLeft(durationMillis = 400) } }
+        compose.waitForIdle()
+        assertTrue("the genre rail must actually scroll", filterOffset() > 0f)
+        val chip = compose.onNodeWithTag("lesetexte_genre_$genre").performScrollTo().assertIsDisplayed()
+        val beforeSize = chip.fetchSemanticsNode().size
+        assertTrue("the whole longest genre can fit in one viewport", beforeSize.width <= genresRow.fetchSemanticsNode().size.width)
+        chip.performClick().assertIsSelected()
+        assertEquals("selection does not resize the rail's hit target", beforeSize, chip.fetchSemanticsNode().size)
+        val x = filterOffset()
+        railFrame("02-complete-genre-at-200")
+        assertTrue("selecting a visible filter must not rewind its rail", x > 0f)
+        val shelf = compose.onNodeWithTag("lesetexte_list")
+        fun shelfOffset() = shelf.fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].value()
+        val targetTag = "lesetexte_text_$genre-5"
+        shelf.performScrollToNode(hasTestTag(targetTag))
+        val y = shelfOffset()
+        assertTrue(y > 0f)
+        compose.onNodeWithTag(targetTag).performClick()
+        compose.onNodeWithTag("lesetexte_reader").assertExists()
+        compose.runOnIdle { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        compose.onNodeWithTag("lesetexte_reader").assertDoesNotExist()
+        assertEquals(y, shelfOffset(), 0f)
+        shelf.performScrollToIndex(0)
+        assertEquals(x, filterOffset(), 0f)
+        chip.assertIsSelected()
+        railFrame("03-filter-restored-after-reader")
+    }
+
+    private fun railFrame(name: String) {
+        val directory = System.getProperty("sonare.host.originaltexteFrames")?.let { java.io.File(it) } ?: return
+        check(directory.isDirectory || directory.mkdirs())
+        compose.runOnIdle {
+            val window = compose.activity.window.decorView
+            val image = android.graphics.Bitmap.createBitmap(window.width, window.height, android.graphics.Bitmap.Config.ARGB_8888)
+            try {
+                window.draw(android.graphics.Canvas(image))
+                directory.resolve("$name.png").outputStream().use { check(image.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it)) }
+            } finally { image.recycle() }
+        }
+    }
+
+    @Test fun emptyBuiltInCatalogueKeepsItsOwnUnavailableStateAndBack() {
+        var exits = 0
+        compose.setContent {
+            GermanC1Theme {
+                LesetexteScreen(onBack = { exits++ }, library = LesetexteLibrary(emptyList(), LeseLabels("", "", "")))
+            }
+        }
+        compose.onNodeWithTag("lesetexte_empty").assertTextContains("Noch keine Texte")
+        compose.onNodeWithTag("lesetexte_reader").assertDoesNotExist()
+        compose.onNodeWithTag("lesetexte_empty_back").performScrollTo().performClick()
+        compose.runOnIdle { assertEquals(1, exits) }
+    }
+
 }

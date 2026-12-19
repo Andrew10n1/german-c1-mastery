@@ -1,14 +1,20 @@
 package com.example.ui.screens
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -31,12 +37,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.Role
@@ -45,6 +53,7 @@ import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -100,9 +109,12 @@ fun LesetexteScreen(
     var genre by rememberSaveable { mutableStateOf<String?>(null) }
     val selected = lib?.texts?.firstOrNull { it.id == selectedId }
     val catalogueScroll = rememberLazyListState()
+    // Both scroll positions belong to the catalogue, not its replaceable header or reader.
+    val genreScroll = rememberScrollState()
+    val readers = rememberSaveableStateHolder()
     val exposure = if (selected != null) 1f else if (genre != null) .26f else 0f
     val ac = SkillAccent.Lesen
-    androidx.activity.compose.BackHandler(enabled = selected != null) { selectedId = null }
+    androidx.activity.compose.BackHandler(enabled = selected != null && wordLookupState is WordLookupUiState.Idle) { selectedId = null }
 
     Box(modifier.fillMaxSize().testTag("lesetexte")) {
         EditorialCatalogueInterior(ac, exposure) {
@@ -113,17 +125,19 @@ fun LesetexteScreen(
                         ImmersiveTopBar("Originaltexte", 0, 1, onBack, "lesetexte", accent = ac, showProgress = false)
                     }
                 }
-                lib.texts.isEmpty() -> Column(Modifier.fillMaxSize().statusBarsPadding().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                lib.texts.isEmpty() -> Column(Modifier.fillMaxSize().statusBarsPadding().padding(24.dp)) {
                     ImmersiveTopBar("Originaltexte", 0, 1, onBack, "lesetexte", accent = ac, showProgress = false)
-                    Spacer(Modifier.height(64.dp))
-                    Text("Noch keine Texte", style = daylightSerif(30.sp), color = Color.White, textAlign = TextAlign.Center, modifier = Modifier.testTag("lesetexte_empty"))
-                    Spacer(Modifier.height(10.dp))
-                    Text("Die Originaltexte sind in diesem Build nicht enthalten.", style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 15.sp), color = Color.White.copy(alpha = 0.7f), textAlign = TextAlign.Center)
-                    Spacer(Modifier.height(24.dp))
-                    ImmersiveButton("Zurück", onBack, "lesetexte_empty_back", accent = ac)
+                    Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
+                        Spacer(Modifier.height(32.dp))
+                        Text("Noch keine Texte", style = daylightSerif(30.sp), color = Color.White, textAlign = TextAlign.Center, modifier = Modifier.testTag("lesetexte_empty"))
+                        Spacer(Modifier.height(10.dp))
+                        Text("Die Originaltexte sind in diesem Build nicht enthalten.", style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 15.sp), color = Color.White.copy(alpha = 0.7f), textAlign = TextAlign.Center)
+                        Spacer(Modifier.height(24.dp))
+                        ImmersiveButton("Zurück", onBack, "lesetexte_empty_back", accent = ac)
+                    }
                 }
-                selected == null -> LesetexteListView(lib, catalogueScroll, genre, { genre = it }, onBack) { selectedId = it.id }
-                else -> androidx.compose.runtime.key(selected.id) {
+                selected == null -> LesetexteListView(lib, catalogueScroll, genreScroll, genre, { genre = it }, onBack) { selectedId = it.id }
+                else -> readers.SaveableStateProvider(selected.id) {
                     LesetexteReaderView(lib, selected, { selectedId = null }, onWordTapped, onExerciseAnswered)
                 }
             }
@@ -140,7 +154,7 @@ fun LesetexteScreen(
 }
 
 @Composable
-private fun LesetexteListView(lib: LesetexteLibrary, catalogueScroll: androidx.compose.foundation.lazy.LazyListState, genre: String?, onGenre: (String?) -> Unit, onBack: () -> Unit, onOpen: (LeseText) -> Unit) {
+private fun LesetexteListView(lib: LesetexteLibrary, catalogueScroll: androidx.compose.foundation.lazy.LazyListState, genreScroll: ScrollState, genre: String?, onGenre: (String?) -> Unit, onBack: () -> Unit, onOpen: (LeseText) -> Unit) {
     val ac = SkillAccent.Lesen
     var info by rememberSaveable { mutableStateOf(false) }
     val shown = lib.texts.filter { genre == null || it.genre == genre }
@@ -160,19 +174,33 @@ private fun LesetexteListView(lib: LesetexteLibrary, catalogueScroll: androidx.c
                 )
                 Spacer(Modifier.height(14.dp))
                 if (lib.genres.size > 1) {
-                    Row(
-                        Modifier.fillMaxWidth().selectableGroup().horizontalScroll(rememberScrollState()),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        listOf<String?>(null).plus(lib.genres).forEach { g ->
-                            val label = g ?: "Alle"
-                            Box(
-                                Modifier.heightIn(min = 48.dp)
-                                    .selectable(selected = genre == g, role = Role.RadioButton, onClick = { onGenre(g) })
-                                    .semantics { contentDescription = "Filter $label" }
-                                    .testTag("lesetexte_genre_$label"),
-                                contentAlignment = Alignment.Center
-                            ) { GlassChip(if (genre == g) "● $label" else label) }
+                    BoxWithConstraints(Modifier.fillMaxWidth()) {
+                        val viewport = maxWidth
+                        Row(
+                            Modifier.fillMaxWidth().testTag("lesetexte_genres").selectableGroup().horizontalScroll(genreScroll),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            listOf<String?>(null).plus(lib.genres).forEach { g ->
+                                val label = g ?: "Alle"
+                                val selectedGenre = genre == g
+                                val shape = RoundedCornerShape(22.dp)
+                                Box(
+                                    Modifier.widthIn(max = viewport).heightIn(min = 48.dp)
+                                        .clip(shape).background(Immersive.Surface2)
+                                        .border(1.dp, if (selectedGenre) ac.glow else Color.Transparent, shape)
+                                        .selectable(selected = selectedGenre, role = Role.RadioButton, onClick = { onGenre(g) })
+                                        .semantics { contentDescription = "Filter $label" }
+                                        .testTag("lesetexte_genre_$label")
+                                        .padding(horizontal = 12.dp, vertical = 8.dp),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    // A long filter must fit in the rail's viewport at large text.
+                                    // Selection uses a rim, not extra text that changes its width.
+                                    Text(label, style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 14.sp,
+                                        hyphens = Hyphens.Auto), color = Color.White, textAlign = TextAlign.Center)
+                                }
+                            }
                         }
                     }
                 }
@@ -196,10 +224,11 @@ private fun LesetexteListView(lib: LesetexteLibrary, catalogueScroll: androidx.c
 @Composable
 private fun LesetexteRow(number: Int, t: LeseText, isRead: Boolean, onOpen: (LeseText) -> Unit) {
     val ink = com.example.ui.ds.SonareRooms.Lesen.ink
-    Column(Modifier.fillMaxWidth().testTag("lesetexte_text_${t.id}").clickable { onOpen(t) }) {
+    val compact = LocalDensity.current.fontScale > 1.2f
+    Column(Modifier.fillMaxWidth().testTag("lesetexte_text_${t.id}").clickable(role = Role.Button) { onOpen(t) }) {
         Row(Modifier.fillMaxWidth().heightIn(min = 72.dp).padding(vertical = 14.dp)) {
             Text(
-                "%02d".format(number), style = daylightSerif(30.sp), color = ink.copy(alpha = if (isRead) 0.45f else 0.9f),
+                "%02d".format(number), style = daylightSerif(if (compact) 16.sp else 30.sp), color = ink.copy(alpha = if (isRead) 0.45f else 0.9f),
                 modifier = Modifier.width(48.dp)
             )
             Column(Modifier.weight(1f)) {
@@ -217,6 +246,7 @@ private fun LesetexteRow(number: Int, t: LeseText, isRead: Boolean, onOpen: (Les
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun LesetexteReaderView(
     lib: LesetexteLibrary,
@@ -256,7 +286,7 @@ private fun LesetexteReaderView(
                 Spacer(Modifier.height(8.dp))
                 Text(text.title, style = daylightSerif(42.sp, lineHeightEm = 1.02f), color = Color.White, modifier = Modifier.testTag("lesetexte_title"))
                 Spacer(Modifier.height(14.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     GlassChip(text.genre)
                     GlassChip("${text.minutes} Min.")
                 }
