@@ -1,6 +1,7 @@
 package com.example.domain.engine
 
 import java.io.File
+import java.io.IOException
 
 /**
  * File-backed grammar-pattern card states (8 Dec 2026, Claude Code). Lives in `filesDir/fsrs/grammar_patterns.tsv`,
@@ -46,19 +47,49 @@ class GrammarPatternStore(
     ): GrammarCardState? {
         val pattern = GrammarPatternCatalog.byId(patternId) ?: return null
         val grade = GrammarPatternScheduler.gradeForRound(correct, total) ?: return null
+        return commitReviewedPatterns(mapOf(pattern to grade), nowMs, targetRetention, weights)[patternId]
+    }
+
+    /** Save all patterns in a finished round in one replacement, before notifying observers. */
+    fun recordRoundBatch(
+        tally: Map<String, Pair<Int, Int>>,
+        nowMs: Long,
+        targetRetention: Float = 0.90f,
+        weights: FsrsWeights = FsrsWeights.DEFAULT,
+    ): Map<String, GrammarCardState> {
+        require(tally.isNotEmpty())
+        val grades = tally.entries.associate { (id, count) ->
+            val pattern = requireNotNull(GrammarPatternCatalog.byId(id))
+            require(count.first in 0..count.second)
+            pattern to requireNotNull(GrammarPatternScheduler.gradeForRound(count.first, count.second))
+        }
+        return commitReviewedPatterns(grades, nowMs, targetRetention, weights)
+    }
+
+    private fun commitReviewedPatterns(
+        grades: Map<GrammarPattern, Int>, nowMs: Long, targetRetention: Float, weights: FsrsWeights,
+    ): Map<String, GrammarCardState> {
         val next = synchronized(lock) {
             val states = load().toMutableMap()
-            val n = GrammarPatternScheduler.review(states[patternId], patternId, grade, nowMs, targetRetention, weights)
-            states[patternId] = n
-            dir.mkdirs()
+            val updated = grades.entries.associate { (pattern, grade) ->
+                pattern.id to GrammarPatternScheduler.review(states[pattern.id], pattern.id, grade, nowMs, targetRetention, weights)
+            }
+            states.putAll(updated)
+            if (!dir.isDirectory && !dir.mkdirs()) throw IOException("Grammar state directory unavailable")
             val tmp = File(dir, "$FILE_NAME.tmp")
-            tmp.writeText(states.values.joinToString("\n", postfix = "\n") {
-                "${it.patternId}\t${it.stabilityDays}\t${it.difficulty}\t${it.lastReviewedMs}\t${it.dueMs}\t${it.reviews}\t${it.lapses}"
-            })
-            if (!tmp.renameTo(file)) { file.writeText(tmp.readText()); tmp.delete() }
-            n
+            try {
+                tmp.writeText(states.values.joinToString("\n", postfix = "\n") {
+                    "${it.patternId}\t${it.stabilityDays}\t${it.difficulty}\t${it.lastReviewedMs}\t${it.dueMs}\t${it.reviews}\t${it.lapses}"
+                })
+                if (!tmp.renameTo(file)) throw IOException("Grammar state could not be replaced")
+            } finally {
+                if (tmp.isFile) tmp.delete()
+            }
+            updated
         }
-        try { reviewObserver?.invoke(pattern.cardId, nowMs, grade) } catch (_: Exception) {}
+        grades.forEach { (pattern, grade) ->
+            try { reviewObserver?.invoke(pattern.cardId, nowMs, grade) } catch (_: Exception) {}
+        }
         return next
     }
 

@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import android.app.Application
 import android.content.Context
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -22,7 +23,7 @@ import org.robolectric.annotation.Config
 
 /** Grammatik fällig on the real bundled cloze batches: round building, the overview, and one finished round. */
 @RunWith(SonareRobolectricTestRunner::class)
-@Config(sdk = [35], qualifiers = "w390dp-h840dp-normal-notlong-notround-420dpi")
+@Config(sdk = [35], application = Application::class, qualifiers = "w390dp-h840dp-normal-notlong-notround-420dpi")
 class GrammarFaelligScreenTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
@@ -74,7 +75,8 @@ class GrammarFaelligScreenTest {
         assertEquals(setOf("konjunktiv2"), t!!.keys)
         assertEquals(GRAMMAR_ROUND_PER_PATTERN, t["konjunktiv2"]!!.second)
         assertTrue(t["konjunktiv2"]!!.first in 0..GRAMMAR_ROUND_PER_PATTERN)
-        // Back on the overview afterwards.
+        compose.onNodeWithTag("grammar_round_saved").assertExists()
+        compose.onNodeWithTag("grammar_round_overview").performScrollTo().performClick()
         compose.onNodeWithTag("grammar_faellig_count").assertExists()
     }
 

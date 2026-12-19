@@ -1,6 +1,14 @@
 package com.example.ui.screens
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -8,6 +16,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -16,9 +25,11 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.data.curriculum.GrammarClozeItem
 import com.example.data.curriculum.GrammarClozeLoader
 import com.example.data.curriculum.GrammarRoundBuilder
@@ -36,9 +47,14 @@ import com.example.domain.engine.GrammarPatternCatalog
 import com.example.domain.engine.GrammarPatternStore
 import com.example.ui.ds.AppButton
 import com.example.ui.ds.AppButtonStyle
+import com.example.ui.ds.DaylightColors
+import com.example.ui.ds.DaylightLabel
+import com.example.ui.ds.GlassPanel
+import com.example.ui.ds.daylightSerif
 import com.example.ui.ds.SonareColor
 import com.example.ui.ds.SonareSpace
 import com.example.ui.ds.SonareType
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -83,28 +99,50 @@ internal suspend fun grammarDueCount(context: android.content.Context): Int =
 fun GrammarFaelligRoute(targetRetention: Float, onBack: () -> Unit) {
     val context = LocalContext.current
     var reload by remember { mutableIntStateOf(0) }
-    val data by produceState<GrammarFaelligData?>(null, reload) { value = loadGrammarFaelligData(context) }
-    val scope = rememberCoroutineScope()
-    val d = data
+    val data by produceState<GrammarFaelligData?>(null, reload) { value = null; value = loadGrammarFaelligData(context) }
     GrammarFaelligScreen(
-        data = d,
+        data = data,
         onBack = onBack,
-        onRoundFinished = { tally ->
-            scope.launch(Dispatchers.IO) {
-                runCatching {
-                    val dir = File(context.applicationContext.filesDir, "fsrs")
-                    val fsrs = FsrsPersonalizationStore(dir)
-                    val weights = runCatching { fsrs.currentWeights() }.getOrDefault(FsrsWeights.DEFAULT)
-                    val store = GrammarPatternStore(dir) { id, t, g -> fsrs.appendReview(id, t, g) }
-                    val now = System.currentTimeMillis()
-                    tally.forEach { (patternId, ct) ->
-                        store.recordRound(patternId, ct.first, ct.second, now, targetRetention, weights)
-                    }
-                }
-                reload++
+        onRoundFinished = {},
+        onRetryLoad = { reload++ },
+        persist = { tally ->
+            withContext(Dispatchers.IO) {
+                val dir = File(context.applicationContext.filesDir, "fsrs")
+                val fsrs = FsrsPersonalizationStore(dir)
+                val weights = runCatching { fsrs.currentWeights() }.getOrDefault(FsrsWeights.DEFAULT)
+                GrammarPatternStore(dir) { id, time, grade -> fsrs.appendReview(id, time, grade) }
+                    .recordRoundBatch(tally, System.currentTimeMillis(), targetRetention, weights)
             }
-        }
+            reload++
+        },
     )
+}
+
+private enum class RoundSave { Ready, Saving, Failed, Saved }
+
+private class GrammarRoundRun(val exercises: List<GrammarRoundExercise>) {
+    var step by mutableIntStateOf(0)
+        private set
+    var picked by mutableIntStateOf(-1)
+        private set
+    var save by mutableStateOf(RoundSave.Ready)
+    private val results = linkedMapOf<String, Pair<Int, Int>>()
+    fun tally(): Map<String, Pair<Int, Int>> = results.toMap()
+
+    fun answer(expected: Int, option: Int) {
+        if (step != expected || picked >= 0) return
+        val exercise = exercises.getOrNull(expected) ?: return
+        if (option !in exercise.options.indices) return
+        picked = option
+        val previous = results[exercise.patternId] ?: (0 to 0)
+        results[exercise.patternId] = (previous.first + if (option == exercise.answerIndex) 1 else 0) to (previous.second + 1)
+    }
+
+    fun advance(expected: Int) {
+        if (step != expected || picked < 0) return
+        picked = -1
+        step++
+    }
 }
 
 @Composable
@@ -112,34 +150,85 @@ internal fun GrammarFaelligScreen(
     data: GrammarFaelligData?,
     onBack: () -> Unit,
     onRoundFinished: (Map<String, Pair<Int, Int>>) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onRetryLoad: (() -> Unit)? = null,
+    persist: (suspend (Map<String, Pair<Int, Int>>) -> Unit)? = null,
 ) {
-    var round by remember { mutableStateOf<List<GrammarRoundExercise>?>(null) }
-    LaneHDaylightScreen(
-        kicker = "Grammatik",
-        hero = LaneHHero.JOURNAL,
-        showScene = false,
-        title = "Grammatik fällig",
-        onBack = onBack,
-        modifier = modifier.testTag("grammar_faellig_screen"),
-    ) {
-        val r = round
-        if (data == null) {
-            InsightLoading(label = "Lädt …", tag = "grammar_faellig_loading")
-        } else if (r != null) {
-            GrammarRoundRunner(
-                exercises = r,
-                onFinished = { tally -> onRoundFinished(tally); round = null },
-                onExit = { round = null }
-            )
-        } else if (data.items.isEmpty()) {
-            InsightEmpty(
-                title = "Die Satzsammlung fehlt.",
-                body = "Die Sätze für die Grammatikrunden konnten nicht geladen werden. Starte die App neu, dann versucht sie es noch einmal.",
-                tag = "grammar_faellig_unavailable",
-            )
-        } else {
-            GrammarOverview(data) { patterns -> round = buildRound(data, patterns) }
+    var round by remember { mutableStateOf<GrammarRoundRun?>(null) }
+    var confirmDiscard by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+    val run = round
+    val step = run?.step ?: -1
+    val chapter = rememberSonareCinematicChapter(when {
+        run == null -> .24f
+        step >= run.exercises.size -> .88f
+        else -> .42f + .39f * step / run.exercises.size.coerceAtLeast(1)
+    })
+    val compact = LocalDensity.current.fontScale > 1.2f
+    val leave = {
+        when {
+            run == null -> onBack()
+            run.save == RoundSave.Saving -> Unit
+            run.save == RoundSave.Saved || (run.step == 0 && run.picked < 0) -> round = null
+            else -> confirmDiscard = true
+        }
+    }
+    BackHandler(enabled = run != null, onBack = leave)
+    Box(modifier.fillMaxSize().testTag("grammar_faellig_screen")) {
+        EditorialPinnedPracticeRoom("laneh-back", leave, backVisible = run?.save != RoundSave.Saving, artwork = {
+            Box(Modifier.matchParentSize().statusBarsPadding()) {
+                SonareCinematicBay(chapter, if (compact) 160.dp else 231.dp, if (compact) .50f else .75f,
+                    modifier = Modifier.padding(top = 48.dp, start = 14.dp, end = 14.dp), photoRes = null,
+                    surfaceTag = "grammar-faellig-scene", textLegibilityFade = .85f)
+            }
+        }) {
+            key(run, step) {
+                Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())
+                    .padding(horizontal = 20.dp).padding(top = 9.dp, bottom = 30.dp),
+                    verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                    if (run == null) {
+                        Text("GRAMMATIK", style = DaylightLabel, color = DaylightColors.Cream)
+                        Text("Grammatik fällig", style = daylightSerif(40.sp), color = DaylightColors.Ivory)
+                    }
+                    when {
+                        run != null -> GrammarRoundRunner(run, onFinished = {
+                            if (run.save == RoundSave.Ready || run.save == RoundSave.Failed) {
+                                run.save = RoundSave.Saving
+                                scope.launch {
+                                    try {
+                                        val tally = run.tally()
+                                        if (persist != null) persist(tally) else onRoundFinished(tally)
+                                        run.save = RoundSave.Saved
+                                    } catch (cancelled: CancellationException) {
+                                        throw cancelled
+                                    } catch (_: Exception) {
+                                        run.save = RoundSave.Failed
+                                    }
+                                }
+                            }
+                        }, onExit = { round = null })
+                        data == null -> InsightLoading(label = "Lädt …", tag = "grammar_faellig_loading")
+                        data.items.isEmpty() -> InsightEmpty(
+                            title = "Die Satzsammlung fehlt.",
+                            body = "Die Sätze für die Grammatikrunden konnten nicht geladen werden.",
+                            tag = "grammar_faellig_unavailable",
+                            action = onRetryLoad?.let { retry -> { AppButton("Erneut laden", retry, tag = "grammar_faellig_retry") } },
+                        )
+                        else -> GrammarOverview(data) { patterns -> round = GrammarRoundRun(buildRound(data, patterns)) }
+                    }
+                }
+            }
+        }
+    }
+    if (confirmDiscard) {
+        com.example.ui.ds.ImmersiveDialog("Runde verlassen?", { confirmDiscard = false }, "grammar_round_discard_dialog",
+            accent = com.example.ui.ds.HubAccent.Grammatik, scrollBody = true) {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                com.example.ui.ds.DialogText("Die Antworten dieser Runde wurden noch nicht gespeichert.")
+                AppButton("Weiter üben", { confirmDiscard = false }, tag = "grammar_round_stay")
+                AppButton("Runde verlassen", { confirmDiscard = false; round = null },
+                    style = AppButtonStyle.Secondary, tag = "grammar_round_discard")
+            }
         }
     }
 }
@@ -185,7 +274,7 @@ private fun GrammarOverview(data: GrammarFaelligData, start: (List<GrammarPatter
                         Text(if (d.pattern.publishedGuideId != null) "Neu: auf deiner Liste häufiger Fehler." else "Neu: kommt aus deinem Fehler-Journal.", style = InsightCaptionStyle.copy(fontWeight = FontWeight.SemiBold), color = SonareColor.AccentText)
                     } else {
                         val pct = ((d.retrievability ?: 0f) * 100).toInt()
-                        InsightBarRow(label = "Erinnerung", value = "$pct %", fraction = pct / 100f, labelWidth = 84.dp)
+                        GrammarPatternMetric("Erinnerung: $pct %", pct / 100f)
                     }
                 }
             }
@@ -214,13 +303,14 @@ private fun GrammarOverview(data: GrammarFaelligData, start: (List<GrammarPatter
 
 @Composable
 private fun GrammarRoundRunner(
-    exercises: List<GrammarRoundExercise>,
-    onFinished: (Map<String, Pair<Int, Int>>) -> Unit,
-    onExit: () -> Unit
+    run: GrammarRoundRun,
+    onFinished: () -> Unit,
+    onExit: () -> Unit,
 ) {
-    var index by remember { mutableIntStateOf(0) }
-    var picked by remember(index) { mutableIntStateOf(-1) }
-    val results = remember { mutableMapOf<String, Pair<Int, Int>>() }
+    val exercises = run.exercises
+    val index = run.step
+    val picked = run.picked
+    val results = run.tally()
     if (exercises.isEmpty()) {
         InsightEmpty(
             title = "Keine Sätze.",
@@ -239,15 +329,22 @@ private fun GrammarRoundRunner(
         )
         InsightSection("Nach Muster") {
             results.forEach { (id, ct) ->
-                InsightBarRow(
-                    label = GrammarPatternCatalog.byId(id)?.nameDe ?: id,
-                    value = "${ct.first}/${ct.second}",
-                    fraction = if (ct.second > 0) ct.first.toFloat() / ct.second else 0f,
-                    labelWidth = 120.dp,
-                )
+                val name = GrammarPatternCatalog.byId(id)?.nameDe ?: id
+                GrammarPatternMetric("$name: ${ct.first} von ${ct.second} richtig", ct.first.toFloat() / ct.second)
             }
         }
-        AppButton(text = "Fertig", onClick = { onFinished(results.toMap()) }, tag = "grammar_round_finish")
+        when (run.save) {
+            RoundSave.Saved -> {
+                InsightNote("Runde gespeichert.", Modifier.testTag("grammar_round_saved"))
+                AppButton("Zur Übersicht", onExit, tag = "grammar_round_overview")
+            }
+            RoundSave.Failed -> {
+                InsightNote("Speichern nicht möglich. Dein Ergebnis ist noch da.", Modifier.testTag("grammar_round_save_error"))
+                AppButton("Erneut speichern", onFinished, tag = "grammar_round_finish")
+            }
+            RoundSave.Saving -> InsightLoading("Wird gespeichert …", tag = "grammar_round_saving")
+            RoundSave.Ready -> AppButton("Runde speichern", onFinished, tag = "grammar_round_finish")
+        }
         return
     }
     val e = exercises[index]
@@ -256,37 +353,34 @@ private fun GrammarRoundRunner(
         InsightSteps(total = exercises.size, reached = index + 1)
         Text("Übung ${index + 1} von ${exercises.size}", style = InsightCaptionStyle, color = SonareColor.TextTertiary)
         pattern?.let { Text(it.nameDe, style = SonareType.kicker, color = SonareColor.AccentText, modifier = Modifier.testTag("grammar_round_pattern")) }
-        Text(e.gapSentence, style = SonareType.readingLg, color = SonareColor.TextPrimary, modifier = Modifier.testTag("grammar_round_sentence"))
-        e.options.forEachIndexed { i, option ->
-            val answered = picked >= 0
-            val label = when {
-                !answered -> option
-                i == e.answerIndex -> "✓ $option"
-                i == picked -> "✗ $option"
-                else -> option
-            }
-            AppButton(
-                text = label,
-                onClick = {
-                    if (!answered) {
-                        picked = i
-                        val ok = i == e.answerIndex
-                        val prev = results[e.patternId] ?: (0 to 0)
-                        results[e.patternId] = (prev.first + if (ok) 1 else 0) to (prev.second + 1)
-                    }
-                },
-                style = AppButtonStyle.Secondary,
-                enabled = !answered,
-                tag = "grammar_round_option_$i"
-            )
+        Text("Welches Wort stand im Originalsatz?", style = MaterialTheme.typography.bodyMedium, color = SonareColor.TextSecondary)
+        Text(e.gapSentence, style = daylightSerif(34.sp), color = SonareColor.TextPrimary, modifier = Modifier.testTag("grammar_round_sentence"))
+        if (picked < 0) e.options.forEachIndexed { i, option ->
+            AppButton(option, { run.answer(index, i) }, style = AppButtonStyle.Secondary, tag = "grammar_round_option_$i")
         }
         if (picked >= 0) {
-            Text(e.solutionSentence, style = SonareType.readingSm, color = SonareColor.TextPrimary, modifier = Modifier.testTag("grammar_round_solution"))
+            GlassPanel {
+                val chosen = e.options[picked]
+                Text(if (picked == e.answerIndex) "Richtig: $chosen" else "Deine Wahl: $chosen", style = MaterialTheme.typography.titleMedium,
+                    color = SonareColor.TextPrimary, modifier = Modifier.testTag("grammar_round_choice"))
+                Text(e.solutionSentence, style = SonareType.readingSm, color = SonareColor.TextPrimary,
+                    modifier = Modifier.testTag("grammar_round_solution"))
+            }
             val uri = LocalUriHandler.current
             GrammarExampleCredit(e.sourceLabel, e.author, e.licence, e.sourceUrl, e.licenceUrl,
                 tag = "grammar_round_source", onOpenUrl = { runCatching { uri.openUri(it) } })
             ExerciseFeedbackRow(itemId = e.id, band = null, contentColor = SonareColor.TextPrimary)
-            AppButton(text = if (index + 1 < exercises.size) "Weiter" else "Ergebnis", onClick = { index++ }, tag = "grammar_round_next")
+            AppButton(text = if (index + 1 < exercises.size) "Weiter" else "Ergebnis", onClick = { run.advance(index) }, tag = "grammar_round_next")
         }
+    }
+}
+
+@Composable
+private fun GrammarPatternMetric(label: String, fraction: Float) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(label, style = MaterialTheme.typography.bodyMedium, color = SonareColor.TextPrimary,
+            modifier = Modifier.testTag("grammar_pattern_metric"))
+        LinearProgressIndicator(progress = { fraction.coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth(),
+            color = SonareColor.Accent, trackColor = SonareColor.Surface2)
     }
 }
