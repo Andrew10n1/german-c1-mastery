@@ -281,6 +281,10 @@ fun CoachHomeScreen(
             // Lesson-entry cover (16 Dec 2026, lane D): the credited photograph of the
             // day's lead beat, rotated deterministically per beat id (variedPillarHero).
             hero = stageLead?.let { com.example.ui.components.variedPillarHero(it.targetPillar, it.id) },
+            photoSlot = path?.nextStepNumber?.takeIf { stageLead != null }?.let { number ->
+                if (number % 2 == 1) com.example.ui.photos.PrivateStagePhotoSlot.TODAY_FIRST
+                else com.example.ui.photos.PrivateStagePhotoSlot.TODAY_SECOND
+            },
             onOpenProfile = onOpenProfile,
             onOpenCoach = { openSubScreen(com.example.ROUTE_COACH) },
             onOpenFortschritt = { openSubScreen(com.example.ROUTE_FORTSCHRITT) },

@@ -141,6 +141,7 @@ private sealed interface ArticleStageVisual {
 
     /** A credited app photograph, always labelled as not the publisher's. */
     data class AppPhoto(val hero: com.example.ui.components.DomainHero) : ArticleStageVisual
+    data class PrivatePhoto(val photo: com.example.ui.photos.DecodedStagePhoto, val creditDe: String?) : ArticleStageVisual
 }
 
 /**
@@ -180,10 +181,16 @@ private fun ArticleOpeningStage(
     val appHero = when (visual) {
         is ArticleStageVisual.AppPhoto -> visual.hero
         is ArticleStageVisual.Publisher -> if (publisherImageFailed) fallbackHero else null
+        is ArticleStageVisual.PrivatePhoto -> null
     }
     val publisher = visual as? ArticleStageVisual.Publisher
-    val label = if (appHero != null) "APP-GRAFIK · NICHT VOM ANBIETER" else "TITELBILD DER ORIGINALSEITE"
-    val credit = appHero?.credit ?: publisher?.creditDe
+    val privatePhoto = visual as? ArticleStageVisual.PrivatePhoto
+    val label = when {
+        privatePhoto != null -> "EIGENES FOTO · NICHT VOM ANBIETER"
+        appHero != null -> "APP-GRAFIK · NICHT VOM ANBIETER"
+        else -> "TITELBILD DER ORIGINALSEITE"
+    }
+    val credit = privatePhoto?.creditDe ?: appHero?.credit ?: publisher?.creditDe
     Column(modifier = Modifier.fillMaxWidth()) {
         Column(
             modifier = Modifier
@@ -232,9 +239,19 @@ private fun ArticleOpeningStage(
                 .padding(top = DsSpace.md)
                 .height((LocalConfiguration.current.screenWidthDp * 0.56f).coerceIn(190f, 360f).dp)
                 .clip(RoundedCornerShape(20.dp))
-                .testTag(if (visual is ArticleStageVisual.AppPhoto) "article_atmospheric_hero" else "article_hero")
+                .testTag(when (visual) {
+                    is ArticleStageVisual.PrivatePhoto -> "article_private_hero"
+                    is ArticleStageVisual.AppPhoto -> "article_atmospheric_hero"
+                    is ArticleStageVisual.Publisher -> "article_hero"
+                })
         ) {
-            if (appHero != null) {
+            if (privatePhoto != null) {
+                Image(painter = privatePhoto.photo.painter, contentDescription = label,
+                    contentScale = ContentScale.Crop, modifier = Modifier.matchParentSize().then(artLayer))
+                Box(Modifier.matchParentSize().background(Brush.verticalGradient(listOf(
+                    palette.imprintStageBg.copy(alpha = 0.28f), palette.imprintStageBg.copy(alpha = 0.10f),
+                    palette.imprintStageBg.copy(alpha = 0.45f)))))
+            } else if (appHero != null) {
                 Image(
                     painter = painterResource(appHero.resId),
                     contentDescription = label,
@@ -322,6 +339,11 @@ internal fun readerBodyParagraphs(paragraphs: List<String>, title: String): List
             !(cleanTitle.isNotEmpty() && isSectionHeading(paragraph) && probe.equals(cleanTitle, ignoreCase = true))
     }
 }
+
+internal fun privateReaderPhotoEligible(heroDomain: String?, title: String, resourceImage: String?, originalImage: String?): Boolean =
+    heroDomain == "ENVIRONMENT_URBAN" && resourceImage.isNullOrBlank() && originalImage.isNullOrBlank() &&
+        Regex("""\b(?:Altstadt|Stadt|Städte|Stadtviertel|Stadtplanung|Städtebau|Architektur|Denkmalschutz)\b""",
+            RegexOption.IGNORE_CASE).containsMatchIn(title)
 
 /** Resolves what the opening stage shows, or null when there is no photograph. */
 private fun articleStageVisualFor(
@@ -813,8 +835,15 @@ fun ArticleReaderOverlay(
     }
     // The photograph that opens the article, chosen once for the stage and the
     // masthead: publisher artwork when it is credited, otherwise the app's own.
+    val localPhoto = com.example.ui.photos.rememberPrivateStagePhoto(
+        com.example.ui.photos.PrivateStagePhotoSlot.READER_CITY.takeIf {
+            readyState?.let { ready -> privateReaderPhotoEligible(ready.resource.heroDomain, ready.article.title,
+                ready.resource.imageUrl, ready.article.imageUrl) } == true
+        }
+    )
+    val localPhotoCredit = com.example.ui.photos.privateStagePhotoAuthorCredit()
     val stageVisual = readyState?.let { ready ->
-        articleStageVisualFor(
+        if (localPhoto != null) ArticleStageVisual.PrivatePhoto(localPhoto, localPhotoCredit) else articleStageVisualFor(
             imageUrl = ready.resource.imageUrl,
             imageCreditDe = ready.resource.imageCreditDe,
             sourceName = ready.resource.sourceName,

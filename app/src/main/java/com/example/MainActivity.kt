@@ -166,14 +166,17 @@ class MainActivity : ComponentActivity() {
                     LocalVibePalette provides basePalette,
                     androidx.compose.ui.platform.LocalDensity provides scaledDensity
                 ) {
-                    GermanC1AppRoot(
-                        viewModel = rootViewModel,
-                        openDestination = openDestinationExtra,
-                        pendingOpenDestination = pendingOpenDestination,
-                        onPendingDestinationConsumed = { pendingOpenDestination.value = null },
-                        pendingSharedText = pendingSharedText,
-                        onSharedTextConsumed = { pendingSharedText.value = null }
-                    )
+                    val localProfile by rootViewModel.backup.profile.collectAsStateWithLifecycle()
+                    com.example.ui.photos.PrivateStagePhotoEnvironment(localProfile.displayName) {
+                        GermanC1AppRoot(
+                            viewModel = rootViewModel,
+                            openDestination = openDestinationExtra,
+                            pendingOpenDestination = pendingOpenDestination,
+                            onPendingDestinationConsumed = { pendingOpenDestination.value = null },
+                            pendingSharedText = pendingSharedText,
+                            onSharedTextConsumed = { pendingSharedText.value = null }
+                        )
+                    }
                 }
             }
         }

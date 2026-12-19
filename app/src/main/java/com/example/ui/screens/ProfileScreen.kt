@@ -528,6 +528,7 @@ fun ProfileScreen(
             }
 
             ProfileDailyGoal(dailyGoalMinutes, onSelectGoal)
+            ProfilePrivateStagePhotos()
 
             SettingsGroup(title = "Lerneinstellungen", accent = SkillAccent.Schreiben) {
                 Text(

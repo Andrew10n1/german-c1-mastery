@@ -376,6 +376,9 @@ private fun StudioGroupSection(group: StudioGroup, startIndex: Int, onTile: (Str
 private fun StudioSkillCard(spec: StudioTileSpec, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val shape = RoundedCornerShape(20.dp)
     val fontScale = LocalDensity.current.fontScale.coerceAtLeast(1f)
+    val photo = com.example.ui.photos.rememberPrivateStagePhoto(
+        com.example.ui.photos.PrivateStagePhotoSlot.LISTENING.takeIf { spec.tag == "studio_start_listening" }
+    )
     // Room colour worlds (owner decision 12 Dec 2026): each skill card carries its room's duotone and ink.
     val world = when (spec.tag) {
         "studio_start_listening" -> com.example.ui.ds.SonareRooms.Hoeren
@@ -394,11 +397,11 @@ private fun StudioSkillCard(spec: StudioTileSpec, onClick: () -> Unit, modifier:
             .border(1.dp, SonareCinema.rimBrush(), shape)
     ) {
         Image(
-            painter = painterResource(requireNotNull(spec.photo)),
+            painter = photo?.painter ?: painterResource(requireNotNull(spec.photo)),
             contentDescription = null,
             contentScale = ContentScale.Crop,
-            alignment = BiasAlignment(0f, spec.photoFocusY * 2f - 1f),
-            modifier = Modifier.matchParentSize()
+            alignment = if (photo != null) Alignment.Center else BiasAlignment(0f, spec.photoFocusY * 2f - 1f),
+            modifier = Modifier.matchParentSize().then(if (photo != null) Modifier.testTag("studio_listening_private_photo") else Modifier)
         )
         Box(
             modifier = Modifier.matchParentSize().background(
@@ -418,6 +421,8 @@ private fun StudioSkillCard(spec: StudioTileSpec, onClick: () -> Unit, modifier:
                 )
             )
         }
+        if (photo != null) com.example.ui.components.ImageCredit(com.example.ui.photos.privateStagePhotoCredit(),
+            compact = true, modifier = Modifier.align(Alignment.TopStart).padding(12.dp))
         if (spec.skill != null) {
             SbeDot(spec.skill.dot, Modifier.align(Alignment.TopEnd).padding(16.dp))
         }

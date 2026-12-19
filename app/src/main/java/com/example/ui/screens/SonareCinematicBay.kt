@@ -46,7 +46,8 @@ internal fun SonareCinematicBay(
     modifier: Modifier = Modifier,
     photoRes: Int? = DaylightPlaces.rothenburgGasse,
     surfaceTag: String? = null,
-    textLegibilityFade: Float = 0f
+    textLegibilityFade: Float = 0f,
+    privatePhoto: androidx.compose.ui.graphics.painter.Painter? = null,
 ) {
     val camera = LocalEditorialCityFrame.current
     val routeAngle = remember(camera) { derivedStateOf { (camera?.angle?.value ?: 0f) * .0174533f } }
@@ -55,22 +56,26 @@ internal fun SonareCinematicBay(
     val stageTag = surfaceTag?.let { Modifier.testTag(it) } ?: Modifier
     Box(modifier.fillMaxWidth().height(height).then(stageTag).graphicsLayer { alpha = theatreAlpha }
         .clip(RoundedCornerShape(25.dp)).background(Immersive.Base)) {
-        if (photoRes != null) Box(Modifier.align(Alignment.TopEnd).fillMaxWidth(.57f).fillMaxHeight(.94f)
-            .padding(top = 12.dp, end = 12.dp).clip(RoundedCornerShape(23.dp))
+        if (privatePhoto != null || photoRes != null) Box(Modifier.align(Alignment.TopEnd)
+            .fillMaxWidth(if (privatePhoto != null) 1f else .57f).fillMaxHeight(if (privatePhoto != null) 1f else .94f)
+            .then(if (privatePhoto != null) Modifier.testTag("heute_private_stage_photo") else Modifier.padding(top = 12.dp, end = 12.dp))
+            .clip(RoundedCornerShape(23.dp))
             .drawWithContent {
                 val mask = .12f * (1f - chapter.value.coerceIn(0f, 1f))
                 clipRect(left = size.width * mask) { this@drawWithContent.drawContent() }
             }) {
-            Image(painter = painterResource(photoRes), contentDescription = null,
+            Image(painter = privatePhoto ?: painterResource(requireNotNull(photoRes)), contentDescription = null,
                 contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize().graphicsLayer {
                     val p = chapter.value
                     scaleX = 1.14f + p*.07f
                     scaleY = scaleX
                     translationX = (-.055f + .09f*p) * size.width
-                    alpha = .48f
+                    alpha = if (privatePhoto != null) .88f else .48f
                 })
-            Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(
-                Immersive.Base.copy(alpha = .10f), Immersive.Base.copy(alpha = .30f), Immersive.Base))))
+            Box(Modifier.fillMaxSize().background(Brush.verticalGradient(
+                0f to Immersive.Base.copy(alpha = if (privatePhoto != null) .28f else .10f),
+                .50f to Immersive.Base.copy(alpha = if (privatePhoto != null) .61f else .30f),
+                1f to Immersive.Base)))
         }
         Canvas(Modifier.fillMaxSize()) {
             val progress = chapter.value
@@ -83,7 +88,9 @@ internal fun SonareCinematicBay(
             drawLine(ink.copy(alpha = .17f), Offset(x,size.height*.8f), Offset(size.width*.94f,size.height*.8f),
                 strokeWidth = .7.dp.toPx())
         }
-        SonareSoundStage(if (live) routeAngle else flatAngle, chapter, Modifier.fillMaxSize())
+        SonareSoundStage(if (live) routeAngle else flatAngle, chapter,
+            if (privatePhoto != null) Modifier.align(Alignment.CenterEnd).fillMaxHeight().fillMaxWidth(.69f)
+            else Modifier.fillMaxSize())
         if (textLegibilityFade > 0f) {
             Box(Modifier.fillMaxSize().background(Brush.verticalGradient(
                 .29f to Color.Transparent,

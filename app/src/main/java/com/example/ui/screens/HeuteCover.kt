@@ -111,8 +111,11 @@ internal fun HeuteCover(
     onQuick: () -> Unit = {},
     // Credited photograph for the day's lead beat (variedPillarHero). Null = quiet colour band.
     hero: com.example.ui.components.DomainHero? = null,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    photoSlot: com.example.ui.photos.PrivateStagePhotoSlot? = null,
 ) {
+    val photo = com.example.ui.photos.rememberPrivateStagePhoto(photoSlot)
+    val photoCredit = com.example.ui.photos.privateStagePhotoCredit()
     val ivory = DaylightColors.Ivory
     val screenW = LocalConfiguration.current.screenWidthDp
     val compact = screenW < 355 || androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.25f
@@ -243,12 +246,12 @@ internal fun HeuteCover(
                     .height(196.dp)
                     .clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
             ) {
-                if (hero != null) {
+                if (photo != null || hero != null) {
                     SonareCinematicBay(lessonDepth, 196.dp, theatreAlpha = .87f,
-                        modifier = Modifier.matchParentSize(), photoRes = hero.resId,
-                        surfaceTag = "heute_subject_pane")
+                        modifier = Modifier.matchParentSize(), photoRes = hero?.resId,
+                        surfaceTag = "heute_subject_pane", privatePhoto = photo?.painter)
                     ImageCredit(
-                        credit = hero.credit,
+                        credit = if (photo != null) photoCredit else requireNotNull(hero).credit,
                         compact = true,
                         modifier = Modifier
                             .align(Alignment.TopEnd)
