@@ -294,6 +294,7 @@ jobs:
                   deadline=started+45
                   dumps=0; welcome=False; personalization=False; slow=False
                   previous=None; box=None; scrolls=0; stage='startup'
+                  welcome_labels=0; welcome_targets=0; welcome_taps=0; welcome_after_tap=0; personal_states=0; skip_taps=0; dock_observed=0
                   try:
                       while time.monotonic()<deadline:
                           dumps+=1
@@ -309,29 +310,35 @@ jobs:
                           if self.is_dock(root,dock):
                               if not welcome or not personalization:
                                   raise WalkError('unexpected-preexisting-dock')
-                              stage='dock'
+                              stage='dock';dock_observed=1
                               return
                           if self.has(root,'Das Laden dauert länger als gewöhnlich.') or self.has(root,'Neu versuchen'):
                               slow=True; previous=None
                               time.sleep(.4)
                               continue
                           label=None
+                          if welcome and self.has(root,'Sonare öffnen'):
+                              welcome_after_tap+=1
                           if not welcome:
                               if self.has(root,'Sonare öffnen'):
                                   label='Sonare öffnen'
                                   stage='welcome'
-                              elif scrolls<3:
+                                  welcome_labels+=1
+                                  if self.click_location(root,label):
+                                      welcome_targets+=1
+                              if (not label or (not self.click_location(root,label) and welcome_labels>=2)) and scrolls<3:
                                   eligible=self.scroll_box(root,('SPRACHEN FÜR DAS ECHTE LEBEN','Eine Sprache. Eine neue Welt.','DEIN TAGESZIEL · OPTIONAL'),box)
                                   if eligible:
-                                      self.swipe_in(eligible); box=eligible;scrolls+=1;previous=None;stage='welcome-scroll'
-                          elif not personalization and self.has(root,'Dein Deutsch') and self.has(root,'Später'):
+                                      self.swipe_in(eligible); box=eligible;scrolls+=1;previous=None;stage='welcome-scroll';label=None
+                          elif not personalization and self.personalization_opening(root) and self.has(root,'Später'):
                               label='Später'
                               stage='personalization'
+                              personal_states+=1
                           point=self.click_location(root,label) if label else None
                           if point and previous==(label,point):
                               self.call('shell','input','tap',*map(str,point))
-                              if label=='Sonare öffnen': welcome=True
-                              else: personalization=True
+                              if label=='Sonare öffnen': welcome=True;welcome_taps+=1
+                              else: personalization=True;skip_taps+=1
                               previous=None;box=None
                           else:
                               previous=(label,point) if point else None
@@ -341,6 +348,10 @@ jobs:
                       raise WalkError('startup-known-state-timeout')
                   finally:
                       print(f'ANDROID_WALK startup-stage={stage} elapsed-ms={round((time.monotonic()-started)*1000)} dumps={dumps} authorized-swipes={scrolls}',flush=True)
+                      print(f'ANDROID_WALK onboarding-counts welcome-labels={welcome_labels} welcome-targets={welcome_targets} welcome-taps={welcome_taps} welcome-after-tap={welcome_after_tap} personal-states={personal_states} skip-taps={skip_taps} dock={dock_observed}',flush=True)
+
+              def personalization_opening(self, root):
+                  return self.has(root,'Dein') and self.has(root,'Deutsch.') and self.has(root,'Schritt 1 von 4')
 
               def tile_location(self, root):
                   short='Fortschritt'
