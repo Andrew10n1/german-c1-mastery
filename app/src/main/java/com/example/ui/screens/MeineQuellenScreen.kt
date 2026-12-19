@@ -276,9 +276,15 @@ internal fun MeineQuellenScreen(
                         { if (!busy) back() }, "meine_quellen", accent = ac, showProgress = false)
                     LazyColumn(Modifier.weight(1f).testTag("meine_quellen_import"), state = importScroll, verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         item {
-                            Spacer(Modifier.height(23.dp))
-                            SourceRoomTitle(if (list.isEmpty()) "Dein eigener Text" else "Link oder Text", "meine_quellen_head")
-                            Spacer(Modifier.height(10.dp))
+                            if (compact) {
+                                // The pinned top bar already names the page. At large font sizes,
+                                // repeating that heading uses the space needed for input and notice.
+                                Spacer(Modifier.height(16.dp))
+                            } else {
+                                Spacer(Modifier.height(23.dp))
+                                SourceRoomTitle(if (list.isEmpty()) "Dein eigener Text" else "Link oder Text", "meine_quellen_head")
+                                Spacer(Modifier.height(10.dp))
+                            }
                             Text(if (list.isEmpty()) "Noch keine Quellen. Füge einen deutschen Text oder einen öffentlichen HTTPS-Link ein."
                                 else "Füge einen deutschen Text oder einen öffentlichen HTTPS-Link ein.",
                                 style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 15.sp, lineHeight = 22.sp),
