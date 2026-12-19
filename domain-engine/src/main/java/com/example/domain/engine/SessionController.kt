@@ -115,22 +115,21 @@ class SessionController(
      * Idempotent: completing an already-completed beat is a no-op.
      * Returns the newly completed beat, or null if none was completed.
      */
-    fun completeBeat(beat: DailySessionBeat): DailySessionBeat? {
-        // Only a beat that actually belongs to this session's queue may award
-        // completion evidence. A foreign or stale beat must be a no-op.
-        if (queue.none { it.id == beat.id }) return null
-        if (beat.id in completedIds || beat.id in skippedIds) return null
-        completedIds.add(beat.id)
-        return beat
+    fun completeBeat(beat: DailySessionBeat): DailySessionBeat? = completeActiveBeat(beat.id)
+
+    /** An outgoing renderer can resolve only the beat which owns its callback. */
+    fun completeActiveBeat(expectedBeatId: String): DailySessionBeat? {
+        val current = activeBeat?.takeIf { it.id == expectedBeatId } ?: return null
+        completedIds.add(current.id)
+        return current
     }
 
-    /**
-     * Skip the current beat without recording completion evidence.
-     * Skipped beats are excluded from progress (§8.2).
-     * Returns the skipped beat, or null if there is none to skip.
-     */
-    fun skipBeat(): DailySessionBeat? {
-        val current = activeBeat ?: return null
+    /** Move past the current beat, without adding completion evidence. */
+    fun skipBeat(): DailySessionBeat? = activeBeat?.let { skipBeat(it.id) }
+
+    /** In-flight controls from an old step cannot skip its successor. */
+    fun skipBeat(expectedBeatId: String): DailySessionBeat? {
+        val current = activeBeat?.takeIf { it.id == expectedBeatId } ?: return null
         skippedIds.add(current.id)
         return current
     }

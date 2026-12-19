@@ -4,6 +4,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -34,6 +35,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -43,6 +45,8 @@ import androidx.compose.ui.draw.drawBehind
 import com.example.ui.ds.sonareSettle
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -324,39 +328,38 @@ fun SessionPlayerScreen(
     // Step-complete bloom: bumps once per completed (not skipped) step.
     var stepCelebration by remember(queue) { mutableStateOf(0) }
 
-    // Advance to the next beat (idempotent completion via SessionController).
-    fun advanceToNextSector() {
-        stopAudio()
-        stepCelebration += 1
-        val wasCompleted = session.isStintCompleted
-        session.activeBeat?.let { finished ->
-            session.completeBeat(finished)?.let { completed ->
-                onSessionBeatNavigated(completed.id)
-                // SessionController is not Compose state: without an explicit
-                // invalidation the next beat only renders once some other state
-                // changes (observed on device as dead "Weiter" taps).
-                sessionUiRevision += 1
-                concludeIfJustCompleted(wasCompleted)
-            }
-        }
-    }
+    val currentController by rememberUpdatedState(session)
+    val haptic = LocalHapticFeedback.current
 
-    // Skip: move to the next activity WITHOUT recording completion evidence.
-    // The skip is persisted distinctly (Task 5) so it survives interruption.
-    fun skipBeat() {
+    // AnimatedContent can briefly host two beats, and a receipt can arrive late. Only
+    // the callback that owns the active beat can record or move the session.
+    fun advanceToNextSector(expectedBeatId: String, beatType: String) {
+        if (currentController !== session) return
+        val wasCompleted = session.isStintCompleted
+        val completed = session.completeActiveBeat(expectedBeatId) ?: return
         stopAudio()
         session.setHint(false)
+        onBeatCompleted(completed.id, beatType)
+        onSessionBeatNavigated(completed.id)
+        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+        stepCelebration += 1
+        sessionUiRevision += 1
+        concludeIfJustCompleted(wasCompleted)
+    }
+
+    // Skips are persisted distinctly and the outgoing beat cannot skip the next one.
+    fun skipBeat(expectedBeatId: String) {
+        if (currentController !== session) return
         val wasCompleted = session.isStintCompleted
-        session.skipBeat()?.let { skipped ->
-            onSessionBeatSkipped(skipped.id)
-            sessionUiRevision += 1
-            concludeIfJustCompleted(wasCompleted)
-        }
+        val skipped = session.skipBeat(expectedBeatId) ?: return
+        stopAudio()
+        session.setHint(false)
+        onSessionBeatSkipped(skipped.id)
+        sessionUiRevision += 1
+        concludeIfJustCompleted(wasCompleted)
     }
 
     val scrollState = rememberScrollState()
-
-    val haptic = LocalHapticFeedback.current
 
     // The controller is not observable. The header and body both derive from
     // the same live queue and must revise together on an advance or skip.
@@ -503,7 +506,7 @@ fun SessionPlayerScreen(
                                     onClick = {
                                         if (skipArmed) {
                                             skipArmed = false
-                                            skipBeat()
+                                            skipBeat(activeBeat.id)
                                         } else {
                                             skipArmed = true
                                         }
@@ -512,12 +515,12 @@ fun SessionPlayerScreen(
                             }
                             action
                         }
-                        SessionActionLayout(
+                        if (!session.paused) SessionActionLayout(
                             pause = {
                                 SessionControlChip(
-                                    text = if (session.paused) "Weiter" else "Pause",
-                                    icon = if (session.paused) androidx.compose.material.icons.Icons.Rounded.PlayArrow else androidx.compose.material.icons.Icons.Rounded.Pause,
-                                    active = session.paused,
+                                    text = "Pause",
+                                    icon = androidx.compose.material.icons.Icons.Rounded.Pause,
+                                    active = false,
                                     tag = "session_pause",
                                     onClick = {
                                         session.togglePause()
@@ -544,7 +547,7 @@ fun SessionPlayerScreen(
                         // hero waveform follows the real playback amplitude.
                         // 2 Dec 2026: the strip only shows while audio plays; on text steps it
                         // took 56dp of a small screen and cropped the step card.
-                        if (audioController.isPlaying) {
+                        if (!session.paused && audioController.isPlaying) {
                             AnchorWaveformHero(
                                 seed = activeBeat.id.hashCode(),
                                 playing = audioController.isPlaying,
@@ -554,7 +557,7 @@ fun SessionPlayerScreen(
                                     .height(56.dp)
                             )
                         }
-                        if (session.showHint) {
+                        if (!session.paused && session.showHint) {
                             Column(
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -594,157 +597,159 @@ fun SessionPlayerScreen(
                             }
                         }
                         Box(modifier = Modifier.fillMaxSize()) {
-                            if (pilotUnitId != null && !pilotResumeLoaded) {
-                                Column(
-                                    modifier = Modifier.fillMaxWidth().padding(DsSpace.lg),
-                                    verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
-                                ) {
-                                    Text(
-                                        text = "Gespeicherter Lernstand wird geladen",
-                                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                        color = palette.textSecondary
-                                    )
-                                    com.example.ui.ds.DsSkeletonLine(widthFraction = 0.85f)
-                                    com.example.ui.ds.DsSkeletonLine(widthFraction = 0.6f)
-                                    com.example.ui.ds.DsSkeletonLine(widthFraction = 0.4f)
-                                }
-                            } else {
-                                // Directional step change: the old step leaves left in 160 ms (accelerate), the new one
-                                // enters from the right over 260 ms (decelerate) after a 60 ms beat. No bounce.
-                                val reveal = com.example.ui.ds.LocalSonareReveal.current
-                                androidx.compose.animation.AnimatedContent(
-                                    targetState = activeBeat,
-                                    contentKey = { it.id },
-                                    transitionSpec = {
-                                        if (!reveal) {
-                                            androidx.compose.animation.EnterTransition.None togetherWith androidx.compose.animation.ExitTransition.None
-                                        } else {
-                                            // Premium transformation: depth, not a page swipe. The finished step sinks
-                                            // back (scale 0.96, fade), the next one rises 24 dp into place.
-                                            (androidx.compose.animation.slideInVertically(tween(420, delayMillis = 120, easing = com.example.ui.ds.SonareMotion.EaseEnter)) { it / 24 } +
-                                                androidx.compose.animation.scaleIn(tween(420, delayMillis = 120, easing = com.example.ui.ds.SonareMotion.EaseEnter), initialScale = 0.985f) +
-                                                androidx.compose.animation.fadeIn(tween(320, delayMillis = 140, easing = com.example.ui.ds.SonareMotion.EaseEnter))) togetherWith
-                                                (androidx.compose.animation.scaleOut(tween(220, easing = com.example.ui.ds.SonareMotion.EaseExit), targetScale = 0.96f) +
-                                                    androidx.compose.animation.fadeOut(tween(200, easing = com.example.ui.ds.SonareMotion.EaseExit)))
-                                        }
-                                    },
-                                    label = "beatTransition"
-                                ) { beatForRender ->
-                                    Box(
-                                        modifier = Modifier.fillMaxSize()
-                                    ) {
-                                        DaylightNightScope {
-                                        androidx.compose.runtime.CompositionLocalProvider(
-                                            com.example.ui.ds.LocalFlatCards provides true,
-                                            LocalDailyTempoPaused provides (session.paused || confirmExit || session.activeBeat?.id != beatForRender.id)
-                                        ) {
-                                        Box(Modifier.fillMaxSize()) {
-                                        SessionReadingTheme {
-                                        VisualSessionBeat(
-                                            modifier = Modifier.fillMaxSize(),
-                                            beat = beatForRender,
-                                            controlState = controlState,
-                                            pilotResumeStage = pilotResumeStage,
-                                            onPilotStageAdvanced = onPilotStageAdvanced,
-                                            onPilotMediaQuizResult = onPilotMediaQuizResult,
-                                            onListeningFreeResponse = onListeningFreeResponse,
-                                            onPilotPuzzleFirstWrong = onPilotPuzzleFirstWrong,
-                                            onPilotPuzzleSolved = onPilotPuzzleSolved,
-                                            onPilotRecallFirstChoice = onPilotRecallFirstChoice,
-                                            onPilotContextFirstChoice = onPilotContextFirstChoice,
-                                            onSlideCheckpoint = { pillar, slide, correct, skill ->
-                                                if (onDailyGrammarCheckpoint != null && SessionStepTitles.usesGrammarDeckLabel(beatForRender)) {
-                                                    onDailyGrammarCheckpoint(queue, beatForRender, pillar, slide, correct, assessmentWindowStartMs, skill)
-                                                } else onSlideCheckpoint(pillar, slide, correct, skill)
-                                            },
-                                            adaptiveProductionEvalState = adaptiveProductionEvalState,
-                                            writingEvalState = writingEvalState,
-                                            authenticAssessmentState = authenticAssessmentState,
-                                            wordLookupState = wordLookupState,
-                                            onWordTapped = onWordTapped,
-                                            onSaveTappedWord = onSaveTappedWord,
-                                            onDismissWordSheet = onDismissWordSheet,
-                                            audioController = audioController,
-                                            situationEvalState = situationEvalState,
-                                            spontaneousEvalState = spontaneousEvalState,
-                                            postSessionAdaptation = postSessionAdaptation,
-                                            onBeatCompleted = { beatId, beatType ->
-                                                onBeatCompleted(beatId, beatType)
-                                                // Tactile confirmation: the phase is done.
-                                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                                advanceToNextSector()
-                                            },
-                                            onRecordReadingResult = onRecordReadingResult,
-                                            onEvaluateSpontaneous = onEvaluateSpontaneous,
-                                            onResetSpontaneousEval = onResetSpontaneousEval,
-                                            onRateSrsCard = onRateSrsCard,
-                                            onAssessVocabulary = onAssessVocabulary,
-                                            onRecordRepoStep = onRecordRepoStep,
-                                            onRecordMediaMission = onRecordMediaMission,
-                                            onSubmitQuizProbe = onSubmitQuizProbe,
-                                            onEvaluateSituationReply = onEvaluateSituationReply,
-                                            onEvaluateAdaptiveProduction = onEvaluateAdaptiveProduction,
-                                            onSubmitAuthenticStage = onSubmitAuthenticStage,
-                                            onCompleteAuthenticPreparation = onCompleteAuthenticPreparation,
-                                            onEvaluateWriting = onEvaluateWriting,
-                                            onSaveWritingSubmission = onSaveWritingSubmission,
-                                            onResetAdaptiveProductionEval = onResetAdaptiveProductionEval,
-                                            onResetSituationEval = onResetSituationEval,
-                                            onConcludeStint = onConcludeStint,
-                                            onAdvanceStintCycle = onAdvanceStintCycle,
-                                            onOpenEngineSettings = onOpenEngineSettings,
-                                            onExitToHome = onExitToHome,
-                                            onOpenLessonArticle = onOpenLessonArticle,
-                                            // Owner bug (6 Dec 2026): a payload-less step was a dead
-                                            // card; its primary action runs the session's own skip.
-                                            onSkipStep = { skipBeat() }
-                                        )
-                                        }
-                                        }
-                                        }
-                                        }
-                                    }
-                                }
-                            }
+                            // Keep the active beat mounted, but take it out of the accessibility tree while paused.
+                            Box(Modifier.matchParentSize().then(if (session.paused) Modifier.clearAndSetSemantics {} else Modifier)) {
+                              if (pilotUnitId != null && !pilotResumeLoaded) {
+                                  Column(
+                                      modifier = Modifier.fillMaxWidth().padding(DsSpace.lg),
+                                      verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                                  ) {
+                                      Text(
+                                          text = "Gespeicherter Lernstand wird geladen",
+                                          style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                          color = palette.textSecondary
+                                      )
+                                      com.example.ui.ds.DsSkeletonLine(widthFraction = 0.85f)
+                                      com.example.ui.ds.DsSkeletonLine(widthFraction = 0.6f)
+                                      com.example.ui.ds.DsSkeletonLine(widthFraction = 0.4f)
+                                  }
+                              } else {
+                                  // Directional step change: the old step leaves left in 160 ms (accelerate), the new one
+                                  // enters from the right over 260 ms (decelerate) after a 60 ms beat. No bounce.
+                                  val reveal = com.example.ui.ds.LocalSonareReveal.current
+                                  androidx.compose.animation.AnimatedContent(
+                                      targetState = activeBeat,
+                                      contentKey = { it.id },
+                                      transitionSpec = {
+                                          if (!reveal) {
+                                              androidx.compose.animation.EnterTransition.None togetherWith androidx.compose.animation.ExitTransition.None
+                                          } else {
+                                              // Premium transformation: depth, not a page swipe. The finished step sinks
+                                              // back (scale 0.96, fade), the next one rises 24 dp into place.
+                                              (androidx.compose.animation.slideInVertically(tween(420, delayMillis = 120, easing = com.example.ui.ds.SonareMotion.EaseEnter)) { it / 24 } +
+                                                  androidx.compose.animation.scaleIn(tween(420, delayMillis = 120, easing = com.example.ui.ds.SonareMotion.EaseEnter), initialScale = 0.985f) +
+                                                  androidx.compose.animation.fadeIn(tween(320, delayMillis = 140, easing = com.example.ui.ds.SonareMotion.EaseEnter))) togetherWith
+                                                  (androidx.compose.animation.scaleOut(tween(220, easing = com.example.ui.ds.SonareMotion.EaseExit), targetScale = 0.96f) +
+                                                      androidx.compose.animation.fadeOut(tween(200, easing = com.example.ui.ds.SonareMotion.EaseExit)))
+                                          }
+                                      },
+                                      label = "beatTransition"
+                                  ) { beatForRender ->
+                                      Box(
+                                          modifier = Modifier.fillMaxSize()
+                                      ) {
+                                          DaylightNightScope {
+                                          androidx.compose.runtime.CompositionLocalProvider(
+                                              com.example.ui.ds.LocalFlatCards provides true,
+                                              LocalDailyTempoPaused provides (session.paused || confirmExit || session.activeBeat?.id != beatForRender.id)
+                                          ) {
+                                          Box(Modifier.fillMaxSize()) {
+                                          SessionReadingTheme {
+                                          VisualSessionBeat(
+                                              modifier = Modifier.fillMaxSize(),
+                                              beat = beatForRender,
+                                              controlState = controlState,
+                                              pilotResumeStage = pilotResumeStage,
+                                              onPilotStageAdvanced = onPilotStageAdvanced,
+                                              onPilotMediaQuizResult = onPilotMediaQuizResult,
+                                              onListeningFreeResponse = onListeningFreeResponse,
+                                              onPilotPuzzleFirstWrong = onPilotPuzzleFirstWrong,
+                                              onPilotPuzzleSolved = onPilotPuzzleSolved,
+                                              onPilotRecallFirstChoice = onPilotRecallFirstChoice,
+                                              onPilotContextFirstChoice = onPilotContextFirstChoice,
+                                              onSlideCheckpoint = { pillar, slide, correct, skill ->
+                                                  if (onDailyGrammarCheckpoint != null && SessionStepTitles.usesGrammarDeckLabel(beatForRender)) {
+                                                      onDailyGrammarCheckpoint(queue, beatForRender, pillar, slide, correct, assessmentWindowStartMs, skill)
+                                                  } else onSlideCheckpoint(pillar, slide, correct, skill)
+                                              },
+                                              adaptiveProductionEvalState = adaptiveProductionEvalState,
+                                              writingEvalState = writingEvalState,
+                                              authenticAssessmentState = authenticAssessmentState,
+                                              wordLookupState = wordLookupState,
+                                              onWordTapped = onWordTapped,
+                                              onSaveTappedWord = onSaveTappedWord,
+                                              onDismissWordSheet = onDismissWordSheet,
+                                              audioController = audioController,
+                                              situationEvalState = situationEvalState,
+                                              spontaneousEvalState = spontaneousEvalState,
+                                              postSessionAdaptation = postSessionAdaptation,
+                                              onBeatCompleted = { beatId, beatType ->
+                                                  if (beatId == beatForRender.id) advanceToNextSector(beatId, beatType)
+                                              },
+                                              onRecordReadingResult = onRecordReadingResult,
+                                              onEvaluateSpontaneous = onEvaluateSpontaneous,
+                                              onResetSpontaneousEval = onResetSpontaneousEval,
+                                              onRateSrsCard = onRateSrsCard,
+                                              onAssessVocabulary = onAssessVocabulary,
+                                              onRecordRepoStep = onRecordRepoStep,
+                                              onRecordMediaMission = onRecordMediaMission,
+                                              onSubmitQuizProbe = onSubmitQuizProbe,
+                                              onEvaluateSituationReply = onEvaluateSituationReply,
+                                              onEvaluateAdaptiveProduction = onEvaluateAdaptiveProduction,
+                                              onSubmitAuthenticStage = onSubmitAuthenticStage,
+                                              onCompleteAuthenticPreparation = onCompleteAuthenticPreparation,
+                                              onEvaluateWriting = onEvaluateWriting,
+                                              onSaveWritingSubmission = onSaveWritingSubmission,
+                                              onResetAdaptiveProductionEval = onResetAdaptiveProductionEval,
+                                              onResetSituationEval = onResetSituationEval,
+                                              onConcludeStint = onConcludeStint,
+                                              onAdvanceStintCycle = onAdvanceStintCycle,
+                                              onOpenEngineSettings = onOpenEngineSettings,
+                                              onExitToHome = onExitToHome,
+                                              onOpenLessonArticle = onOpenLessonArticle,
+                                              // Owner bug (6 Dec 2026): a payload-less step was a dead
+                                              // card; its primary action runs the session's own skip.
+                                              onSkipStep = { skipBeat(beatForRender.id) }
+                                          )
+                                          }
+                                          }
+                                          }
+                                          }
+                                      }
+                                  }
+                              }
                         }
-                        StepCompleteBloom(trigger = stepCelebration)
-                        // §7.6 Pause: scrim over the (state-preserving) beat; resume returns to it.
-                        if (session.paused) {
-                            com.example.ui.ds.ImmersiveBackdrop(
-                                accent = com.example.ui.ds.SkillAccent.Hoeren,
-                                modifier = Modifier.fillMaxSize()
-                            ) {
-                                Column(
-                                    modifier = Modifier.fillMaxSize().padding(DsSpace.xxl),
-                                    verticalArrangement = Arrangement.spacedBy(DsSpace.lg, Alignment.CenterVertically),
-                                    horizontalAlignment = Alignment.CenterHorizontally
-                                ) {
-                                    Text(
-                                        text = "Pausiert",
-                                        style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.Bold),
-                                        color = androidx.compose.ui.graphics.Color.White
-                                    )
-                                    com.example.ui.ds.ImmersiveButton(
-                                        text = "Weiter lernen",
-                                        // S-01: bump the revision so the
-                                        // scrim recomposes away on resume.
-                                        onClick = { session.togglePause(); sessionUiRevision += 1 },
-                                        tag = "session_resume",
-                                        accent = com.example.ui.ds.SkillAccent.Hoeren
-                                    )
-                                    // Leave from the pause sheet: same exit path as the header exit.
-                                    com.example.ui.ds.ImmersiveButton(
-                                        text = "Sitzung verlassen",
-                                        onClick = {
-                                            stopAudio()
-                                            com.example.ui.sound.FocusStageSoundManager.stopAmbience()
-                                            onExitToHome()
-                                        },
-                                        tag = "session_pause_leave",
-                                        primary = false
-                                    )
-                                }
-                            }
+                            StepCompleteBloom(trigger = stepCelebration)
+                            // Match the beat box: a following Column child would get zero remaining height.
+                            if (session.paused) {
+                              com.example.ui.ds.ImmersiveBackdrop(
+                                  accent = com.example.ui.ds.SkillAccent.Hoeren,
+                                  decor = com.example.ui.ds.HeroDecor.Dots,
+                                  modifier = Modifier.matchParentSize().clip(androidx.compose.foundation.shape.RoundedCornerShape(24.dp))
+                                      .pointerInput(Unit) { detectTapGestures { } }
+                              ) {
+                                  Column(
+                                      modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(DsSpace.xl),
+                                      verticalArrangement = Arrangement.spacedBy(DsSpace.lg, Alignment.CenterVertically),
+                                      horizontalAlignment = Alignment.CenterHorizontally
+                                  ) {
+                                      Text(
+                                          text = "Pausiert",
+                                          style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.Bold),
+                                          color = androidx.compose.ui.graphics.Color.White
+                                      )
+                                      com.example.ui.ds.ImmersiveButton(
+                                          text = "Weiter lernen",
+                                          // S-01: bump the revision so the
+                                          // scrim recomposes away on resume.
+                                          onClick = { session.togglePause(); sessionUiRevision += 1 },
+                                          tag = "session_resume",
+                                          accent = com.example.ui.ds.SkillAccent.Hoeren
+                                      )
+                                      // Leave from the pause sheet: same exit path as the header exit.
+                                      com.example.ui.ds.ImmersiveButton(
+                                          text = "Sitzung verlassen",
+                                          onClick = {
+                                              stopAudio()
+                                              com.example.ui.sound.FocusStageSoundManager.stopAmbience()
+                                              onExitToHome()
+                                          },
+                                          tag = "session_pause_leave",
+                                          primary = false
+                                      )
+                                  }
+                              }
+                        }
                         }
                     }
                 }

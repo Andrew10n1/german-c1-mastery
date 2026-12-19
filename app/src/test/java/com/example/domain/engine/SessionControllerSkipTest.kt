@@ -151,4 +151,23 @@ class SessionControllerSkipTest {
         assertEquals(1, controller.completedCount)
         assertEquals("b2", controller.activeBeat?.id)
     }
+
+    @Test
+    fun `outgoing controls cannot resolve the next beat`() {
+        val controller = SessionController(queue)
+        assertNull(controller.completeActiveBeat("b2"))
+        assertNull(controller.skipBeat("b2"))
+        assertEquals("b1", controller.activeBeat?.id)
+        assertEquals("b1", controller.completeActiveBeat("b1")?.id)
+        assertNull(controller.completeActiveBeat("b1"))
+        assertNull(controller.skipBeat("b1"))
+        assertEquals("b2", controller.activeBeat?.id)
+        assertEquals(1, controller.completedCount)
+        assertTrue(controller.skippedBeatIds.isEmpty())
+        assertEquals("b2", controller.skipBeat("b2")?.id)
+        assertNull(controller.completeActiveBeat("b2"))
+        assertEquals("b3", controller.activeBeat?.id)
+        assertEquals(setOf("b2"), controller.skippedBeatIds)
+    }
+
 }

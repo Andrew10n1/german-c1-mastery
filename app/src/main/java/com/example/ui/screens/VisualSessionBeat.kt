@@ -47,6 +47,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.geometry.Offset
@@ -217,6 +218,12 @@ fun VisualSessionBeat(
 
     // Visual beat type mapping
     val visualBeatType = resolveVisualBeatType(beat)
+    val isAuthenticStage = beat.authenticLessonStageId != null &&
+        beat.authenticListeningMission == null && beat.readingPassage == null
+    val gatePass = beatHasRenderableContent(
+        beat,
+        moduleAvailable = beat.offersCurriculumModule && controlState.orderedModules.any { it.module.pillar == beat.targetPillar }
+    )
 
     Box(modifier = modifier.fillMaxSize()) {
         // Theme ambient backdrop
@@ -260,17 +267,12 @@ fun VisualSessionBeat(
                 val closedPractice = beat.authenticPracticeOnly &&
                     beat.sessionPhase == com.example.domain.engine.SessionPhase.RETAIN
                 val headerBeat = if (closedPractice) beat.copy(anchorImageUrl = null, anchorImageCreditDe = null) else beat
-                BeatHeader(beat = headerBeat, accent = beatAccent, scene = beatScene)
+                // The listening renderer supplies the titled, credited opening for this beat.
+                if (beat.authenticListeningMission == null) BeatHeader(beat = headerBeat, accent = beatAccent, scene = beatScene)
                 // Text des Tages (8 Dec 2026): collapsed card on the one beat the plan attached it to; absent offline / empty pool.
                 beat.realText?.takeUnless { closedPractice }?.let { realText ->
                     RealTextAttachmentCard(realText, modifier = Modifier.padding(horizontal = DsSpace.lg, vertical = DsSpace.md))
                 }
-                val isAuthenticStage = beat.authenticLessonStageId != null &&
-                    beat.authenticListeningMission == null && beat.readingPassage == null
-                val gatePass = beatHasRenderableContent(
-                    beat,
-                    moduleAvailable = beat.offersCurriculumModule && controlState.orderedModules.any { it.module.pillar == beat.targetPillar }
-                )
                 if (closedPractice) {
                     // The unscored recall must not reveal the source, an answer or a genre hint.
                     beat.adaptiveProductionPrompts.firstOrNull()?.let { prompt ->
@@ -339,7 +341,7 @@ fun VisualSessionBeat(
                                 ?.module
                                 ?: C1CurriculumRepository.getInstance(androidx.compose.ui.platform.LocalContext.current.applicationContext)
                                     .getModulesForPillar(beat.targetPillar)
-                                    .getOrNull(Math.abs(beat.id.hashCode()) % C1CurriculumRepository.getInstance(androidx.compose.ui.platform.LocalContext.current.applicationContext).getModulesForPillar(beat.targetPillar).size)
+                                    .let { modules -> if (modules.isEmpty()) null else modules[Math.floorMod(beat.id.hashCode(), modules.size)] }
                         } else {
                             null
                         }
@@ -386,7 +388,8 @@ fun VisualSessionBeat(
                         renderVisualMediaBeat(
                             beat, pillarColor, onRecordMediaMission, onWordTapped, audioController,
                             controlState.savedVocabularyWords, onListeningFreeResponse,
-                            onComplete = { onBeatCompleted(beat.id, beat.beatType.name) }
+                            onComplete = { onBeatCompleted(beat.id, beat.beatType.name) },
+                            onPracticePhase = null
                         )
                     }
                     VisualBeatType.VISUAL_TEMPO -> {
@@ -444,7 +447,7 @@ fun VisualSessionBeat(
             val authenticStagePassed =
                 (authenticAssessmentState as? AuthenticAssessmentUiState.Success)
                     ?.takeIf { it.stageId == beat.authenticLessonStageId } != null
-            if (showGenericContinue(beat, authenticStagePassed)) {
+            if ((gatePass || isAuthenticStage) && showGenericContinue(beat, authenticStagePassed)) {
                 VisualBeatBottomAction(
                     beat = beat,
                     pillarColor = pillarColor,
@@ -1676,7 +1679,8 @@ internal fun renderVisualMediaBeat(
             Box(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(vertical = DsSpace.sm), verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
                     Text(if (publisherFeed && mission.authenticityVerified) "ECHTES HÖRVERSTEHEN" else "HÖRVERSTEHEN", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
-                    Text(mission.title, style = com.example.ui.ds.daylightSerif(26.sp), color = palette.textPrimary)
+                    Text(mission.title, style = com.example.ui.ds.daylightSerif(30.sp), color = palette.textPrimary,
+                        modifier = Modifier.semantics { heading() })
                     Text(if (publisherFeed || synthetic) "${mission.sourceName} · $sourceLabel" else mission.sourceName,
                         style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
                     Text(mission.listeningConditions, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
