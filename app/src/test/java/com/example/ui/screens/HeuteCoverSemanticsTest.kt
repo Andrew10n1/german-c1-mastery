@@ -26,6 +26,7 @@ import org.junit.runner.RunWith
 import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowLooper
+import java.util.concurrent.TimeUnit
 
 /**
  * Semantics of the editorial Heute cover, the Fortschritt rhythm chart and the Welcome goal card
@@ -153,18 +154,19 @@ class HeuteCoverSemanticsTest {
         compose.onNodeWithTag("duration_plan_note").assertExists()
         compose.onNodeWithText("Jetzt eintauchen · 35 Min", substring = true).assertExists()
 
-        click("heute_duration_done")
-        // Static-rendering harness (10 Dec 2026): the sheet's close is a multi-frame chain too
-        // (recompose removes the call, the dialog detaches, semantics unregister). The proven
-        // shape (isolation 48540950187 green vs 48543043729 red): a full step AFTER the click -
-        // waitUntil alone only advances the clock and does not run the recompositions the
-        // detach needs - then a bounded wait with looper drains as insurance.
-        step(1000)
-        compose.waitUntil(10_000) {
-            ShadowLooper.shadowMainLooper().idle()
-            compose.onAllNodes(hasTestTag("heute_duration_sheet"), useUnmergedTree = true).fetchSemanticsNodes().isEmpty()
+        compose.onNodeWithTag("heute_duration_done").performSemanticsAction(SemanticsActions.OnClick)
+        // The frozen Compose clock and the paused Android looper are separate. Let each
+        // recomposition frame post its window work, then advance Android uptime so even a
+        // delayed detach callback can run before the next frame. No second click or wall wait.
+        val looper = ShadowLooper.shadowMainLooper()
+        val sheet = compose.onAllNodes(hasTestTag("heute_duration_sheet"), useUnmergedTree = true)
+        for (frame in 1..120) {
+            compose.mainClock.advanceTimeByFrame()
+            looper.idleFor(16L, TimeUnit.MILLISECONDS)
+            compose.waitForIdle()
+            if (sheet.fetchSemanticsNodes().isEmpty()) break
         }
-        compose.onNodeWithTag("heute_duration_sheet").assertDoesNotExist()
+        compose.onNodeWithTag("heute_duration_sheet", useUnmergedTree = true).assertDoesNotExist()
 
         compose.onNodeWithTag("start_session_btn").performSemanticsAction(SemanticsActions.OnClick)
         compose.runOnIdle { assertEquals(listOf(35), started) }
