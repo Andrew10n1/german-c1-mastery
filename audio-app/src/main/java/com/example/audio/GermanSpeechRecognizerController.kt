@@ -196,6 +196,8 @@ class GermanSpeechRecognizerController(private val context: Context, private val
     }
 
     fun startListening() {
+        lastLoudnessTrace = emptyList()
+        loudness.clear()
         if (onDeviceOnly) release() // callbacks from an earlier take cannot populate the new take
         initialize()
         val recognizer = speechRecognizer ?: return

@@ -20,7 +20,7 @@ object SpeakingProgress {
 
     enum class Kind(val code: String) { SHADOWING("S"), RETELL("R") }
 
-    /** [measured] false = derived from the recogniser plus an acoustic estimate, shown as "Schätzung". */
+    /** Keep the pronunciation column for legacy file format only; no stored source can support it. */
     enum class Dimension(
         val labelDe: String,
         val unitDe: String,
@@ -31,7 +31,7 @@ object SpeakingProgress {
         val hintDe: String
     ) {
         ACCURACY("Genauigkeit", "%", true, true, 5.0, "Anteil der Vorlagen- bzw. Schlüsselwörter, die die Spracherkennung genau so verstanden hat."),
-        PRONUNCIATION("Aussprache", "%", false, true, 5.0, "Nachsprechen: Anteil der richtig erkannten Wörter ohne akustischen Zweifel. Modellgeschätzt, die Erkennung kann sich irren."),
+        PRONUNCIATION("Aussprache", "%", false, true, 5.0, "Für den Verlauf fehlt eine belastbare Lautmessung. Erkannte Wörter sind keine Aussprachebewertung."),
         TEMPO("Tempo", "Wörter/Min", true, null, 10.0, "Nacherzählen: gesprochene Wörter pro gemessener Sprechminute."),
         FILLERS("Füllwörter", "pro 100 Wörter", true, false, 1.0, "Nacherzählen: erkannte Füllwörter (äh, ähm, also …) je 100 Wörter."),
         RANGE("Wortvielfalt", "verschiedene Wörter", true, true, 5.0, "Nacherzählen: Anzahl verschiedener Wörter in der Nacherzählung.")
@@ -68,7 +68,6 @@ object SpeakingProgress {
         val unclear = r.unclear.size
         val v = mutableMapOf<Dimension, Double>()
         pct(exact + unclear, r.entries.size)?.let { v[Dimension.ACCURACY] = it }
-        pct(exact, exact + unclear)?.let { v[Dimension.PRONUNCIATION] = it }
         return Attempt(timeMs, Kind.SHADOWING, key, v)
     }
 
@@ -87,7 +86,7 @@ object SpeakingProgress {
     private fun mean(xs: List<Double>) = xs.sum() / xs.size
 
     fun series(attempts: List<Attempt>, dim: Dimension, nowMs: Long, tz: TimeZone, weeks: Int = ProgressSeries.DEFAULT_WEEKS): ProgressSeries.Series {
-        val with = attempts.mapNotNull { a -> a.values[dim]?.let { a.timeMs to it } }
+        val with = attempts.mapNotNull { a -> trustedValue(a, dim)?.let { a.timeMs to it } }
         if (with.isEmpty()) return ProgressSeries.Series(ProgressSeries.State.NO_DATA, emptyList(), "Noch keine Versuche mit dieser Messung.")
         val starts = ProgressSeries.weekStarts(nowMs, tz, weeks)
         val byWeek = with.groupBy { ProgressSeries.weekStart(ProgressSeries.epochDay(it.first, tz)) }
@@ -104,7 +103,7 @@ object SpeakingProgress {
     fun summarize(attempts: List<Attempt>, nowMs: Long, tz: TimeZone): Summary {
         val window = TREND_WINDOW_DAYS * DAY_MS
         val dims = Dimension.entries.map { dim ->
-            val all = attempts.mapNotNull { a -> a.values[dim]?.let { a.timeMs to it } }
+            val all = attempts.mapNotNull { a -> trustedValue(a, dim)?.let { a.timeMs to it } }
             val recent = all.filter { it.first in (nowMs - window)..nowMs }.map { it.second }
             val prior = all.filter { it.first in (nowMs - 2 * window) until (nowMs - window) }.map { it.second }
             val recentMean = if (recent.size >= MIN_ATTEMPTS) mean(recent) else null
@@ -114,6 +113,9 @@ object SpeakingProgress {
         }
         return Summary(attempts.size, dims)
     }
+
+    private fun trustedValue(a: Attempt, dim: Dimension): Double? =
+        if (dim == Dimension.PRONUNCIATION) null else a.values[dim]
 
     val EMPTY = Summary(0, emptyList())
 }
@@ -132,7 +134,7 @@ class SpeakingAttemptStore(private val dir: File) {
             runCatching {
                 dir.mkdirs()
                 if (file.exists() && file.readLines().takeLast(DEDUPE_LINES).any { it.substringBefore('\t') == a.key.cleanKey() }) return@runCatching
-                val cols = SpeakingProgress.Dimension.entries.joinToString("\t") { d -> a.values[d]?.takeIf { it.isFinite() }?.toString() ?: "-" }
+                val cols = SpeakingProgress.Dimension.entries.joinToString("\t") { d -> a.values[d]?.takeIf { d != SpeakingProgress.Dimension.PRONUNCIATION && it.isFinite() }?.toString() ?: "-" }
                 file.appendText("${a.key.cleanKey()}\t${a.timeMs}\t${a.kind.code}\t$cols\n")
                 if (file.length() > MAX_BYTES) {
                     val kept = file.readLines().takeLast(KEEP_LINES)
@@ -154,7 +156,7 @@ class SpeakingAttemptStore(private val dir: File) {
                 if (p.size != 3 + dims.size) return@mapNotNull null
                 val t = p[1].toLongOrNull() ?: return@mapNotNull null
                 val kind = SpeakingProgress.Kind.entries.firstOrNull { it.code == p[2] } ?: return@mapNotNull null
-                val values = dims.indices.mapNotNull { i -> p[3 + i].toDoubleOrNull()?.takeIf { it.isFinite() }?.let { dims[i] to it } }.toMap()
+                val values = dims.indices.mapNotNull { i -> p[3 + i].toDoubleOrNull()?.takeIf { dims[i] != SpeakingProgress.Dimension.PRONUNCIATION && it.isFinite() }?.let { dims[i] to it } }.toMap()
                 if (values.isEmpty()) null else SpeakingProgress.Attempt(t, kind, p[0], values)
             }.sortedBy { it.timeMs }
         }.getOrDefault(emptyList())

@@ -64,27 +64,14 @@ internal object SpeakingFeedbackLogic {
     const val PROMPT_ID = "speaking_word_feedback_v1"
     const val MAX_JOURNAL_ENTRIES = 3
     const val MAX_AI_CHARS = 480
-    const val NOT_SPOKEN = "nicht gesprochen"
     const val NOT_USED = "nicht verwendet"
 
-    /**
-     * Shadowing: a missed word is journaled as an Aussprache item (wrong = [NOT_SPOKEN]), a word with a different ending as
-     * heard -> target. Unclear words are an estimate and not journaled. Retell: a missed key word is a vocabulary item
-     * (WORD_CHOICE, wrong = [NOT_USED]). At most [MAX_JOURNAL_ENTRIES] per attempt so one bad take cannot flood the journal.
-     */
-    fun journalPlan(kind: SpeakingFeedbackKind, r: WordAlignment.Report): List<SpeakingJournalEntry> {
-        val out = mutableListOf<SpeakingJournalEntry>()
-        when (kind) {
-            SpeakingFeedbackKind.SHADOWING -> {
-                // A fully unrecognised attempt is far more likely a microphone or recogniser problem than 8 wrong words.
-                if (r.entries.isNotEmpty() && r.missed.size < r.entries.size) {
-                    r.formDiffers.forEach { e -> e.heard?.let { out += SpeakingJournalEntry(MistakeCategory.PRONUNCIATION, it, e.target) } }
-                    r.missed.forEach { out += SpeakingJournalEntry(MistakeCategory.PRONUNCIATION, NOT_SPOKEN, it) }
-                }
-            }
-            SpeakingFeedbackKind.RETELL -> r.missed.forEach { out += SpeakingJournalEntry(MistakeCategory.WORD_CHOICE, NOT_USED, it) }
+    /** Only retell keyword omissions can seed a vocabulary practice hint. ASR mismatches are not pronunciation errors. */
+    fun journalPlan(kind: SpeakingFeedbackKind, r: WordAlignment.Report): List<SpeakingJournalEntry> = when (kind) {
+        SpeakingFeedbackKind.SHADOWING -> emptyList()
+        SpeakingFeedbackKind.RETELL -> r.missed.take(MAX_JOURNAL_ENTRIES).map {
+            SpeakingJournalEntry(MistakeCategory.WORD_CHOICE, NOT_USED, it)
         }
-        return out.take(MAX_JOURNAL_ENTRIES)
     }
 
     /** Prompt for the optional KI-Einschätzung. Text only (target + recognised text + the rule-based result), no audio. */
@@ -132,7 +119,7 @@ private object SpeakingFeedbackAi { val orchestrator: AiOrchestrator by lazy { A
 /**
  * Word-level feedback under a Nachsprechen / Nacherzählen result: what was missed, what was heard with another ending, what
  * was spoken but unclear, ONE next step, and (on explicit tap only) a labelled KI-Einschätzung. The word-level part is rule
- * based and needs no key or network. Misses go to the Fehler-Journal once per attempt ([attemptKey]).
+ * based and needs no key or network. Only the retell hints can go to the Fehler-Journal.
  */
 @Composable
 internal fun SpeakingFeedbackSection(
@@ -150,7 +137,8 @@ internal fun SpeakingFeedbackSection(
     val appContext = androidx.compose.ui.platform.LocalContext.current.applicationContext
     val activity = androidx.activity.compose.LocalActivity.current as? ComponentActivity
     // Same activity-scoped instance MainActivity uses (as in TranscriptQuestionsSection); null in isolated previews.
-    val vm: MainViewModel? = activity?.let { viewModel(viewModelStoreOwner = it) }
+    // A recognizer mismatch is not an observed pronunciation mistake. Keep it out of the error journal.
+    val vm: MainViewModel? = activity?.takeIf { kind == SpeakingFeedbackKind.RETELL }?.let { viewModel(viewModelStoreOwner = it) }
     val scope = rememberCoroutineScope()
     var ai by remember(attemptKey) { mutableStateOf<SpeakingAiState>(SpeakingAiState.Idle) }
     LaunchedEffect(attemptKey) {
@@ -259,6 +247,10 @@ internal fun SpeakingFeedbackCard(
             else -> Unit
         }
         if (ai !is SpeakingAiState.Done) {
+            if (kind == SpeakingFeedbackKind.SHADOWING) Text(
+                "Nur auf Wunsch: Vorbild und erkannter Text gehen an Gemini. Kein Audio.",
+                style = bodyStyle.copy(fontSize = 13.sp), color = white.copy(alpha = 0.75f), modifier = Modifier.testTag("${p}_ai_disclosure")
+            )
             AppButton(
                 text = when (ai) {
                     SpeakingAiState.Loading -> "KI-Einschätzung wird erstellt …"

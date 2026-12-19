@@ -28,7 +28,22 @@ class SpeakingProgressTest {
             unclearTargets = setOf("hat"))
         val a = SpeakingProgress.fromShadowing(now, "x", r)!!
         assertEquals(100.0, a.values[Dimension.ACCURACY]!!, 0.01)
-        assertEquals(6 * 100.0 / 7, a.values[Dimension.PRONUNCIATION]!!, 0.01)
+        assertNull(a.values[Dimension.PRONUNCIATION])
+    }
+
+    @Test fun legacyRecognizerRatiosNeverBecomePronunciationTrend() {
+        val old = (1..3).map { n -> att(n * 8, 90.0).let { it.copy(values = it.values + (Dimension.PRONUNCIATION to 100.0)) } }
+        val pronunciation = SpeakingProgress.summarize(old, now, utc).dimensions.first { it.dimension == Dimension.PRONUNCIATION }
+        assertEquals(0, pronunciation.attempts)
+        assertEquals(ProgressSeries.State.NO_DATA, pronunciation.series.state)
+        assertNull(pronunciation.recentMean)
+        val folder = kotlin.io.path.createTempDirectory("legacy-speaking").toFile()
+        try {
+            java.io.File(folder, "speaking_attempts.tsv").writeText("old\t$now\tS\t90.0\t100.0\t-\t-\t-\n")
+            val persisted = SpeakingAttemptStore(folder).load().single()
+            assertEquals(90.0, persisted.values[Dimension.ACCURACY]!!, 0.0)
+            assertNull(persisted.values[Dimension.PRONUNCIATION])
+        } finally { folder.deleteRecursively() }
     }
 
     @Test fun shadowingNothingRecognisedIsNotAnAttempt() {

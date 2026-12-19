@@ -1,6 +1,7 @@
 package com.example.domain.engine
 
 import java.io.File
+import java.io.FileOutputStream
 import java.security.MessageDigest
 import java.util.Locale
 
@@ -66,12 +67,18 @@ class SentenceAttemptStore(private val dir: File) {
         runCatching {
             dir.mkdirs()
             val all = LinkedHashMap(readAll())
+            if ((all[key]?.timeMs ?: Long.MIN_VALUE) > s.timeMs) return@runCatching
             all.remove(key)
             all[key] = s
             val kept = all.entries.sortedBy { it.value.timeMs }.takeLast(MAX_ENTRIES)
-            val tmp = File(dir, "speaking_last_attempts.tsv.tmp")
-            tmp.writeText(kept.joinToString("") { (k, v) -> encode(k, v) + "\n" })
-            if (!tmp.renameTo(file)) { file.delete(); tmp.renameTo(file) }
+            val tmp = File.createTempFile("speaking-last-", ".tmp", dir)
+            try {
+                FileOutputStream(tmp).use { stream ->
+                    stream.write(kept.joinToString("") { (k, v) -> encode(k, v) + "\n" }.toByteArray(Charsets.UTF_8))
+                    stream.fd.sync()
+                }
+                check(tmp.renameTo(file)) { "Could not replace speaking attempts" }
+            } finally { if (tmp.exists()) tmp.delete() }
         }
         Unit
     }

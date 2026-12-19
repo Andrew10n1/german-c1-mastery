@@ -10,6 +10,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -35,6 +37,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -157,15 +160,16 @@ internal fun MarkedSentenceText(words: List<MarkedWord>, modifier: Modifier = Mo
 }
 
 /** Legend for [MarkedSentenceText]: icons and words, so colour is never the only carrier. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun MarkLegend(showAcoustic: Boolean) {
     val small = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 13.sp)
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Rounded.Check, contentDescription = null, tint = Color.White, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.width(4.dp))
-                Text("gehört", style = small, color = Color.White.copy(alpha = 0.8f))
+                Text("erkannt", style = small, color = Color.White.copy(alpha = 0.8f))
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Rounded.Close, contentDescription = null, tint = MissedText, modifier = Modifier.size(16.dp))
@@ -187,6 +191,7 @@ private fun MarkLegend(showAcoustic: Boolean) {
  * Result of one attempt: coverage ring, headline, verdict, the legend for the coloured sentence,
  * focus words and the always-present "modellgeschätzt" note. Tag hoerbuch_shadowing_result.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun ShadowingResultCard(result: ShadowingCueResult, words: List<MarkedWord>, modifier: Modifier = Modifier) {
     val percent = result.coverage.coveragePercent
@@ -194,18 +199,23 @@ internal fun ShadowingResultCard(result: ShadowingCueResult, words: List<MarkedW
         modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Immersive.Surface1).padding(16.dp).testTag("hoerbuch_shadowing_result"),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            ScoreRing(percent, "Textabdeckung", "hoerbuch_shadowing_ring", diameter = 88.dp)
-            Spacer(Modifier.width(16.dp))
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text("Textabdeckung $percent %", style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 17.sp), color = Color.White)
+        val compact = LocalDensity.current.fontScale > 1.25f
+        val description: @Composable () -> Unit = {
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(if (compact) "Wortlaut: $percent\u00A0%" else "Textabdeckung $percent %", style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 17.sp), color = Color.White)
                 Text(result.verdictDe, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 15.sp, lineHeight = 22.sp), color = Color.White.copy(alpha = 0.85f))
             }
+        }
+        if (compact) description()
+        else Row(verticalAlignment = Alignment.CenterVertically) {
+            ScoreRing(percent, "Textabdeckung", "hoerbuch_shadowing_ring", diameter = 88.dp)
+            Spacer(Modifier.width(16.dp))
+            Box(Modifier.weight(1f)) { description() }
         }
         if (words.isNotEmpty()) MarkLegend(ShadowingResultLogic.hasAcoustic(words))
         if (result.focusWords.isNotEmpty()) {
             Text("Zum Nachüben", style = DaylightLabel, color = AccentText)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { result.focusWords.take(3).forEach { GlassChip(it.word) } }
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) { result.focusWords.take(3).forEach { GlassChip(it.word) } }
         }
         Text(
             result.acousticNoteDe,
@@ -215,26 +225,29 @@ internal fun ShadowingResultCard(result: ShadowingCueResult, words: List<MarkedW
     }
 }
 
-/** End of a round of five: big ring (gold from 90 %), mean coverage, focus words and the honesty note. */
+/** End of a round: ASR text coverage, not mastery or a score for skipped material. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun ShadowingSummaryCard(meanPercent: Int, completed: Int, total: Int, focusWords: List<String>, noteDe: String, modifier: Modifier = Modifier) {
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("Geschafft", style = daylightSerif(40.sp), color = Color.White, modifier = Modifier.testTag("hoerbuch_shadowing_summary"))
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            ScoreRing(meanPercent, "Textabdeckung im Schnitt", "hoerbuch_shadowing_summary_ring", diameter = 120.dp, gold = ShadowingResultLogic.isMastery(meanPercent))
-            Spacer(Modifier.width(18.dp))
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text("Textabdeckung im Schnitt: $meanPercent %", style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 18.sp, lineHeight = 24.sp), color = Color.White)
-                Text(
-                    "$completed von $total Sätzen bewertet",
-                    style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 14.sp),
-                    color = Color.White.copy(alpha = 0.7f)
-                )
+        Text("Runde beendet", style = daylightSerif(34.sp), color = Color.White, modifier = Modifier.testTag("hoerbuch_shadowing_summary"))
+        val labels: @Composable () -> Unit = {
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(if (completed > 0) "Textabdeckung im Schnitt: $meanPercent %" else "Kein Wortlaut verglichen.",
+                    style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 18.sp, lineHeight = 24.sp), color = Color.White)
+                Text("$completed von $total Sätzen verglichen", style = DaylightLabel.copy(letterSpacing = 0.sp,
+                    fontWeight = FontWeight.Normal, fontSize = 14.sp), color = Color.White.copy(alpha = 0.7f))
             }
+        }
+        if (completed == 0 || LocalDensity.current.fontScale > 1.25f) labels()
+        else Row(verticalAlignment = Alignment.CenterVertically) {
+            ScoreRing(meanPercent, "Textabdeckung im Schnitt", "hoerbuch_shadowing_summary_ring", diameter = 100.dp)
+            Spacer(Modifier.width(14.dp))
+            Box(Modifier.weight(1f)) { labels() }
         }
         if (focusWords.isNotEmpty()) {
             Text("Zum Nachüben", style = DaylightLabel, color = AccentText)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { focusWords.take(3).forEach { GlassChip(it) } }
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) { focusWords.take(3).forEach { GlassChip(it) } }
         }
         Text(
             noteDe,

@@ -79,19 +79,20 @@ object ShadowingSessionEngine {
             focusWords = focus,
             borderlineWords = borderline,
             verdictDe = verdict(coverage.coveragePercent, focus.size, assessed.isNotEmpty()),
-            acousticNoteDe = ACOUSTIC_NOTE_DE
+            acousticNoteDe = if (assessed.isNotEmpty()) ACOUSTIC_NOTE_DE else "Nur erkannter Wortlaut. Ohne passende Audiodaten keine Lautbewertung."
         )
     }
 
     private fun verdict(coveragePercent: Int, focusCount: Int, hasAcoustic: Boolean): String {
-        val base = when {
-            coveragePercent >= 90 && focusCount == 0 -> "Stark - volle Abdeckung, kein Aussprache-Fokus erkannt."
-            coveragePercent >= 90 -> "Sehr gute Abdeckung; einzelne Laute gezielt nachüben."
-            coveragePercent >= 75 -> "Solide Abdeckung - Satz erneut hören und wiederholen."
-            coveragePercent >= 50 -> "Teilweise verstanden - langsamer hören, dann erneut aufnehmen."
-            else -> "Noch schwer verständlich für die Erkennung - in kleineren Abschnitten üben."
+        return when {
+            coveragePercent == 100 && !hasAcoustic -> "Alle Wörter erkannt."
+            coveragePercent >= 90 && !hasAcoustic -> "Fast alle Wörter erkannt."
+            coveragePercent >= 90 && focusCount > 0 -> "Hohe Textabdeckung; einzelne Laute gezielt nachüben."
+            coveragePercent >= 90 -> "Hohe Textabdeckung. Keine auffälligen Laut-Hinweise in den verglichenen Wörtern."
+            coveragePercent >= 75 -> "Viele Wörter erkannt. Hör den Satz noch einmal."
+            coveragePercent >= 50 -> "Teile des Satzes erkannt. Hör ihn langsamer und versuch es erneut."
+            else -> "Wenige Wörter erkannt. Versuch es in kürzeren Abschnitten."
         }
-        return if (hasAcoustic) base else "$base (Nur Transkript-Abdeckung, keine Ausspracheevidenz.)"
     }
 
     fun summarize(results: List<ShadowingCueResult>, totalCues: Int): ShadowingSessionSummary {
@@ -109,7 +110,8 @@ object ShadowingSessionEngine {
             completedCues = done,
             overallCoveragePercent = mean,
             topFocusWords = topFocus,
-            noteDe = ACOUSTIC_NOTE_DE
+            noteDe = if (results.isNotEmpty() && results.all { it.acousticNoteDe == ACOUSTIC_NOTE_DE }) ACOUSTIC_NOTE_DE
+                else "Textabdeckung ist erkannter Wortlaut, keine Lautbewertung."
         )
     }
 }

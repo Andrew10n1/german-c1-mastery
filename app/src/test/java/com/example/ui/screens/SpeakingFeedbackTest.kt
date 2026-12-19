@@ -29,14 +29,10 @@ class SpeakingFeedbackTest {
     private val target = "Die Regierung hat gestern eine Entscheidung getroffen."
     private val report = WordAlignment.alignOrdered(target, "die regierung hat eine entscheidungen getroffen")
 
-    @Test fun shadowingJournalPlanUsesPronunciationAndCaps() {
-        val plan = SpeakingFeedbackLogic.journalPlan(SpeakingFeedbackKind.SHADOWING, report)
-        assertTrue(plan.all { it.category == MistakeCategory.PRONUNCIATION })
-        assertEquals(listOf("Entscheidung", "gestern"), plan.map { it.correct })
-        assertEquals("entscheidungen", plan[0].wrong)
-        assertEquals(SpeakingFeedbackLogic.NOT_SPOKEN, plan[1].wrong)
+    @Test fun shadowingRecognizerMismatchesNeverBecomePronunciationErrors() {
+        assertTrue(SpeakingFeedbackLogic.journalPlan(SpeakingFeedbackKind.SHADOWING, report).isEmpty())
         val many = WordAlignment.alignOrdered("Ein Zwei Drei Vier Fünf Sechs", "ein")
-        assertEquals(SpeakingFeedbackLogic.MAX_JOURNAL_ENTRIES, SpeakingFeedbackLogic.journalPlan(SpeakingFeedbackKind.SHADOWING, many).size)
+        assertTrue(SpeakingFeedbackLogic.journalPlan(SpeakingFeedbackKind.SHADOWING, many).isEmpty())
     }
 
     @Test fun nothingRecognisedIsNotJournaledAsPronunciation() {

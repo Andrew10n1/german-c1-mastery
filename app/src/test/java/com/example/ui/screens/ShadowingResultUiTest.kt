@@ -80,7 +80,7 @@ class ShadowingResultUiTest {
         compose.setContent { GermanC1Theme { ShadowingSummaryCard(92, 5, 5, listOf("Mittag"), "Hinweis") } }
         compose.onNodeWithTag("hoerbuch_shadowing_summary").assertExists()
         compose.onNodeWithText("Textabdeckung im Schnitt: 92 %").assertExists()
-        compose.onNodeWithText("5 von 5 Sätzen bewertet").assertExists()
+        compose.onNodeWithText("5 von 5 Sätzen verglichen").assertExists()
     }
 
     @Test fun hapticsNeverCrash() {
