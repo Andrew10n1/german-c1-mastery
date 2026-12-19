@@ -242,7 +242,8 @@ fun StudioScreen(
             "studio_tool_retell" -> onOpenRetell()
             "studio_tool_alltag" -> onOpenAlltagsdeutsch()
             "studio_tool_schreiben" -> onOpenSchreiben()
-            else -> onOpenFortschritt()
+            "studio_tool_fortschritt" -> onOpenFortschritt()
+            else -> Unit
         }
     }
     // Running stagger index per group so the whole page rises top to bottom in one wave.
@@ -286,6 +287,7 @@ fun StudioScreen(
 
 @Composable
 private fun StudioHeader(onOpenCoach: () -> Unit, onOpenProfile: () -> Unit) {
+    val largeText = LocalDensity.current.fontScale > 1.2f
     Column(modifier = Modifier.fillMaxWidth().sonareReveal(0).testTag("studio_header")) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -306,7 +308,7 @@ private fun StudioHeader(onOpenCoach: () -> Unit, onOpenProfile: () -> Unit) {
             }
         }
         Spacer(Modifier.height(8.dp))
-        SbeTitle(text = "Was willst du heute üben?", size = 40.sp, maxLines = 3)
+        SbeTitle(text = "Was willst du heute üben?", size = 40.sp, maxLines = if (largeText) Int.MAX_VALUE else 3)
     }
 }
 
@@ -333,11 +335,12 @@ private fun StudioHeaderButton(
 @Composable
 private fun StudioGroupSection(group: StudioGroup, startIndex: Int, onTile: (String) -> Unit) {
     val (rooms, tools) = group.tiles.partition { it.photo != null }
+    val largeText = LocalDensity.current.fontScale > 1.2f
     Column(modifier = Modifier.fillMaxWidth().testTag("studio_group_${group.key}")) {
         Column(modifier = Modifier.fillMaxWidth().sonareReveal(startIndex)) {
             SbeKicker(group.kicker)
             Spacer(Modifier.height(4.dp))
-            SbeTitle(text = group.title, size = 26.sp, maxLines = 2)
+            SbeTitle(text = group.title, size = 26.sp, maxLines = if (largeText) Int.MAX_VALUE else 2)
         }
         Spacer(Modifier.height(14.dp))
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -437,29 +440,42 @@ private fun StudioSkillCard(spec: StudioTileSpec, onClick: () -> Unit, modifier:
 @Composable
 private fun StudioToolRow(spec: StudioTileSpec, last: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val fontScale = LocalDensity.current.fontScale.coerceAtLeast(1f)
+    val largeText = fontScale > 1.2f
     val hairline = SbeColors.Hairline
-    Row(
-        modifier = modifier
-            .heightIn(min = 68.dp * fontScale)
-            .sbePress(onClick = onClick, onClickLabel = spec.onClickLabel)
-            .testTag(spec.tag)
-            .drawBehind {
-                if (!last) {
-                    val y = size.height - 0.5.dp.toPx()
-                    drawLine(hairline, Offset(40.dp.toPx(), y), Offset(size.width, y), 1.dp.toPx())
-                }
+    val hit = modifier
+        .heightIn(min = 68.dp)
+        .sbePress(onClick = onClick, onClickLabel = spec.onClickLabel)
+        .testTag(spec.tag)
+        .drawBehind {
+            if (!last) {
+                val y = size.height - 0.5.dp.toPx()
+                drawLine(hairline, Offset(if (largeText) 0f else 40.dp.toPx(), y), Offset(size.width, y), 1.dp.toPx())
             }
-            .padding(vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(16.dp)
-    ) {
+        }
+        .padding(vertical = 10.dp)
+    val icon: @Composable () -> Unit = {
         Icon(spec.icon, contentDescription = null, tint = SbeColors.AccentText, modifier = Modifier.size(24.dp))
-        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+    }
+    val arrow: @Composable () -> Unit = {
+        Icon(Icons.Rounded.ChevronRight, contentDescription = null, tint = SbeColors.TextTertiary, modifier = Modifier.size(22.dp))
+    }
+    if (largeText) {
+        Column(hit, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) { icon(); arrow() }
             StudioTileLabel(spec.label, size = 21.sp)
             StudioTileDetail(spec.detail)
+            spec.badge?.let { StudioDueBadge(it) }
         }
-        if (spec.badge != null) StudioDueBadge(spec.badge)
-        Icon(Icons.Rounded.ChevronRight, contentDescription = null, tint = SbeColors.TextTertiary, modifier = Modifier.size(22.dp))
+    } else {
+        Row(hit, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            icon()
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                StudioTileLabel(spec.label, size = 21.sp)
+                StudioTileDetail(spec.detail)
+            }
+            spec.badge?.let { StudioDueBadge(it) }
+            arrow()
+        }
     }
 }
 
@@ -490,7 +506,7 @@ private fun StudioTileLabel(text: String, size: androidx.compose.ui.unit.TextUni
         text = text,
         style = daylightSerif(size).copy(hyphens = Hyphens.Auto),
         color = SbeColors.TextPrimary,
-        maxLines = 2,
+        maxLines = if (LocalDensity.current.fontScale > 1.2f) Int.MAX_VALUE else 2,
         overflow = TextOverflow.Ellipsis
     )
 }
@@ -506,7 +522,7 @@ private fun StudioTileDetail(text: String, color: androidx.compose.ui.graphics.C
             fontWeight = FontWeight.Normal
         ),
         color = color,
-        maxLines = 2,
+        maxLines = if (LocalDensity.current.fontScale > 1.2f) Int.MAX_VALUE else 2,
         overflow = TextOverflow.Ellipsis
     )
 }
