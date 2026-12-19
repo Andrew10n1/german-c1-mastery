@@ -76,7 +76,7 @@ internal fun renderVisualTempoBeat(
     val clip: NativeSpeedClip? = remember(data, beat.nativeSpeedClipId) { data.clips.firstOrNull { it.id == beat.nativeSpeedClipId } }
     if (clip == null) {
         androidx.compose.runtime.LaunchedEffect(beat.id) { onStage?.invoke(beat.id, TempoEchoStage.Limited) }
-        VisualBeatEmptyCard(beat = beat, pillarColor = pillarColor, onSkipStep = onSkipStep)
+        VisualBeatMissingClipCard(beat = beat, onSkipStep = onSkipStep)
         return
     }
     Column(Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md).testTag("tempo_step")) {

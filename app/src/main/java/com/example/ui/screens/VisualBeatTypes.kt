@@ -1,6 +1,5 @@
 package com.example.ui.screens
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -15,7 +14,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.domain.engine.DailyBeatType
 import com.example.domain.engine.DailySessionBeat
@@ -167,99 +165,67 @@ internal fun iconForEmptyBeat(beat: DailySessionBeat): AppIcon = when (resolveVi
     VisualBeatType.UNKNOWN -> AppIcon.TRANSFER
 }
 
-/**
- * TRACK B (6 Dec 2026, worker 3): honest state for a beat whose type this build does
- * not recognize (a future or unparsable beat type). Never the wrong renderer, never a
- * silent lesson. The primary action runs the session's own skip path: the step counts
- * as Viewed and records no practice evidence (DiagnosticController ignores beat-type
- * names it cannot recognize).
- */
+/** A fallback never stands in for a lesson and can only use the unscored skip path. */
 @Composable
-internal fun VisualBeatUnknownCard(beat: DailySessionBeat, pillarColor: Color, onSkipStep: (() -> Unit)? = null) {
-    val palette = LocalVibePalette.current
-    Surface(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = DsSpace.lg, vertical = DsSpace.md),
-        shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
-        color = palette.imprintStageBg,
-        border = null
-    ) {
-        Column(
-            modifier = Modifier.padding(DsSpace.xxl),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(DsSpace.md)
-        ) {
-            Text(
-                text = "Diesen Schritttyp kennt diese App-Version nicht",
-                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                color = palette.imprintStageText,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.testTag("beat_unknown_title")
-            )
-            Text(
-                text = "Überspringen zählt als angesehen, nicht als geübt.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = palette.textSecondary,
-                textAlign = TextAlign.Center
-            )
-            if (onSkipStep != null) {
-                com.example.ui.ds.AppButton(
-                    text = "Weiter zum nächsten Schritt",
-                    onClick = onSkipStep,
-                    fullWidth = false,
-                    tag = "beat_unknown_advance"
-                )
-            }
-        }
-    }
-}
+internal fun VisualBeatUnknownCard(beat: DailySessionBeat, pillarColor: Color, onSkipStep: (() -> Unit)? = null) =
+    BeatUnavailableCard(
+        beat = beat,
+        title = "Schritttyp nicht unterstützt",
+        detail = "Diese App-Version kann diesen Schritt nicht öffnen.",
+        titleTag = "beat_unknown_title",
+        actionTag = "beat_unknown_advance",
+        onSkipStep = onSkipStep,
+    )
 
 @Composable
-internal fun VisualBeatEmptyCard(beat: DailySessionBeat, pillarColor: Color, onSkipStep: (() -> Unit)? = null) {
+internal fun VisualBeatEmptyCard(beat: DailySessionBeat, pillarColor: Color, onSkipStep: (() -> Unit)? = null) =
+    BeatUnavailableCard(
+        beat = beat,
+        title = "Aufgabe nicht verfügbar",
+        detail = null,
+        titleTag = "beat_empty_title",
+        actionTag = "beat_empty_advance",
+        onSkipStep = onSkipStep,
+    )
+
+@Composable
+internal fun VisualBeatMissingClipCard(beat: DailySessionBeat, onSkipStep: (() -> Unit)?) =
+    BeatUnavailableCard(
+        beat = beat,
+        title = "Originalausschnitt nicht verfügbar",
+        detail = null,
+        titleTag = "beat_missing_clip_title",
+        actionTag = "beat_empty_advance",
+        onSkipStep = onSkipStep,
+    )
+
+@Composable
+private fun BeatUnavailableCard(
+    beat: DailySessionBeat,
+    title: String,
+    detail: String?,
+    titleTag: String,
+    actionTag: String,
+    onSkipStep: (() -> Unit)?,
+) {
     val palette = LocalVibePalette.current
     Surface(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = DsSpace.lg, vertical = DsSpace.md),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.sm)
+            .testTag("beat_unavailable"),
         shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
         color = palette.imprintStageBg,
-        border = null
     ) {
         Column(
-            modifier = Modifier.padding(DsSpace.xxl),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(DsSpace.md)
+            modifier = Modifier.padding(DsSpace.md),
+            horizontalAlignment = Alignment.Start,
+            verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
         ) {
-            DsIconChip(
-                icon = iconForEmptyBeat(beat),
-                mood = pillarMood(beat.targetPillar),
-                size = 56.dp
-            )
-            Text(
-                text = "Dieser Schritt ist noch nicht bereit",
-                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                color = palette.imprintStageText,
-                textAlign = TextAlign.Center
-            )
-            // 6 Dec 2026 (worker 3, text cut): one sentence; the primary action below says the rest.
-            Text(
-                text = "Die Inhalte laden noch oder sind gerade nicht verfügbar.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = palette.textSecondary,
-                textAlign = TextAlign.Center
-            )
-            // 6 Dec 2026 (worker 3, owner bug "daily sessions have no action, I just skip"):
-            // the dead step gets one real primary action. It runs the session's own skip path
-            // (SessionController.skipBeat), so it records no evidence and lands on the next
-            // step - or on the completion state when this was the last one.
-            if (onSkipStep != null) {
-                com.example.ui.ds.AppButton(
-                    text = "Weiter zum nächsten Schritt",
-                    onClick = onSkipStep,
-                    fullWidth = false,
-                    tag = "beat_empty_advance"
-                )
+            DsIconChip(icon = iconForEmptyBeat(beat), mood = pillarMood(beat.targetPillar), size = 36.dp)
+            Text(title, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                color = palette.imprintStageText, modifier = Modifier.testTag(titleTag))
+            detail?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary) }
+            onSkipStep?.let {
+                com.example.ui.ds.AppButton(text = "Ohne Wertung weiter", onClick = it, tag = actionTag)
             }
         }
     }

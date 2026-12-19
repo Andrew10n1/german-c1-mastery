@@ -1191,11 +1191,11 @@ class BeatPilotStageShotTest : BeatShotTestBase() {
             val label = "beat[$index] type=${beat.beatType} pillar=${beat.targetPillar.id} " +
                 "srs=${beat.srsCards.size} authStage=${beat.authenticLessonStageId} repoUnit=${beat.repoUnit?.unit?.id}"
             println("QUEUE-DIAG $label")
-            val honestEmpty = tree.contains("Dieser Schritt ist noch nicht bereit") ||
+            val honestEmpty = tree.contains("beat_unavailable") ||
                 tree.contains("keine Aufgaben") || tree.contains("wird vorbereitet")
             // Chrome texts that exist even with a blank body.
             val chrome = listOf(
-                "Weiter zum nächsten Schritt", "Strategie:", "PRÄZISION:", "TEIL ", "SCHRITT ", "LIVE",
+                "Weiter zum nächsten Schritt", "Ohne Wertung weiter", "Strategie:", "PRÄZISION:", "TEIL ", "SCHRITT ", "LIVE",
                 "SESSION", beat.targetPillar.shortLabel, beat.beatType.shortSectorLabel,
                 "~${beat.estimatedMinutes} min", "Zurück", "min"
             )
