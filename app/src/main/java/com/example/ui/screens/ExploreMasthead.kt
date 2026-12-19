@@ -1,5 +1,18 @@
 package com.example.ui.screens
 
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.text.input.ImeAction
+
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.updateTransition
@@ -77,8 +90,9 @@ internal fun ExploreHero(
 ) {
     val world = LocalEditorialCityFrame.current
     val issue = remember { java.util.Calendar.getInstance().get(java.util.Calendar.DAY_OF_MONTH) }
-    val coverHeight = if (counts.isEmpty()) 220.dp else 540.dp
     val density = LocalDensity.current
+    val largeText = density.fontScale > 1.2f
+    val coverHeight = if (counts.isEmpty()) 220.dp else if (largeText) 580.dp else 540.dp
     val heightPx = with(density) { coverHeight.toPx() }
     val perspectiveCameraPx = with(density) { 1800.dp.toPx() }
     val staticFrame = renderAnimationsStatic || !com.example.ui.ds.LocalSonareReveal.current
@@ -195,7 +209,7 @@ internal fun ExploreHero(
             SbeKicker(selected?.takeUnless { it == ExploreTab.MAGAZIN }
                 ?.let { "Entdecken · ${exploreCoverWord(it)}" } ?: "Entdecken")
             Spacer(Modifier.height(2.dp))
-            SbeTitle(text = "Neu heute", size = 44.sp, maxLines = 1)
+            SbeTitle(text = "Neu heute", size = 44.sp, maxLines = if (largeText) 2 else 1)
             if (counts.isNotEmpty()) {
                 Spacer(Modifier.height(14.dp))
                 ExploreTab.entries.forEach { tab ->
@@ -221,8 +235,8 @@ internal fun ExploreHero(
                         Text(
                             text = exploreCoverWord(tab),
                             style = androidx.compose.ui.text.TextStyle(
-                                fontSize = 38.sp,
-                                lineHeight = 40.sp,
+                                fontSize = if (largeText) 32.sp else 38.sp,
+                                lineHeight = if (largeText) 35.sp else 40.sp,
                                 fontWeight = FontWeight.Black,
                                 letterSpacing = (-1.2).sp
                             ),
@@ -247,29 +261,38 @@ internal fun ExploreHero(
 internal fun ExploreSearchField(
     query: String,
     onQuery: (String) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onClose: (() -> Unit)? = null,
+    autoFocus: Boolean = false,
+    onFocused: () -> Unit = {}
 ) {
-    androidx.compose.foundation.text.BasicTextField(
-        value = query,
-        onValueChange = onQuery,
-        singleLine = true,
-        textStyle = daylightSerif(20.sp).copy(color = SbeColors.TextPrimary),
-        cursorBrush = androidx.compose.ui.graphics.SolidColor(SbeColors.AccentText),
-        modifier = modifier
-            .fillMaxWidth()
-            .heightIn(min = 56.dp)
-            .background(SbeColors.Surface2, RoundedCornerShape(12.dp))
-            .padding(horizontal = 18.dp, vertical = 15.dp)
-            .testTag("explore_search_field"),
-        decorationBox = { inner ->
-            if (query.isEmpty()) {
-                androidx.compose.material3.Text(
-                    text = "Titel, Quelle oder Thema",
-                    style = daylightSerif(20.sp),
-                    color = SbeColors.TextTertiary
-                )
+    val requester = remember { FocusRequester() }
+    val focusManager = LocalFocusManager.current
+    val afterFocus by rememberUpdatedState(onFocused)
+    LaunchedEffect(autoFocus) { if (autoFocus) { requester.requestFocus(); afterFocus() } }
+    Row(modifier.fillMaxWidth().background(SbeColors.Surface2, RoundedCornerShape(16.dp))
+        .padding(start = 14.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+        androidx.compose.foundation.text.BasicTextField(
+            value = query,
+            onValueChange = onQuery,
+            singleLine = true,
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+            keyboardActions = KeyboardActions(onSearch = { focusManager.clearFocus() }),
+            textStyle = daylightSerif(20.sp).copy(color = SbeColors.TextPrimary),
+            cursorBrush = androidx.compose.ui.graphics.SolidColor(SbeColors.AccentText),
+            modifier = Modifier.weight(1f).heightIn(min = 56.dp).padding(vertical = 10.dp)
+                .focusRequester(requester).testTag("explore_search_field").semantics { contentDescription = "Beiträge suchen" },
+            decorationBox = { inner ->
+                Box(contentAlignment = Alignment.CenterStart) {
+                    if (query.isEmpty()) androidx.compose.material3.Text("Titel, Quelle oder Thema", style = daylightSerif(20.sp),
+                        color = SbeColors.TextTertiary)
+                    inner()
+                }
             }
-            inner()
+        )
+        if (onClose != null) IconButton(onClick = { focusManager.clearFocus(); onClose() },
+            modifier = Modifier.size(48.dp).testTag("explore_search_close")) {
+            Icon(Icons.Rounded.Close, contentDescription = "Suche schließen", tint = SbeColors.TextPrimary)
         }
-    )
+    }
 }

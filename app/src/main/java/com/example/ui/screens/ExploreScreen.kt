@@ -1,5 +1,7 @@
 package com.example.ui.screens
 
+import androidx.activity.compose.BackHandler
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.Image
@@ -16,6 +18,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
@@ -35,6 +38,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -216,6 +221,7 @@ fun ExploreScreen(
     // SUCHE (2 Dec 2026): free-text filter over title, source and topic labels.
     var searchOpen by rememberSaveable { mutableStateOf(false) }
     var searchQuery by rememberSaveable { mutableStateOf("") }
+    var focusSearchOnOpen by remember { mutableStateOf(false) }
     // The Filter button opens one sheet (Thema, Quelle, Niveau, Dauer) instead of three chip rows.
     var filterSheetOpen by rememberSaveable { mutableStateOf(false) }
     // "Für mich passend" (8 Dec 2026): optional, off by default, reversible. Needs calibration and cached-text level estimates.
@@ -235,6 +241,21 @@ fun ExploreScreen(
     var audioSheetResource by remember { mutableStateOf<GermanLearningResource?>(null) }
     val completedUrls = state.completedUrls
     val lazyListState = rememberLazyListState()
+    val navigationScope = rememberCoroutineScope()
+    fun closeSearch() {
+        searchOpen = false
+        focusSearchOnOpen = false
+        searchQuery = ""
+        navigationScope.launch { lazyListState.animateScrollToItem(0) }
+    }
+    LaunchedEffect(searchOpen, focusSearchOnOpen) {
+        // The cover and its ornaments stay where they were; bring the new field, not just its state, into view.
+        if (searchOpen && focusSearchOnOpen) lazyListState.scrollToItem(1)
+    }
+    BackHandler(enabled = searchOpen && !filterSheetOpen && studyResource == null && audioSheetResource == null &&
+        articleReaderState is com.example.ui.ArticleReaderUiState.Idle && wordLookupState is com.example.ui.components.WordLookupUiState.Idle) {
+        closeSearch()
+    }
 
     // (Bug scan A-06, 29 Nov 2026, corrected 29 Nov 2026 — Entdecken
     // resources.) A-06 made the entry refresh conditional on
@@ -317,6 +338,11 @@ fun ExploreScreen(
         selectedTab = exploreCategoryFor(pending.format)
         selectedTopic = null
         selectedSource = null
+        selectedDifficulty = null
+        selectedDuration = null
+        searchOpen = false
+        focusSearchOnOpen = false
+        searchQuery = ""
         openResource(pending)
         onResourceOpenConsumed()
     }
@@ -332,7 +358,7 @@ fun ExploreScreen(
         LazyColumn(
             // explore_feed tag: tests scroll lazy items (e.g. the featured
             // story below the fold) into composition via ScrollToIndex.
-            modifier = Modifier.widthIn(max = 620.dp).fillMaxSize().testTag("explore_feed"),
+            modifier = Modifier.widthIn(max = 620.dp).fillMaxSize().imePadding().testTag("explore_feed"),
             state = lazyListState,
             contentPadding = PaddingValues(horizontal = DsSpace.screenX, vertical = DsSpace.lg),
             verticalArrangement = Arrangement.spacedBy(DsSpace.cardGap)
@@ -351,8 +377,10 @@ fun ExploreScreen(
                         searchOpen = searchOpen,
                         searchQuery = searchQuery,
                         onToggleSearch = {
-                            searchOpen = !searchOpen
-                            if (!searchOpen) searchQuery = ""
+                            if (searchOpen) closeSearch() else {
+                                searchOpen = true
+                                focusSearchOnOpen = true
+                            }
                         },
                         onSearchQuery = { searchQuery = it },
                         counts = ExploreTab.entries.associateWith { tab ->
@@ -369,12 +397,15 @@ fun ExploreScreen(
                             if (lazyListState.firstVisibleItemIndex == 0) lazyListState.firstVisibleItemScrollOffset else 0
                         }
                     )
-                    // 6 Dec 2026 (worker 3, rc-3 critique): the filter row touched the title band's
-                    // edge; one 12dp breath under the band.
-                    Spacer(Modifier.height(4.dp))
-                    if (searchOpen) {
-                        ExploreSearchField(query = searchQuery, onQuery = { searchQuery = it })
-                    }
+                }
+            }
+            if (searchOpen) item(key = "explore_search") {
+                ExploreSearchField(query = searchQuery, onQuery = { searchQuery = it }, onClose = ::closeSearch,
+                    autoFocus = focusSearchOnOpen && lazyListState.firstVisibleItemIndex == 1,
+                    onFocused = { focusSearchOnOpen = false })
+            }
+            item(key = "explore_filters") {
+                Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
                     // One primary control: the format tabs (a single scrolling row of text tabs).
                     ExploreTabRow(selected = selectedTab, onSelect = { selectedTab = it })
                     // Everything else (Thema, Quelle, Niveau, Dauer) sits behind one Filter button;
@@ -598,7 +629,8 @@ fun ExploreScreen(
             if (resources.isEmpty() && !state.isLoading) {
                 val hasActiveFilters = selectedTopic != null || selectedSource != null ||
                     selectedDifficulty != null || selectedDuration != null
-                val isError = state.error != null
+                val hasSearch = searchQuery.isNotBlank()
+                val isError = state.error != null && !hasSearch && !hasActiveFilters
                 item {
                     Column(
                         modifier = Modifier.fillMaxWidth().padding(vertical = DsSpace.xl).testTag("explore_empty_state"),
@@ -608,7 +640,7 @@ fun ExploreScreen(
                         Text(
                             text = when {
                                 isError -> exploreOfflineTitle()
-                                hasActiveFilters -> "Keine Treffer"
+                                hasSearch || hasActiveFilters -> "Keine Treffer"
                                 else -> "Noch keine Inhalte"
                             },
                             style = com.example.ui.ds.daylightSerif(22.sp),
@@ -617,6 +649,7 @@ fun ExploreScreen(
                         Text(
                             text = when {
                                 isError -> exploreOfflineBody()
+                                hasSearch -> "Kein Beitrag passt zu deinem Suchbegriff in dieser Auswahl."
                                 hasActiveFilters -> "Keine Beiträge für diese Auswahl."
                                 else -> "In dieser Kategorie ist gerade nichts verfügbar."
                             },
@@ -625,9 +658,16 @@ fun ExploreScreen(
                         )
                         Spacer(Modifier.height(4.dp))
                         com.example.ui.ds.AppButton(
-                            text = if (hasActiveFilters && !isError) "Filter zurücksetzen" else "Erneut laden",
+                            text = when {
+                                hasSearch -> "Suche leeren"
+                                hasActiveFilters -> "Filter zurücksetzen"
+                                else -> "Erneut laden"
+                            },
                             onClick = {
-                                if (hasActiveFilters && !isError) {
+                                if (hasSearch) {
+                                    searchQuery = ""
+                                    navigationScope.launch { lazyListState.scrollToItem(1) }
+                                } else if (hasActiveFilters) {
                                     selectedTopic = null
                                     selectedSource = null
                                     selectedDifficulty = null

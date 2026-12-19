@@ -36,6 +36,8 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -92,9 +94,10 @@ internal fun ExploreFeedCard(
     val shape = RoundedCornerShape(16.dp)
     var menuOpen by remember { mutableStateOf(false) }
     val formatName = feedCardFormatLabel(resource.format)
+    val largeText = LocalDensity.current.fontScale > 1.2f
     Box(
         modifier = modifier
-            .height(height)
+            .then(if (largeText) Modifier.heightIn(min = height) else Modifier.height(height))
             .sbeEnter(enterIndex ?: 0, enabled = enterIndex != null)
             .testTag("explore_card_${resource.id}")
             .clip(shape)
@@ -114,7 +117,7 @@ internal fun ExploreFeedCard(
             // Previously the hero displayed uncredited and the long-press menu still named
             // the failed publisher photo — wrong attribution both ways.
             fallbackCredit = null, // drawn glow cover instead of stock hero (3 Dec 2026, Instinct)
-            modifier = Modifier.fillMaxSize()
+            modifier = Modifier.matchParentSize()
         ) {
             when {
                 resource.format == GermanResourceFormat.PODCAST -> PodcastField(resource, Modifier.fillMaxSize())
@@ -137,7 +140,7 @@ internal fun ExploreFeedCard(
         // Legibility scrim: the photo stays clear in the upper third, then darkens to a solid
         // navy under the text block (contrast of the 12sp meta line holds on any photograph).
         Box(
-            modifier = Modifier.fillMaxSize().background(
+            modifier = Modifier.matchParentSize().background(
                 Brush.verticalGradient(
                     0f to Color.Transparent,
                     0.30f to SbeColors.Canvas.copy(alpha = 0.30f),
@@ -146,13 +149,8 @@ internal fun ExploreFeedCard(
                 )
             )
         )
-        Box(modifier = Modifier.align(Alignment.TopStart).padding(start = 13.dp, top = 13.dp)) {
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                FeedCardBadge(resource.format)
-                // State marks (not buttons): saved and done stay visible.
-                if (saved) Text("★", color = Color.White, style = DaylightLabel, modifier = Modifier.clip(RoundedCornerShape(14.dp)).background(SbeColors.Canvas.copy(alpha = 0.78f)).padding(horizontal = 10.dp, vertical = 5.dp).semantics { contentDescription = "Gemerkt" })
-                if (completed) Text("✓", color = SbeColors.OnAccent, style = DaylightLabel, modifier = Modifier.clip(RoundedCornerShape(14.dp)).background(SbeColors.Accent).padding(horizontal = 10.dp, vertical = 5.dp).semantics { contentDescription = "Erledigt" })
-            }
+        if (!largeText) Box(modifier = Modifier.align(Alignment.TopStart).padding(start = 13.dp, top = 13.dp)) {
+            ExploreFeedMarks(resource, saved, completed)
         }
         // Editorial text block: kicker (publisher, format, real length), serif headline,
         // standfirst (the source's own summaryDe), then one quiet trust/class line.
@@ -163,19 +161,26 @@ internal fun ExploreFeedCard(
                 .padding(start = 16.dp, end = 16.dp, bottom = 14.dp)
         ) {
             val summary = resource.summaryDe.trim()
+            // At large font scales the badge, publisher and headline share one measured reading column.
+            if (largeText) {
+                Spacer(Modifier.height(58.dp))
+                ExploreFeedMarks(resource, saved, completed)
+                Spacer(Modifier.height(12.dp))
+            }
             Text(
                 text = feedCardKicker(resource),
                 style = DaylightLabel,
                 color = SbeColors.AccentText,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+                maxLines = if (largeText) Int.MAX_VALUE else 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.testTag("explore_kicker_${resource.id}")
             )
             Spacer(Modifier.height(4.dp))
             Text(
                 text = resource.title,
                 style = daylightSerif(titleSize),
                 color = ivory,
-                maxLines = if (summary.isEmpty() || summaryLines <= 0) 3 else 2,
+                maxLines = if (largeText) Int.MAX_VALUE else if (summary.isEmpty() || summaryLines <= 0) 3 else 2,
                 overflow = TextOverflow.Ellipsis
             )
             if (summary.isNotEmpty() && summaryLines > 0) {
@@ -211,12 +216,27 @@ internal fun ExploreFeedCard(
                     text = trust,
                     style = DaylightLabel,
                     color = SbeColors.TextTertiary,
-                    maxLines = if (summaryLines <= 0) 1 else 2,
+                    maxLines = if (largeText) Int.MAX_VALUE else if (summaryLines <= 0) 1 else 2,
                     overflow = TextOverflow.Ellipsis
                 )
             }
         }
         FeedCardMenu(resource, saved, completed, onToggleSave, onToggleCompleted, menuOpen) { menuOpen = false }
+    }
+}
+
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@Composable
+private fun ExploreFeedMarks(resource: GermanLearningResource, saved: Boolean, completed: Boolean) {
+    androidx.compose.foundation.layout.FlowRow(Modifier.testTag("explore_badges_${resource.id}"),
+        horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+        FeedCardBadge(resource.format)
+        if (saved) Text("★", color = Color.White, style = DaylightLabel, modifier = Modifier.clip(RoundedCornerShape(14.dp))
+            .background(SbeColors.Canvas.copy(alpha = .78f)).padding(horizontal = 10.dp, vertical = 5.dp)
+            .semantics { contentDescription = "Gemerkt" })
+        if (completed) Text("✓", color = SbeColors.OnAccent, style = DaylightLabel, modifier = Modifier.clip(RoundedCornerShape(14.dp))
+            .background(SbeColors.Accent).padding(horizontal = 10.dp, vertical = 5.dp)
+            .semantics { contentDescription = "Erledigt" })
     }
 }
 
