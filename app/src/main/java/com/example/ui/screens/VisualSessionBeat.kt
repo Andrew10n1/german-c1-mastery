@@ -195,6 +195,7 @@ fun VisualSessionBeat(
     onEvaluateSituationReply: (String, String, String, String, C1Pillar) -> Unit,
     onEvaluateAdaptiveProduction: (com.example.data.local.AdaptiveLearningTaskEntity, com.example.domain.model.AdaptiveProductionPrompt, String) -> Unit,
     onEvaluateWriting: (String, String, Boolean, String?) -> Unit = { _, _, _, _ -> },
+    onRetryWriting: ((String?) -> Unit)? = null,
     onSaveWritingSubmission: (String, String, String, String?, com.example.domain.model.WritingDiagnosticResult) -> Unit = { _, _, _, _, _ -> },
     onResetAdaptiveProductionEval: () -> Unit,
     onResetSituationEval: () -> Unit,
@@ -375,6 +376,7 @@ fun VisualSessionBeat(
                             onComplete = { onBeatCompleted(beat.id, beat.beatType.name) },
                             writingEvalState = writingEvalState,
                             onEvaluateWriting = onEvaluateWriting,
+                            onRetryWriting = onRetryWriting,
                             onSaveWritingSubmission = onSaveWritingSubmission
                         )
                     }

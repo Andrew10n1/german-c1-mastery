@@ -267,38 +267,33 @@ fun WritingRouteScreen(
     var selectedPromptId by rememberSaveable { mutableStateOf<String?>(null) }
     val selected = prompts?.firstOrNull { it.id == selectedPromptId }
 
-    // The writing eval state is shared with the session: clear it when a
-    // prompt is picked, so no stale feedback from the previous prompt leaks
-    // into the new draft (evaluateWriting only resets per-prompt round state).
-    LaunchedEffect(selected?.id) {
-        if (selected != null) onResetWritingEval()
+    var chapter by remember(selectedPromptId) { mutableStateOf(WritingRoomChapter.DRAFT) }
+    fun returnToWritingPrompts() {
+        onResetWritingEval()
+        selectedPromptId = null
     }
 
     val pickerScroll = rememberScrollState()
     var teil2Open by rememberSaveable { mutableStateOf(false) }
     BackHandler(enabled = selectedPromptId != null || teil2Open) {
-        if (teil2Open) teil2Open = false else selectedPromptId = null
+        if (teil2Open) teil2Open = false else returnToWritingPrompts()
     }
     if (selected == null && teil2Open) {
         Schreiben2TrainingRoute(onBack = { teil2Open = false })
         return
     }
-    val roomPosition = if (selected == null) 0f else when (writingEvalState) {
-        is WritingEvalUiState.Success -> 1f
-        WritingEvalUiState.Loading -> .81f
-        else -> .62f
-    }
-    EditorialWritingRoom(roomPosition, onBack = { if (selectedPromptId != null) selectedPromptId = null else onBack() }) {
+    val roomPosition = if (selected == null) WritingRoomChapter.PROMPTS.position else chapter.position
+    EditorialWritingRoom(roomPosition, backTag = "writing_back_btn", onBack = { if (selectedPromptId != null) returnToWritingPrompts() else onBack() }) {
         if (selected == null) {
             val lp = prompts
             ImmersivePicker(
-                kicker = "SCHREIBEN", title = "Entwurf, Korrektur, Feinschliff.",
+                kicker = "STUDIO", title = "Schreiben",
                 scene = SceneKind.Schreiben, accent = SkillAccent.Schreiben,
                 backTag = "writing_back_btn", onBack = onBack,
                 loading = lp == null, loadingText = "Schreibaufgaben werden geladen …", loadingTag = "writing_loading",
                 emptyText = "Keine Schreibaufgaben verfügbar.", listTag = "writing_prompt_list",
                 rows = (if (lp.isNullOrEmpty()) emptyList() else listOf(Triple("Teil 2 Übung: formelle E-Mail", "Lückentext-Aufgaben · KI-entworfen (modellgeschätzt)", { teil2Open = true }))) +
-                    lp.orEmpty().map { w -> Triple(w.topic, "${w.requiredRegister} · mindestens ${w.minWords} Wörter", { selectedPromptId = w.id }) },
+                    lp.orEmpty().map { w -> Triple(w.topic, "${w.requiredRegister.substringBefore(',')} · mindestens ${w.minWords} Wörter", { onResetWritingEval(); selectedPromptId = w.id }) },
                 embedded = true, scrollState = pickerScroll, showRoomScene = false
             )
         } else Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
@@ -327,12 +322,13 @@ fun WritingRouteScreen(
                 onEvaluate = onEvaluate,
                 onReset = onReset,
                 // "Schreibzyklus abschließen" returns to the prompt picker.
-                onComplete = { selectedPromptId = null },
+                onComplete = ::returnToWritingPrompts,
                 writingEvalState = writingEvalState,
                 onEvaluateWriting = onEvaluateWriting,
                 onRetryWriting = onRetryWriting,
                 onSaveWritingSubmission = onSaveWritingSubmission,
-                editorialRoom = true
+                editorialRoom = true,
+                onEditorialChapter = { chapter = it }
             )
         }
     }

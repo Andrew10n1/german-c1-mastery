@@ -135,6 +135,7 @@ fun SessionPlayerScreen(
     onResetAuthenticAssessment: () -> Unit = {},
     onEvaluateWriting: (String, String, Boolean, String?) -> Unit = { _, _, _, _ -> },
     onRetryWriting: ((String?) -> Unit)? = null,
+    onResetWritingEval: () -> Unit = {},
     onSaveWritingSubmission: (String, String, String, String?, WritingDiagnosticResult) -> Unit = { _, _, _, _, _ -> },
     onResetAdaptiveProductionEval: () -> Unit,
     onResetSituationEval: () -> Unit,
@@ -275,12 +276,17 @@ fun SessionPlayerScreen(
         onDispose { com.example.ui.sound.FocusStageSoundManager.stopAmbience() }
     }
 
+    fun leaveSession() {
+        if (session.activeBeat?.writingPrompt != null) onResetWritingEval()
+        onExitToHome()
+    }
+
     // Both exits disclose a pending or failed place-keeping write before leaving.
     fun requestExit(fromSystemBack: Boolean = false) {
         stopSessionSound()
         if (placeNotice.state != com.example.ui.SessionPlaceWriteState.Settled ||
             (fromSystemBack && !showCover && !session.isStintCompleted)) confirmExit = true
-        else onExitToHome()
+        else leaveSession()
     }
     BackHandler { requestExit(fromSystemBack = true) }
     if (confirmExit) {
@@ -304,7 +310,7 @@ fun SessionPlayerScreen(
                     {
                         confirmExit = false
                         stopSessionSound()
-                        onExitToHome()
+                        leaveSession()
                     },
                     "session_exit_leave",
                     primary = false
@@ -362,6 +368,7 @@ fun SessionPlayerScreen(
         if (currentController !== session) return
         val wasCompleted = session.isStintCompleted
         val completed = session.completeActiveBeat(expectedBeatId) ?: return
+        if (completed.writingPrompt != null) onResetWritingEval()
         stopAudio()
         session.setHint(false)
         onBeatCompleted(completed.id, beatType)
@@ -377,6 +384,7 @@ fun SessionPlayerScreen(
         if (currentController !== session) return
         val wasCompleted = session.isStintCompleted
         val skipped = session.skipBeat(expectedBeatId) ?: return
+        if (skipped.writingPrompt != null) onResetWritingEval()
         stopAudio()
         session.setHint(false)
         onSessionBeatSkipped(skipped.id)
@@ -418,7 +426,7 @@ fun SessionPlayerScreen(
                     onBegin = { begunQueueKey = coverKey },
                     onExit = {
                         stopSessionSound()
-                        onExitToHome()
+                        leaveSession()
                     }
                 )
             } else {
@@ -711,6 +719,7 @@ fun SessionPlayerScreen(
                                               onSubmitAuthenticStage = onSubmitAuthenticStage,
                                               onCompleteAuthenticPreparation = onCompleteAuthenticPreparation,
                                               onEvaluateWriting = onEvaluateWriting,
+                                              onRetryWriting = onRetryWriting,
                                               onSaveWritingSubmission = onSaveWritingSubmission,
                                               onResetAdaptiveProductionEval = onResetAdaptiveProductionEval,
                                               onResetSituationEval = onResetSituationEval,
@@ -763,7 +772,7 @@ fun SessionPlayerScreen(
                                           text = "Sitzung verlassen",
                                           onClick = {
                                               stopSessionSound()
-                                              onExitToHome()
+                                              leaveSession()
                                           },
                                           tag = "session_pause_leave",
                                           primary = false

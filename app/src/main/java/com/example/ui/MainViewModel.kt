@@ -1129,14 +1129,9 @@ class MainViewModel internal constructor(
 
     internal val _writingState = MutableStateFlow<WritingEvalUiState>(WritingEvalUiState.Idle)
     val writingState: StateFlow<WritingEvalUiState> = _writingState.asStateFlow()
-    /** Tracks the current writing-revision round so a new prompt never inherits a stale result. */
-    private var currentWritingPromptId: String? = null
-
-    /** Last submitted writing draft and its topic, kept so a failed AI
-     *  evaluation can be retried without the learner retyping the text. */
-    private var lastWritingDraft: Pair<String, String>? = null
-    /** The WritingRevisionRound produced by submitWritingDraft, used by submitWritingRevision. */
-    internal var currentWritingRevisionRound: com.example.domain.engine.WritingRevisionRound? = null
+    internal val writingAttempts = WritingAttemptLifecycle()
+    internal var lastWritingSuccess: WritingEvalUiState.Success? = null
+    private var writingEvaluationJob: kotlinx.coroutines.Job? = null
 
     internal val _naturalnessCoachState = MutableStateFlow<NaturalnessCoachUiState>(NaturalnessCoachUiState.Idle)
     val naturalnessCoachState: StateFlow<NaturalnessCoachUiState> = _naturalnessCoachState.asStateFlow()
@@ -1531,7 +1526,6 @@ class MainViewModel internal constructor(
     internal var situationEvalRequestId = 0
     internal var spontaneousEvalRequestId = 0
     internal var adaptiveProductionEvalRequestId = 0
-    internal var writingEvalRequestId = 0
     private var writingFeedbackRequestId = 0
     private var examWritingRequestId = 0
     internal var naturalnessCoachRequestId = 0
@@ -2898,7 +2892,10 @@ class MainViewModel internal constructor(
     // no stale feedback leaks across prompts (evaluateWriting only resets
     // per-prompt round state, not the eval result itself).
     fun resetWritingEval() {
-        writingEvalRequestId++
+        writingAttempts.reset()
+        lastWritingSuccess = null
+        writingEvaluationJob?.cancel()
+        writingEvaluationJob = null
         _writingState.value = WritingEvalUiState.Idle
     }
 
@@ -2915,6 +2912,7 @@ class MainViewModel internal constructor(
     }
 
     fun resetDiagnostics(reopenOnboarding: Boolean = true) {
+        resetWritingEval()
         launchGuarded {
             diagnosticController.resetDiagnosticTelemetry()
             stintOffsetFlow.value = 0
@@ -2923,9 +2921,6 @@ class MainViewModel internal constructor(
             _aiOrchestrationState.value = AiOrchestrationUiState.Idle
             _situationEvalState.value = SituationEvalUiState.Idle
             _spontaneousEvalState.value = SpontaneousEvalUiState.Idle
-            _writingState.value = WritingEvalUiState.Idle
-            currentWritingPromptId = null
-            currentWritingRevisionRound = null
             _tutorState.value = TutorStreamUiState.Idle
             _drillGenState.value = DrillGenUiState.Idle
             _lastPruneCount.value = null
@@ -2936,32 +2931,30 @@ class MainViewModel internal constructor(
         }
     }
 
-    /**
-     * Retry path for a failed AI writing evaluation: re-runs assessment on the
-     * kept draft so the learner does not retype their text. No-op when there is
-     * nothing to retry (e.g. process death).
-     */
     fun retryLastWritingEvaluation(topic: String) {
-        val draft = lastWritingDraft ?: return
-        evaluateWriting(draft.first, topic.ifBlank { draft.second }, isRevision = false, previousDraft = null)
+        val attempt = writingAttempts.retry(topic) ?: return
+        dispatchWritingEvaluation(attempt)
     }
 
     fun evaluateWriting(userText: String, topic: String, isRevision: Boolean = false, previousDraft: String? = null) {
-        if (userText.isBlank()) {
-            writingEvalRequestId++
-            _writingState.value = WritingEvalUiState.Error("Bitte gib einen deutschen Absatz zur Diagnose ein.")
-            return
+        val target = WritingAssessmentTarget(topic, userText.trim(), isRevision, previousDraft?.trim())
+        when (val start = writingAttempts.start(target)) {
+            is WritingAttemptLifecycle.Start.Ready -> dispatchWritingEvaluation(start.attempt)
+            is WritingAttemptLifecycle.Start.Refused -> {
+                _writingState.value = WritingEvalUiState.Error(start.germanMessage, target = target)
+            }
+            WritingAttemptLifecycle.Start.Ignored -> {
+                if (_writingState.value !is WritingEvalUiState.Loading) {
+                    lastWritingSuccess?.takeIf { it.target == target }?.let { _writingState.value = it }
+                }
+            }
         }
-        val requestId = ++writingEvalRequestId
-        if (currentWritingPromptId != topic) {
-            currentWritingPromptId = topic
-            currentWritingRevisionRound = null
-        }
-        lastWritingDraft = userText.trim() to topic
-        val normalizedDraft = userText.trim()
-        launchGuarded { runWritingEvaluation(requestId, topic, isRevision, previousDraft, normalizedDraft) }
     }
 
+    private fun dispatchWritingEvaluation(attempt: WritingAttemptLifecycle.Attempt) {
+        _writingState.value = WritingEvalUiState.Loading(attempt.target)
+        writingEvaluationJob = launchGuarded { runWritingEvaluation(attempt) }
+    }
 
     /**
      * Learner responded to the AI Coach Debrief (§7.19). The answer is persisted and

@@ -48,6 +48,8 @@ import com.example.domain.model.LearnerProfileDefaults
 import com.example.data.resource.GermanLearningResource
 import com.example.data.resource.PersonalisationProfile
 import org.json.JSONObject
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.withLock
 import kotlin.math.max
@@ -329,6 +331,7 @@ class DiagnosticController(
         if (assessed.isFailure) return Result.failure(assessed.exceptionOrNull()!!)
         val step = WritingRevisionLoop.forProfile(currentDifficultyProfile())
             .firstRound(draft, assessed.getOrThrow())
+        currentCoroutineContext().ensureActive()
         recordWritingRevisionRound(prompt, step)
         return Result.success(step)
     }
@@ -351,6 +354,7 @@ class DiagnosticController(
         if (evaluated.isFailure) return Result.failure(evaluated.exceptionOrNull()!!)
         val step = WritingRevisionLoop.forProfile(currentDifficultyProfile())
             .revisionRound(previousRound, revisedDraft, evaluated.getOrThrow())
+        currentCoroutineContext().ensureActive()
         recordWritingRevisionRound(prompt, step)
         return Result.success(step)
     }

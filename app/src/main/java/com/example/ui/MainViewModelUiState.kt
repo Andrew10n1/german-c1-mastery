@@ -41,17 +41,23 @@ data class ArenaUiState(
 
 sealed interface WritingEvalUiState {
     data object Idle : WritingEvalUiState
-    data object Loading : WritingEvalUiState
+    data class Loading(val target: WritingAssessmentTarget) : WritingEvalUiState
     /** A draft/revision was assessed. roundNumber/isRevision let the UI render
      *  round-appropriate headers (DRAFT→ANALYZE→FEEDBACK→REFINE→REWRITE→REASSESS, §17). */
     data class Success(
         val result: WritingDiagnosticResult,
         val roundNumber: Int = 1,
-        val isRevision: Boolean = false
+        val isRevision: Boolean = false,
+        val target: WritingAssessmentTarget? = null,
+        val overallDelta: Int? = null
     ) : WritingEvalUiState
     /** Assessment failed and the learner's text was NOT lost: the draft is kept so
      *  the same text can be resubmitted without retyping (AI-failure surfacing, §17). */
-    data class Error(val message: String, val canRetry: Boolean = false, val retryTopic: String? = null) : WritingEvalUiState
+    data class Error(
+        val message: String,
+        val canRetry: Boolean = false,
+        val target: WritingAssessmentTarget? = null
+    ) : WritingEvalUiState
 }
 
 sealed interface NaturalnessCoachUiState {
