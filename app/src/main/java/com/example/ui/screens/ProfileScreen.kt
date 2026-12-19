@@ -527,21 +527,7 @@ fun ProfileScreen(
                 )
             }
 
-            SettingsGroup(title = "Deine Zeit", accent = SkillAccent.Lesen) {
-                Text(
-                    text = "Ungefähre Länge einer adaptiven Sitzung.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = palette.textSecondary
-                )
-                DsGoalKnob(
-                    options = goalOptions,
-                    selectedIndex = goalOptions.indexOf(dailyGoalMinutes).coerceAtLeast(0),
-                    onSelect = onSelectGoal,
-                    modifier = Modifier
-                        .align(Alignment.CenterHorizontally)
-                        .padding(top = DsSpace.md)
-                )
-            }
+            ProfileDailyGoal(dailyGoalMinutes, onSelectGoal)
 
             SettingsGroup(title = "Lerneinstellungen", accent = SkillAccent.Schreiben) {
                 Text(
@@ -1494,6 +1480,20 @@ private fun firstSentence(line: String): String {
     return if (first.endsWith(".")) first else "$first."
 }
 
+
+/** Keep an uncommon saved goal visible instead of snapping to the first preset. */
+@Composable
+internal fun ProfileDailyGoal(dailyGoalMinutes: Int, onSelectGoal: (Int) -> Unit) {
+    val palette = LocalVibePalette.current
+    val initialGoal = remember { dailyGoalMinutes }
+    val options = remember(initialGoal, dailyGoalMinutes) { (goalOptions + initialGoal + dailyGoalMinutes).distinct().sorted() }
+    SettingsGroup(title = "Deine Zeit", accent = SkillAccent.Lesen) {
+        Text("Dein Tagesziel hilft, die Länge der Übungen zu planen.", style = MaterialTheme.typography.bodySmall,
+            color = palette.textSecondary)
+        DsGoalKnob(options = options, selectedIndex = options.indexOf(dailyGoalMinutes), onSelect = onSelectGoal,
+            modifier = Modifier.padding(top = DsSpace.sm))
+    }
+}
 
 /**
  * Giant numerals band (editorial rebuild, 12 Dec 2026). The first number is drawn as an outline in

@@ -6,11 +6,13 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -18,6 +20,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -30,17 +33,20 @@ import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
-import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.ui.ds.LocalSonareReveal
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.VibePalette
+import com.example.ui.theme.renderAnimationsStatic
 import kotlin.math.roundToInt
 
 /**
@@ -150,137 +156,112 @@ fun DsGoalKnob(
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    if (options.isEmpty()) return
     val palette = LocalVibePalette.current
     val haptics = LocalHapticFeedback.current
-    var dragSteps by remember { mutableStateOf(0f) }
-    // N-B-05: with an empty list the coerceIn threw and options[safeIndex]
-    // crashed; a single option divided by zero (NaN). Both are guarded here.
-    if (options.isEmpty()) return
     val safeIndex = selectedIndex.coerceIn(options.indices)
+    val currentIndex by rememberUpdatedState(safeIndex)
+    val onChanged by rememberUpdatedState(onSelect)
+    var previewIndex by remember(options) { mutableStateOf<Int?>(null) }
+    val shownIndex = previewIndex ?: safeIndex
     val stepCount = (options.size - 1).coerceAtLeast(1)
-    val fraction = safeIndex / stepCount.toFloat()
-    val animatedFraction by animateFloatAsState(
-        targetValue = fraction,
-        animationSpec = tween(durationMillis = 220, easing = FastOutSlowInEasing),
+    val fraction by animateFloatAsState(
+        targetValue = shownIndex / stepCount.toFloat(),
+        animationSpec = tween(durationMillis = if (LocalSonareReveal.current && !renderAnimationsStatic && previewIndex == null) 220 else 0,
+            easing = FastOutSlowInEasing),
         label = "goalKnobFraction"
     )
-    val knobFraction = animatedFraction
-    val label = "Tagesziel ${options[safeIndex]} Minuten"
 
-    Row(modifier = modifier.wrapContentSize(), verticalAlignment = Alignment.CenterVertically) {
-        KnobStepButton(
-            glyph = "−",
-            contentDescription = "Tagesziel verringern",
-            enabled = safeIndex > 0,
-            palette = palette
-        ) {
-            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-            onSelect(options[safeIndex - 1])
-        }
+    fun select(index: Int): Boolean {
+        if (index !in options.indices || index == currentIndex) return false
+        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+        onChanged(options[index])
+        return true
+    }
 
-        Box(
-            modifier = Modifier
-                .size(176.dp)
-                .semantics {
-                    stateDescription = label
-                    customActions = listOf(
-                        CustomAccessibilityAction("Ziel erhöhen") {
-                            if (safeIndex < options.size - 1) {
-                                onSelect(options[safeIndex + 1])
-                                true
-                            } else false
-                        },
-                        CustomAccessibilityAction("Ziel verringern") {
-                            if (safeIndex > 0) {
-                                onSelect(options[safeIndex - 1])
-                                true
-                            } else false
-                        }
+    BoxWithConstraints(modifier.fillMaxWidth()) {
+        val stacked = maxWidth < 218.dp
+        val dialSize = if (stacked) maxWidth.coerceAtMost(168.dp) else (maxWidth - 104.dp).coerceAtMost(176.dp)
+        val dial: @Composable () -> Unit = {
+            Box(
+                modifier = Modifier.size(dialSize).testTag("daily_goal_dial").semantics {
+                    stateDescription = "Tagesziel ${options[safeIndex]} Minuten"
+                    customActions = listOfNotNull(
+                        if (safeIndex > 0) CustomAccessibilityAction("Ziel verringern") { select(safeIndex - 1) } else null,
+                        if (safeIndex < options.lastIndex) CustomAccessibilityAction("Ziel erhöhen") { select(safeIndex + 1) } else null,
                     )
                 }
-        ) {
-            Canvas(
-                modifier = Modifier
-                    .size(176.dp)
-                    .pointerInput(options) {
-                        detectTapGestures { position ->
-                            val sizePx = size.width.toFloat()
-                            val center = Offset(sizePx / 2f, sizePx / 2f)
-                            val vector = position - center
-                            val radius = vector.getDistance()
-                            if (radius > sizePx * 0.12f) {
-                                val angle = Math.toDegrees(
-                                    kotlin.math.atan2(vector.y.toDouble(), vector.x.toDouble())
-                                )
-                                val knobAngle = ((angle + 450.0) % 360.0) / 270.0
-                                if (knobAngle in 0.0..1.0) {
-                                    onSelect(options[(knobAngle * (options.size - 1)).roundToInt()])
-                                }
-                            }
-                        }
-                    }
-                    .pointerInput(options) {
-                        detectDragGestures(
-                            onDragEnd = { dragSteps = 0f }
-                        ) { change, dragAmount ->
-                            change.consume()
-                            // Vertical drags feel like "winding" the knob; horizontal
-                            // drags work too. ~28dp of travel per step.
-                            val raw = (dragAmount.y - dragAmount.x) / 28.dp.toPx()
-                            dragSteps += raw
-                            val whole = dragSteps.roundToInt()
-                            if (whole != 0) {
-                                dragSteps -= whole
-                                val next = (safeIndex + whole).coerceIn(options.indices)
-                                if (next != safeIndex) {
-                                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                    onSelect(options[next])
-                                }
-                            }
-                        }
-                    }
             ) {
-                drawGoalKnob(
-                    options = options,
-                    safeIndex = safeIndex,
-                    stepCount = stepCount,
-                    knobFraction = knobFraction,
-                    palette = palette
-                )
-            }
+                Canvas(
+                    modifier = Modifier.matchParentSize()
+                        .pointerInput(options) {
+                            detectTapGestures { position ->
+                                val sizePx = size.width.toFloat()
+                                val vector = position - Offset(sizePx / 2f, sizePx / 2f)
+                                val distance = vector.getDistance()
+                                if (distance in (sizePx * .30f)..(sizePx * .51f)) {
+                                    val angle = Math.toDegrees(kotlin.math.atan2(vector.y.toDouble(), vector.x.toDouble()))
+                                    // Compose's y points downward, just like the painted arc angles.
+                                    val relativeAngle = (angle - 135.0 + 360.0) % 360.0
+                                    if (relativeAngle <= 270.0) select((relativeAngle / 270.0 * options.lastIndex).roundToInt())
+                                }
+                            }
+                        }
+                        .pointerInput(options) {
+                            var start = 0
+                            var moved = 0f
+                            detectDragGestures(
+                                onDragStart = { start = currentIndex; moved = 0f; previewIndex = start },
+                                onDragEnd = {
+                                    val end = previewIndex
+                                    previewIndex = null
+                                    if (end != null) select(end)
+                                },
+                                onDragCancel = { previewIndex = null }
+                            ) { change, travel ->
+                                change.consume()
+                                moved += (travel.x - travel.y) / 28.dp.toPx()
+                                val next = (start + moved.toInt()).coerceIn(options.indices)
+                                if (next != previewIndex) haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                previewIndex = next
+                            }
+                        }
+                ) {
+                    drawGoalKnob(options, shownIndex, stepCount, fraction, palette)
+                }
 
-            Column(
-                modifier = Modifier
-                    .align(Alignment.Center)
-                    .clearAndSetSemantics { },
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
                 Text(
-                    text = "${options[safeIndex]}",
-                    style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.Bold),
+                    text = "${options[shownIndex]}",
+                    modifier = Modifier.align(Alignment.Center).clearAndSetSemantics { },
+                    style = MaterialTheme.typography.displaySmall.copy(fontSize = if (dialSize < 132.dp) 24.sp else 34.sp,
+                        fontWeight = FontWeight.Bold),
                     color = palette.textPrimary
-                )
-                Text(
-                    text = "Minuten pro Tag",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = palette.textSecondary
                 )
             }
         }
-
-        KnobStepButton(
-            glyph = "+",
-            contentDescription = "Tagesziel erhöhen",
-            enabled = safeIndex < options.size - 1,
-            palette = palette
-        ) {
-            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-            onSelect(options[safeIndex + 1])
+        val less: @Composable () -> Unit = {
+            KnobStepButton("−", "Tagesziel verringern", safeIndex > 0, palette) { select(safeIndex - 1) }
+        }
+        val more: @Composable () -> Unit = {
+            KnobStepButton("+", "Tagesziel erhöhen", safeIndex < options.lastIndex, palette) { select(safeIndex + 1) }
+        }
+        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            if (stacked) {
+                dial()
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) { less(); more() }
+            } else Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally)) {
+                less(); dial(); more()
+            }
+            Text("Minuten pro Tag", modifier = Modifier.clearAndSetSemantics { },
+                style = MaterialTheme.typography.labelSmall, color = palette.textSecondary,
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center)
         }
     }
 }
 
-/** 44dp round step button flanking the knob; the pointer alternative. */
+/** 48dp round step button flanking the knob; the pointer alternative. */
 @Composable
 private fun KnobStepButton(
     glyph: String,
@@ -295,7 +276,7 @@ private fun KnobStepButton(
         shape = CircleShape,
         color = palette.elevatedSurface,
         modifier = Modifier
-            .size(44.dp)
+            .size(48.dp)
             .semantics { this.contentDescription = contentDescription }
     ) {
         Box(contentAlignment = Alignment.Center) {
