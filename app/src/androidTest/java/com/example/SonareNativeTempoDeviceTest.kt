@@ -1,6 +1,5 @@
 package com.example
 
-import android.Manifest
 import android.content.ContentValues
 import android.graphics.Bitmap
 import android.os.SystemClock
@@ -13,7 +12,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -21,7 +19,6 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
-import androidx.core.content.ContextCompat
 import androidx.datastore.preferences.core.edit
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
@@ -149,12 +146,12 @@ class SonareNativeTempoDeviceTest {
         }
     }
 
-    @Test fun embeddedBeatConsentAndNoSpeechUsesSkip() {
+    @Test fun embeddedBeatWithoutConsentAndSpeechUsesSkip() {
         val flag = Feature.ECHTES_TEMPO_STEP
         val previous = FeatureFlags.isEnabled(flag)
         val store = context.contentDataStore
         val key = ContentPrefs.VOICE_RECORDING_CONSENT
-        // One edit reads and clears any prior grant: fewer store round-trips before the clock starts.
+        // Nothing spoken should be counted even if the original is playable.
         val originalConsent = awaitStore("consent reset before the consent gate") {
             var prior: Boolean? = null
             store.edit { prefs -> prior = prefs[key]; prefs.remove(key) }
@@ -177,19 +174,9 @@ class SonareNativeTempoDeviceTest {
                     }
                 }
             }
-            awaitTag("schnell_hoeren_consent")
+            awaitTag("tempo_step_line_count")
             compose.onNodeWithTag("schnell_hoeren_record").assertIsNotEnabled()
-            compose.onNodeWithTag("schnell_hoeren_consent").performScrollTo().assertIsDisplayed()
-            capture("native-tempo-consent")
-            val permissionBefore = ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO)
-            compose.onNodeWithTag("schnell_hoeren_consent").performClick()
-            // The click applies consent in composition state synchronously; the DataStore write is async
-            // IO that can lag on the loaded RC emulator. Assert the synchronous effect first, then wait
-            // for persistence with headroom instead of racing a short fixed timeout.
-            compose.onNodeWithTag("schnell_hoeren_record").assertIsEnabled()
-            awaitStore("consent persistence after the Erlauben click") { store.data.first { it[key] == true } }
-            assertEquals("App opt-in is not an Android mic grant", permissionBefore,
-                ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO))
+            capture("native-tempo-mic-not-granted")
             compose.onNodeWithTag("tempo_step_notice").assertTextContains("modellgeschätzt", substring = true)
             repeat(TempoStepPlanner.LINES) {
                 compose.onNodeWithTag("schnell_hoeren_result").assertDoesNotExist()

@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Info
 import androidx.compose.ui.unit.sp
 import com.example.ui.ds.sonareGlass
 import com.example.ui.ds.sonareGlow
@@ -39,6 +40,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -203,55 +205,50 @@ private fun SessionHeader(
                 .padding(horizontal = DsSpace.md, vertical = DsSpace.sm),
             verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
         ) {
-            // ONE contextual metadata line. A single Text wraps at high font
-            // scale instead of clipping, so 200% text stays readable at 320 dp.
-            // The exit sits on this row: the session is otherwise a full-screen
-            // stage, and before this the only way out was the system back gesture.
-            var showWhyStep by remember { mutableStateOf(false) }
+            val compactMeta = LocalDensity.current.fontScale > 1.25f || LocalConfiguration.current.screenWidthDp < 350
+            var showWhyStep by remember(activeBeat?.id) { mutableStateOf(false) }
             val hasWhy = reason != null || objective != null
             val whyLabel = if (showWhyStep) "Warum dieser Schritt? ausblenden" else "Warum dieser Schritt?"
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = Alignment.Top
             ) {
                 onExit?.let { SessionExitDisc(it) }
-                Column(modifier = Modifier.weight(1f)) {
+                Column(modifier = Modifier.weight(1f).padding(top = 4.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                     Text(
-                        text = "SCHRITT $currentSector VON $totalSectors  ·  ≈ $etaMinutes MIN",
+                        text = if (compactMeta) "Schritt $currentSector von $totalSectors" else "SCHRITT $currentSector VON $totalSectors · ≈ $etaMinutes MIN",
                         style = com.example.ui.ds.DaylightLabel,
-                        color = com.example.ui.ds.SonareColor.TextSecondary
+                        color = com.example.ui.ds.SonareColor.TextSecondary,
+                        modifier = Modifier.testTag("session_step_position")
                     )
+                    if (compactMeta) Text("Ca. $etaMinutes Min. verbleibend", style = MaterialTheme.typography.bodySmall,
+                        color = com.example.ui.ds.SonareColor.TextSecondary)
                     phase?.let {
-                        Text(
-                            text = it.labelDe,
-                            style = com.example.ui.ds.daylightSerif(18.sp, lineHeightEm = 1.15f),
-                            color = com.example.ui.ds.SonareColor.TextPrimary,
-                            maxLines = 1,
-                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
-                        )
+                        Text(it.labelDe, style = com.example.ui.ds.daylightSerif(18.sp, lineHeightEm = 1.15f),
+                            color = com.example.ui.ds.SonareColor.TextPrimary)
                     }
                 }
-                // The disclosure shares the meta row (was its own 48 dp row that left a loose gap above
-                // the controls). Same tag and spoken label; the touch target stays 48 dp tall.
                 if (hasWhy) {
                     Box(
-                        modifier = Modifier
-                            .heightIn(min = 48.dp)
+                        modifier = Modifier.heightIn(min = 48.dp).then(if (compactMeta) Modifier.size(48.dp) else Modifier)
+                            .clip(androidx.compose.foundation.shape.CircleShape)
                             .testTag("session_why_step")
-                            .clickable { showWhyStep = !showWhyStep }
+                            .clickable(role = androidx.compose.ui.semantics.Role.Button) { showWhyStep = !showWhyStep }
                             .semantics { contentDescription = whyLabel },
-                        contentAlignment = Alignment.CenterEnd
+                        contentAlignment = Alignment.Center
                     ) {
-                        Text(
-                            text = "Warum?",
-                            style = com.example.ui.ds.DaylightLabel,
-                            color = com.example.ui.ds.SonareColor.AccentText,
-                            modifier = Modifier
-                                .clip(androidx.compose.foundation.shape.CircleShape)
-                                .background(com.example.ui.ds.SonareColor.Accent.copy(alpha = if (showWhyStep) 0.28f else 0.14f))
-                                .padding(horizontal = 12.dp, vertical = 7.dp)
-                        )
+                        val tint = com.example.ui.ds.SonareColor.AccentText
+                        val badge = Modifier.clip(androidx.compose.foundation.shape.CircleShape)
+                            .background(com.example.ui.ds.SonareColor.Accent.copy(alpha = if (showWhyStep) 0.28f else 0.14f))
+                        if (compactMeta) {
+                            Box(badge.size(36.dp), contentAlignment = Alignment.Center) {
+                                androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Rounded.Info, contentDescription = null,
+                                    modifier = Modifier.size(20.dp), tint = tint)
+                            }
+                        } else {
+                            Text("Warum?", style = com.example.ui.ds.DaylightLabel, color = tint, modifier = badge.padding(horizontal = 12.dp, vertical = 7.dp))
+                        }
                     }
                 }
             }

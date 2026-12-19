@@ -2,6 +2,7 @@ package com.example.audio
 
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import android.os.SystemClock
 import android.speech.RecognitionListener
@@ -42,12 +43,19 @@ enum class SpeechDurationSource {
  * and verbal prosody / fluency analysis (WPM, German filler detection, speech flow).
  */
 @Stable
-class GermanSpeechRecognizerController(private val context: Context) {
+class GermanSpeechRecognizerController(private val context: Context, private val onDeviceOnly: Boolean) {
+    constructor(context: Context) : this(context, false)
+
+    var awaitingResult by mutableStateOf(false)
+        private set
 
     var isListening by mutableStateOf(false)
         private set
 
-    var isAvailable by mutableStateOf(SpeechRecognizer.isRecognitionAvailable(context))
+    var isAvailable by mutableStateOf(runCatching {
+        if (onDeviceOnly) Build.VERSION.SDK_INT >= 31 && SpeechRecognizer.isOnDeviceRecognitionAvailable(context)
+        else SpeechRecognizer.isRecognitionAvailable(context)
+    }.getOrDefault(false))
         private set
 
     var rmsLevel by mutableFloatStateOf(0f)
@@ -74,6 +82,7 @@ class GermanSpeechRecognizerController(private val context: Context) {
     private val loudness = ArrayList<com.example.domain.engine.SpeechRhythm.LoudnessSample>()
 
     private var speechRecognizer: SpeechRecognizer? = null
+    private var recognitionGeneration = 0
     private var speechStartElapsedMs: Long? = null
     private var speechEndElapsedMs: Long? = null
 
@@ -89,9 +98,12 @@ class GermanSpeechRecognizerController(private val context: Context) {
         }
         if (speechRecognizer == null) {
             runCatching {
-                speechRecognizer = SpeechRecognizer.createSpeechRecognizer(context).apply {
-                    setRecognitionListener(createListener())
-                }
+                val recognizer = if (onDeviceOnly && Build.VERSION.SDK_INT >= 31) {
+                    SpeechRecognizer.createOnDeviceSpeechRecognizer(context)
+                } else if (!onDeviceOnly) {
+                    SpeechRecognizer.createSpeechRecognizer(context)
+                } else return
+                speechRecognizer = recognizer.apply { setRecognitionListener(createListener(++recognitionGeneration)) }
             }.onFailure {
                 isAvailable = false
                 errorMessage = "Das hat gerade nicht geklappt. Versuch es gleich nochmal."
@@ -99,8 +111,9 @@ class GermanSpeechRecognizerController(private val context: Context) {
         }
     }
 
-    private fun createListener(): RecognitionListener = object : RecognitionListener {
+    private fun createListener(generation: Int): RecognitionListener = object : RecognitionListener {
         override fun onReadyForSpeech(params: Bundle?) {
+            if (generation != recognitionGeneration) return
             isListening = true
             errorMessage = null
             speechStartElapsedMs = null
@@ -109,11 +122,13 @@ class GermanSpeechRecognizerController(private val context: Context) {
         }
 
         override fun onBeginningOfSpeech() {
+            if (generation != recognitionGeneration) return
             isListening = true
             speechStartElapsedMs = SystemClock.elapsedRealtime()
         }
 
         override fun onRmsChanged(rmsdB: Float) {
+            if (generation != recognitionGeneration) return
             // Normalize rmsdB (-2 to ~10 dB) to 0f..1f for visualizer
             rmsLevel = ((rmsdB + 2f) / 12f).coerceIn(0.05f, 1f)
             if (loudness.size < MAX_LOUDNESS_SAMPLES) {
@@ -124,6 +139,8 @@ class GermanSpeechRecognizerController(private val context: Context) {
         override fun onBufferReceived(buffer: ByteArray?) {}
 
         override fun onEndOfSpeech() {
+            if (generation != recognitionGeneration) return
+            awaitingResult = true
             isListening = false
             rmsLevel = 0f
             speechEndElapsedMs = SystemClock.elapsedRealtime()
@@ -131,6 +148,8 @@ class GermanSpeechRecognizerController(private val context: Context) {
         }
 
         override fun onError(error: Int) {
+            if (generation != recognitionGeneration) return
+            awaitingResult = false
             isListening = false
             rmsLevel = 0f
             errorMessage = when (error) {
@@ -141,11 +160,14 @@ class GermanSpeechRecognizerController(private val context: Context) {
                 SpeechRecognizer.ERROR_NO_MATCH -> "Keine Sprache erkannt. Bitte deutlicher sprechen."
                 SpeechRecognizer.ERROR_RECOGNIZER_BUSY -> "Spracherkennung ist belegt."
                 SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> "Keine Spracheingabe empfangen."
+                SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED, SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE -> "Deutsch steht für die Spracherkennung auf diesem Gerät nicht zur Verfügung."
                 else -> "Spracherkennungsfehler ($error)."
             }
         }
 
         override fun onResults(results: Bundle?) {
+            if (generation != recognitionGeneration) return
+            awaitingResult = false
             isListening = false
             rmsLevel = 0f
             val matches = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)
@@ -163,6 +185,7 @@ class GermanSpeechRecognizerController(private val context: Context) {
         }
 
         override fun onPartialResults(partialResults: Bundle?) {
+            if (generation != recognitionGeneration) return
             val partials = partialResults?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)
             partials?.firstOrNull()?.let {
                 liveTranscription = it
@@ -173,8 +196,10 @@ class GermanSpeechRecognizerController(private val context: Context) {
     }
 
     fun startListening() {
+        if (onDeviceOnly) release() // callbacks from an earlier take cannot populate the new take
         initialize()
         val recognizer = speechRecognizer ?: return
+        awaitingResult = false
         errorMessage = null
         finalTranscription = ""
         liveTranscription = ""
@@ -193,6 +218,7 @@ class GermanSpeechRecognizerController(private val context: Context) {
         }
 
         runCatching {
+            if (onDeviceOnly) intent.putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
             recognizer.startListening(intent)
             isListening = true
         }.onFailure {
@@ -202,6 +228,7 @@ class GermanSpeechRecognizerController(private val context: Context) {
     }
 
     fun stopListening() {
+        awaitingResult = isListening
         runCatching {
             speechRecognizer?.stopListening()
         }
@@ -210,6 +237,8 @@ class GermanSpeechRecognizerController(private val context: Context) {
     }
 
     fun cancelListening() {
+        if (onDeviceOnly) { release(); return }
+        awaitingResult = false
         runCatching {
             speechRecognizer?.cancel()
         }
@@ -301,10 +330,14 @@ class GermanSpeechRecognizerController(private val context: Context) {
     }
 
     fun release() {
+        recognitionGeneration += 1
         runCatching {
             speechRecognizer?.destroy()
         }
         speechRecognizer = null
+        isListening = false
+        awaitingResult = false
+        rmsLevel = 0f
     }
 
     private companion object {
@@ -314,9 +347,12 @@ class GermanSpeechRecognizerController(private val context: Context) {
 }
 
 @Composable
-fun rememberGermanSpeechRecognizerController(): GermanSpeechRecognizerController {
+fun rememberGermanSpeechRecognizerController(): GermanSpeechRecognizerController = rememberGermanSpeechRecognizerController(onDeviceOnly = false)
+
+@Composable
+fun rememberGermanSpeechRecognizerController(onDeviceOnly: Boolean): GermanSpeechRecognizerController {
     val context = LocalContext.current
-    val controller = remember(context) { GermanSpeechRecognizerController(context) }
+    val controller = remember(context, onDeviceOnly) { GermanSpeechRecognizerController(context, onDeviceOnly) }
 
     DisposableEffect(controller) {
         onDispose {

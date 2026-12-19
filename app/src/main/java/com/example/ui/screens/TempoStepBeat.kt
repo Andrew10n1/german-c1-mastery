@@ -7,6 +7,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.material3.Text
+import com.example.ui.theme.LocalVibePalette
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -20,6 +23,9 @@ import com.example.domain.engine.TempoStepPlanner
 import com.example.ui.ds.DsSpace
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+
+/** The session's pause sheet also pauses the isolated tempo player and cancels its mic. */
+internal val LocalDailyTempoPaused = staticCompositionLocalOf { false }
 
 /** Clip -> planner candidate. Only the lines the loop would really offer count as usable. */
 internal fun tempoCandidates(clips: NativeSpeedClips): List<TempoClipCandidate> =
@@ -46,13 +52,18 @@ internal fun renderVisualTempoBeat(
     beat: DailySessionBeat,
     pillarColor: Color,
     onSkipStep: (() -> Unit)?,
+    suppliedCatalogue: NativeSpeedClips? = null,
     onComplete: () -> Unit
 ) {
     val context = LocalContext.current
-    val loaded by produceState<NativeSpeedClips?>(initialValue = null, beat.id) {
-        value = withContext(Dispatchers.IO) { NativeSpeedClipsLoader.load(context).getOrNull() ?: NativeSpeedClips.EMPTY }
+    val loaded by produceState<NativeSpeedClips?>(initialValue = suppliedCatalogue, beat.id, suppliedCatalogue) {
+        if (suppliedCatalogue == null) value = withContext(Dispatchers.IO) { NativeSpeedClipsLoader.load(context).getOrNull() ?: NativeSpeedClips.EMPTY }
     }
-    val data = loaded ?: return
+    val data = loaded ?: run {
+        Text("Der Originalausschnitt wird vorbereitet …", modifier = Modifier.padding(DsSpace.lg).testTag("tempo_step_loading"),
+            color = LocalVibePalette.current.textPrimary)
+        return
+    }
     val clip: NativeSpeedClip? = remember(data, beat.nativeSpeedClipId) { data.clips.firstOrNull { it.id == beat.nativeSpeedClipId } }
     if (clip == null) {
         VisualBeatEmptyCard(beat = beat, pillarColor = pillarColor, onSkipStep = onSkipStep)
@@ -65,7 +76,8 @@ internal fun renderVisualTempoBeat(
             onTyping = {},
             embedded = true,
             lineLimit = TempoStepPlanner.LINES,
-            onFinish = { _, total -> if (total > 0 || onSkipStep == null) onComplete() else onSkipStep() }
+            paused = LocalDailyTempoPaused.current,
+            onFinish = { _, total -> if (total > 0) onComplete() else onSkipStep?.invoke() }
         )
     }
 }

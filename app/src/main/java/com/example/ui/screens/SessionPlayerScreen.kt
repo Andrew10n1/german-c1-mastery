@@ -634,7 +634,10 @@ fun SessionPlayerScreen(
                                         modifier = Modifier.fillMaxSize()
                                     ) {
                                         DaylightNightScope {
-                                        androidx.compose.runtime.CompositionLocalProvider(com.example.ui.ds.LocalFlatCards provides true) {
+                                        androidx.compose.runtime.CompositionLocalProvider(
+                                            com.example.ui.ds.LocalFlatCards provides true,
+                                            LocalDailyTempoPaused provides (session.paused || confirmExit || session.activeBeat?.id != beatForRender.id)
+                                        ) {
                                         Box(Modifier.fillMaxSize()) {
                                         SessionReadingTheme {
                                         VisualSessionBeat(

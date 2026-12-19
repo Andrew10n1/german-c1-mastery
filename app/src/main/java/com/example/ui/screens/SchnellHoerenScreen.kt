@@ -8,6 +8,8 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.widthIn
@@ -29,6 +31,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.Mic
+import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Stop
@@ -36,6 +39,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.material3.Text
@@ -66,8 +70,10 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.datastore.preferences.core.edit
-import com.example.audio.GermanPhonemeAnalyzer
 import com.example.audio.NativeSpeedClip
 import com.example.audio.NativeSpeedClips
 import com.example.audio.NativeSpeedClipsLoader
@@ -84,10 +90,10 @@ import com.example.ui.ds.ImmersiveTopBar
 import com.example.ui.ds.SkillAccent
 import com.example.ui.ds.daylightReading
 import com.example.ui.ds.daylightSerif
-import com.example.ui.theme.renderAnimationsStatic
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -182,7 +188,7 @@ internal fun SchnellHoerenRoom(data: NativeSpeedClips?, onBack: () -> Unit, onMi
                         )
                     }
                 }
-                else -> MirrorPane(selected, onClose = { selectedId = null }, onTyping = { typing = true })
+                else -> MirrorPane(selected, onClose = { selectedId = null }, onTyping = { typing = true }, paused = false)
             }
         }
     }
@@ -239,186 +245,276 @@ private fun androidx.compose.foundation.layout.ColumnScope.ClipPicker(
 }
 
 @Composable
+@OptIn(ExperimentalLayoutApi::class)
 internal fun androidx.compose.foundation.layout.ColumnScope.MirrorPane(
     clip: NativeSpeedClip,
     onClose: () -> Unit,
     onTyping: () -> Unit,
-    // "Echtes Tempo" daily step (14 Dec 2026): the same loop inside the session player. Embedded = no top bar, no inner
-    // scrolling (the session body scrolls), a few lines, the machine-transcript label, and "Weiter" with the score at the end.
     embedded: Boolean = false,
     lineLimit: Int = SCHNELL_HOEREN_LINES,
+    paused: Boolean = false,
     onFinish: ((heard: Int, total: Int) -> Unit)? = null
 ) {
     val context = LocalContext.current
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
     val scope = rememberCoroutineScope()
     val uri = LocalUriHandler.current
-    val lines = remember(clip.id) { FastSpeechDictation.lines(schnellHoerenCues(clip), max = lineLimit) }
+    val lines = remember(clip.id, lineLimit) { FastSpeechDictation.lines(schnellHoerenCues(clip), max = lineLimit) }
     var index by rememberSaveable(clip.id) { mutableIntStateOf(0) }
     var heardSum by rememberSaveable(clip.id) { mutableIntStateOf(0) }
     var totalSum by rememberSaveable(clip.id) { mutableIntStateOf(0) }
     var speed by rememberSaveable { mutableFloatStateOf(1.0f) }
     var marks by remember(clip.id, index) { mutableStateOf<List<MarkedWord>>(emptyList()) }
     var armedFor by remember(clip.id) { mutableIntStateOf(-1) }
+    var permissionRequestedFor by remember(clip.id) { mutableIntStateOf(-1) }
     var ready by remember(clip.id) { mutableStateOf(false) }
     var failed by remember(clip.id) { mutableStateOf(false) }
+    var preparing by remember(clip.id) { mutableStateOf(true) }
+    var playing by remember(clip.id) { mutableStateOf(false) }
+    var playbackReachedCue by remember(clip.id, index) { mutableStateOf(false) }
+    var partialPlaybackSeen by remember(clip.id, index) { mutableStateOf(false) }
     var consent by remember { mutableStateOf<Boolean?>(null) }
-    var hasPerm by remember {
-        mutableStateOf(ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED)
-    }
+    var consentError by remember { mutableStateOf(false) }
+    var captureError by remember(clip.id, index) { mutableStateOf<String?>(null) }
+    var active by remember(lifecycle) { mutableStateOf(lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) }
+    var requestedReload by remember(clip.id) { mutableIntStateOf(0) }
     val haptic = rememberResultHaptics()
-    val speech = rememberGermanSpeechRecognizerController()
-    val player = remember(clip.id) { HoerbuchPlayer(context, onError = { failed = true }) }
-    DisposableEffect(player) { onDispose { player.release() } }
-    LaunchedEffect(clip.id) { player.loadUrl(clip.audioUrl) { ready = true } }
-    LaunchedEffect(Unit) {
-        consent = try {
-            context.applicationContext.contentDataStore.data.first()[ContentPrefs.VOICE_RECORDING_CONSENT] ?: false
-        } catch (error: java.io.IOException) { false }
-    }
-    // Parked under Robolectric: an endless ticker keeps the test scheduler busy forever.
-    if (!renderAnimationsStatic) {
-        LaunchedEffect(player) { while (true) { delay(60); player.tickSegment() } }
-    }
+    val speech = rememberGermanSpeechRecognizerController(onDeviceOnly = embedded)
+    val player = remember(clip.id) { HoerbuchPlayer(context, onError = { failed = true; ready = false; preparing = false; playing = false }) }
     val line = lines.getOrNull(index)
+    val audioPlayable = ready && !failed && line != null && player.durationMs() >= line.endMs
+    val activeRoom = active && !paused
 
-    // Step 1 of the loop: the line plays by itself at native speed as soon as it is ready; a retry never replays it.
-    LaunchedEffect(ready, index) {
-        if (ready && line != null && marks.isEmpty()) { player.setSpeed(speed); player.playSegment(line.startMs, line.endMs) }
+    fun cancelCapture() {
+        val hadCapture = armedFor >= 0 || speech.isListening || speech.awaitingResult
+        armedFor = -1
+        permissionRequestedFor = -1
+        speech.cancelListening()
+        if (hadCapture) captureError = "Aufnahme beendet. Du kannst es erneut versuchen."
     }
-    // Step 3: score once the recogniser has delivered its final text for the line that was armed.
-    LaunchedEffect(speech.isListening, speech.finalTranscription, armedFor) {
-        val target = line ?: return@LaunchedEffect
-        val spoken = speech.finalTranscription
-        if (armedFor == index && !speech.isListening && spoken.isNotBlank()) {
-            val report = GermanPhonemeAnalyzer.analyzeTranscriptAndAudio(transcript = spoken, targetReference = target.text)
-            val m = ShadowingResultLogic.markWords(target.text, spoken, report.wordBreakdown)
-            armedFor = -1
-            marks = m
-            val (heard, total) = schnellHoerenHeard(m)
-            // 14 Dec 2026: transcript coverage of this attempt, kept locally for "Verstehen und Nachsprechen" (Check-in, Fortschritt).
-            run {
-                val dir = com.example.domain.engine.ListeningTime.progressDir(context.applicationContext.filesDir)
-                val now = System.currentTimeMillis()
-                // Plain thread, not a suspend call: this effect restarts when armedFor changes, which would cancel the write.
-                kotlin.concurrent.thread(name = "speech-coverage") {
-                    runCatching { com.example.domain.engine.SpeechCoverageStore(dir).append(now, "schnell_hoeren", heard, total) }
-                }
-            }
-            haptic(ShadowingResultLogic.hapticFor(if (total == 0) 0 else heard * 100 / total))
+    fun pauseOriginal() { player.pause(); player.clearSegment(); playing = false }
+    DisposableEffect(player) { onDispose { player.release() } }
+    DisposableEffect(lifecycle) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_START) active = true
+            if (event == Lifecycle.Event.ON_STOP) { active = false; cancelCapture(); pauseOriginal() }
+        }
+        lifecycle.addObserver(observer)
+        onDispose { lifecycle.removeObserver(observer) }
+    }
+    LaunchedEffect(paused, consent) {
+        if (paused) { cancelCapture(); pauseOriginal() }
+        else if (consent == false) cancelCapture()
+    }
+    LaunchedEffect(clip.id, requestedReload) {
+        ready = false; failed = false; preparing = true
+        player.loadUrl(clip.audioUrl) { ready = true; preparing = false }
+        delay(15_000)
+        if (preparing) {
+            player.release()
+            preparing = false
+            failed = true
         }
     }
-    val micLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        hasPerm = granted
-        if (granted && line != null) { armedFor = index; marks = emptyList(); speech.startListening() }
+    LaunchedEffect(context) {
+        context.applicationContext.contentDataStore.data
+            .map { it[ContentPrefs.VOICE_RECORDING_CONSENT] ?: false }
+            .catch { error -> if (error is java.io.IOException) emit(false) else throw error }
+            .collect { consent = it }
     }
-    fun playLine() { line?.let { player.setSpeed(speed); player.playSegment(it.startMs, it.endMs) } }
+
+    fun playLine() {
+        if (!activeRoom || !audioPlayable || armedFor >= 0) return
+        partialPlaybackSeen = false
+        player.setSpeed(speed)
+        playing = player.playSegment(line.startMs, line.endMs)
+        if (!playing) { ready = false; failed = true; preparing = false }
+    }
+    // One autoplay per newly prepared cue. Pause and mic retry do not start the original again.
+    LaunchedEffect(ready, index) {
+        if (audioPlayable && marks.isEmpty()) playLine()
+    }
+    // Tick only while playing. A prepared file or a seek to the end alone is not playback evidence.
+    LaunchedEffect(player, playing, index) {
+        val cue = line ?: return@LaunchedEffect
+        while (playing) {
+            delay(60)
+            val position = player.positionMs()
+            if (player.isPlaying() && position > cue.startMs && position < cue.endMs) partialPlaybackSeen = true
+            if (player.tickSegment()) {
+                playbackReachedCue = partialPlaybackSeen
+                playing = false
+            } else if (!player.isPlaying()) {
+                pauseOriginal()
+            }
+        }
+    }
+
+    val canCapture = activeRoom && audioPlayable && playbackReachedCue && !playing && consent == true && speech.isAvailable
+    fun startCapture() {
+        if (!canCapture || armedFor >= 0) return
+        captureError = null
+        armedFor = index
+        speech.startListening()
+    }
+    val micLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        val request = permissionRequestedFor
+        permissionRequestedFor = -1
+        if (request != index) return@rememberLauncherForActivityResult
+        if (granted) startCapture() else captureError = "Mikrofonzugriff verweigert. Ändere die Berechtigung in den Android-Einstellungen."
+    }
     fun toggleRecord() {
-        when {
-            speech.isListening -> speech.stopListening()
-            consent != true -> Unit
-            hasPerm -> { player.pause(); marks = emptyList(); armedFor = index; speech.startListening() }
-            else -> micLauncher.launch(Manifest.permission.RECORD_AUDIO)
+        if (speech.isListening) { speech.stopListening(); return }
+        if (!canCapture || armedFor >= 0 || permissionRequestedFor >= 0) return
+        if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) startCapture()
+        else { permissionRequestedFor = index; micLauncher.launch(Manifest.permission.RECORD_AUDIO) }
+    }
+    LaunchedEffect(speech.isListening, speech.awaitingResult, speech.finalTranscription, speech.errorMessage, armedFor, activeRoom, consent) {
+        val target = line ?: return@LaunchedEffect
+        if (!activeRoom || consent != true || armedFor != index || speech.isListening || speech.awaitingResult) return@LaunchedEffect
+        val spoken = speech.finalTranscription.trim()
+        armedFor = -1
+        if (spoken.isBlank()) {
+            captureError = speech.errorMessage ?: "Kein verwertbarer Text erkannt. Versuch es noch einmal."
+            return@LaunchedEffect
+        }
+        // A transcript comparison, not a pronunciation estimate. No output is saved from silence or partial recognition.
+        val m = ShadowingResultLogic.markWords(target.text, spoken, emptyList())
+        marks = m
+        val (heard, total) = schnellHoerenHeard(m)
+        if (total > 0) {
+            val dir = com.example.domain.engine.ListeningTime.progressDir(context.applicationContext.filesDir)
+            val now = System.currentTimeMillis()
+            kotlin.concurrent.thread(name = "speech-coverage") {
+                runCatching { com.example.domain.engine.SpeechCoverageStore(dir).append(now, "schnell_hoeren", heard, total) }
+            }
+            haptic(ShadowingResultLogic.hapticFor(heard * 100 / total))
         }
     }
     fun next() {
-        if (speech.isListening) speech.stopListening()
-        val (h, t) = schnellHoerenHeard(marks)
-        heardSum += h; totalSum += t
-        armedFor = -1
+        val (heard, total) = schnellHoerenHeard(marks)
+        cancelCapture(); pauseOriginal()
+        heardSum += heard; totalSum += total
         index += 1
+    }
+    fun restart() {
+        cancelCapture(); pauseOriginal()
+        index = 0; heardSum = 0; totalSum = 0
+        if (failed) requestedReload += 1
     }
 
     val finished = line == null
     if (!embedded) {
-        ImmersiveTopBar(
-            clip.show, if (finished) lines.size else index + 1, lines.size.coerceAtLeast(1), onClose,
-            "schnell_hoeren_mirror", accent = SkillAccent.Sprechen
-        )
-    }
-    if (finished && embedded) {
-        Column(Modifier.fillMaxWidth().heightIn(min = 180.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
-            Text("Geschafft.", style = daylightSerif(40.sp), color = Color.White, modifier = Modifier.testTag("tempo_step_done_title"))
-            Spacer(Modifier.height(14.dp))
-            if (totalSum > 0) GlassChip("$heardSum von $totalSum Wörtern erkannt", Modifier.testTag("tempo_step_done_score"))
-        }
-        ImmersiveButton("Weiter", { onFinish?.invoke(heardSum, totalSum) }, "tempo_step_continue",
-            Modifier.fillMaxWidth(), accent = SkillAccent.Sprechen)
-        return
+        ImmersiveTopBar(clip.show, if (finished) lines.size else index + 1, lines.size.coerceAtLeast(1), onClose,
+            "schnell_hoeren_mirror", accent = SkillAccent.Sprechen)
     }
     if (finished) {
-        Column(Modifier.weight(1f).fillMaxWidth(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
-            Text("Geschafft.", style = daylightSerif(48.sp), color = Color.White, modifier = Modifier.testTag("schnell_hoeren_done_title"))
-            Spacer(Modifier.height(14.dp))
-            if (totalSum > 0) GlassChip("$heardSum von $totalSum Wörtern erkannt", Modifier.testTag("schnell_hoeren_done_score"))
+        val recorded = totalSum > 0
+        val stem = if (embedded) "tempo_step" else "schnell_hoeren"
+        Column(if (embedded) Modifier.fillMaxWidth().heightIn(min = 170.dp) else Modifier.weight(1f).fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically)) {
+            Text(if (recorded) "Was erkannt wurde" else "Keine Aufnahme ausgewertet", style = daylightSerif(34.sp), color = Color.White,
+                modifier = Modifier.semantics { heading() }.testTag("${stem}_done_title"))
+            if (recorded) {
+                GlassChip("$heardSum von $totalSum Wörtern erkannt", Modifier.testTag("${stem}_done_score"))
+                Text("Abgleich mit dem maschinellen Transkript, keine Aussprachebewertung.", style = sLabel(14), color = SchnellMuted)
+            } else {
+                Text("Dieser Durchgang zählt nicht als Nachsprech-Übung.", style = sLabel(14), color = SchnellMuted,
+                    modifier = Modifier.testTag("${stem}_no_evidence"))
+            }
         }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            ImmersiveButton("Nochmal", { index = 0; heardSum = 0; totalSum = 0; marks = emptyList() }, "schnell_hoeren_again",
-                Modifier.weight(1f), accent = SkillAccent.Sprechen)
-            ImmersiveButton("Fertig", onClose, "schnell_hoeren_close", Modifier.weight(1f), primary = false, accent = SkillAccent.Sprechen)
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            ImmersiveButton("Nochmal", ::restart, if (embedded) "tempo_step_restart" else "schnell_hoeren_again",
+                Modifier.fillMaxWidth(), primary = false, accent = SkillAccent.Sprechen)
+            ImmersiveButton(if (embedded && !recorded) "Ohne Wertung weiter" else if (embedded) "Weiter" else "Fertig",
+                { if (embedded) onFinish?.invoke(heardSum, totalSum) else onClose() },
+                if (embedded) "tempo_step_continue" else "schnell_hoeren_close", Modifier.fillMaxWidth(), accent = SkillAccent.Sprechen)
         }
         return
     }
 
-    // Hero: the line itself, large. After an attempt each word shows what the recogniser heard.
-    val heroModifier = if (embedded) Modifier.fillMaxWidth().heightIn(min = 180.dp)
+    val heroModifier = if (embedded) Modifier.fillMaxWidth()
         else Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())
-    Column(heroModifier, verticalArrangement = Arrangement.Center) {
-        if (marks.isEmpty()) {
-            Text(line!!.text, style = daylightReading(30.sp, 1.45f), color = Color.White, modifier = Modifier.testTag("schnell_hoeren_line"))
-        } else {
-            MarkedSentenceText(marks, Modifier.testTag("schnell_hoeren_line"), fontSize = 30.sp)
+    Column(heroModifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        if (embedded) Text("ZEILE ${index + 1} VON ${lines.size}", style = DaylightLabel, color = SchnellMuted,
+            modifier = Modifier.testTag("tempo_step_line_count"))
+        val headline = when {
+            marks.isNotEmpty() -> "Was erkannt wurde"
+            failed || ready && !audioPlayable -> "Original nicht verfügbar"
+            speech.isListening -> "Jetzt nachsprechen"
+            armedFor >= 0 -> "Aufnahme wird ausgewertet"
+            playbackReachedCue -> "Sprich die Zeile nach"
+            preparing -> "Original wird geladen …"
+            playing -> "Hör dir das Original an"
+            else -> "Spiel zuerst das Original ab"
+        }
+        Text(headline, style = daylightSerif(if (LocalDensity.current.fontScale > 1.2f) 28.sp else 33.sp), color = Color.White,
+            modifier = Modifier.testTag("schnell_hoeren_stage").semantics { heading(); liveRegion = LiveRegionMode.Polite })
+        if (marks.isNotEmpty()) {
+            MarkedSentenceText(marks, Modifier.testTag("schnell_hoeren_line"), fontSize = 28.sp)
             val (heard, total) = schnellHoerenHeard(marks)
-            Spacer(Modifier.height(16.dp))
-            GlassChip("$heard von $total gehört", Modifier.testTag("schnell_hoeren_result"))
+            GlassChip("$heard von $total Wörtern erkannt", Modifier.testTag("schnell_hoeren_result"))
+            Text("Das ist ein Wortabgleich, keine Aussprachebewertung.", style = sLabel(13), color = SchnellMuted)
+        } else if (playbackReachedCue) {
+            Text(line.text, style = daylightReading(24.sp, 1.32f), color = Color.White, modifier = Modifier.testTag("schnell_hoeren_line"))
         }
-        speech.errorMessage?.takeIf { armedFor == index }?.let {
-            Spacer(Modifier.height(10.dp))
-            Text(it, style = sLabel(13), color = SchnellMuted)
-        }
-        if (failed) {
-            Spacer(Modifier.height(10.dp))
-            Text("Die Aufnahme lässt sich gerade nicht laden.", style = sLabel(13), color = SchnellMuted, modifier = Modifier.testTag("schnell_hoeren_error"))
-        }
-        if (consent == false) {
-            Spacer(Modifier.height(18.dp))
-            Column(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Immersive.Surface1).padding(16.dp).testTag("schnell_hoeren_consent_card"),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                Text("Mikrofon zum Nachsprechen erlauben?", style = sLabel(16, FontWeight.SemiBold), color = Color.White)
-                ImmersiveButton("Erlauben", {
-                    consent = true
-                    scope.launch { context.applicationContext.contentDataStore.edit { it[ContentPrefs.VOICE_RECORDING_CONSENT] = true } }
-                }, "schnell_hoeren_consent", accent = SkillAccent.Sprechen)
+        captureError?.let { Text(it, style = sLabel(14), color = SchnellMuted, modifier = Modifier.testTag("schnell_hoeren_mic_error")) }
+        if (failed || ready && !audioPlayable) {
+            Text("Die Aufnahme lässt sich gerade nicht abspielen. Ohne Original gibt es hier keine Wertung.",
+                style = sLabel(14), color = SchnellMuted, modifier = Modifier.testTag("schnell_hoeren_error"))
+            ImmersiveButton("Original erneut laden", { requestedReload += 1 }, "schnell_hoeren_retry_audio",
+                primary = false, accent = SkillAccent.Sprechen)
+            if (embedded && totalSum == 0 && marks.isEmpty() && onFinish != null) {
+                ImmersiveButton("Ohne Wertung weiter", { onFinish(0, 0) }, "tempo_step_skip_unavailable",
+                    primary = false, accent = SkillAccent.Sprechen)
             }
         }
-    }
-    if (embedded) {
-        Text("Maschinell transkribiert · modellgeschätzt · ${clip.show}", style = sLabel(12), color = SchnellMuted,
-            modifier = Modifier.padding(vertical = 8.dp).testTag("tempo_step_notice"))
-    }
-    MicLevelMeter(speech.rmsLevel, speech.isListening)
-    Spacer(Modifier.height(8.dp))
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-        SchnellPill(if (speed == 1.0f) "1×" else "0,75×", "Tempo wechseln", "schnell_hoeren_speed") { speed = if (speed == 1.0f) 0.75f else 1.0f }
-        if (!embedded) {
-            Spacer(Modifier.width(10.dp))
-            SchnellPill("Tippen", "Als Diktat tippen", "schnell_hoeren_typing_btn") { player.pause(); onTyping() }
+        if (consent == false && audioPlayable && speech.isAvailable) {
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Immersive.Surface1).padding(16.dp).testTag("schnell_hoeren_consent_card"),
+                verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text("Mikrofon zum Nachsprechen erlauben?", style = sLabel(16, FontWeight.SemiBold), color = Color.White)
+                Text(if (embedded) "Die Spracherkennung für diesen Schritt läuft auf deinem Gerät. Du kannst deine Zustimmung unter Profil → Datenschutz zurücknehmen."
+                    else "Android erkennt, was du sagst. Du kannst deine Zustimmung unter Profil → Datenschutz zurücknehmen.",
+                    style = sLabel(14), color = SchnellMuted)
+                if (consentError) Text("Deine Einstellung konnte nicht gespeichert werden.", style = sLabel(14), color = SchnellMuted)
+                ImmersiveButton("Erlauben", {
+                    scope.launch {
+                        consentError = false
+                        try { context.applicationContext.contentDataStore.edit { it[ContentPrefs.VOICE_RECORDING_CONSENT] = true } }
+                        catch (_: java.io.IOException) { consentError = true }
+                    }
+                }, "schnell_hoeren_consent", accent = SkillAccent.Sprechen)
+            }
+        } else if (audioPlayable && !speech.isAvailable) {
+            Text(if (embedded) "Spracherkennung auf dem Gerät ist nicht verfügbar. Du kannst ohne Wertung weitergehen."
+                else "Android-Spracherkennung ist auf diesem Gerät nicht verfügbar.", style = sLabel(14), color = SchnellMuted,
+                modifier = Modifier.testTag("schnell_hoeren_mic_unavailable"))
         }
+    }
+    if (embedded) Text("Maschinell transkribiert · modellgeschätzt · ${clip.show}", style = sLabel(12), color = SchnellMuted,
+        modifier = Modifier.padding(vertical = 8.dp).testTag("tempo_step_notice"))
+    if (speech.isListening) MicLevelMeter(speech.rmsLevel, true)
+    FlowRow(Modifier.fillMaxWidth().padding(vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+        verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (audioPlayable) SchnellPill(if (speed == 1.0f) "1×" else "0,75×", "Tempo wechseln", "schnell_hoeren_speed") {
+            speed = if (speed == 1.0f) .75f else 1.0f
+            if (playing) player.setSpeed(speed)
+        }
+        if (!embedded) SchnellPill("Tippen", "Als Diktat tippen", "schnell_hoeren_typing_btn") { cancelCapture(); pauseOriginal(); onTyping() }
         if (clip.episodeUrl.startsWith("https://")) {
-            Spacer(Modifier.width(10.dp))
-            SchnellPill("Quelle", "Folge beim Anbieter öffnen", "schnell_hoeren_source") { uri.openUri(clip.episodeUrl) }
+            SchnellPill("Quelle", "Folge beim Anbieter öffnen", "schnell_hoeren_source") { cancelCapture(); pauseOriginal(); uri.openUri(clip.episodeUrl) }
         }
     }
-    Spacer(Modifier.height(14.dp))
     Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.Bottom) {
-        SchnellRoundAction(Icons.Rounded.PlayArrow, "Original", 60.dp, "schnell_hoeren_original", enabled = ready) { playLine() }
+        SchnellRoundAction(if (playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, if (playing) "Pause" else "Original",
+            56.dp, "schnell_hoeren_original", enabled = activeRoom && audioPlayable && armedFor < 0) { if (playing) pauseOriginal() else playLine() }
         SchnellRoundAction(
             when { speech.isListening -> Icons.Rounded.Stop; marks.isNotEmpty() -> Icons.Rounded.Refresh; else -> Icons.Rounded.Mic },
             when { speech.isListening -> "Stopp"; marks.isNotEmpty() -> "Nochmal"; else -> "Sprechen" },
-            92.dp, "schnell_hoeren_record", primary = true, enabled = consent == true || speech.isListening
+            80.dp, "schnell_hoeren_record", primary = true, enabled = speech.isListening || (canCapture && armedFor < 0 && permissionRequestedFor < 0)
         ) { toggleRecord() }
-        SchnellRoundAction(Icons.AutoMirrored.Rounded.ArrowForward, "Weiter", 60.dp, "schnell_hoeren_next") { next() }
+        SchnellRoundAction(Icons.AutoMirrored.Rounded.ArrowForward, if (marks.isNotEmpty()) "Weiter" else "Auslassen", 56.dp, "schnell_hoeren_next",
+            enabled = activeRoom && armedFor < 0) { next() }
     }
 }
 
@@ -429,13 +525,13 @@ private fun SchnellRoundAction(icon: androidx.compose.ui.graphics.vector.ImageVe
     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Box(
             Modifier.size(size).clip(CircleShape)
-                .background(if (primary) Immersive.Violet else Immersive.Surface2)
+                .background(if (primary && enabled) Immersive.Violet else Immersive.Surface2)
                 .clickable(enabled = enabled, onClickLabel = caption, role = Role.Button, onClick = onClick)
                 .testTag(tag),
             contentAlignment = Alignment.Center
         ) {
             Icon(icon, contentDescription = caption,
-                tint = if (primary) Immersive.OnViolet else Color.White.copy(alpha = if (enabled) 1f else 0.4f),
+                tint = if (primary && enabled) Immersive.OnViolet else Color.White.copy(alpha = if (enabled) 1f else 0.4f),
                 modifier = Modifier.size(size * 0.42f))
         }
         Text(caption, style = sLabel(12), color = SchnellMuted, textAlign = TextAlign.Center)
@@ -445,7 +541,7 @@ private fun SchnellRoundAction(icon: androidx.compose.ui.graphics.vector.ImageVe
 @Composable
 private fun SchnellPill(text: String, description: String, tag: String, onClick: () -> Unit) {
     Box(
-        Modifier.heightIn(min = 40.dp).clip(RoundedCornerShape(50)).background(Immersive.Glass)
+        Modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(50)).background(Immersive.Glass)
             .clickable(onClickLabel = description, role = Role.Button, onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 8.dp).testTag(tag),
         contentAlignment = Alignment.Center
